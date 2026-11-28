@@ -61,10 +61,10 @@ function COUNTER(){
 const SUPERBG=SUPER();
 
 function maskLayer(k,dry){ // k: 0..1 cuánto cubre, dry: 0..1 se agrieta
-  const col=dry>0.5?'#9ccf7a':'#6cc35a';
+  const col=dry>0.5?'#b4cfe9':'#8fb9e0';
   let s=`<g opacity="${Math.min(1,k*1.2)}"><path d="M-172 -40C-180 -150 -90 -175 0 -172C95 -175 180 -150 172 -40C170 80 110 168 0 172C-110 168-170 80-172 -40Z" fill="${col}" stroke="#2a1a12" stroke-width="5"/>`;
-  for(let i=0;i<22;i++){const x=((i*73)%300)-150,y=((i*41)%300)-150;if(x*x/170/170+y*y/170/170<.85)s+=`<circle cx="${x}" cy="${y}" r="${4+i%4}" fill="#4fa040" opacity=".5"/>`}
-  if(dry>0)for(let i=0;i<6;i++){const x=((i*97)%260)-130,y=((i*61)%220)-100;s+=`<path d="M${x} ${y}l14 10 -6 14 12 8" fill="none" stroke="#5a8a40" stroke-width="4" opacity="${dry}"/>`}
+  for(let i=0;i<22;i++){const x=((i*73)%300)-150,y=((i*41)%300)-150;if(x*x/170/170+y*y/170/170<.85)s+=`<circle cx="${x}" cy="${y}" r="${4+i%4}" fill="#6d98c7" opacity=".5"/>`}
+  if(dry>0)for(let i=0;i<6;i++){const x=((i*97)%260)-130,y=((i*61)%220)-100;s+=`<path d="M${x} ${y}l14 10 -6 14 12 8" fill="none" stroke="#5d7fa8" stroke-width="4" opacity="${dry}"/>`}
   return s+`</g>`;
 }
 function phoneFrame(inner,w=620,h=1100){return `<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="70" fill="#14101f" stroke="#2a1a12" stroke-width="10"/><rect x="${-w/2+22}" y="${-h/2+22}" width="${w-44}" height="${h-44}" rx="52" fill="#000"/>${inner}<rect x="-70" y="${-h/2+34}" width="140" height="30" rx="15" fill="#14101f"/>`}
@@ -100,7 +100,7 @@ function CAFE(){
 }
 const BATHBG=BATH(),KITBG=KITCHEN(),CAFEBG=CAFE();
 
-function jar(x,y,s=1){return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-70" y="-40" width="140" height="110" rx="22" fill="#fff" stroke="${OL}" stroke-width="8"/><rect x="-76" y="-78" width="152" height="46" rx="14" fill="#33d17a" stroke="${OL}" stroke-width="8"/><path d="M-26 30c0-30 26-46 52-46-4 30-22 48-52 46z" fill="#6cc35a" stroke="${OL}" stroke-width="5"/><path d="M-26 30l30-30" stroke="${OL}" stroke-width="4"/></g>`}
+function jar(x,y,s=1){return `<g transform="translate(${x},${y}) scale(${s}) rotate(-12)"><path d="M-48 -150h96l-12 210h-72z" fill="#1f47c9" stroke="${OL}" stroke-width="8" stroke-linejoin="round"/><rect x="-52" y="-160" width="104" height="22" fill="#2a5ae0" stroke="${OL}" stroke-width="6"/><rect x="-30" y="60" width="60" height="50" rx="8" fill="#e9eef5" stroke="${OL}" stroke-width="7"/><path d="M-30 -110v120" stroke="#5f8cff" stroke-width="10" stroke-linecap="round" opacity=".7"/><rect x="-26" y="-40" width="52" height="8" rx="4" fill="#fff" opacity=".9"/><rect x="-20" y="-24" width="40" height="5" rx="3" fill="#fff" opacity=".6"/></g>`}
 function itemDraw(k){
   if(k==='box')return stripbox(150,-540,1.05);
   if(k==='jar')return jar(150,-520,1.15);

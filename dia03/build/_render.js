@@ -1,6 +1,5 @@
-const CONFIG={producto:'Mascarilla facial', precio:'', envio:''};
+const CONFIG={producto:'medicube Zero Pore Mud Mask', precio:'12,00 €', envio:'Envío gratis'};
 $('prodname').textContent=CONFIG.producto;$('precio').textContent=CONFIG.precio;$('envio').textContent=CONFIG.envio;
-$('jaricon').innerHTML=jar(0,0,1);
 const W=$('world');let TA=0;
 const WHT='#fbfaf2';
 const inv=tn=>{const n=TMAP.n,o=TMAP.o;if(tn<=n[0])return o[0]+(tn-n[0]);for(let i=1;i<n.length;i++)if(tn<=n[i])return o[i-1]+(tn-n[i-1])*(o[i]-o[i-1])/(n[i]-n[i-1]);return o[o.length-1]+(tn-n[n.length-1])};
@@ -69,7 +68,7 @@ function render(tn){
   }
   W.innerHTML=s+(sh.scene!=='vote'&&sh.scene!=='selfie'?`<rect width="1080" height="1920" fill="url(#vig)"/>`:'');
   if(t>=41.66&&t<44.25)W.innerHTML+=`<rect width="1080" height="1920" fill="#0b0716" opacity=".6"/>`;
-  if(t>=17.9&&t<18.45||t>=10.6&&t<13.4)W.innerHTML+=`<rect width="1080" height="1920" fill="#0b0716" opacity=".4"/>`;
+  if(t>=17.9&&t<20.45||t>=10.6&&t<13.4)W.innerHTML+=`<rect width="1080" height="1920" fill="#0b0716" opacity=".4"/>`;
 
   $('hud').style.display=t<44.25?'flex':'none';
   const gp=t<31.1?10:10+Math.round(5*eout(seg(t,31.1,31.8)));
@@ -90,7 +89,8 @@ function render(tn){
   place('pollres',t,10.7,13.4,540,600,-2);
   place('t_28',t,13.5,15.45,540,560,-3);
   place('t_volc',t,16.55,17.8,540,560,3);
-  place('order',t,17.95,19.95,540,520,-2);
+  place('order',t,17.95,19.2,540,520,-2);
+  place('prod',t,19.2,20.45,540,700,1.5);
   place('t_capa',t,20.6,21.6,540,560,-3);
   place('t_timer',t,21.7,23.2,540,560,-2);
   $('hand').setAttribute('transform',`rotate(${TA*360} 48 48)`);
@@ -99,8 +99,9 @@ function render(tn){
   place('t_ting',t,31.07,32.3,780,560,-10);
   place('t_plus',t,31.2,32.8,260,600,6);
   place('t_suave',t,32.0,32.82,540,1080,-2);
-  place('t_antes',t,32.9,34.5,270,560,-4);
-  place('t_desp',t,33.05,34.5,810,560,4);
+  place('t_poros',t,32.84,34.4,540,1080,2);
+  place('t_antes',t,32.9,34.5,270,440,-4);
+  place('t_desp',t,33.05,34.5,810,440,4);
   place('cart',t,35.25,36.4,540,1060,-2,.9);
   {const p=pop(t,35.35,36.4);const el=$('arrow');el.style.opacity=p.o;el.style.left='120px';el.style.top=(1480+Math.sin(TA*10)*24)+'px';el.style.transform=`scale(${p.s}) rotate(18deg)`;}
   place('t_esperad',t,36.6,38.95,540,560,-3,1+.03*Math.sin(TA*14));

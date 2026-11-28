@@ -58,11 +58,16 @@ html,body{margin:0;background:#000}
   <div id="t_28" class="abs tag" style="font-size:58px;opacity:0;text-align:center;line-height:1.05">28 DÍAS PARA LA<br>BODA DE MI EX</div>
   <div id="t_volc" class="abs tag" style="background:#ff6b3d;opacity:0;font-size:54px">MAPA DE VOLCANES</div>
   <div id="order" class="abs card" style="width:840px;opacity:0;display:flex;align-items:center;gap:26px;padding:26px 32px;border-radius:30px">
-    <svg width="120" height="120" viewBox="-100 -110 200 210" style="border-radius:20px;background:#eafbe9;border:4px solid #14101f"><g id="jaricon"></g></svg>
+    <img src="../assets/medicube.jpg" style="width:130px;height:120px;object-fit:cover;border-radius:20px;border:4px solid #14101f;background:#fff">
     <div style="flex:1"><div style="font-weight:800;font-size:28px;color:#8a7fa3;letter-spacing:2px">TIKTOK SHOP · PEDIDO</div><div style="font-weight:900;font-size:46px;color:#14101f;line-height:1.05" id="prodname"></div></div>
     <div style="text-align:right"><div id="precio" style="font-weight:900;font-size:44px;color:#14101f"></div><div style="font-weight:800;font-size:24px;color:#20b26b" id="envio"></div></div>
   </div>
-  <div id="t_capa" class="abs tag" style="background:#6cc35a;opacity:0;font-size:50px">CAPA FINA</div>
+  <div id="t_capa" class="abs tag" style="background:#5f8cff;opacity:0;font-size:50px">CAPA FINA</div>
+  <div id="prod" class="abs card" style="width:740px;opacity:0;padding:22px 22px 26px;text-align:center">
+    <img src="../assets/medicube.jpg" style="width:680px;height:560px;object-fit:contain;display:block;margin:0 auto">
+    <div style="font-weight:900;font-size:46px;color:#14101f;margin-top:6px">medicube · Zero Pore Mud Mask</div>
+    <div style="display:flex;gap:16px;justify-content:center;margin-top:12px"><div class="pill" style="background:#8fb9e0;color:#14101f;font-size:36px;padding:8px 26px;box-shadow:none;border-width:5px">ARCILLA AZUL</div><div class="pill" style="background:#1f47c9;color:#fff;font-size:36px;padding:8px 26px;box-shadow:none;border-width:5px">POROS</div></div>
+  </div>
   <div id="t_timer" class="abs card" style="opacity:0;padding:20px 34px;display:flex;align-items:center;gap:20px;font-weight:900;font-size:48px;color:#14101f">
     <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="#fff" stroke="#14101f" stroke-width="7"/><path id="hand" d="M48 48V18" stroke="#ff4757" stroke-width="7" stroke-linecap="round"/></svg>15 MINUTOS</div>
   <div id="t_aaah" class="abs big" style="font-size:170px;opacity:0;color:#ff4757">¡AAAAH!</div>
@@ -70,6 +75,7 @@ html,body{margin:0;background:#000}
   <div id="t_ting" class="abs big" style="font-size:150px;opacity:0">¡TING!</div>
   <div id="t_plus" class="abs tag" style="background:#33d17a;font-size:70px;opacity:0;text-align:center;line-height:1">+5%<div style="font-size:30px;letter-spacing:3px">GLOW-UP</div></div>
   <div id="t_suave" class="abs tag" style="background:#ff8fc0;opacity:0;font-size:52px">PIEL MÁS SUAVE</div>
+  <div id="t_poros" class="abs tag" style="background:#1f47c9;opacity:0;font-size:52px">POROS MÁS LIMPIOS</div>
   <div id="t_antes" class="abs tag" style="background:#6b6b6b;font-size:52px;opacity:0">ANTES</div>
   <div id="t_desp" class="abs tag" style="background:#33d17a;font-size:52px;opacity:0">DESPUÉS</div>
   <div id="cart" class="abs pill" style="background:#ff7a1a;color:#fff;opacity:0;display:flex;align-items:center;gap:16px;font-size:40px;padding:16px 34px"><svg width="54" height="54" viewBox="0 0 70 70"><path d="M6 16h9l8 32h32l7-24H21" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><circle cx="28" cy="60" r="6" fill="#fff"/><circle cx="52" cy="60" r="6" fill="#fff"/></svg>EN EL CARRITO NARANJA</div>
@@ -314,7 +320,7 @@ function mom(o){ // asomándose por la puerta
    <path d="M101 225h14" stroke="${OL}" stroke-width="6"/><ellipse cx="108" cy="285" rx="20" ry="${12}" fill="#5a1e24" stroke="${OL}" stroke-width="6"/></g>`}
 
 // ---------- CAPTIONS ----------
-const KEY=['selfie','HD?','No.','granos.','volcanes.','mascarilla','facial.','capa','fina...','quince','minutos.','cocina','¡Mamá,','yo!','templada','suave!','rojeces.','interesante.','café.','escribe','barba?','cuatro!','blancos...','dientes.','dientes','queso','curado.','tiras','blanqueadoras','moradas.','morado','amarillo...','ciencia.','arriba...','abajo...','treinta','minutos','dientes!?','pantalla','carrito','naranja,','vayáis,','súper.','cajera.','número.','mensaje','pelo,','granos...','ropa?','encuesta.','tres!','bolsa.','contenedor...','espera...','fuerte','ahora.','Khamrah','Lattafa.','vainilla','canela...','noche','olía.','moscas','seguidores.','ex...','casa?','treinta','días!?','ducharme.','cuatro.','glow','up.','persona.','perfume','TikTok','Shop.','van!','verdad!','¿éxito?','carrito','naranja.','ventana.','2019.','historia.','dientes,','pelo...','granos?','encuesta.','dos!','espray...','acabó.'];
+const KEY=['selfie','HD?','No.','granos.','volcanes.','mascarilla','arcilla','azul.','poros','limpios.','capa','fina...','quince','minutos.','cocina','¡Mamá,','yo!','templada','suave!','rojeces.','interesante.','café.','escribe','barba?','cuatro!','blancos...','dientes.','dientes','queso','curado.','tiras','blanqueadoras','moradas.','morado','amarillo...','ciencia.','arriba...','abajo...','treinta','minutos','dientes!?','pantalla','carrito','naranja,','vayáis,','súper.','cajera.','número.','mensaje','pelo,','granos...','ropa?','encuesta.','tres!','bolsa.','contenedor...','espera...','fuerte','ahora.','Khamrah','Lattafa.','vainilla','canela...','noche','olía.','moscas','seguidores.','ex...','casa?','treinta','días!?','ducharme.','cuatro.','glow','up.','persona.','perfume','TikTok','Shop.','van!','verdad!','¿éxito?','carrito','naranja.','ventana.','2019.','historia.','dientes,','pelo...','granos?','encuesta.','dos!','espray...','acabó.'];
 const RED=['HD?','No.','volcanes.','¡Mamá,','ex.','sonreído.','ex?','Espera...','queso','curado.','ex...','casa?','treinta','días!?','2019.','historia.','cuatro.'];
 const chunks=[];{let cur=[];WORDS.forEach((w,i)=>{cur.push(i);const end=/[.,!?:]$/.test(w[2])||/\.\.\.$/.test(w[2]);const gap=WORDS[i+1]?WORDS[i+1][0]-w[1]:9;if(cur.length>=3||end||gap>.35){chunks.push(cur);cur=[]}});if(cur.length)chunks.push(cur)}
 function caption(t){
@@ -391,10 +397,10 @@ function COUNTER(){
 const SUPERBG=SUPER();
 
 function maskLayer(k,dry){ // k: 0..1 cuánto cubre, dry: 0..1 se agrieta
-  const col=dry>0.5?'#9ccf7a':'#6cc35a';
+  const col=dry>0.5?'#b4cfe9':'#8fb9e0';
   let s=`<g opacity="${Math.min(1,k*1.2)}"><path d="M-172 -40C-180 -150 -90 -175 0 -172C95 -175 180 -150 172 -40C170 80 110 168 0 172C-110 168-170 80-172 -40Z" fill="${col}" stroke="#2a1a12" stroke-width="5"/>`;
-  for(let i=0;i<22;i++){const x=((i*73)%300)-150,y=((i*41)%300)-150;if(x*x/170/170+y*y/170/170<.85)s+=`<circle cx="${x}" cy="${y}" r="${4+i%4}" fill="#4fa040" opacity=".5"/>`}
-  if(dry>0)for(let i=0;i<6;i++){const x=((i*97)%260)-130,y=((i*61)%220)-100;s+=`<path d="M${x} ${y}l14 10 -6 14 12 8" fill="none" stroke="#5a8a40" stroke-width="4" opacity="${dry}"/>`}
+  for(let i=0;i<22;i++){const x=((i*73)%300)-150,y=((i*41)%300)-150;if(x*x/170/170+y*y/170/170<.85)s+=`<circle cx="${x}" cy="${y}" r="${4+i%4}" fill="#6d98c7" opacity=".5"/>`}
+  if(dry>0)for(let i=0;i<6;i++){const x=((i*97)%260)-130,y=((i*61)%220)-100;s+=`<path d="M${x} ${y}l14 10 -6 14 12 8" fill="none" stroke="#5d7fa8" stroke-width="4" opacity="${dry}"/>`}
   return s+`</g>`;
 }
 function phoneFrame(inner,w=620,h=1100){return `<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="70" fill="#14101f" stroke="#2a1a12" stroke-width="10"/><rect x="${-w/2+22}" y="${-h/2+22}" width="${w-44}" height="${h-44}" rx="52" fill="#000"/>${inner}<rect x="-70" y="${-h/2+34}" width="140" height="30" rx="15" fill="#14101f"/>`}
@@ -430,7 +436,7 @@ function CAFE(){
 }
 const BATHBG=BATH(),KITBG=KITCHEN(),CAFEBG=CAFE();
 
-function jar(x,y,s=1){return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-70" y="-40" width="140" height="110" rx="22" fill="#fff" stroke="${OL}" stroke-width="8"/><rect x="-76" y="-78" width="152" height="46" rx="14" fill="#33d17a" stroke="${OL}" stroke-width="8"/><path d="M-26 30c0-30 26-46 52-46-4 30-22 48-52 46z" fill="#6cc35a" stroke="${OL}" stroke-width="5"/><path d="M-26 30l30-30" stroke="${OL}" stroke-width="4"/></g>`}
+function jar(x,y,s=1){return `<g transform="translate(${x},${y}) scale(${s}) rotate(-12)"><path d="M-48 -150h96l-12 210h-72z" fill="#1f47c9" stroke="${OL}" stroke-width="8" stroke-linejoin="round"/><rect x="-52" y="-160" width="104" height="22" fill="#2a5ae0" stroke="${OL}" stroke-width="6"/><rect x="-30" y="60" width="60" height="50" rx="8" fill="#e9eef5" stroke="${OL}" stroke-width="7"/><path d="M-30 -110v120" stroke="#5f8cff" stroke-width="10" stroke-linecap="round" opacity=".7"/><rect x="-26" y="-40" width="52" height="8" rx="4" fill="#fff" opacity=".9"/><rect x="-20" y="-24" width="40" height="5" rx="3" fill="#fff" opacity=".6"/></g>`}
 function itemDraw(k){
   if(k==='box')return stripbox(150,-540,1.05);
   if(k==='jar')return jar(150,-520,1.15);
@@ -453,9 +459,8 @@ function momFull(o){ // origen en los pies
   return s+`</g>`;
 }
 
-const CONFIG={producto:'Mascarilla facial', precio:'', envio:''};
+const CONFIG={producto:'medicube Zero Pore Mud Mask', precio:'12,00 €', envio:'Envío gratis'};
 $('prodname').textContent=CONFIG.producto;$('precio').textContent=CONFIG.precio;$('envio').textContent=CONFIG.envio;
-$('jaricon').innerHTML=jar(0,0,1);
 const W=$('world');let TA=0;
 const WHT='#fbfaf2';
 const inv=tn=>{const n=TMAP.n,o=TMAP.o;if(tn<=n[0])return o[0]+(tn-n[0]);for(let i=1;i<n.length;i++)if(tn<=n[i])return o[i-1]+(tn-n[i-1])*(o[i]-o[i-1])/(n[i]-n[i-1]);return o[o.length-1]+(tn-n[n.length-1])};
@@ -524,7 +529,7 @@ function render(tn){
   }
   W.innerHTML=s+(sh.scene!=='vote'&&sh.scene!=='selfie'?`<rect width="1080" height="1920" fill="url(#vig)"/>`:'');
   if(t>=41.66&&t<44.25)W.innerHTML+=`<rect width="1080" height="1920" fill="#0b0716" opacity=".6"/>`;
-  if(t>=17.9&&t<18.45||t>=10.6&&t<13.4)W.innerHTML+=`<rect width="1080" height="1920" fill="#0b0716" opacity=".4"/>`;
+  if(t>=17.9&&t<20.45||t>=10.6&&t<13.4)W.innerHTML+=`<rect width="1080" height="1920" fill="#0b0716" opacity=".4"/>`;
 
   $('hud').style.display=t<44.25?'flex':'none';
   const gp=t<31.1?10:10+Math.round(5*eout(seg(t,31.1,31.8)));
@@ -545,7 +550,8 @@ function render(tn){
   place('pollres',t,10.7,13.4,540,600,-2);
   place('t_28',t,13.5,15.45,540,560,-3);
   place('t_volc',t,16.55,17.8,540,560,3);
-  place('order',t,17.95,19.95,540,520,-2);
+  place('order',t,17.95,19.2,540,520,-2);
+  place('prod',t,19.2,20.45,540,700,1.5);
   place('t_capa',t,20.6,21.6,540,560,-3);
   place('t_timer',t,21.7,23.2,540,560,-2);
   $('hand').setAttribute('transform',`rotate(${TA*360} 48 48)`);
@@ -554,8 +560,9 @@ function render(tn){
   place('t_ting',t,31.07,32.3,780,560,-10);
   place('t_plus',t,31.2,32.8,260,600,6);
   place('t_suave',t,32.0,32.82,540,1080,-2);
-  place('t_antes',t,32.9,34.5,270,560,-4);
-  place('t_desp',t,33.05,34.5,810,560,4);
+  place('t_poros',t,32.84,34.4,540,1080,2);
+  place('t_antes',t,32.9,34.5,270,440,-4);
+  place('t_desp',t,33.05,34.5,810,440,4);
   place('cart',t,35.25,36.4,540,1060,-2,.9);
   {const p=pop(t,35.35,36.4);const el=$('arrow');el.style.opacity=p.o;el.style.left='120px';el.style.top=(1480+Math.sin(TA*10)*24)+'px';el.style.transform=`scale(${p.s}) rotate(18deg)`;}
   place('t_esperad',t,36.6,38.95,540,560,-3,1+.03*Math.sin(TA*14));
