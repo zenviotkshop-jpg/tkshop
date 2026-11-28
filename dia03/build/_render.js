@@ -9,7 +9,7 @@ function shot(t){
    [32.84,34.55,'split',0,0,1,1],[34.55,39.0,'bath',540,1040,1.08,1.14],[39.0,44.25,'cafe',540,1180,1.05,1.15],[44.25,99,'vote',0,0,1,1]];
   for(const s of S)if(t>=s[0]&&t<s[1])return{scene:s[2],cx:s[3],cy:s[4],z:lerp(s[5],s[6],seg(t,s[0],s[1]))};
 }
-const pimpAt=t=>t<29.9?1:lerp(1,.3,eio(seg(t,29.9,30.6)));
+const pimpAt=t=>t<29.9?1:lerp(1,0,eio(seg(t,29.9,30.6)));
 const maskAt=t=>t<20.5?0:t<28.84?eout(seg(t,20.5,21.4)):1-seg(t,28.84,29.9);
 function render(tn){
   const t=inv(tn);TA=tn;const sh=shot(t);
@@ -58,7 +58,7 @@ function render(tn){
     s+=`<defs><clipPath id="cl"><rect x="0" y="0" width="538" height="1920"/></clipPath><clipPath id="cr"><rect x="542" y="0" width="538" height="1920"/></clipPath></defs>`;
     const face=(x,p)=>`<g transform="translate(${x},1830) scale(1.15)">${dani({...base,expr:'happy',pimp:p,mask:0,wet:0})}</g>`;
     s+=`<g clip-path="url(#cl)"><g transform="translate(-270,0)">${BATHBG}</g><rect width="540" height="1920" fill="#000" opacity=".3"/>${face(270,1)}</g>`;
-    s+=`<g clip-path="url(#cr)"><g transform="translate(270,0)">${BATHBG}</g>${face(810,.3)}${sparkles(810,1050,TA,7,240)}</g><rect x="533" width="14" height="1920" fill="#fff"/>`;
+    s+=`<g clip-path="url(#cr)"><g transform="translate(270,0)">${BATHBG}</g>${face(810,0)}${sparkles(810,1050,TA,7,240)}</g><rect x="533" width="14" height="1920" fill="#fff"/>`;
   } else if(sh.scene==='cafe'){
     const heart=t>=40.9&&t<41.66;
     s+=`<g transform="${cam}">${CAFEBG}<g transform="translate(790,${1430-Math.abs(Math.sin(TA*3))*5}) rotate(${Math.sin(TA*1.3)*2} 0 -200) scale(.85)">${cashier({heart,blush:t>=40.0,mouth:t>=39.3&&t<41.5?.2+.2*Math.sin(TA*9):0})}</g>`;
@@ -75,7 +75,7 @@ function render(tn){
   $('glowpct').textContent=gp+'%';$('glowpct').style.color='#33d17a';$('gfill').style.width=(gp*2)+'%';
   $('glowbar').style.transform=`scale(${t>=31.1&&t<31.8?1+.06*Math.sin(TA*30):1})`;
   $('chipboda').style.transform=`scale(${t>=13.5&&t<14.1?1+.12*Math.sin(seg(t,13.5,14.1)*Math.PI):1})`;
-  const lv=[[0,'VOLCÁN ACTIVO','#ff4757',100],[30.1,'GRANITOS','#ff9f43',50],[30.6,'PIEL SUAVE','#33d17a',20]];
+  const lv=[[0,'VOLCÁN ACTIVO','#ff4757',100],[30.1,'GRANITOS','#ff9f43',50],[30.6,'PIEL LIMPIA','#33d17a',0]];
   let L=lv[0];for(const l of lv)if(t>=l[0])L=l;
   const op=pop(t,12.4,44.1);const showM=op.o>0&&!(t>=32.84&&t<34.55);
   $('olor').style.opacity=showM?op.o:0;$('olor').style.transform=`scale(${op.s})`;
