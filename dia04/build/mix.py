@@ -16,16 +16,17 @@ vmix=np.zeros((N,2)); vmix[:len(voz)]=voz
 venv=np.convolve(np.abs(vmix[:,0]),np.ones(4410)/4410,'same'); duck=1-0.55*np.clip(venv/0.05,0,1)
 mix=np.zeros((N,2)); tt=np.arange(N)/SR
 m=load('sfx/music.wav'); m=np.tile(m,(2,1))[:N]
-env=np.full(N,G_MUS); env[(tt>=f(41.66))&(tt<f(44.25))]=0; env[tt>=f(44.25)]=G_MUS_VOTE
+env=np.full(N,G_MUS); env[(tt>=f(47.7))&(tt<f(50.5))]=0; env[tt>=f(50.5)]=G_MUS_VOTE
 env*=np.clip((T-tt)/1.0,0,1)*np.clip(tt/0.3,0,1)
 mix+=m*(env*duck)[:,None]
 S={k:load(f'sfx/{k}.wav') for k in ['whoosh','pop','ting','sparkle','spray','notif','cash','boom','scratch','boing','tick']}
-ev=[(0.05,'whoosh',.5),(0.12,'pop',.7),(1.44,'pop',.6),(2.84,'pop',.6),(4.45,'whoosh',.6),(5.0,'tick',.8),(7.2,'boom',.8),(7.6,'pop',.5),(8.48,'scratch',.5),
-(10.0,'whoosh',.5),(10.7,'pop',.6),(12.4,'boom',.5),(13.5,'pop',.6),(15.5,'whoosh',.5),(16.55,'boing',.7),(17.8,'whoosh',.5),(17.95,'notif',.7),(18.1,'cash',.6),
-(19.2,'sparkle',.6),(20.6,'pop',.7),(21.7,'tick',.8),(22.2,'tick',.8),(22.7,'tick',.8),(23.25,'whoosh',.6),(24.87,'boom',.8),(24.9,'scratch',.5),(25.5,'pop',.6),
-(27.5,'whoosh',.5),(28.84,'spray',.7),(29.3,'spray',.6),(31.07,'ting',.9),(31.07,'sparkle',.6),(31.2,'pop',.6),(32.0,'pop',.6),(32.84,'whoosh',.6),(32.9,'pop',.6),
-(35.25,'pop',.6),(36.6,'whoosh',.5),(39.0,'whoosh',.6),(40.9,'sparkle',.6),(41.7,'notif',.7),(42.0,'boom',.7),(43.04,'notif',.7),(44.25,'whoosh',.6),(44.3,'pop',.6),
-(45.76,'pop',.7),(46.56,'pop',.7),(47.52,'pop',.7),(48.16,'ting',.6),(49.36,'pop',.6)]
+ev=[(0.05,'whoosh',.5),(0.12,'pop',.7),(1.52,'pop',.6),(2.56,'pop',.6),(3.88,'pop',.6),(5.45,'notif',.7),(7.1,'whoosh',.5),(8.0,'pop',.6),(9.2,'boom',.7),
+(10.8,'whoosh',.5),(10.88,'pop',.6),(13.6,'pop',.6),(15.5,'whoosh',.5),(16.4,'pop',.5),(16.64,'pop',.5),(17.84,'boing',.7),(18.5,'whoosh',.6),(18.76,'pop',.6),
+(20.5,'whoosh',.5),(21.35,'sparkle',.4),(22.46,'pop',.6),(23.9,'scratch',.6),(24.4,'whoosh',.5),(25.25,'sparkle',.4),(26.93,'pop',.6),(27.8,'scratch',.6),
+(28.2,'whoosh',.5),(29.05,'sparkle',.4),(30.48,'pop',.6),(31.6,'scratch',.6),(31.9,'whoosh',.5),(32.9,'sparkle',.6),(33.44,'pop',.7),(34.88,'pop',.7),(35.52,'pop',.7),
+(37.1,'whoosh',.5),(37.3,'tick',.8),(37.55,'tick',.8),(37.8,'tick',.8),(38.05,'tick',.8),(38.3,'tick',.8),(38.49,'ting',.9),(38.49,'sparkle',.6),(38.7,'pop',.6),
+(39.7,'whoosh',.5),(40.16,'pop',.6),(42.0,'whoosh',.6),(42.72,'pop',.6),(43.84,'whoosh',.5),(44.0,'whoosh',.4),(46.3,'whoosh',.5),(48.0,'boom',.6),(49.44,'boom',.9),
+(50.5,'whoosh',.6),(50.55,'pop',.6),(52.0,'pop',.7),(52.72,'pop',.7),(53.6,'pop',.7),(54.24,'ting',.6),(55.44,'pop',.6)]
 fx=np.zeros((N,2))
 for t,k,g in ev:
     i=int(f(t)*SR); x=S[k]
