@@ -1,0 +1,2 @@
+# Cuando AdSense te apruebe, cambia pub-XXXXXXXXXXXXXXXX por tu ID de editor y sube este archivo a la raíz del dominio.
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
