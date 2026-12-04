@@ -67,3 +67,16 @@ porque las fotos tienen fondo blanco y no encajan en la habitación.
 - Luz de día, tarde o noche: de noche las luces RGB iluminan la pared.
 - Sombras en el suelo y la pared, y una "ventana" para que se parezca a tu habitación.
 - 4 setups de ejemplo: Gaming RGB, Minimal blanco, Setup rosa y Streamer.
+
+## Catálogo ampliado (v3)
+
+- 13 apartados × 30 productos = **390 productos reales** (`js/products.js`, formato compacto de una fila por producto).
+- Dibujos rehechos con volumen, materiales y reflejos: mesas en perspectiva (madera, carbono, cristal), sillas con costuras y perforado, PCs con placa, RAM, AIO y gráfica, monitores con escenas distintas, consolas, portátiles, VR, micros, luces Nanoleaf/Govee, neones con formas, etc.
+- 5 setups de ejemplo (gaming, minimal, rosa, streamer, consola). En `PRESETS` puedes usar `'D'` como altura para "encima de la mesa".
+- El catálogo muestra 48 productos y un botón "Ver más".
+
+## Fotos reales de producto
+
+1. Guarda las fotos (fondo blanco) en una carpeta y ejecuta `python3 tools/recortar_fotos.py carpeta` (necesita `pip install pillow numpy scipy`). Quita el fondo y las deja en `img/fotos/<id>.png`. Si una imagen trae varios productos en cuadrícula usa `--grid FILAS COLUMNAS --nombres id1,id2,…`.
+2. Añade los ids a `js/fotos.js`. La web usará la foto en el catálogo, en el creador y en la imagen descargada.
+3. Fotos de Amazon: solo con su API oficial (PA-API), que se activa tras tus primeras ventas como afiliado.

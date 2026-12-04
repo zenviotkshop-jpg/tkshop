@@ -67,11 +67,16 @@
     if (currentRoute === 'crear') renderPicker();
   }
 
+  const imgData = {}; // fotos convertidas a dataURL para poder descargar la imagen
+  // dibujo o foto real (si existe en img/fotos/)
+  function artHTML(p) {
+    return p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : SetupArt.render(p, { pad: true });
+  }
   // ---------- Tarjetas de producto ----------
   function card(p) {
     return `<article class="card" data-id="${p.id}">
       <button class="fav-btn ${favs.has(p.id) ? 'on' : ''}" data-id="${p.id}" aria-label="Favorito">♥</button>
-      <div class="card-art">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : SetupArt.render(p, { pad: true })}</div>
+      <div class="card-art">${artHTML(p)}</div>
       <div class="card-body">
         <span class="tag t${p.tier}">${TIER[p.tier]}</span>${p.badge ? ` <span class="tag badge-${p.badge}">${BADGE[p.badge]}</span>` : ''}
         <h3>${esc(p.name)}</h3>
@@ -94,18 +99,20 @@
   });
 
   // ---------- Catálogo ----------
-  let catFilter = 'todos';
-  function renderCatalog() {
+  let catFilter = 'todos', shown = 48;
+  function renderCatalog(more) {
+    if (more !== true) shown = 48;
     const q = $('#search').value.trim().toLowerCase();
     const fl = $('#tierFilter').value;
     const okF = (p) => !fl || (fl === 'popular' || fl === 'calidad' ? p.badge === fl : p.tier === +fl);
     const list = P.filter((p) => (catFilter === 'todos' || p.cat === catFilter) && okF(p) &&
       (!q || (p.name + ' ' + p.desc + ' ' + p.q).toLowerCase().includes(q)));
     let html = '';
-    list.forEach((p, i) => {
+    list.slice(0, shown).forEach((p, i) => {
       html += card(p);
       if ((i + 1) % 8 === 0 && i < list.length - 1) html += `<div class="ad ad-feed" data-ad="feed"></div>`;
     });
+    if (list.length > shown) html += `<div class="more-wrap"><button class="btn" id="moreBtn">Ver más (${list.length - shown} restantes)</button></div>`;
     $('#catalogGrid').innerHTML = html || '<p class="muted">No hay productos con ese filtro.</p>';
     $('#resultCount').textContent = `${list.length} productos`;
     fillAds($('#catalogGrid'));
@@ -121,6 +128,7 @@
     renderChips(); renderCatalog();
   });
   $('#search').addEventListener('input', renderCatalog);
+  $('#catalogGrid').addEventListener('click', (e) => { if (e.target.id === 'moreBtn') { shown += 48; renderCatalog(true); } });
   $('#tierFilter').addEventListener('change', renderCatalog);
 
   function renderFavs() {
@@ -141,7 +149,7 @@
   function renderHome() {
     $('#homeCats').innerHTML = CATEGORIES.map((c) => {
       const p = P.find((x) => x.cat === c.id);
-      return `<a class="cat-card" href="#/catalogo" data-cat="${c.id}"><div class="cat-art">${SetupArt.render(p, { pad: true })}</div><span>${c.name}</span></a>`;
+      return `<a class="cat-card" href="#/catalogo" data-cat="${c.id}"><div class="cat-art">${artHTML(p)}</div><span>${c.name}</span></a>`;
     }).join('');
     $('#homePresets').innerHTML = Object.entries(PRESETS).map(([k, pr]) =>
       `<div class="preset-card"><div class="preset-art">${sceneSVG(presetToSetup(pr), false)}</div>
@@ -185,7 +193,19 @@
   function presetToSetup(pr) {
     return {
       wall: pr.wall, floor: pr.floor, wallStyle: pr.wallStyle || 'liso', light: pr.light || 'dia',
-      items: pr.items.map(([pid, cx, b, s = 1]) => { const p = byId[pid]; return { uid: newUid(), pid, x: cx - (p.w * s) / 2, y: b - p.h * s, s, flip: false }; }),
+      items: (() => {
+        let desk = null, mon = null;
+        return pr.items.filter(([pid]) => byId[pid]).map(([pid, cx, b, s = 1]) => {
+          const p = byId[pid];
+          if (b === 'D') b = desk ? desk.y + SetupArt.deskSurface * desk.s : 420;
+          else if (b === 'M') b = mon ? mon.y - 4 + p.h * s : 250; // barra de luz encima del monitor
+          else if (b === 'W') b = mon ? mon.y + 3 : 230; // webcam encima del monitor
+          const it = { uid: newUid(), pid, x: cx - (p.w * s) / 2, y: b - p.h * s, s, flip: false };
+          if (p.cat === 'mesas') desk = it;
+          if (p.cat === 'monitores' && !mon) mon = it;
+          return it;
+        });
+      })(),
     };
   }
   function loadPreset(k) {
@@ -199,7 +219,7 @@
     const desks = setup.items.filter((i) => byId[i.pid].cat === 'mesas');
     if (!desks.length) return null;
     const d = desks[desks.length - 1], p = byId[d.pid];
-    return { y: d.y + 9 * d.s, x1: d.x + 20 * d.s, x2: d.x + (p.w - 20) * d.s };
+    return { y: d.y + SetupArt.deskSurface * d.s, x1: d.x + 20 * d.s, x2: d.x + (p.w - 20) * d.s };
   }
   function defaultPos(p) {
     const jitter = () => (Math.random() - 0.5) * 160;
@@ -312,7 +332,7 @@
   function itemSVG(it, interactive, st, pfx) {
     const p = byId[it.pid];
     const w = p.w * it.s, h = p.h * it.s;
-    const inner = SetupArt.inner(p);
+    const inner = p.img ? `<image href="${imgData[p.img] || p.img}" width="${p.w}" height="${p.h}" preserveAspectRatio="xMidYMax meet"/>` : SetupArt.inner(p);
     const body = it.flip ? `<g transform="translate(${p.w},0) scale(-1,1)">${inner}</g>` : inner;
     const night = st.light === 'noche' && !p.glow;
     const evening = st.light === 'tarde' && !p.glow;
@@ -427,7 +447,7 @@
     const it = setup.items.find((i) => i.uid === selected);
     if (!it) { box.innerHTML = '<p class="muted small">Selecciona un objeto de la habitación para moverlo, cambiar su tamaño o borrarlo. Arrastra el círculo morado para hacerlo más grande o más pequeño.</p>'; return; }
     const p = byId[it.pid];
-    box.innerHTML = `<div class="sel-head"><div class="sel-art">${SetupArt.render(p, { pad: true })}</div><div><b>${esc(p.name)}</b><span class="tag t${p.tier}">${TIER[p.tier]}</span></div></div>
+    box.innerHTML = `<div class="sel-head"><div class="sel-art">${artHTML(p)}</div><div><b>${esc(p.name)}</b><span class="tag t${p.tier}">${TIER[p.tier]}</span></div></div>
       <label class="small">Tamaño <input type="range" id="sizeRange" min="30" max="300" value="${Math.round(it.s * 100)}"> <span id="sizeVal">${Math.round(it.s * 100)}%</span></label>
       <div class="sel-btns">
         <button class="btn btn-small" data-act="flip" title="Dar la vuelta">⇋ Girar</button>
@@ -466,7 +486,7 @@
     setup.items.forEach((i) => { if (!byId[i.pid].noBuy) counts[i.pid] = (counts[i.pid] || 0) + 1; });
     const ids = Object.keys(counts);
     $('#shopList').innerHTML = ids.length
-      ? ids.map((id) => { const p = byId[id]; return `<div class="shop-row"><div class="shop-art">${SetupArt.render(p, { pad: true })}</div><div class="shop-name">${esc(p.name)}${counts[id] > 1 ? ` <span class="muted">×${counts[id]}</span>` : ''}</div><a class="btn btn-small btn-amazon" href="${amazonUrl(p)}" target="_blank" rel="sponsored noopener">Amazon</a></div>`; }).join('')
+      ? ids.map((id) => { const p = byId[id]; return `<div class="shop-row"><div class="shop-art">${artHTML(p)}</div><div class="shop-name">${esc(p.name)}${counts[id] > 1 ? ` <span class="muted">×${counts[id]}</span>` : ''}</div><a class="btn btn-small btn-amazon" href="${amazonUrl(p)}" target="_blank" rel="sponsored noopener">Amazon</a></div>`; }).join('')
       : '<p class="muted small">Aquí aparecerá cada producto de tu setup con su enlace para comprarlo.</p>';
   }
 
@@ -477,7 +497,7 @@
     let list = P.filter((p) => pickerCat === 'todos' || p.cat === pickerCat);
     if (pickerSrc === 'favs') list = list.filter((p) => favs.has(p.id));
     $('#pickerList').innerHTML = list.length
-      ? list.map((p) => `<div class="pick" draggable="true" data-id="${p.id}" title="${esc(p.name)}"><div class="pick-art">${SetupArt.render(p, { pad: true })}</div><span>${esc(p.name)}</span><button class="fav-btn mini ${favs.has(p.id) ? 'on' : ''}" data-id="${p.id}">♥</button></div>`).join('')
+      ? list.map((p) => `<div class="pick" draggable="true" data-id="${p.id}" title="${esc(p.name)}"><div class="pick-art">${artHTML(p)}</div><span>${esc(p.name)}</span><button class="fav-btn mini ${favs.has(p.id) ? 'on' : ''}" data-id="${p.id}">♥</button></div>`).join('')
       : `<div class="pick-empty"><p class="small muted">${pickerSrc === 'favs' ? 'No tienes favoritos aquí todavía.' : 'Sin productos.'}</p>${pickerSrc === 'favs' ? '<button class="btn btn-small" id="seeAll">Ver todos los productos</button>' : ''}</div>`;
   }
   $$('.tabs .tab').forEach((t) => t.addEventListener('click', () => {
@@ -535,7 +555,17 @@
   });
 
   // ---------- Descargar imagen ----------
-  $('#downloadBtn').addEventListener('click', () => {
+  async function inlinePhotos(st) {
+    const srcs = [...new Set(st.items.map((i) => byId[i.pid].img).filter((u) => u && !imgData[u]))];
+    await Promise.all(srcs.map(async (u) => {
+      try {
+        const b = await (await fetch(u)).blob();
+        imgData[u] = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
+      } catch { /* sin foto: se queda el enlace */ }
+    }));
+  }
+  $('#downloadBtn').addEventListener('click', async () => {
+    await inlinePhotos(setup);
     const mark = `<text x="${SCENE_W - 16}" y="${SCENE_H - 16}" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fff" opacity=".75">${esc(CFG.siteName)}</text>`;
     const svg = sceneSVG(setup, false, mark);
     const img = new Image();
