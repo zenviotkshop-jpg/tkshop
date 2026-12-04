@@ -350,7 +350,8 @@
   function itemSVG(it, interactive, st, pfx) {
     const p = byId[it.pid];
     const w = p.w * it.s, h = p.h * it.s;
-    const inner = p.img ? `<image href="${imgData[p.img] || p.img}" width="${p.w}" height="${p.h}" preserveAspectRatio="xMidYMax meet"/>` : SetupArt.inner(p);
+    let inner = p.img ? `<image href="${imgData[p.img] || p.img}" width="${p.w}" height="${p.h}" preserveAspectRatio="none"/>` : SetupArt.inner(p);
+    if (p.img && p.screen) { const [a, b, c, d] = p.screen; inner += `<svg x="${a * p.w}" y="${b * p.h}" width="${(c - a) * p.w}" height="${(d - b) * p.h}" overflow="hidden">${SetupArt.screen(p)}</svg>`; }
     const body = it.flip ? `<g transform="translate(${p.w},0) scale(-1,1)">${inner}</g>` : inner;
     const night = st.light === 'noche' && !p.glow;
     const evening = st.light === 'tarde' && !p.glow;

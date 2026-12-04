@@ -820,5 +820,16 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${opts.pad ? `${-p.w * pad} ${-p.h * pad} ${p.w * (1 + pad * 2)} ${p.h * (1 + pad * 2)}` : `0 0 ${p.w} ${p.h}`}" ${attrs} overflow="visible">${inner}</svg>`;
   }
 
-  window.SetupArt = { render, inner: (p) => (A[p.art] ? A[p.art](p.o || {}, p.w, p.h) : ''), shade, has: (k) => !!A[k], deskSurface: A.desk.surface };
+    // fondo de pantalla limpio para poner encima de las fotos de monitores
+  function screen(p) {
+    // fondo de pantalla tipo "bloom": manchas de luz difuminadas, como un wallpaper real
+    const u = nid('sc'), W = 320, H = 180, [c1, c2] = (p.o && p.o.screen) || ['#7c3aed', '#06b6d4'];
+    const k = hash(p.id || p.name);
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" width="100%" height="100%"><defs>${blur(u + 'b', 22)}${lg(u + 'r', [[0, '#fff', 0.1], [0.4, '#fff', 0.02], [0.41, '#fff', 0], [1, '#fff', 0]], 1, 1)}</defs>` +
+      `<rect width="${W}" height="${H}" fill="#070815"/>` +
+      `<g filter="url(#${u}b)"><ellipse cx="${80 + (k % 120)}" cy="${60 + (k % 50)}" rx="120" ry="45" fill="${c1}" transform="rotate(${-20 + (k % 40)} 160 90)"/>` +
+      `<ellipse cx="${200 + (k % 70)}" cy="${110}" rx="110" ry="38" fill="${c2}" transform="rotate(${15 - (k % 30)} 160 90)"/><ellipse cx="160" cy="95" rx="60" ry="14" fill="#fff" opacity=".55"/></g>` +
+      `<rect width="${W}" height="${H}" fill="url(#${u}r)"/></svg>`;
+  }
+  window.SetupArt = { render, screen, inner: (p) => (A[p.art] ? A[p.art](p.o || {}, p.w, p.h) : ''), shade, has: (k) => !!A[k], deskSurface: A.desk.surface };
 })();

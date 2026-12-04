@@ -25,7 +25,7 @@ for f in sorted(os.listdir(RAW)):
     l2, n = ndimage.label(obj)
     if n == 0: continue
     sizes = ndimage.sum(obj, l2, range(1, n + 1))
-    keep = np.isin(l2, [i + 1 for i, s in enumerate(sizes) if s >= sizes.max() * 0.04])
+    keep = np.isin(l2, [i + 1 for i, s in enumerate(sizes) if s >= sizes.max() * 0.2])
     keep = ndimage.binary_fill_holes(keep) if False else keep
     alpha = ndimage.gaussian_filter(keep.astype(float) * 255, 0.7).clip(0, 255).astype(np.uint8)
     rgba = Image.fromarray(np.dstack([a.astype(np.uint8), alpha]), 'RGBA')
@@ -33,7 +33,7 @@ for f in sorted(os.listdir(RAW)):
     if not box: continue
     cut = rgba.crop(box)
     fill = keep.sum() / max(1, (box[2] - box[0]) * (box[3] - box[1]))
-    ok = int(borde.mean() > 0.9 and fill > 0.12 and len([s for s in sizes if s >= sizes.max() * 0.04]) <= 6)
+    ok = int(borde.mean() > 0.9 and fill > 0.12 and len([s for s in sizes if s >= sizes.max() * 0.2]) <= 6)
     cut.thumbnail((560, 560)); cut.save(f'{SITE}/img/recortes/{pid}.webp', quality=82)
     fotos[pid] = [round(cut.height / cut.width, 3), ok]
 json.dump(fotos, open(os.path.join(RAW, '..', 'fotos.json'), 'w'))

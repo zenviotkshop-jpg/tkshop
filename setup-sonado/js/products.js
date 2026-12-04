@@ -503,14 +503,22 @@ const SCENES = ['game', 'landscape', 'desktop', 'game', 'code'];
 const FOTOS = window.FOTOS || {};
 // En la habitación se siguen dibujando estas cosas (las fotos de tienda no sirven: rollos de tira LED, alfombras vistas desde arriba, etc.)
 const DRAW_IN_ROOM = { desk: 1, ledstrip: 1, rug: 1, mousepad: 1, window: 1, lightbar: 1, lightbars: 1, hexpanels: 1, triangles: 1, lines: 1, neon: 1, neonshape: 1, acoustic: 1, shelf: 1, poster: 1, arm: 1, box: 1 };
+const AMZ = window.AMAZON || {};
 window.PRODUCTS.forEach((p, i) => {
+  const a = AMZ[p.id];
+  if (a) { p.url = 'https://www.amazon.es/dp/' + a.asin; if (a.name) { p.name = a.name; p.q = a.name; } }
   const f = FOTOS[p.id];
   if (f) {
     p.photo = 'img/fotos/' + p.id + '.webp';
     if (f[1] && !DRAW_IN_ROOM[p.art]) {
       p.img = 'img/recortes/' + p.id + '.webp';
-      p.h = Math.round(p.w * f[0]); // mismo ancho que el dibujo, alto según la foto
-      if (p.art === 'chair' || p.art === 'pc' || p.art === 'floorlamp' || p.art === 'keylight' || p.art === 'ringlight') { p.h = { chair: 330, pc: 235, floorlamp: 330, keylight: 260, ringlight: 230 }[p.art]; p.w = Math.round(p.h / f[0]); }
+      // tamaño en la habitación: se mantiene el ancho (pantallas, teclados…) o el alto (altavoces, micros, sillas…) del dibujo
+      const KEEP_H = { chair: 1, puff: 1, pc: 1, floorlamp: 1, keylight: 1, ringlight: 1, speaker: 1, pebble: 1, headset: 1, mic: 1, tubemic: 1, lavalamp: 1, moonlamp: 1, plant: 1, bonsai: 1, flowers: 1, robot: 1, astronaut: 1, dino: 1, ps5: 1, xbox: 1, hstand: 1, mug: 1, desklamp: 1, pixel: 1, webcam: 1, streamdeck: 1 };
+      if (KEEP_H[p.art]) {
+        if (p.art === 'speaker' && f[0] < 0.75) p.h = Math.round(p.h * 0.8); // pareja de altavoces
+        p.w = Math.round(p.h / f[0]);
+      } else p.h = Math.round(p.w * f[0] * ({ keyboard: 0.55, mouse: 0.7, controller: 0.75 }[p.art] || 1));
+      if (f[2]) p.screen = f[2];
     }
   }
   p.layer = p.cat === 'mesas' ? LAYER.desk : { rug: LAYER.rug, wall: LAYER.wall, floor: LAYER.floor, front: LAYER.front, desk: LAYER.ondesk }[p.place];
@@ -540,16 +548,16 @@ window.PRESETS = {
     name: 'Minimal blanco', wall: '#eceae6', floor: 'light', wallStyle: 'liso', light: 'dia',
     items: [
       ['ventana', 210, 330], ['alfombra-beige-pelo-corto', 600, 690], ['cuadro-de-montanas', 480, 250], ['estanteria-flotante-de-libros', 830, 240],
-      ['planta-artificial-grande', 1070, 615], ['flexispot-eg1-elevable-blanco', 600, 615], ['monitor-gaming-27-blanco', 600, 'D'],
+      ['planta-artificial-grande', 1070, 615], ['flexispot-eg1-elevable-blanco', 600, 615], ['xiaomi-gaming-monitor-g27i', 600, 'D'],
       ['benq-screenbar-halo', 600, 'M'], ['aula-f75', 590, 'D'], ['attack-shark-r1', 690, 'D'],
-      ['lego-botanicals-bonsai', 410, 'D'], ['edifier-r1280db', 780, 'D'], ['taza-blanca-minimalista', 735, 'D'], ['sihoo-doro-c300', 610, 700],
+      ['lego-botanicals-bonsai', 410, 'D'], ['edifier-r1280db', 780, 'D'], ['taza-blanca-minimalista', 735, 'D'], ['sihoo-m18-ergonomica', 610, 700],
     ],
   },
   rosa: {
     name: 'Setup rosa', wall: '#f3d4e0', floor: 'white', wallStyle: 'paneles', light: 'dia',
     items: [
       ['alfombra-redonda-rosa', 600, 690], ['letrero-neon-led-game-on', 600, 165], ['cuadro-retro-synthwave', 290, 280], ['estanteria-flotante-con-figuras', 910, 250],
-      ['lampara-de-pie-led-rosa', 1060, 615], ['escritorio-rosa-con-cajones', 600, 615], ['monitor-gaming-27-blanco', 565, 'D'],
+      ['planta-artificial-grande', 1060, 615], ['escritorio-rosa-con-cajones', 600, 615], ['samsung-odyssey-oled-g6', 565, 'D'],
       ['alfombrilla-xl-rosa', 570, 'D'], ['redragon-k617-fizz', 555, 'D'], ['raton-gaming-rosa-inalambrico', 640, 'D'],
       ['logitech-g435-inalambricos', 405, 'D'], ['lampara-luna-3d', 720, 'D'], ['silla-gaming-blanca-y-rosa', 590, 700],
     ],
@@ -558,9 +566,9 @@ window.PRESETS = {
     name: 'Streamer', wall: '#16232b', floor: 'gray', wallStyle: 'ladrillo', light: 'noche',
     items: [
       ['alfombra-rectangular-gris', 600, 690], ['paneles-acusticos', 270, 265], ['nanoleaf-lines', 880, 215], ['govee-neon-rope-light', 600, 190],
-      ['escritorio-gaming-en-l-con-led', 600, 615], ['lian-li-o11-vision-blanca', 1040, 615], ['lg-ultragear-27gs75q-200-hz', 520, 'D'], ['aoc-24g4x-24-180-hz', 760, 'D'],
+      ['escritorio-gaming-en-l-con-led', 600, 615], ['lian-li-o11-vision-blanca', 1040, 615], ['lg-ultragear-27gs75q-200-hz', 520, 'D'], ['koorui-24e3-24-165-hz', 760, 'D'],
       ['logitech-c920-hd-pro', 520, 'W'], ['elgato-key-light-air', 345, 'D'], ['hyperx-alloy-origins-core', 540, 'D'], ['logitech-g-pro-x-superlight-2', 645, 'D'],
-      ['elgato-stream-deck-mk-2', 450, 'D'], ['hyperx-quadcast-2-s', 885, 'D'], ['secretlab-titan-evo', 590, 700],
+      ['elgato-stream-deck-mk-2', 450, 'D'], ['hyperx-quadcast-s', 885, 'D'], ['secretlab-titan-evo', 590, 700],
     ],
   },
   consola: {
