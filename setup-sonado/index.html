@@ -12,6 +12,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+<script>
+    /* Si algo falla al arrancar, se muestra el error en pantalla (para poder verlo en el móvil). */
+    window.addEventListener('error', function (e) {
+      var b = document.getElementById('jsError');
+      if (!b) { b = document.createElement('div'); b.id = 'jsError'; b.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:999;background:#b00020;color:#fff;font:13px/1.4 monospace;padding:10px;border-radius:10px;white-space:pre-wrap'; document.body.appendChild(b); }
+      b.textContent += 'Error: ' + e.message + ' (' + (e.filename || '').split('/').pop() + ':' + e.lineno + ')\n';
+    });
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -26,7 +34,7 @@
 
   <main>
     <!-- INICIO -->
-    <section class="view" id="view-inicio">
+    <section class="view active" id="view-inicio">
 <div class="hero-band">
         <svg class="waves" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
           <defs>

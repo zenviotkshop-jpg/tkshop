@@ -737,11 +737,12 @@
     currentRoute = r;
     $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + r));
     $$('.nav a').forEach((a) => a.classList.toggle('active', a.dataset.route === r));
-    if (r === 'inicio') renderHome();
-    if (r === 'catalogo') { renderChips(); renderCatalog(); }
-    if (r === 'favoritos') renderFavs();
-    if (r === 'crear') { renderPicker(); renderScene(); renderShopList(); renderSelPanel(); }
-    fillAds(document);
+    const safe = (fn) => { try { fn(); } catch (e) { setTimeout(() => { throw e; }); } };
+    if (r === 'inicio') safe(renderHome);
+    if (r === 'catalogo') { safe(renderChips); safe(renderCatalog); }
+    if (r === 'favoritos') safe(renderFavs);
+    if (r === 'crear') { safe(renderPicker); safe(renderScene); safe(renderShopList); safe(renderSelPanel); }
+    safe(() => fillAds(document));
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
