@@ -5,16 +5,30 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const TIER = { 1: 'Económica', 2: 'Gama media', 3: 'Premium' };
+  const TIER = { 0: 'Gratis', 1: 'Barato', 2: 'Calidad-precio', 3: 'Premium' };
+  const BADGE = { popular: '🔥 Muy popular', calidad: '⭐ Mejor calidad-precio' };
   const SCENE_W = 1200, SCENE_H = 700, FLOOR_Y = 540;
 
-  const WALLS = ['#1d2033', '#2b1f3a', '#16232b', '#33343a', '#eceae6', '#dfe7e2', '#f3e3e1', '#c9d6ea'];
+  // Colores de pared: los típicos de una habitación real
+  const WALLS = [
+    ['#ffffff', 'Blanco'], ['#eceae6', 'Blanco roto'], ['#e7dccb', 'Beige'], ['#d6c3a5', 'Arena'], ['#b9b4ad', 'Gris piedra'], ['#8e939b', 'Gris'],
+    ['#4a4f58', 'Gris oscuro'], ['#1f2128', 'Negro'], ['#cfe3f3', 'Azul cielo'], ['#8fc1e3', 'Azul claro'], ['#3b82c4', 'Azul'], ['#1e3a6e', 'Azul marino'],
+    ['#1d2033', 'Azul noche'], ['#b9d8c2', 'Verde menta'], ['#a3b18a', 'Verde salvia'], ['#4f7a5a', 'Verde'], ['#1f3b2f', 'Verde bosque'], ['#16232b', 'Petróleo'],
+    ['#f3d4e0', 'Rosa'], ['#e88bb0', 'Rosa fuerte'], ['#d9c8ef', 'Lila'], ['#7b4fb8', 'Morado'], ['#2b1f3a', 'Morado oscuro'], ['#f6e3a1', 'Amarillo'],
+    ['#f1a65c', 'Naranja'], ['#c2553f', 'Terracota'], ['#b3263a', 'Rojo'], ['#5a2230', 'Granate'],
+  ];
+  const WALL_STYLES = { liso: 'Lisa', ladrillo: 'Ladrillo', madera: 'Listones de madera', paneles: 'Zócalo de paneles', rayas: 'Papel de rayas', hormigon: 'Microcemento' };
   const FLOORS = {
-    dark: { base: '#2a2420', line: '#221d1a', name: 'Madera oscura' },
-    light: { base: '#d9bf9b', line: '#c8ab84', name: 'Madera clara' },
-    gray: { base: '#5d6068', line: '#53565e', name: 'Gris' },
-    white: { base: '#e4e2de', line: '#d6d3ce', name: 'Blanco' },
+    light: { base: '#d9bf9b', line: '#c4a67f', kind: 'wood', name: 'Parquet claro' },
+    oak: { base: '#b98a5a', line: '#a07548', kind: 'wood', name: 'Roble' },
+    dark: { base: '#3a2c22', line: '#2c2119', kind: 'wood', name: 'Nogal oscuro' },
+    gray: { base: '#7c7f86', line: '#6d7077', kind: 'wood', name: 'Tarima gris' },
+    white: { base: '#e7e4df', line: '#d4d0c9', kind: 'tile', name: 'Baldosa blanca' },
+    tile: { base: '#9a9da3', line: '#85888e', kind: 'tile', name: 'Baldosa gris' },
+    carpet: { base: '#3c4152', line: '#3c4152', kind: 'carpet', name: 'Moqueta' },
+    black: { base: '#202227', line: '#18191d', kind: 'tile', name: 'Suelo negro' },
   };
+  const LIGHTS = { dia: '☀️ Día', tarde: '🌇 Tarde', noche: '🌙 Noche' };
 
   // ---------- Utilidades ----------
   function amazonUrl(p) {
@@ -39,7 +53,7 @@
   }
 
   // ---------- Favoritos ----------
-  let favs = new Set(store.get('ms_favs', []));
+  let favs = new Set(store.get('ms_favs', []).filter((id) => byId[id]));
   function toggleFav(id) {
     favs.has(id) ? favs.delete(id) : favs.add(id);
     store.set('ms_favs', [...favs]);
@@ -57,15 +71,15 @@
   function card(p) {
     return `<article class="card" data-id="${p.id}">
       <button class="fav-btn ${favs.has(p.id) ? 'on' : ''}" data-id="${p.id}" aria-label="Favorito">♥</button>
-      <div class="card-art">${SetupArt.render(p, { pad: true })}</div>
+      <div class="card-art">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : SetupArt.render(p, { pad: true })}</div>
       <div class="card-body">
-        <span class="tag">${TIER[p.tier]}</span>
+        <span class="tag t${p.tier}">${TIER[p.tier]}</span>${p.badge ? ` <span class="tag badge-${p.badge}">${BADGE[p.badge]}</span>` : ''}
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.desc)}</p>
       </div>
       <div class="card-actions">
         <button class="btn btn-small add-btn" data-id="${p.id}">+ Al setup</button>
-        <a class="btn btn-small btn-amazon" href="${amazonUrl(p)}" target="_blank" rel="sponsored noopener">Ver en Amazon</a>
+        ${p.noBuy ? '' : `<a class="btn btn-small btn-amazon" href="${amazonUrl(p)}" target="_blank" rel="sponsored noopener">Ver en Amazon</a>`}
       </div>
     </article>`;
   }
@@ -83,8 +97,9 @@
   let catFilter = 'todos';
   function renderCatalog() {
     const q = $('#search').value.trim().toLowerCase();
-    const tier = +$('#tierFilter').value;
-    const list = P.filter((p) => (catFilter === 'todos' || p.cat === catFilter) && (!tier || p.tier === tier) &&
+    const fl = $('#tierFilter').value;
+    const okF = (p) => !fl || (fl === 'popular' || fl === 'calidad' ? p.badge === fl : p.tier === +fl);
+    const list = P.filter((p) => (catFilter === 'todos' || p.cat === catFilter) && okF(p) &&
       (!q || (p.name + ' ' + p.desc + ' ' + p.q).toLowerCase().includes(q)));
     let html = '';
     list.forEach((p, i) => {
@@ -145,7 +160,8 @@
   // =====================================================================
   //                       CREADOR DE SETUPS
   // =====================================================================
-  let setup = store.get('ms_setup', { wall: WALLS[0], floor: 'dark', items: [] });
+  let setup = store.get('ms_setup', { wall: '#eceae6', floor: 'oak', wallStyle: 'liso', light: 'dia', items: [] });
+  if (!FLOORS[setup.floor]) setup.floor = 'oak';
   setup.items = (setup.items || []).filter((i) => byId[i.pid]);
   let selected = null;
   const undoStack = [];
@@ -168,7 +184,7 @@
 
   function presetToSetup(pr) {
     return {
-      wall: pr.wall, floor: pr.floor,
+      wall: pr.wall, floor: pr.floor, wallStyle: pr.wallStyle || 'liso', light: pr.light || 'dia',
       items: pr.items.map(([pid, cx, b, s = 1]) => { const p = byId[pid]; return { uid: newUid(), pid, x: cx - (p.w * s) / 2, y: b - p.h * s, s, flip: false }; }),
     };
   }
@@ -219,32 +235,103 @@
   }
 
   // ---------- Dibujo de la escena ----------
-  function bgSVG(st) {
+  const GLOW_STRENGTH = { dia: 0.22, tarde: 0.4, noche: 0.75 };
+  function bgSVG(st, pfx) {
     const f = FLOORS[st.floor] || FLOORS.dark;
-    const dark = SetupArt.shade(st.wall, -0.25);
-    let s = `<defs><linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark}"/><stop offset="1" stop-color="${st.wall}"/></linearGradient>
-      <linearGradient id="floorg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SetupArt.shade(f.base, -0.25)}"/><stop offset="1" stop-color="${f.base}"/></linearGradient></defs>`;
-    s += `<rect x="0" y="0" width="${SCENE_W}" height="${FLOOR_Y}" fill="url(#wallg)"/>`;
-    s += `<rect x="0" y="${FLOOR_Y}" width="${SCENE_W}" height="${SCENE_H - FLOOR_Y}" fill="url(#floorg)"/>`;
-    for (let i = 1; i < 6; i++) { const y = FLOOR_Y + i * i * 5.5; s += `<line x1="0" y1="${y}" x2="${SCENE_W}" y2="${y}" stroke="${f.line}" stroke-width="1.5"/>`; }
-    for (let i = -6; i <= 6; i++) s += `<line x1="${600 + i * 70}" y1="${FLOOR_Y}" x2="${600 + i * 190}" y2="${SCENE_H}" stroke="${f.line}" stroke-width="1"/>`;
-    s += `<rect x="0" y="${FLOOR_Y - 12}" width="${SCENE_W}" height="12" fill="${SetupArt.shade(st.wall, 0.12)}"/><rect x="0" y="${FLOOR_Y - 1}" width="${SCENE_W}" height="2" fill="#000" opacity=".2"/>`;
+    const wall = st.wall, ws = st.wallStyle || 'liso';
+    const W = SCENE_W, sh = SetupArt.shade;
+    let defs = `<linearGradient id="${pfx}wv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".55" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+      <linearGradient id="${pfx}fv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+      <radialGradient id="${pfx}vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+      <filter id="${pfx}sh" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="${pfx}ds" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="5" dy="9" stdDeviation="7" flood-color="#000" flood-opacity=".35"/></filter>
+      <filter id="${pfx}dim"><feComponentTransfer><feFuncR type="linear" slope=".42"/><feFuncG type="linear" slope=".42"/><feFuncB type="linear" slope=".5"/></feComponentTransfer></filter>`;
+    let wallFx = '';
+    if (ws === 'ladrillo') {
+      const m = sh(wall, 0.18), d = sh(wall, -0.08);
+      defs += `<pattern id="${pfx}pat" width="84" height="36" patternUnits="userSpaceOnUse"><rect width="84" height="36" fill="${wall}"/><rect x="2" y="2" width="38" height="14" fill="${d}" opacity=".5"/><rect x="44" y="20" width="38" height="14" fill="${d}" opacity=".35"/>
+        <path d="M0,18 H84 M0,36 H84 M42,0 V18 M0,18 V36 M84,18 V36 M21,18 V36 M63,18 V36" stroke="${m}" stroke-width="3" opacity=".8"/></pattern>`;
+      wallFx = `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="url(#${pfx}pat)"/>`;
+    } else if (ws === 'madera') {
+      defs += `<pattern id="${pfx}pat" width="46" height="540" patternUnits="userSpaceOnUse"><rect width="46" height="540" fill="${wall}"/><rect x="0" width="40" height="540" fill="${sh(wall, 0.06)}"/><rect x="40" width="6" height="540" fill="${sh(wall, -0.35)}"/></pattern>`;
+      wallFx = `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="url(#${pfx}pat)"/>`;
+    } else if (ws === 'rayas') {
+      defs += `<pattern id="${pfx}pat" width="70" height="10" patternUnits="userSpaceOnUse"><rect width="70" height="10" fill="${wall}"/><rect width="30" height="10" fill="${sh(wall, 0.12)}"/><rect x="30" width="3" height="10" fill="${sh(wall, -0.12)}"/></pattern>`;
+      wallFx = `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="url(#${pfx}pat)"/>`;
+    } else if (ws === 'paneles') {
+      const top = 300, lite = sh(wall, 0.14), dk = sh(wall, -0.18);
+      wallFx = `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="${wall}"/><rect x="0" y="${top}" width="${W}" height="10" fill="${lite}"/><rect x="0" y="${top + 10}" width="${W}" height="3" fill="${dk}" opacity=".6"/>`;
+      for (let x = 20; x < W; x += 150) wallFx += `<rect x="${x}" y="${top + 34}" width="128" height="${FLOOR_Y - top - 70}" rx="2" fill="none" stroke="${lite}" stroke-width="4"/><rect x="${x + 3}" y="${top + 37}" width="122" height="${FLOOR_Y - top - 76}" fill="none" stroke="${dk}" stroke-width="2" opacity=".5"/>`;
+    } else if (ws === 'hormigon') {
+      defs += `<filter id="${pfx}noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 -.18"/></filter>`;
+      wallFx = `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="${wall}"/><rect x="0" y="0" width="${W}" height="${FLOOR_Y}" filter="url(#${pfx}noise)"/>`;
+      for (let x = 300; x < W; x += 300) wallFx += `<line x1="${x}" y1="0" x2="${x}" y2="${FLOOR_Y}" stroke="${sh(wall, -0.2)}" stroke-width="1.5" opacity=".6"/>`;
+      for (let y = 180; y < FLOOR_Y; y += 180) wallFx += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${sh(wall, -0.2)}" stroke-width="1.5" opacity=".6"/>`;
+    } else {
+      wallFx = `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="${wall}"/>`;
+    }
+    let s = `<defs>${defs}</defs>` + wallFx + `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="url(#${pfx}wv)"/>`;
+    // suelo
+    s += `<rect x="0" y="${FLOOR_Y}" width="${W}" height="${SCENE_H - FLOOR_Y}" fill="${f.base}"/>`;
+    if (f.kind === 'wood') {
+      for (let i = 0; i < 9; i++) {
+        const y1 = FLOOR_Y + Math.pow(i / 9, 1.6) * 160, y2 = FLOOR_Y + Math.pow((i + 1) / 9, 1.6) * 160;
+        s += `<line x1="0" y1="${y1}" x2="${W}" y2="${y1}" stroke="${f.line}" stroke-width="1.4"/>`;
+        for (let k = 0; k < 7; k++) { const x = ((k * 197 + i * 113) % W); s += `<line x1="${x}" y1="${y1}" x2="${x + (x - 600) * 0.04}" y2="${y2}" stroke="${f.line}" stroke-width="1.2"/>`; }
+      }
+    } else if (f.kind === 'tile') {
+      for (let i = 1; i < 6; i++) { const y = FLOOR_Y + i * i * 5.5; s += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${f.line}" stroke-width="2"/>`; }
+      for (let i = -8; i <= 8; i++) s += `<line x1="${600 + i * 80}" y1="${FLOOR_Y}" x2="${600 + i * 210}" y2="${SCENE_H}" stroke="${f.line}" stroke-width="2"/>`;
+    }
+    s += `<rect x="0" y="${FLOOR_Y}" width="${W}" height="${SCENE_H - FLOOR_Y}" fill="url(#${pfx}fv)"/>`;
+    // rodapié
+    s += `<rect x="0" y="${FLOOR_Y - 14}" width="${W}" height="14" fill="${sh(wall, 0.35)}"/><rect x="0" y="${FLOOR_Y - 14}" width="${W}" height="2" fill="#fff" opacity=".25"/><rect x="0" y="${FLOOR_Y}" width="${W}" height="3" fill="#000" opacity=".25"/>`;
     return s;
   }
-  function itemSVG(it, interactive) {
+  // brillo de las luces sobre la pared
+  function glowsSVG(st, pfx) {
+    const k = GLOW_STRENGTH[st.light || 'dia'];
+    let defs = '', s = '';
+    st.items.forEach((it, i) => {
+      const p = byId[it.pid];
+      if (!p.glow) return;
+      const w = p.w * it.s, h = p.h * it.s, cx = it.x + w / 2, cy = it.y + h / 2;
+      const rx = Math.max(w * 0.75, 110) * (p.softGlow ? 0.8 : 1), ry = Math.max(h * 0.9, 100) * (p.softGlow ? 0.7 : 1);
+      const id = `${pfx}gl${i}`;
+      defs += `<radialGradient id="${id}"><stop offset="0" stop-color="${p.glow}" stop-opacity="${(p.softGlow ? 0.5 : 1) * k}"/><stop offset="1" stop-color="${p.glow}" stop-opacity="0"/></radialGradient>`;
+      s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id})"/>`;
+    });
+    return `<defs>${defs}</defs><g style="mix-blend-mode:screen">${s}</g>`;
+  }
+  function lightOverlay(st) {
+    const l = st.light || 'dia';
+    if (l === 'noche') return `<rect x="0" y="0" width="${SCENE_W}" height="${SCENE_H}" fill="#050713" opacity=".62"/>`;
+    if (l === 'tarde') return `<rect x="0" y="0" width="${SCENE_W}" height="${SCENE_H}" fill="#3a1d0a" opacity=".22"/>`;
+    return '';
+  }
+  function itemSVG(it, interactive, st, pfx) {
     const p = byId[it.pid];
     const w = p.w * it.s, h = p.h * it.s;
     const inner = SetupArt.inner(p);
     const body = it.flip ? `<g transform="translate(${p.w},0) scale(-1,1)">${inner}</g>` : inner;
-    return `<g class="${interactive ? 'it' : ''}" data-uid="${it.uid}" transform="translate(${it.x},${it.y})">
-      <svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg>
-      ${interactive ? `<rect class="hit" x="0" y="0" width="${w}" height="${h}" fill="transparent"/>` : ''}</g>`;
+    const night = st.light === 'noche' && !p.glow;
+    const evening = st.light === 'tarde' && !p.glow;
+    let shadow = '';
+    if (p.place === 'floor' || p.place === 'front' || (p.cat === 'mesas')) shadow = `<ellipse cx="${w / 2}" cy="${h - 2}" rx="${w * 0.46}" ry="${Math.max(6, 11 * it.s)}" fill="#000" opacity=".45" filter="url(#${pfx}sh)"/>`;
+    else if (p.place === 'desk' && p.art !== 'mousepad') shadow = `<ellipse cx="${w / 2}" cy="${h}" rx="${w * 0.5}" ry="${3 * it.s}" fill="#000" opacity=".4" filter="url(#${pfx}sh)"/>`;
+    const wallShadow = p.place === 'wall' && !p.glow;
+    return `<g class="${interactive ? 'it' : ''}" data-uid="${it.uid}" transform="translate(${it.x},${it.y})">${shadow}
+      <g${night ? ` filter="url(#${pfx}dim)"` : evening ? ' opacity=".92"' : ''}><g${wallShadow ? ` filter="url(#${pfx}ds)"` : ''}><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g></g>
+      ${interactive ? `<rect class="hit" x="0" y="0" width="${w}" height="${Math.max(h, 10)}" fill="transparent"/>` : ''}</g>`;
   }
+  let pfxN = 0;
   function sceneSVG(st, interactive, extra = '') {
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SCENE_W} ${SCENE_H}">${bgSVG(st)}<g>${st.items.map((i) => itemSVG(i, interactive)).join('')}</g>${extra}</svg>`;
+    const pfx = 's' + (++pfxN) + '_';
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SCENE_W} ${SCENE_H}">${bgSVG(st, pfx)}${lightOverlay(st)}${glowsSVG(st, pfx)}<g>${st.items.map((i) => itemSVG(i, interactive, st, pfx)).join('')}</g><rect width="${SCENE_W}" height="${SCENE_H}" fill="url(#${pfx}vig)" pointer-events="none"/>${extra}</svg>`;
   }
 
   const scene = $('#scene');
+  const liveItem = (it) => itemSVG(it, true, setup, 'b_');
   function selBox() {
     const it = setup.items.find((i) => i.uid === selected);
     if (!it) return '';
@@ -254,8 +341,10 @@
       <circle class="handle" cx="${w + 4}" cy="${h + 4}" r="11" fill="#7c5cff" stroke="#fff" stroke-width="3" pointer-events="all"/></g>`;
   }
   function renderScene() {
-    scene.innerHTML = bgSVG(setup) + `<g id="items">${setup.items.map((i) => itemSVG(i, true)).join('')}</g>` + selBox();
+    scene.innerHTML = bgSVG(setup, 'b_') + lightOverlay(setup) + glowsSVG(setup, 'b_') + `<g id="items">${setup.items.map(liveItem).join('')}</g>` +
+      `<rect width="${SCENE_W}" height="${SCENE_H}" fill="url(#b_vig)" pointer-events="none"/>` + selBox();
     $('#stageEmpty').style.display = setup.items.length ? 'none' : '';
+    syncRoomUI();
   }
 
   // ---------- Arrastrar, seleccionar y escalar ----------
@@ -299,7 +388,7 @@
       g.setAttribute('transform', `translate(${it.x},${it.y})`);
       const sb = $('#selbox'); if (sb) sb.setAttribute('transform', `translate(${it.x},${it.y})`);
     } else {
-      g.outerHTML = itemSVG(it, true);
+      g.outerHTML = liveItem(it);
       const sb = $('#selbox'); if (sb) sb.outerHTML = selBox();
     }
   });
@@ -338,7 +427,7 @@
     const it = setup.items.find((i) => i.uid === selected);
     if (!it) { box.innerHTML = '<p class="muted small">Selecciona un objeto de la habitación para moverlo, cambiar su tamaño o borrarlo. Arrastra el círculo morado para hacerlo más grande o más pequeño.</p>'; return; }
     const p = byId[it.pid];
-    box.innerHTML = `<div class="sel-head"><div class="sel-art">${SetupArt.render(p, { pad: true })}</div><div><b>${esc(p.name)}</b><span class="tag">${TIER[p.tier]}</span></div></div>
+    box.innerHTML = `<div class="sel-head"><div class="sel-art">${SetupArt.render(p, { pad: true })}</div><div><b>${esc(p.name)}</b><span class="tag t${p.tier}">${TIER[p.tier]}</span></div></div>
       <label class="small">Tamaño <input type="range" id="sizeRange" min="30" max="300" value="${Math.round(it.s * 100)}"> <span id="sizeVal">${Math.round(it.s * 100)}%</span></label>
       <div class="sel-btns">
         <button class="btn btn-small" data-act="flip" title="Dar la vuelta">⇋ Girar</button>
@@ -347,12 +436,12 @@
         <button class="btn btn-small" data-act="dup">⧉ Duplicar</button>
         <button class="btn btn-small btn-danger" data-act="delete">🗑 Borrar</button>
       </div>
-      <a class="btn btn-amazon btn-block" href="${amazonUrl(p)}" target="_blank" rel="sponsored noopener">Ver en Amazon</a>`;
+      ${p.noBuy ? '' : `<a class="btn btn-amazon btn-block" href="${amazonUrl(p)}" target="_blank" rel="sponsored noopener">Ver en Amazon</a>`}`;
     const r = $('#sizeRange');
     r.addEventListener('pointerdown', () => undoStack.push(JSON.stringify(setup)));
     r.addEventListener('input', () => {
       it.s = r.value / 100; $('#sizeVal').textContent = r.value + '%';
-      const g = scene.querySelector(`.it[data-uid="${it.uid}"]`); if (g) g.outerHTML = itemSVG(it, true);
+      const g = scene.querySelector(`.it[data-uid="${it.uid}"]`); if (g) g.outerHTML = liveItem(it);
       const sb = $('#selbox'); if (sb) sb.outerHTML = selBox();
     });
     r.addEventListener('change', () => { lastSaved = JSON.stringify(setup); store.set('ms_setup', setup); renderShopList(); });
@@ -374,7 +463,7 @@
   // ---------- Lista de la compra ----------
   function renderShopList() {
     const counts = {};
-    setup.items.forEach((i) => (counts[i.pid] = (counts[i.pid] || 0) + 1));
+    setup.items.forEach((i) => { if (!byId[i.pid].noBuy) counts[i.pid] = (counts[i.pid] || 0) + 1; });
     const ids = Object.keys(counts);
     $('#shopList').innerHTML = ids.length
       ? ids.map((id) => { const p = byId[id]; return `<div class="shop-row"><div class="shop-art">${SetupArt.render(p, { pad: true })}</div><div class="shop-name">${esc(p.name)}${counts[id] > 1 ? ` <span class="muted">×${counts[id]}</span>` : ''}</div><a class="btn btn-small btn-amazon" href="${amazonUrl(p)}" target="_blank" rel="sponsored noopener">Amazon</a></div>`; }).join('')
@@ -412,13 +501,31 @@
   });
 
   // ---------- Barra de herramientas ----------
-  $('#wallSwatches').innerHTML = WALLS.map((c) => `<button class="sw" style="background:${c}" data-wall="${c}" aria-label="Color de pared"></button>`).join('');
-  $('#floorSwatches').innerHTML = Object.entries(FLOORS).map(([k, f]) => `<button class="sw" style="background:${f.base}" data-floor="${k}" title="${f.name}" aria-label="${f.name}"></button>`).join('');
-  $('.toolbar').addEventListener('click', (e) => {
+  $('#wallSwatches').innerHTML = WALLS.map(([c, n]) => `<button class="sw" style="background:${c}" data-wall="${c}" title="${n}" aria-label="Pared ${n}"></button>`).join('') +
+    `<label class="sw sw-custom" title="Elige cualquier color"><input type="color" id="wallCustom" aria-label="Color personalizado">🎨</label>`;
+  $('#floorSwatches').innerHTML = Object.entries(FLOORS).map(([k, f]) => `<button class="sw" style="background:${f.base}" data-floor="${k}" title="${f.name}" aria-label="Suelo ${f.name}"></button>`).join('');
+  $('#wallStyle').innerHTML = Object.entries(WALL_STYLES).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+  $('#lightBtns').innerHTML = Object.entries(LIGHTS).map(([k, n]) => `<button class="seg" data-light="${k}">${n}</button>`).join('');
+  function setRoom(key, val) { if (setup[key] === val) return; undoStack.push(lastSaved); setup[key] = val; commit(true); }
+  $('#roomPanel').addEventListener('click', (e) => {
     const w = e.target.closest('[data-wall]'), f = e.target.closest('[data-floor]');
-    if (w) { undoStack.push(lastSaved); setup.wall = w.dataset.wall; commit(true); }
-    if (f) { undoStack.push(lastSaved); setup.floor = f.dataset.floor; commit(true); }
+    if (w) setRoom('wall', w.dataset.wall);
+    if (f) setRoom('floor', f.dataset.floor);
   });
+  $('#lightBtns').addEventListener('click', (e) => { const l = e.target.closest('[data-light]'); if (l) setRoom('light', l.dataset.light); });
+  $('#wallCustom').addEventListener('input', (e) => { setup.wall = e.target.value; renderScene(); });
+  $('#wallCustom').addEventListener('change', (e) => { undoStack.push(lastSaved); setup.wall = e.target.value; commit(true); });
+  $('#wallStyle').addEventListener('change', (e) => setRoom('wallStyle', e.target.value));
+  $('#roomToggle').addEventListener('click', () => { const rp = $('#roomPanel'); rp.hidden = !rp.hidden; $('#roomToggle').classList.toggle('on', !rp.hidden); });
+  function syncRoomUI() {
+    $$('#wallSwatches .sw[data-wall]').forEach((b) => b.classList.toggle('on', b.dataset.wall.toLowerCase() === (setup.wall || '').toLowerCase()));
+    $$('#floorSwatches .sw').forEach((b) => b.classList.toggle('on', b.dataset.floor === setup.floor));
+    $$('#lightBtns .seg').forEach((b) => b.classList.toggle('on', b.dataset.light === (setup.light || 'dia')));
+    $('#wallStyle').value = setup.wallStyle || 'liso';
+    const named = WALLS.find(([c]) => c.toLowerCase() === (setup.wall || '').toLowerCase());
+    $('#wallName').textContent = named ? named[1] : 'Personalizado';
+    if (document.activeElement !== $('#wallCustom')) $('#wallCustom').value = /^#[0-9a-f]{6}$/i.test(setup.wall) ? setup.wall : '#888888';
+  }
   $('#presetSelect').innerHTML += Object.entries(PRESETS).map(([k, p]) => `<option value="${k}">${p.name}</option>`).join('');
   $('#presetSelect').addEventListener('change', (e) => { if (e.target.value) loadPreset(e.target.value); e.target.value = ''; });
   $('#undoBtn').addEventListener('click', undo);
@@ -451,13 +558,13 @@
 
   // ---------- Compartir por enlace ----------
   function encodeSetup(st) {
-    const data = { w: st.wall, f: st.floor, i: st.items.map((i) => [i.pid, Math.round(i.x), Math.round(i.y), i.s, i.flip ? 1 : 0]) };
+    const data = { w: st.wall, f: st.floor, ws: st.wallStyle, l: st.light, i: st.items.map((i) => [i.pid, Math.round(i.x), Math.round(i.y), i.s, i.flip ? 1 : 0]) };
     return btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
   function decodeSetup(str) {
     try {
       const d = JSON.parse(decodeURIComponent(escape(atob(str.replace(/-/g, '+').replace(/_/g, '/')))));
-      return { wall: d.w, floor: d.f, items: d.i.filter((a) => byId[a[0]]).map(([pid, x, y, s, f]) => ({ uid: newUid(), pid, x, y, s, flip: !!f })) };
+      return { wall: d.w, floor: d.f, wallStyle: d.ws || 'liso', light: d.l || 'dia', items: d.i.filter((a) => byId[a[0]]).map(([pid, x, y, s, f]) => ({ uid: newUid(), pid, x, y, s, flip: !!f })) };
     } catch { return null; }
   }
   $('#shareBtn').addEventListener('click', async () => {

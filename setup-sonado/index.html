@@ -61,9 +61,14 @@
       </div>
       <div class="chips" id="catChips"></div>
       <div class="filters">
-        <label>Gama
+        <label>Mostrar
           <select id="tierFilter">
-            <option value="0">Todas</option><option value="1">Económica</option><option value="2">Media</option><option value="3">Premium</option>
+            <option value="">Todo</option>
+            <option value="popular">🔥 Lo más popular</option>
+            <option value="calidad">⭐ Mejor calidad-precio</option>
+            <option value="1">Baratos</option>
+            <option value="2">Calidad-precio</option>
+            <option value="3">Premium</option>
           </select>
         </label>
         <span class="muted" id="resultCount"></span>
@@ -100,16 +105,22 @@
 
         <div class="stage-wrap">
           <div class="toolbar">
-            <div class="tool-group">
-              <span class="tool-label">Pared</span><div class="swatches" id="wallSwatches"></div>
-            </div>
-            <div class="tool-group">
-              <span class="tool-label">Suelo</span><div class="swatches" id="floorSwatches"></div>
-            </div>
+            <button class="btn btn-small" id="roomToggle">🎨 Pared y suelo</button>
+            <div class="segmented" id="lightBtns" aria-label="Iluminación"></div>
             <div class="tool-group right">
               <button class="btn btn-small" id="undoBtn" title="Deshacer (Ctrl+Z)">↶ Deshacer</button>
               <select id="presetSelect" class="btn btn-small" aria-label="Cargar ejemplo"><option value="">Cargar ejemplo…</option></select>
               <button class="btn btn-small" id="clearBtn">Vaciar</button>
+            </div>
+          </div>
+          <div class="room-panel" id="roomPanel" hidden>
+            <div class="room-row">
+              <span class="tool-label">Color de pared: <b id="wallName"></b></span>
+              <div class="swatches wrap" id="wallSwatches"></div>
+            </div>
+            <div class="room-row inline">
+              <label class="tool-label">Tipo de pared <select id="wallStyle"></select></label>
+              <div><span class="tool-label">Suelo</span> <div class="swatches" id="floorSwatches"></div></div>
             </div>
           </div>
           <div class="stage" id="stage">

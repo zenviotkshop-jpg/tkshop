@@ -44,3 +44,26 @@ busca en Amazon) y los colores de `o`. Si quieres enlazar a un producto concreto
 
 > No se muestran precios ni fotos de Amazon a propósito: sus normas solo lo permiten
 > si se sacan de su API (PA-API), que se activa tras tus primeras ventas.
+
+## Catálogo (diciembre 2026)
+Unos 75 productos reales elegidos a partir de guías y reseñas de 2026 (Xataka, Profesional
+Review, PcComponentes, m8d.io, Geeknetic, PC Gamer…): los más populares, los de mejor
+calidad-precio y opciones baratas. Cada uno lleva una etiqueta (Barato / Calidad-precio /
+Premium) y, si toca, "🔥 Muy popular" o "⭐ Mejor calidad-precio".
+
+Los enlaces buscan el **modelo exacto** en Amazon con tu tag. Cuando quieras fijar un
+producto concreto, copia su enlace de Amazon en el campo `url`.
+
+### Fotos de los productos
+Amazon solo deja usar sus fotos si vienen de su API oficial (PA-API), que te activan tras
+tus primeras ventas. Cuando la tengas, pon la URL de la foto en el campo `img` del producto
+y el catálogo la mostrará en lugar del dibujo. El creador de setups sigue usando los dibujos,
+porque las fotos tienen fondo blanco y no encajan en la habitación.
+
+## Creador de setups
+- 28 colores de pared + selector de color libre (para poner el color exacto de tu cuarto).
+- 6 tipos de pared: lisa, ladrillo, listones de madera, zócalo de paneles, rayas, microcemento.
+- 8 suelos: parquet claro, roble, nogal, tarima gris, baldosas, moqueta…
+- Luz de día, tarde o noche: de noche las luces RGB iluminan la pared.
+- Sombras en el suelo y la pared, y una "ventana" para que se parezca a tu habitación.
+- 4 setups de ejemplo: Gaming RGB, Minimal blanco, Setup rosa y Streamer.

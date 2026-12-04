@@ -51,6 +51,7 @@
         s += `<rect x="${W - 100}" y="${y + 10}" width="36" height="4" rx="2" fill="${leg}"/>`;
       }
     }
+    if (o.lshape) s += `<path d="M${W - 190},0 L${W - 150},-34 L${W + 6},-34 L${W},0 Z" fill="${shade(top, 0.08)}"/><path d="M${W},0 L${W + 6},-34 L${W + 6},-28 L${W},${t} Z" fill="${shade(top, -0.3)}"/>`;
     s += `<rect x="0" y="0" width="${W}" height="${t}" rx="3" fill="${top}"/><rect x="0" y="${t - 3}" width="${W}" height="3" fill="${shade(top, -0.35)}"/>`;
     if (o.wood) for (let i = 0; i < 6; i++) s += `<path d="M${20 + i * 85},3 q30,4 70,1" stroke="${shade(top, -0.15)}" stroke-width="1" fill="none" opacity=".6"/>`;
     if (o.accent) {
@@ -98,11 +99,13 @@
       s += `<path d="M0,8 Q${cx},-6 ${W},8 L${W},${sh - 8} Q${cx},${sh + 6} 0,${sh - 8} Z" fill="${frame}"/>`;
       s += `<path d="M5,12 Q${cx},-1 ${W - 5},12 L${W - 5},${sh - 12} Q${cx},${sh + 1} 5,${sh - 12} Z" fill="url(#${id})"/>`;
     } else {
-      s += `<rect x="0" y="0" width="${W}" height="${sh}" rx="5" fill="${frame}"/><rect x="5" y="5" width="${W - 10}" height="${sh - 14}" rx="2" fill="url(#${id})"/>`;
+      const b = o.thin ? 2.5 : 5;
+      s += `<rect x="0" y="0" width="${W}" height="${sh}" rx="5" fill="${frame}"/><rect x="${b}" y="${b}" width="${W - b * 2}" height="${sh - b - (o.thin ? 6 : 9)}" rx="2" fill="url(#${id})"/>`;
     }
     // "fondo de pantalla": montañas + sol
     s += `<circle cx="${W * 0.7}" cy="${sh * 0.38}" r="${sh * 0.12}" fill="#fff" opacity=".35"/>`;
     s += `<path d="M10,${sh - 14} L${W * 0.3},${sh * 0.45} L${W * 0.48},${sh * 0.68} L${W * 0.62},${sh * 0.52} L${W - 10},${sh - 14} Z" fill="#000" opacity=".25"/>`;
+    s += `<path d="M6,6 L${W * 0.45},6 L${W * 0.25},${sh - 12} L6,${sh - 12} Z" fill="#fff" opacity=".06"/>`;
     if (o.rgb) s += `<rect x="${cx - 30}" y="${sh - 3}" width="60" height="3" fill="${o.rgb}"/>`;
     return s;
   };
@@ -113,6 +116,18 @@
     s += `<rect x="6" y="${H - 8}" width="16" height="8" rx="2" fill="#111"/><rect x="${W - 22}" y="${H - 8}" width="16" height="8" rx="2" fill="#111"/>`;
     s += `<rect x="0" y="0" width="${W}" height="${H - 6}" rx="7" fill="${c}"/>`;
     s += `<rect x="8" y="8" width="${W - 16}" height="${H - 22}" rx="4" fill="${o.glass || '#0b0d14'}" opacity=".92"/>`;
+    if (o.pano) {
+      s += `<rect x="14" y="16" width="${W - 30}" height="${H * 0.42}" rx="2" fill="#1d2230"/><rect x="24" y="26" width="26" height="26" rx="3" fill="#2d3446"/>`;
+      s += `<rect x="56" y="24" width="5" height="34" fill="${r.fill}"/><rect x="64" y="24" width="5" height="34" fill="${r.fill}"/>`;
+      s += `<rect x="18" y="${H * 0.5}" width="${W - 36}" height="24" rx="3" fill="#2a2f3d"/><rect x="22" y="${H * 0.5 + 18}" width="${W - 44}" height="3" fill="${r.fill}"/>`;
+      for (let i = 0; i < 3; i++) {
+        const cxf = 26 + i * ((W - 52) / 2), cy = H - 40;
+        s += `<circle cx="${cxf}" cy="${cy}" r="14" fill="none" stroke="${r.fill}" stroke-width="4" filter="url(#${id})"/><circle cx="${cxf}" cy="${cy}" r="14" fill="#0f1118" stroke="${r.fill}" stroke-width="2"/>`;
+        s += `<path d="M${cxf},${cy - 9} q6,5 0,9 q-6,4 0,9 M${cxf - 9},${cy} q5,-6 9,0 q4,6 9,0" stroke="#3a4152" stroke-width="2" fill="none"/>`;
+      }
+      s += `<rect x="8" y="8" width="${W - 16}" height="${H - 22}" rx="4" fill="#fff" opacity=".05"/><path d="M14,12 L60,12 L14,90 Z" fill="#fff" opacity=".07"/><rect x="${W - 10}" y="8" width="2" height="${H - 22}" fill="#fff" opacity=".15"/>`;
+      return s;
+    }
     // placa base, gráfica y RAM
     s += `<rect x="14" y="16" width="${W - 52}" height="${H * 0.45}" rx="2" fill="#1d2230"/>`;
     s += `<rect x="24" y="26" width="26" height="26" rx="3" fill="#2d3446"/><rect x="56" y="24" width="5" height="34" fill="${r.fill}"/><rect x="64" y="24" width="5" height="34" fill="${r.fill}"/>`;
@@ -137,7 +152,10 @@
     const rows = 4, cols = o.tkl ? 13 : 17;
     for (let rI = 0; rI < rows; rI++) {
       const y = 2 + rI * ((H - 8) / rows), inset = 10 - rI * 2.2, kw = (W - inset * 2) / cols;
-      for (let k = 0; k < cols; k++) s += `<rect x="${inset + k * kw + 0.8}" y="${y}" width="${kw - 1.6}" height="${(H - 8) / rows - 1.2}" rx="1" fill="${o.keys}"/>`;
+      for (let k = 0; k < cols; k++) {
+        const acc = o.accentKeys && ((rI === 0 && k === 0) || (rI === 2 && k === cols - 1) || (rI === 3 && k > cols / 2 - 2 && k < cols / 2 + 2));
+        s += `<rect x="${inset + k * kw + 0.8}" y="${y}" width="${kw - 1.6}" height="${(H - 8) / rows - 1.2}" rx="1" fill="${acc ? o.accentKeys : o.keys}"/>`;
+      }
     }
     if (o.rgb) s += `<rect x="2" y="${H - 5}" width="${W - 4}" height="1.5" fill="${r.fill}"/>`;
     return s;
@@ -158,7 +176,9 @@
     s += `<path d="M${cx - 16},28 Q${cx},16 ${cx + 16},28" stroke="#2c303b" stroke-width="6" fill="none"/>`;
     s += `<path d="M${cx - 28},58 Q${cx - 30},6 ${cx},6 Q${cx + 30},6 ${cx + 28},58" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
     s += `<rect x="${cx - 38}" y="48" width="18" height="34" rx="8" fill="${c}"/><rect x="${cx + 20}" y="48" width="18" height="34" rx="8" fill="${c}"/>`;
-    if (r) s += `<rect x="${cx - 36}" y="58" width="4" height="14" rx="2" fill="${r.fill}"/><rect x="${cx + 32}" y="58" width="4" height="14" rx="2" fill="${r.fill}"/>`;
+    const ac = r ? r.fill : o.accent;
+    if (ac) s += `<rect x="${cx - 36}" y="58" width="4" height="14" rx="2" fill="${ac}"/><rect x="${cx + 32}" y="58" width="4" height="14" rx="2" fill="${ac}"/>`;
+    s += `<rect x="${cx - 35}" y="51" width="5" height="10" rx="2.5" fill="#fff" opacity=".12"/>`;
     return s;
   };
 
@@ -202,7 +222,8 @@
 
   A.ledstrip = (o, W, H) => {
     const r = paint(o.color, nid('r')), id = nid('f');
-    return `<defs>${blur(id, 4)}${r.def}</defs><rect x="0" y="0" width="${W}" height="${H}" rx="${H / 2}" fill="${r.fill}" filter="url(#${id})"/><rect x="0" y="${H / 2 - 1.5}" width="${W}" height="3" rx="1.5" fill="${r.fill}"/>`;
+    const t = o.thick ? 6 : 3;
+    return `<defs>${blur(id, 4)}${r.def}</defs><rect x="0" y="0" width="${W}" height="${H}" rx="${H / 2}" fill="${r.fill}" filter="url(#${id})"/><rect x="0" y="${H / 2 - t / 2}" width="${W}" height="${t}" rx="${t / 2}" fill="${r.fill}"/>${o.thick ? `<rect x="0" y="${H / 2 - 1}" width="${W}" height="2" rx="1" fill="#fff" opacity=".6"/>` : ''}`;
   };
 
   A.floorlamp = (o, W, H) => {
@@ -214,7 +235,7 @@
   A.neon = (o, W, H) => {
     const id = nid('f');
     const t = (o.text || 'GG').replace(/[<&>]/g, '');
-    return `<defs>${blur(id, 5)}</defs><rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fff" opacity=".025"/>` +
+    return `<defs>${blur(id, 5)}</defs>` +
       `<text x="${W / 2}" y="${H * 0.68}" text-anchor="middle" font-family="'Arial Rounded MT Bold','Trebuchet MS',Verdana,sans-serif" font-weight="700" font-size="${H * 0.58}" fill="${o.color}" filter="url(#${id})">${t}</text>` +
       `<text x="${W / 2}" y="${H * 0.68}" text-anchor="middle" font-family="'Arial Rounded MT Bold','Trebuchet MS',Verdana,sans-serif" font-weight="700" font-size="${H * 0.58}" fill="#fff" stroke="${o.color}" stroke-width="1.5">${t}</text>`;
   };
@@ -334,6 +355,110 @@
   A.console = (o, W, H) =>
     `<rect x="0" y="0" width="${W}" height="${H}" rx="8" fill="${o.color}"/><rect x="${W * 0.35}" y="4" width="${W * 0.3}" height="${H - 8}" rx="4" fill="${shade(o.color, -0.6)}"/>` +
     `<rect x="${W * 0.45}" y="${H * 0.3}" width="${W * 0.1}" height="3" rx="1.5" fill="#60a5fa"/>`;
+
+  A.ps5 = (o, W, H) => {
+    const id = nid('p'), cx = W / 2;
+    return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9dce2"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd3da"/></linearGradient></defs>` +
+      `<ellipse cx="${cx}" cy="${H - 3}" rx="${W * 0.45}" ry="3" fill="#111"/>` +
+      `<rect x="${cx - 9}" y="8" width="18" height="${H - 12}" rx="3" fill="#111318"/>` +
+      `<path d="M${cx - 9},6 Q${cx - 30},4 ${cx - 28},20 L${cx - 22},${H - 6} L${cx - 9},${H - 6} Z" fill="url(#${id})"/>` +
+      `<path d="M${cx + 9},6 Q${cx + 30},0 ${cx + 30},18 L${cx + 24},${H - 6} L${cx + 9},${H - 6} Z" fill="url(#${id})"/>` +
+      `<rect x="${cx - 8}" y="20" width="2" height="${H - 40}" fill="#3b82f6" opacity=".9"/><circle cx="${cx}" cy="${H - 22}" r="2" fill="#94a3b8"/>`;
+  };
+
+  A.switch2 = (o, W, H) => {
+    const id = nid('s');
+    return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e11d48"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>` +
+      `<rect x="12" y="4" width="${W - 24}" height="44" rx="6" fill="#16171b"/><rect x="26" y="8" width="${W - 52}" height="34" rx="2" fill="url(#${id})"/>` +
+      `<circle cx="${W * 0.62}" cy="22" r="7" fill="#fff" opacity=".35"/>` +
+      `<rect x="2" y="4" width="16" height="44" rx="7" fill="#2b2d33"/><rect x="${W - 18}" y="4" width="16" height="44" rx="7" fill="#2b2d33"/>` +
+      `<rect x="2" y="10" width="3" height="32" rx="1.5" fill="#22d3ee"/><rect x="${W - 5}" y="10" width="3" height="32" rx="1.5" fill="#f43f5e"/>` +
+      `<path d="M14,${H} L18,30 L${W - 18},30 L${W - 14},${H} Z" fill="#26282e"/><rect x="${W / 2 - 14}" y="${H - 14}" width="28" height="4" rx="2" fill="#4b4f59"/>`;
+  };
+
+  A.xbox = (o, W, H) =>
+    `<rect x="0" y="0" width="${W}" height="${H}" rx="6" fill="#16171a"/><rect x="0" y="0" width="${W * 0.18}" height="${H}" rx="4" fill="#202226"/>` +
+    `<ellipse cx="${W / 2}" cy="8" rx="${W * 0.36}" ry="5" fill="#0d0e10"/><ellipse cx="${W / 2}" cy="8" rx="${W * 0.3}" ry="3.5" fill="#22c55e" opacity=".35"/>` +
+    `<circle cx="${W * 0.78}" cy="24" r="3" fill="#e5e7eb"/>`;
+
+  A.streamdeck = (o, W, H) => {
+    const cols = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#14b8a6', '#eab308', '#6366f1', '#f97316', '#06b6d4', '#84cc16', '#e11d48', '#8b5cf6', '#10b981'];
+    let s = `<path d="M10,${H} L18,22 L${W - 18},22 L${W - 10},${H} Z" fill="#2a2c33"/><rect x="0" y="0" width="${W}" height="30" rx="4" fill="#15161a" transform="skewX(-4) translate(1,0)"/>`;
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) s += `<rect x="${4 + c * 11}" y="${3 + r * 8.5}" width="9" height="7" rx="1.5" fill="${cols[r * 5 + c]}" opacity=".9"/>`;
+    return s;
+  };
+
+  A.keylight = (o, W, H) => {
+    const id = nid('k'), g = nid('f'), cx = W / 2;
+    return `<defs>${blur(g, 8)}<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ffe8b8"/></linearGradient></defs>` +
+      `<rect x="${cx - 3}" y="70" width="6" height="${H - 80}" fill="#30333b"/><rect x="${cx - 14}" y="${H - 12}" width="28" height="12" rx="2" fill="#23252b"/>` +
+      `<rect x="2" y="4" width="${W - 4}" height="64" rx="6" fill="#fff6dd" filter="url(#${g})" opacity=".9"/>` +
+      `<rect x="0" y="0" width="${W}" height="70" rx="6" fill="#1f2126"/><rect x="5" y="5" width="${W - 10}" height="60" rx="4" fill="url(#${id})"/>`;
+  };
+
+  A.pixel = (o, W, H) => {
+    const grid = [
+      '................', '..1111....1111..', '.122221..122221.', '.122222112222221', '.122222222222221', '.122222222222221', '..1222222222221.', '...12222222221..',
+      '....122222221...', '.....1222221....', '......12221.....', '.......121......', '........1.......', '3333333333333333', '3434343434343434', '4444444444444444',
+    ];
+    const pal = { 1: '#ff3d71', 2: '#ff7aa2', 3: '#7c3aed', 4: '#22d3ee' };
+    const s0 = 6, px = (W - 12) / 16;
+    let s = `<rect x="${W / 2 - 16}" y="${H - 10}" width="32" height="10" rx="3" fill="#1d1f25"/><rect x="0" y="0" width="${W}" height="${H - 10}" rx="5" fill="#111216"/><rect x="${s0}" y="${s0}" width="${W - 12}" height="${W - 12}" fill="#05060a"/>`;
+    grid.forEach((row, y) => [...row].forEach((ch, x) => { if (pal[ch]) s += `<rect x="${s0 + x * px + 0.3}" y="${s0 + y * px + 0.3}" width="${px - 0.6}" height="${px - 0.6}" fill="${pal[ch]}"/>`; }));
+    return s;
+  };
+
+  A.bonsai = (o, W, H) => {
+    let s = `<rect x="${W * 0.18}" y="${H - 22}" width="${W * 0.64}" height="22" rx="2" fill="#6b4a2e"/><rect x="${W * 0.14}" y="${H - 26}" width="${W * 0.72}" height="7" rx="2" fill="#7c5634"/>`;
+    s += `<path d="M${W * 0.5},${H - 24} C${W * 0.45},${H - 40} ${W * 0.62},${H - 48} ${W * 0.48},${H * 0.42} M${W * 0.52},${H * 0.6} L${W * 0.72},${H * 0.42}" stroke="#5a3d22" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+    const blobs = [[0.3, 0.32, '#f9a8d4'], [0.52, 0.2, '#f472b6'], [0.74, 0.32, '#f9a8d4'], [0.4, 0.42, '#86c06c'], [0.64, 0.45, '#6aa84f'], [0.2, 0.45, '#86c06c']];
+    blobs.forEach(([x, y, c]) => {
+      s += `<rect x="${W * x - 13}" y="${H * y - 9}" width="26" height="18" rx="5" fill="${c}"/>`;
+      for (let i = 0; i < 3; i++) s += `<circle cx="${W * x - 8 + i * 8}" cy="${H * y - 9}" r="2.6" fill="${shade(c, 0.2)}"/>`;
+    });
+    return s;
+  };
+
+  A.moonlamp = (o, W, H) => {
+    const id = nid('m'), g = nid('f'), r = W * 0.42, cx = W / 2, cy = r + 2;
+    return `<defs>${blur(g, 7)}<radialGradient id="${id}" cx=".4" cy=".35"><stop offset="0" stop-color="#fffbea"/><stop offset="1" stop-color="#f2d08a"/></radialGradient></defs>` +
+      `<circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="#ffe7a3" filter="url(#${g})" opacity=".8"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id})"/>` +
+      `<circle cx="${cx - 7}" cy="${cy - 5}" r="5" fill="#e8c57a" opacity=".6"/><circle cx="${cx + 8}" cy="${cy + 6}" r="3.5" fill="#e8c57a" opacity=".6"/><circle cx="${cx + 4}" cy="${cy - 10}" r="2.5" fill="#e8c57a" opacity=".6"/>` +
+      `<path d="M${cx - 16},${H} L${cx - 8},${H - 12} L${cx + 8},${H - 12} L${cx + 16},${H} Z" fill="#8b5a2b"/>`;
+  };
+
+  A.pebble = (o, W, H) => {
+    const id = nid('pb');
+    return `<defs><radialGradient id="${id}" cx=".35" cy=".3"><stop offset="0" stop-color="${shade(o.color, 0.25)}"/><stop offset="1" stop-color="${o.color}"/></radialGradient></defs>` +
+      `<path d="M4,${H} Q0,${H * 0.15} ${W / 2},2 Q${W},${H * 0.15} ${W - 4},${H} Z" fill="url(#${id})"/>` +
+      `<ellipse cx="${W / 2}" cy="${H * 0.42}" rx="${W * 0.22}" ry="${H * 0.26}" fill="${shade(o.color, -0.5)}" transform="rotate(-20 ${W / 2} ${H * 0.42})"/>` +
+      `<ellipse cx="${W / 2}" cy="${H * 0.42}" rx="${W * 0.08}" ry="${H * 0.1}" fill="#9aa0ad" transform="rotate(-20 ${W / 2} ${H * 0.42})"/>`;
+  };
+
+  A.tubemic = (o, W, H) => {
+    const r = paint(o.glow || '#ff2d55', nid('r'), true), g = nid('f'), cx = W / 2;
+    let s = `<defs>${r.def}${blur(g, 5)}</defs>`;
+    s += `<ellipse cx="${cx}" cy="${H - 5}" rx="${W * 0.42}" ry="5" fill="#1d1f25"/><rect x="${cx - 3}" y="${H * 0.62}" width="6" height="${H * 0.36}" fill="#2b2e36"/>`;
+    s += `<path d="M${cx - 22},${H * 0.42} Q${cx - 24},${H * 0.66} ${cx},${H * 0.66} Q${cx + 24},${H * 0.66} ${cx + 22},${H * 0.42}" stroke="#2b2e36" stroke-width="4" fill="none"/>`;
+    s += `<rect x="${cx - 15}" y="6" width="30" height="${H * 0.52}" rx="14" fill="${r.fill}" filter="url(#${g})" opacity=".75"/>`;
+    s += `<rect x="${cx - 14}" y="6" width="28" height="${H * 0.52}" rx="13" fill="${r.fill}" opacity=".85"/>`;
+    for (let i = 0; i < 6; i++) s += `<line x1="${cx - 12}" y1="${14 + i * 9}" x2="${cx + 12}" y2="${14 + i * 9}" stroke="#000" stroke-opacity=".25" stroke-width="1.5"/>`;
+    s += `<rect x="${cx - 15}" y="${H * 0.5}" width="30" height="12" rx="3" fill="#1a1c21"/><circle cx="${cx}" cy="${H * 0.5 + 6}" r="2" fill="#ef4444"/>`;
+    return s;
+  };
+
+  A.window = (o, W, H) => {
+    const id = nid('w');
+    let s = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8f0"/><stop offset="1" stop-color="#d6ecff"/></linearGradient></defs>`;
+    s += `<rect x="0" y="0" width="${W}" height="${H - 14}" rx="3" fill="#f5f5f2"/><rect x="12" y="12" width="${W - 24}" height="${H - 38}" fill="url(#${id})"/>`;
+    s += `<ellipse cx="${W * 0.32}" cy="${H * 0.3}" rx="30" ry="10" fill="#fff" opacity=".85"/><ellipse cx="${W * 0.42}" cy="${H * 0.27}" rx="22" ry="12" fill="#fff" opacity=".85"/>`;
+    s += `<path d="M12,${H - 26} L${W * 0.3},${H * 0.62} L${W * 0.5},${H * 0.72} L${W * 0.75},${H * 0.55} L${W - 12},${H * 0.68} L${W - 12},${H - 26} Z" fill="#8fb3a0" opacity=".7"/>`;
+    s += `<rect x="${W / 2 - 4}" y="12" width="8" height="${H - 38}" fill="#f5f5f2"/><rect x="12" y="${(H - 14) / 2 - 3}" width="${W - 24}" height="6" fill="#f5f5f2"/>`;
+    s += `<rect x="-8" y="${H - 18}" width="${W + 16}" height="10" rx="2" fill="#e9e7e2"/>`;
+    s += `<path d="M-14,-6 L26,-6 Q20,${H * 0.5} 30,${H - 30} L-14,${H - 30} Z" fill="#e8dccb" opacity=".95"/><path d="M${W + 14},-6 L${W - 26},-6 Q${W - 20},${H * 0.5} ${W - 30},${H - 30} L${W + 14},${H - 30} Z" fill="#e8dccb" opacity=".95"/>`;
+    s += `<rect x="-20" y="-12" width="${W + 40}" height="7" rx="3" fill="#8a8f99"/>`;
+    return s;
+  };
 
   function render(p, opts = {}) {
     const fn = A[p.art];
