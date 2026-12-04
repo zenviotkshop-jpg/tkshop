@@ -153,7 +153,7 @@
   // ---------- Inicio ----------
   function renderHome() {
     $('#homeCats').innerHTML = CATEGORIES.map((c) => {
-      const p = P.find((x) => x.cat === c.id);
+      const p = P.find((x) => x.cat === c.id && x.photo) || P.find((x) => x.cat === c.id);
       return `<a class="cat-card" href="#/catalogo" data-cat="${c.id}"><div class="cat-art">${artHTML(p)}</div><span>${c.name}</span></a>`;
     }).join('');
     $('#homePresets').innerHTML = Object.entries(PRESETS).map(([k, pr]) =>
@@ -372,7 +372,6 @@
     const p = byId[it.pid];
     const w = p.w * it.s, h = p.h * it.s;
     let inner = p.img ? `<svg width="${p.w}" height="${p.h}" viewBox="${p.photo.x} ${p.photo.y} ${p.photo.w} ${p.photo.h}" preserveAspectRatio="none">${photoImg(p)}</svg>` : SetupArt.inner(p);
-    if (p.img && p.screen) { const [a, b, c, d] = p.screen; inner += `<svg x="${a * p.w}" y="${b * p.h}" width="${(c - a) * p.w}" height="${(d - b) * p.h}" overflow="hidden">${SetupArt.screen(p)}</svg>`; }
     const body = it.flip ? `<g transform="translate(${p.w},0) scale(-1,1)">${inner}</g>` : inner;
     const night = st.light === 'noche' && !p.glow;
     const evening = st.light === 'tarde' && !p.glow;
