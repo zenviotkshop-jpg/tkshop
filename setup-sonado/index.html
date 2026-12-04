@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Setup Soñado · Crea el setup gaming de tus sueños</title>
+  <meta name="description" content="Diseña gratis tu setup gaming soñado: elige mesa, PC, monitor, teclado, iluminación y decoración, colócalos donde quieras y descubre dónde comprarlos.">
+  <meta property="og:title" content="Mi Setup Soñado">
+  <meta property="og:description" content="Diseña gratis el setup gaming de tus sueños y compártelo.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/"><span class="brand-logo">◆</span> <span id="brandName">Mi Setup Soñado</span></a>
+    <nav class="nav">
+      <a href="#/" data-route="inicio">Inicio</a>
+      <a href="#/catalogo" data-route="catalogo">Catálogo</a>
+      <a href="#/favoritos" data-route="favoritos">Favoritos <span class="badge" id="favCount">0</span></a>
+      <a href="#/crear" data-route="crear" class="nav-cta">Crea tu setup</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section class="view" id="view-inicio">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="pill">Gratis · Sin registro</span>
+          <h1>Diseña el <span class="grad">setup de tus sueños</span></h1>
+          <p>Elige mesa, PC, monitor, teclado, luces y decoración. Colócalo todo donde quieras, descárgalo en imagen y compártelo con tus amigos.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#/crear">Empezar a crear</a>
+            <a class="btn btn-ghost" href="#/catalogo">Ver catálogo</a>
+          </div>
+        </div>
+        <div class="hero-scene" id="heroScene"></div>
+      </div>
+
+      <div class="ad" data-ad="top"></div>
+
+      <h2 class="section-title">Cómo funciona</h2>
+      <div class="steps">
+        <div class="step"><b>1</b><h3>Explora</h3><p>Busca en el catálogo y guarda en favoritos lo que te guste.</p></div>
+        <div class="step"><b>2</b><h3>Coloca</h3><p>Arrastra cada cosa a tu habitación: mesa, monitor, luces, plantas…</p></div>
+        <div class="step"><b>3</b><h3>Hazlo real</h3><p>Descarga la imagen, compártela y consigue cada producto en Amazon.</p></div>
+      </div>
+
+      <h2 class="section-title">Categorías</h2>
+      <div class="cat-grid" id="homeCats"></div>
+
+      <h2 class="section-title">Setups de ejemplo</h2>
+      <div class="presets" id="homePresets"></div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="view" id="view-catalogo">
+      <div class="view-head">
+        <h1>Catálogo</h1>
+        <input type="search" id="search" placeholder="Buscar: monitor curvo, silla blanca, neón…" aria-label="Buscar productos">
+      </div>
+      <div class="chips" id="catChips"></div>
+      <div class="filters">
+        <label>Gama
+          <select id="tierFilter">
+            <option value="0">Todas</option><option value="1">Económica</option><option value="2">Media</option><option value="3">Premium</option>
+          </select>
+        </label>
+        <span class="muted" id="resultCount"></span>
+      </div>
+      <div class="grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- FAVORITOS -->
+    <section class="view" id="view-favoritos">
+      <div class="view-head">
+        <h1>Mis favoritos</h1>
+        <button class="btn btn-primary" id="favToSetup">Llevar todo a mi setup</button>
+      </div>
+      <p class="muted">Lo que guardes con ♥ aparece aquí y en el panel del creador de setups.</p>
+      <div class="grid" id="favGrid"></div>
+      <div class="empty" id="favEmpty">
+        <p>Aún no tienes favoritos.</p>
+        <a class="btn btn-primary" href="#/catalogo">Ir al catálogo</a>
+      </div>
+    </section>
+
+    <!-- CREADOR -->
+    <section class="view" id="view-crear">
+      <div class="builder">
+        <aside class="panel picker">
+          <div class="tabs">
+            <button class="tab active" data-src="favs">♥ Favoritos</button>
+            <button class="tab" data-src="all">Todo</button>
+          </div>
+          <select id="pickerCat" aria-label="Categoría"></select>
+          <p class="hint">Haz clic o arrastra a la habitación</p>
+          <div class="picker-list" id="pickerList"></div>
+        </aside>
+
+        <div class="stage-wrap">
+          <div class="toolbar">
+            <div class="tool-group">
+              <span class="tool-label">Pared</span><div class="swatches" id="wallSwatches"></div>
+            </div>
+            <div class="tool-group">
+              <span class="tool-label">Suelo</span><div class="swatches" id="floorSwatches"></div>
+            </div>
+            <div class="tool-group right">
+              <button class="btn btn-small" id="undoBtn" title="Deshacer (Ctrl+Z)">↶ Deshacer</button>
+              <select id="presetSelect" class="btn btn-small" aria-label="Cargar ejemplo"><option value="">Cargar ejemplo…</option></select>
+              <button class="btn btn-small" id="clearBtn">Vaciar</button>
+            </div>
+          </div>
+          <div class="stage" id="stage">
+            <svg id="scene" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div class="stage-empty" id="stageEmpty">
+              <p>Tu habitación está vacía.<br>Empieza por una <b>mesa</b> y ve añadiendo cosas.</p>
+              <button class="btn btn-primary" id="startDesk">Elegir mesa</button>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="downloadBtn">⬇ Descargar imagen</button>
+            <button class="btn" id="shareBtn">🔗 Copiar enlace para compartir</button>
+            <span class="muted small" id="saveState">Se guarda automáticamente</span>
+          </div>
+        </div>
+
+        <aside class="panel inspector">
+          <div id="selPanel" class="sel-panel">
+            <p class="muted small">Selecciona un objeto de la habitación para moverlo, cambiar su tamaño o borrarlo.</p>
+          </div>
+          <h3>Tu lista de compra</h3>
+          <div id="shopList" class="shop-list"></div>
+          <div class="ad ad-side" data-ad="sidebar"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="ad" data-ad="footer"></div>
+
+  <footer class="footer">
+    <p><b id="footName">Mi Setup Soñado</b> · Diseña tu setup gaming gratis.</p>
+    <p class="small">Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Los dibujos son ilustrativos: el producto real puede variar. Consulta precio y disponibilidad en Amazon.</p>
+    <p class="small"><a href="privacidad.html">Privacidad y cookies</a> · <a href="#" id="cookieSettings">Configurar cookies</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="cookie" id="cookieBanner" hidden>
+    <p>Usamos cookies para mostrar anuncios y medir visitas. ¿Aceptas las cookies de publicidad personalizada?</p>
+    <div>
+      <button class="btn btn-small" id="cookieReject">Solo necesarias</button>
+      <button class="btn btn-small btn-primary" id="cookieAccept">Aceptar</button>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
