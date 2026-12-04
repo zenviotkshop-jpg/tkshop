@@ -17,3 +17,7 @@ window.SITE_CONFIG = {
     footer: '',   // abajo de la página
   },
 };
+
+/* Habitaciones reales para usar de fondo (fotos en img/habitaciones/). Ejemplo:
+   { src: 'img/habitaciones/blanca.jpg', name: 'Pared blanca y parquet' } */
+window.ROOM_PHOTOS = [];

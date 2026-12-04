@@ -295,3 +295,10 @@ input[type=search], select { background: #ffffff0d; border-color: var(--line); }
 
 .card-art svg.ph, .pick-art svg.ph, .cat-art svg.ph, .shop-art svg.ph, .sel-art svg.ph { width: 100%; height: 100%; }
 .card-art svg.ph { max-height: 172px; }
+
+.room-photos { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rp-list { display: flex; gap: 8px; flex-wrap: wrap; }
+.rp { width: 74px; height: 46px; border-radius: 8px; border: 2px solid var(--line); background: #ffffff10 center/cover; color: var(--muted); font: inherit; font-size: .75rem; cursor: pointer; }
+.rp.on { border-color: var(--accent2); color: #fff; }
+.rp-up { cursor: pointer; }
+.room-panel.has-photo .room-row.inline, .room-panel.has-photo #wallSwatches, .room-panel.has-photo #wallName { opacity: .45; }

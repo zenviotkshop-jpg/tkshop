@@ -261,7 +261,23 @@
 
   // ---------- Dibujo de la escena ----------
   const GLOW_STRENGTH = { dia: 0.22, tarde: 0.4, noche: 0.75 };
+  // fondo con foto real: la subida por el usuario ('mia') o una de img/habitaciones (ROOM_PHOTOS en config.js)
+  let myRoom = store.get('ms_room', null);
+  function roomPhotoSrc(st) {
+    if (!st.photo) return null;
+    if (st.photo === 'mia') return myRoom;
+    return st.photo;
+  }
   function bgSVG(st, pfx) {
+    const ph = roomPhotoSrc(st);
+    if (ph) {
+      const src = imgData[ph] || ph;
+      return `<defs><radialGradient id="${pfx}vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+        <filter id="${pfx}sh" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="${pfx}ds" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="5" dy="9" stdDeviation="7" flood-color="#000" flood-opacity=".35"/></filter>
+        <filter id="${pfx}dim"><feComponentTransfer><feFuncR type="linear" slope=".42"/><feFuncG type="linear" slope=".42"/><feFuncB type="linear" slope=".5"/></feComponentTransfer></filter></defs>
+        <image href="${src}" x="0" y="0" width="${SCENE_W}" height="${SCENE_H}" preserveAspectRatio="xMidYMid slice"/>`;
+    }
     const f = FLOORS[st.floor] || FLOORS.dark;
     const wall = st.wall, ws = st.wallStyle || 'liso';
     const W = SCENE_W, sh = SetupArt.shade;
@@ -562,7 +578,37 @@
   $('#wallCustom').addEventListener('change', (e) => { undoStack.push(lastSaved); setup.wall = e.target.value; commit(true); });
   $('#wallStyle').addEventListener('change', (e) => setRoom('wallStyle', e.target.value));
   $('#roomToggle').addEventListener('click', () => { const rp = $('#roomPanel'); rp.hidden = !rp.hidden; $('#roomToggle').classList.toggle('on', !rp.hidden); });
+  $('#roomUpload').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const im = new Image();
+    im.onload = () => {
+      // se reduce a 1600 px para que quepa en el navegador
+      const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      myRoom = c.toDataURL('image/jpeg', 0.82);
+      store.set('ms_room', myRoom);
+      URL.revokeObjectURL(im.src);
+      undoStack.push(lastSaved); setup.photo = 'mia'; commit(true);
+      toast('Foto de tu habitación puesta de fondo. Arrastra y escala los muebles para encajarlos.');
+    };
+    im.src = URL.createObjectURL(file);
+    e.target.value = '';
+  });
+  $('#roomPhotos').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-photo]');
+    if (b) setRoom('photo', b.dataset.photo || null);
+  });
+  function renderRoomPhotos() {
+    const list = window.ROOM_PHOTOS || [];
+    $('#roomPhotos').innerHTML = `<button class="rp ${!setup.photo ? 'on' : ''}" data-photo="">Dibujada</button>` +
+      list.map((r) => `<button class="rp ${setup.photo === r.src ? 'on' : ''}" data-photo="${esc(r.src)}" style="background-image:url('${esc(r.src)}')" title="${esc(r.name)}"></button>`).join('') +
+      (myRoom ? `<button class="rp ${setup.photo === 'mia' ? 'on' : ''}" data-photo="mia" style="background-image:url('${myRoom}')" title="Tu habitación"></button>` : '');
+  }
   function syncRoomUI() {
+    renderRoomPhotos();
+    $('#roomPanel').classList.toggle('has-photo', !!setup.photo);
     $$('#wallSwatches .sw[data-wall]').forEach((b) => b.classList.toggle('on', b.dataset.wall.toLowerCase() === (setup.wall || '').toLowerCase()));
     $$('#floorSwatches .sw').forEach((b) => b.classList.toggle('on', b.dataset.floor === setup.floor));
     $$('#lightBtns .seg').forEach((b) => b.classList.toggle('on', b.dataset.light === (setup.light || 'dia')));
@@ -580,7 +626,15 @@
   });
 
   // ---------- Descargar imagen ----------
+  async function inlineOne(u) {
+    try {
+      const b = await (await fetch(u)).blob();
+      imgData[u] = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
+    } catch { /* se queda el enlace */ }
+  }
   async function inlinePhotos(st) {
+    const bg = roomPhotoSrc(st);
+    if (bg && !bg.startsWith('data:') && !imgData[bg]) await inlineOne(bg);
     const srcs = [...new Set(st.items.map((i) => byId[i.pid]).filter((p) => p.img).map((p) => p.photo.src).filter((u) => !imgData[u]))];
     await Promise.all(srcs.map(async (u) => {
       try {
@@ -613,13 +667,13 @@
 
   // ---------- Compartir por enlace ----------
   function encodeSetup(st) {
-    const data = { w: st.wall, f: st.floor, ws: st.wallStyle, l: st.light, i: st.items.map((i) => [i.pid, Math.round(i.x), Math.round(i.y), i.s, i.flip ? 1 : 0]) };
+    const data = { w: st.wall, f: st.floor, ws: st.wallStyle, l: st.light, ph: st.photo && st.photo !== 'mia' ? st.photo : undefined, i: st.items.map((i) => [i.pid, Math.round(i.x), Math.round(i.y), i.s, i.flip ? 1 : 0]) };
     return btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
   function decodeSetup(str) {
     try {
       const d = JSON.parse(decodeURIComponent(escape(atob(str.replace(/-/g, '+').replace(/_/g, '/')))));
-      return { wall: d.w, floor: d.f, wallStyle: d.ws || 'liso', light: d.l || 'dia', items: d.i.filter((a) => byId[a[0]]).map(([pid, x, y, s, f]) => ({ uid: newUid(), pid, x, y, s, flip: !!f })) };
+      return { wall: d.w, floor: d.f, wallStyle: d.ws || 'liso', light: d.l || 'dia', photo: d.ph || null, items: d.i.filter((a) => byId[a[0]]).map(([pid, x, y, s, f]) => ({ uid: newUid(), pid, x, y, s, flip: !!f })) };
     } catch { return null; }
   }
   $('#shareBtn').addEventListener('click', async () => {
