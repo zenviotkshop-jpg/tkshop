@@ -213,3 +213,82 @@ select.btn { appearance: auto; }
 
 .more-wrap { grid-column: 1 / -1; display: flex; justify-content: center; padding: 10px 0 4px; }
 #catalogGrid { grid-auto-flow: row dense; }
+
+/* ======================================================================
+   Tema v4 · "atardecer": morado, magenta, naranja y amarillo (referencias del cliente)
+   ====================================================================== */
+:root {
+  --bg: #14081d; --bg2: #1b0c27; --panel: #1f0e2c; --line: #3a1c4d;
+  --text: #fbf3ff; --muted: #b9a4c9; --accent: #e3159b; --accent2: #ff8a1f; --gold: #ffb81c; --violet: #8f12d6;
+  --amazon: #ffb81c; --radius: 16px;
+}
+body {
+  font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 16px;
+  background: radial-gradient(900px 500px at 100% 0%, #3d0a4d 0%, transparent 65%), radial-gradient(700px 500px at 0% 30%, #2b0a3a 0%, transparent 60%), var(--bg);
+}
+h1, h2, .brand, .section-title, .hero h1 { font-family: 'Unbounded', 'Outfit', sans-serif; font-weight: 700; letter-spacing: -.01em; }
+a { color: var(--gold); }
+.topbar { background: rgba(20, 8, 29, .82); border-bottom: 1px solid #ffffff12; }
+.brand { gap: 10px; font-size: 1.02rem; }
+.brand-logo { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, var(--gold), var(--accent2) 40%, var(--accent) 70%, var(--violet)); color: transparent; text-shadow: none; display: inline-block; overflow: hidden; }
+.nav a { color: var(--muted); }
+.nav a:hover, .nav a.active { background: #ffffff10; color: #fff; }
+.nav a.nav-cta { background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+.badge { background: var(--gold); color: #2a0b33; font-weight: 800; }
+.btn { border-color: var(--line); background: #ffffff0d; }
+.btn:hover { background: #ffffff1a; }
+.btn-primary { background: linear-gradient(90deg, var(--accent2), var(--accent) 60%, var(--violet)); border: 0; }
+.btn-primary:hover { background: linear-gradient(90deg, #ff9a3c, #ef2aa9 60%, #9f2be0); }
+.btn-amazon { background: var(--gold); color: #24092e; }
+.btn-amazon:hover { background: #ffc94d; }
+
+/* Portada: banda con ondas como las referencias */
+.hero-band { position: relative; margin: -28px calc(-1 * clamp(14px, 4vw, 40px)) 0; padding: clamp(28px, 5vw, 60px) clamp(14px, 4vw, 40px); overflow: hidden;
+  background: linear-gradient(120deg, #ff8a1f 0%, #f0347c 38%, #c813b8 62%, #8f12d6 100%); }
+.hero-band .waves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-band .hero { position: relative; padding: 0; max-width: 1500px; margin: 0 auto; }
+.hero h1 { color: #fff; font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.05; }
+.hero p { color: #fff; opacity: .92; }
+.hero .pill { border: 0; background: #ffffff26; color: #fff; }
+.hero .btn-primary { background: #1b0726; }
+.hero .btn-primary:hover { background: #2c0c3c; }
+.hero .btn-ghost { border-color: #ffffff80; color: #fff; }
+.hero-scene svg { box-shadow: 0 30px 70px -20px #2a0436cc, 0 0 0 1px #ffffff30; }
+.grad { background: none; color: inherit; -webkit-background-clip: initial; background-clip: initial; }
+.step b { background: linear-gradient(135deg, var(--accent2), var(--accent)); }
+.step, .cat-card, .preset-card, .panel { background: var(--panel); border-color: var(--line); }
+.cat-card { padding: 0; overflow: hidden; }
+.cat-art { height: 120px; margin: 0; background: #fff; }
+.cat-art img { max-height: 104px; max-width: 86%; object-fit: contain; }
+.cat-card span { display: block; padding: 10px 8px 12px; }
+.cat-card:hover { border-color: var(--accent2); }
+
+/* Catálogo: fotos sobre blanco, como una tienda de verdad */
+.chip { background: transparent; border-color: var(--line); color: var(--muted); font-weight: 600; }
+.chip:hover { color: #fff; border-color: #6b3a86; }
+.chip.on { background: #fff; color: #2a0b33; border-color: #fff; }
+input[type=search], select { background: #ffffff0d; border-color: var(--line); }
+.card { background: var(--panel); border-color: var(--line); }
+.card:hover { border-color: #ff8a1f88; transform: translateY(-3px); box-shadow: 0 18px 40px -22px #e3159b88; }
+.card-art { height: 200px; background: #fff; padding: 14px; }
+.card-art.drawn { background: radial-gradient(circle at 50% 60%, #3a1650, #1d0b29); }
+.card-art img { max-height: 172px; width: 100%; height: 100%; object-fit: contain; }
+.card-body h3 { font-weight: 600; font-size: 1rem; }
+.tag { border-radius: 999px; padding: 2px 9px; background: #ffffff12; color: var(--muted); }
+.tag.t1 { background: #ffb81c22; color: #ffd166; }
+.tag.t2 { background: #ff8a1f22; color: #ffb070; }
+.tag.t3 { background: #e3159b26; color: #ff8bd0; }
+.tag.badge-popular { background: #ff5a3c26; color: #ff9b85; }
+.tag.badge-calidad { background: #8f12d633; color: #d9a6ff; }
+.fav-btn { background: #ffffffe6; border-color: #00000014; color: #b9a4c9; }
+.fav-btn.on { color: var(--accent); }
+.pick { background: #fff; color: #3b2347; border-color: transparent; }
+.pick:hover { border-color: var(--accent2); color: #1b0726; }
+.pick-art img { max-height: 60px; max-width: 100%; object-fit: contain; }
+.shop-art img, .sel-art img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.shop-art, .sel-art { background: #fff; border-radius: 8px; }
+.tab.active, .seg.on, #roomToggle.on { background: linear-gradient(90deg, var(--accent2), var(--accent)); border-color: transparent; }
+.sw.on { box-shadow: 0 0 0 2px var(--accent2); }
+.ad { border-color: #ffffff1f; }
+.footer { border-top: 1px solid #ffffff12; }
+.price-note { font-size: .75rem; color: var(--muted); }

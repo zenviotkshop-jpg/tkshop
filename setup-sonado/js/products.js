@@ -499,9 +499,20 @@ window.CATEGORIES = [
 const LAYER = { rug: 0, wall: 1, floor: 2, desk: 3, ondesk: 4, front: 5 };
 const GLOW_ART = { ledstrip: 1, floorlamp: 1, neon: 1, neonshape: 1, hexpanels: 1, triangles: 1, lines: 1, lightbar: 1, lightbars: 1, lavalamp: 1, moonlamp: 1, pixel: 1, keylight: 1, ringlight: 1, tubemic: 1, desklamp: 1, clock: 1 };
 const SCENES = ['game', 'landscape', 'desktop', 'game', 'code'];
-const FOTOS = new Set(window.FOTOS || []);
+// Fotos reales: FOTOS[id] = [alto/ancho del recorte, 1 si el recorte sin fondo vale para la habitación]
+const FOTOS = window.FOTOS || {};
+// En la habitación se siguen dibujando estas cosas (las fotos de tienda no sirven: rollos de tira LED, alfombras vistas desde arriba, etc.)
+const DRAW_IN_ROOM = { desk: 1, ledstrip: 1, rug: 1, mousepad: 1, window: 1, lightbar: 1, lightbars: 1, hexpanels: 1, triangles: 1, lines: 1, neon: 1, neonshape: 1, acoustic: 1, shelf: 1, poster: 1, arm: 1, box: 1 };
 window.PRODUCTS.forEach((p, i) => {
-  if (FOTOS.has(p.id)) p.img = 'img/fotos/' + p.id + '.png';
+  const f = FOTOS[p.id];
+  if (f) {
+    p.photo = 'img/fotos/' + p.id + '.webp';
+    if (f[1] && !DRAW_IN_ROOM[p.art]) {
+      p.img = 'img/recortes/' + p.id + '.webp';
+      p.h = Math.round(p.w * f[0]); // mismo ancho que el dibujo, alto según la foto
+      if (p.art === 'chair' || p.art === 'pc' || p.art === 'floorlamp' || p.art === 'keylight' || p.art === 'ringlight') { p.h = { chair: 330, pc: 235, floorlamp: 330, keylight: 260, ringlight: 230 }[p.art]; p.w = Math.round(p.h / f[0]); }
+    }
+  }
   p.layer = p.cat === 'mesas' ? LAYER.desk : { rug: LAYER.rug, wall: LAYER.wall, floor: LAYER.floor, front: LAYER.front, desk: LAYER.ondesk }[p.place];
   const o = p.o || {};
   if ((p.art === 'monitor' || p.art === 'laptop') && !o.scene) o.scene = SCENES[i % SCENES.length];

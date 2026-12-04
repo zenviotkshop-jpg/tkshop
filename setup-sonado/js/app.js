@@ -6,7 +6,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const TIER = { 0: 'Gratis', 1: 'Barato', 2: 'Calidad-precio', 3: 'Premium' };
-  const BADGE = { popular: '🔥 Muy popular', calidad: '⭐ Mejor calidad-precio' };
+  const BADGE = { popular: 'Muy popular', calidad: 'Mejor calidad-precio' };
   const SCENE_W = 1200, SCENE_H = 700, FLOOR_Y = 540;
 
   // Colores de pared: los típicos de una habitación real
@@ -28,7 +28,7 @@
     carpet: { base: '#3c4152', line: '#3c4152', kind: 'carpet', name: 'Moqueta' },
     black: { base: '#202227', line: '#18191d', kind: 'tile', name: 'Suelo negro' },
   };
-  const LIGHTS = { dia: '☀️ Día', tarde: '🌇 Tarde', noche: '🌙 Noche' };
+  const LIGHTS = { dia: 'Día', tarde: 'Tarde', noche: 'Noche' };
 
   // ---------- Utilidades ----------
   function amazonUrl(p) {
@@ -70,13 +70,13 @@
   const imgData = {}; // fotos convertidas a dataURL para poder descargar la imagen
   // dibujo o foto real (si existe en img/fotos/)
   function artHTML(p) {
-    return p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : SetupArt.render(p, { pad: true });
+    return p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">` : SetupArt.render(p, { pad: true });
   }
   // ---------- Tarjetas de producto ----------
   function card(p) {
     return `<article class="card" data-id="${p.id}">
       <button class="fav-btn ${favs.has(p.id) ? 'on' : ''}" data-id="${p.id}" aria-label="Favorito">♥</button>
-      <div class="card-art">${artHTML(p)}</div>
+      <div class="card-art${p.photo ? '' : ' drawn'}">${artHTML(p)}</div>
       <div class="card-body">
         <span class="tag t${p.tier}">${TIER[p.tier]}</span>${p.badge ? ` <span class="tag badge-${p.badge}">${BADGE[p.badge]}</span>` : ''}
         <h3>${esc(p.name)}</h3>
@@ -118,8 +118,8 @@
     fillAds($('#catalogGrid'));
   }
   function renderChips() {
-    const chips = [{ id: 'todos', name: 'Todo', icon: '✨' }, ...CATEGORIES];
-    $('#catChips').innerHTML = chips.map((c) => `<button class="chip ${c.id === catFilter ? 'on' : ''}" data-cat="${c.id}">${c.icon} ${c.name}</button>`).join('');
+    const chips = [{ id: 'todos', name: 'Todo' }, ...CATEGORIES];
+    $('#catChips').innerHTML = chips.map((c) => `<button class="chip ${c.id === catFilter ? 'on' : ''}" data-cat="${c.id}">${c.name}</button>`).join('');
   }
   $('#catChips').addEventListener('click', (e) => {
     const c = e.target.closest('.chip');
@@ -265,6 +265,12 @@
       <radialGradient id="${pfx}vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
       <filter id="${pfx}sh" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
       <filter id="${pfx}ds" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="5" dy="9" stdDeviation="7" flood-color="#000" flood-opacity=".35"/></filter>
+      <filter id="${pfx}grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 -.2"/></filter>
+      <filter id="${pfx}plaster" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .009" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .2 -.07"/></filter>
+      <filter id="${pfx}woodg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0035 .22" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .7 -.25"/></filter>
+      <radialGradient id="${pfx}sun" cx=".18" cy=".1" r=".9"><stop offset="0" stop-color="#fff6e0" stop-opacity=".28"/><stop offset=".55" stop-color="#fff6e0" stop-opacity=".06"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></radialGradient>
+      <linearGradient id="${pfx}ao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+      <linearGradient id="${pfx}sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".09"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <filter id="${pfx}dim"><feComponentTransfer><feFuncR type="linear" slope=".42"/><feFuncG type="linear" slope=".42"/><feFuncB type="linear" slope=".5"/></feComponentTransfer></filter>`;
     let wallFx = '';
     if (ws === 'ladrillo') {
@@ -290,20 +296,32 @@
     } else {
       wallFx = `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="${wall}"/>`;
     }
-    let s = `<defs>${defs}</defs>` + wallFx + `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="url(#${pfx}wv)"/>`;
+    let s = `<defs>${defs}</defs>` + wallFx +
+      `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" filter="url(#${pfx}plaster)"/><rect x="0" y="0" width="${W}" height="${FLOOR_Y}" filter="url(#${pfx}grain)" opacity=".28"/>` +
+      `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="url(#${pfx}wv)"/><rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="url(#${pfx}sun)"/>` +
+      `<rect x="0" y="${FLOOR_Y - 90}" width="${W}" height="90" fill="url(#${pfx}ao)"/>`;
     // suelo
     s += `<rect x="0" y="${FLOOR_Y}" width="${W}" height="${SCENE_H - FLOOR_Y}" fill="${f.base}"/>`;
     if (f.kind === 'wood') {
-      for (let i = 0; i < 9; i++) {
-        const y1 = FLOOR_Y + Math.pow(i / 9, 1.6) * 160, y2 = FLOOR_Y + Math.pow((i + 1) / 9, 1.6) * 160;
-        s += `<line x1="0" y1="${y1}" x2="${W}" y2="${y1}" stroke="${f.line}" stroke-width="1.4"/>`;
-        for (let k = 0; k < 7; k++) { const x = ((k * 197 + i * 113) % W); s += `<line x1="${x}" y1="${y1}" x2="${x + (x - 600) * 0.04}" y2="${y2}" stroke="${f.line}" stroke-width="1.2"/>`; }
+      // tablas en perspectiva, cada una con su tono, y veta encima
+      const rows = 9, FH = SCENE_H - FLOOR_Y;
+      for (let i = 0; i < rows; i++) {
+        const y1 = FLOOR_Y + Math.pow(i / rows, 1.6) * FH, y2 = FLOOR_Y + Math.pow((i + 1) / rows, 1.6) * FH;
+        const pl = 170 + i * 40;
+        for (let x0 = -((i * 97) % pl); x0 < W; x0 += pl) {
+          const v = (((i * 7 + Math.round(x0)) * 2654435761) >>> 0) % 100 / 100;
+          const c = sh(f.base, (v - 0.5) * 0.16);
+          const sk = (x) => x + (x - 600) * ((y2 - y1) / 700);
+          s += `<path d="M${x0},${y1} L${x0 + pl},${y1} L${sk(x0 + pl)},${y2} L${sk(x0)},${y2} Z" fill="${c}" stroke="${f.line}" stroke-width="1.1"/>`;
+        }
       }
+      s += `<rect x="0" y="${FLOOR_Y}" width="${W}" height="${FH}" filter="url(#${pfx}woodg)"/>`;
     } else if (f.kind === 'tile') {
       for (let i = 1; i < 6; i++) { const y = FLOOR_Y + i * i * 5.5; s += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${f.line}" stroke-width="2"/>`; }
       for (let i = -8; i <= 8; i++) s += `<line x1="${600 + i * 80}" y1="${FLOOR_Y}" x2="${600 + i * 210}" y2="${SCENE_H}" stroke="${f.line}" stroke-width="2"/>`;
     }
-    s += `<rect x="0" y="${FLOOR_Y}" width="${W}" height="${SCENE_H - FLOOR_Y}" fill="url(#${pfx}fv)"/>`;
+    s += `<rect x="0" y="${FLOOR_Y}" width="${W}" height="${SCENE_H - FLOOR_Y}" filter="url(#${pfx}grain)" opacity=".45"/>`;
+    s += `<rect x="0" y="${FLOOR_Y}" width="${W}" height="${SCENE_H - FLOOR_Y}" fill="url(#${pfx}sheen)"/><rect x="0" y="${FLOOR_Y}" width="${W}" height="${SCENE_H - FLOOR_Y}" fill="url(#${pfx}fv)"/>`;
     // rodapié
     s += `<rect x="0" y="${FLOOR_Y - 14}" width="${W}" height="14" fill="${sh(wall, 0.35)}"/><rect x="0" y="${FLOOR_Y - 14}" width="${W}" height="2" fill="#fff" opacity=".25"/><rect x="0" y="${FLOOR_Y}" width="${W}" height="3" fill="#000" opacity=".25"/>`;
     return s;
@@ -337,7 +355,8 @@
     const night = st.light === 'noche' && !p.glow;
     const evening = st.light === 'tarde' && !p.glow;
     let shadow = '';
-    if (p.place === 'floor' || p.place === 'front' || (p.cat === 'mesas')) shadow = `<ellipse cx="${w / 2}" cy="${h - 2}" rx="${w * 0.46}" ry="${Math.max(6, 11 * it.s)}" fill="#000" opacity=".45" filter="url(#${pfx}sh)"/>`;
+    if (p.img && p.place === 'desk') shadow = `<ellipse cx="${w / 2}" cy="${h - 1}" rx="${w * 0.42}" ry="${Math.max(3, 4 * it.s)}" fill="#000" opacity=".55" filter="url(#${pfx}sh)"/>`;
+    else if (p.place === 'floor' || p.place === 'front' || (p.cat === 'mesas')) shadow = `<ellipse cx="${w / 2}" cy="${h - 2}" rx="${w * 0.46}" ry="${Math.max(6, 11 * it.s)}" fill="#000" opacity=".45" filter="url(#${pfx}sh)"/>`;
     else if (p.place === 'desk' && p.art !== 'mousepad') shadow = `<ellipse cx="${w / 2}" cy="${h}" rx="${w * 0.5}" ry="${3 * it.s}" fill="#000" opacity=".4" filter="url(#${pfx}sh)"/>`;
     const wallShadow = p.place === 'wall' && !p.glow;
     return `<g class="${interactive ? 'it' : ''}" data-uid="${it.uid}" transform="translate(${it.x},${it.y})">${shadow}
@@ -493,7 +512,7 @@
   // ---------- Panel de productos (izquierda) ----------
   let pickerSrc = 'favs', pickerCat = 'todos';
   function renderPicker() {
-    $('#pickerCat').innerHTML = `<option value="todos">Todas las categorías</option>` + CATEGORIES.map((c) => `<option value="${c.id}" ${c.id === pickerCat ? 'selected' : ''}>${c.icon} ${c.name}</option>`).join('');
+    $('#pickerCat').innerHTML = `<option value="todos">Todas las categorías</option>` + CATEGORIES.map((c) => `<option value="${c.id}" ${c.id === pickerCat ? 'selected' : ''}>${c.name}</option>`).join('');
     let list = P.filter((p) => pickerCat === 'todos' || p.cat === pickerCat);
     if (pickerSrc === 'favs') list = list.filter((p) => favs.has(p.id));
     $('#pickerList').innerHTML = list.length
@@ -580,7 +599,7 @@
         const a = document.createElement('a');
         a.href = URL.createObjectURL(b); a.download = 'mi-setup-sonado.png';
         document.body.appendChild(a); a.click(); a.remove();
-        toast('Imagen descargada 📸 ¡Compártela!');
+        toast('Imagen descargada. ¡Compártela!');
       });
     };
     img.src = url;
