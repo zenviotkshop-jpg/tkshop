@@ -509,9 +509,10 @@ window.PRODUCTS.forEach((p, i) => {
   if (a) { p.url = 'https://www.amazon.es/dp/' + a.asin; if (a.name) { p.name = a.name; p.q = a.name; } }
   const f = FOTOS[p.id];
   if (f) {
-    p.photo = 'img/fotos/' + p.id + '.webp';
+    const sh = window.FOTO_HOJAS[f[3]];
+    p.photo = { src: sh[0], sw: sh[1], sh: sh[2], x: f[4], y: f[5], w: f[6], h: f[7] };
     if (f[1] && !DRAW_IN_ROOM[p.art]) {
-      p.img = 'img/recortes/' + p.id + '.webp';
+      p.img = true;
       // tamaño en la habitación: se mantiene el ancho (pantallas, teclados…) o el alto (altavoces, micros, sillas…) del dibujo
       const KEEP_H = { chair: 1, puff: 1, pc: 1, floorlamp: 1, keylight: 1, ringlight: 1, speaker: 1, pebble: 1, headset: 1, mic: 1, tubemic: 1, lavalamp: 1, moonlamp: 1, plant: 1, bonsai: 1, flowers: 1, robot: 1, astronaut: 1, dino: 1, ps5: 1, xbox: 1, hstand: 1, mug: 1, desklamp: 1, pixel: 1, webcam: 1, streamdeck: 1 };
       if (KEEP_H[p.art]) {

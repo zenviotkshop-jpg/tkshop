@@ -70,7 +70,12 @@
   const imgData = {}; // fotos convertidas a dataURL para poder descargar la imagen
   // dibujo o foto real (si existe en img/fotos/)
   function artHTML(p) {
-    return p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">` : SetupArt.render(p, { pad: true });
+    const f = p.photo;
+    return f ? `<svg class="ph" viewBox="0 0 ${f.w} ${f.h}" role="img" aria-label="${esc(p.name)}"><svg width="${f.w}" height="${f.h}" viewBox="${f.x} ${f.y} ${f.w} ${f.h}">${photoImg(p)}</svg></svg>` : SetupArt.render(p, { pad: true });
+  }
+  function photoImg(p) {
+    const f = p.photo;
+    return `<image href="${imgData[f.src] || f.src}" width="${f.sw}" height="${f.sh}"/>`;
   }
   // ---------- Tarjetas de producto ----------
   function card(p) {
@@ -350,7 +355,7 @@
   function itemSVG(it, interactive, st, pfx) {
     const p = byId[it.pid];
     const w = p.w * it.s, h = p.h * it.s;
-    let inner = p.img ? `<image href="${imgData[p.img] || p.img}" width="${p.w}" height="${p.h}" preserveAspectRatio="none"/>` : SetupArt.inner(p);
+    let inner = p.img ? `<svg width="${p.w}" height="${p.h}" viewBox="${p.photo.x} ${p.photo.y} ${p.photo.w} ${p.photo.h}" preserveAspectRatio="none">${photoImg(p)}</svg>` : SetupArt.inner(p);
     if (p.img && p.screen) { const [a, b, c, d] = p.screen; inner += `<svg x="${a * p.w}" y="${b * p.h}" width="${(c - a) * p.w}" height="${(d - b) * p.h}" overflow="hidden">${SetupArt.screen(p)}</svg>`; }
     const body = it.flip ? `<g transform="translate(${p.w},0) scale(-1,1)">${inner}</g>` : inner;
     const night = st.light === 'noche' && !p.glow;
@@ -576,7 +581,7 @@
 
   // ---------- Descargar imagen ----------
   async function inlinePhotos(st) {
-    const srcs = [...new Set(st.items.map((i) => byId[i.pid].img).filter((u) => u && !imgData[u]))];
+    const srcs = [...new Set(st.items.map((i) => byId[i.pid]).filter((p) => p.img).map((p) => p.photo.src).filter((u) => !imgData[u]))];
     await Promise.all(srcs.map(async (u) => {
       try {
         const b = await (await fetch(u)).blob();

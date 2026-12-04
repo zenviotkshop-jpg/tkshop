@@ -292,3 +292,6 @@ input[type=search], select { background: #ffffff0d; border-color: var(--line); }
 .ad { border-color: #ffffff1f; }
 .footer { border-top: 1px solid #ffffff12; }
 .price-note { font-size: .75rem; color: var(--muted); }
+
+.card-art svg.ph, .pick-art svg.ph, .cat-art svg.ph, .shop-art svg.ph, .sel-art svg.ph { width: 100%; height: 100%; }
+.card-art svg.ph { max-height: 172px; }
