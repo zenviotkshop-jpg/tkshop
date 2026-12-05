@@ -668,7 +668,7 @@ const ROOM_PHOTO = {
   'planta-pequena-de-escritorio': 'h', 'cactus-en-maceta': 'h', 'paladone-lampara-pac-man': 'h', 'reloj-despertador-led-digital': 'h', 'reloj-digital-de-madera-led': 'h', 'taza-gaming-gg': 'h',
 };
 // fotos que valen para el catálogo pero no en la habitación (caja vacía, panel quitado, con teclado...)
-const ROOM_NO = { 'lian-li-o11-vision-blanca': 1, 'nzxt-h9-flow': 1, 'nzxt-h6-flow': 1, 'cooler-master-masterbox-td500-mesh': 1, 'acer-nitro-n50': 1, 'corsair-air-5400': 1 };
+const ROOM_NO = { 'nzxt-h9-flow': 1, 'nzxt-h6-flow': 1, 'cooler-master-masterbox-td500-mesh': 1, 'acer-nitro-n50': 1, 'corsair-air-5400': 1 };
 const AMZ = window.AMAZON || {};
 // productos nuevos sin opciones de dibujo: heredan las del primero del mismo tipo
 const ART_O = {};
@@ -691,7 +691,8 @@ window.PRODUCTS.forEach((p, i) => {
       // tamaño en la habitación: se mantiene el ancho (pantallas, teclados…) o el alto (altavoces, micros, sillas…) del dibujo
       const KEEP_H = { chair: 1, puff: 1, pc: 1, floorlamp: 1, keylight: 1, ringlight: 1, speaker: 1, pebble: 1, headset: 1, mic: 1, tubemic: 1, lavalamp: 1, moonlamp: 1, plant: 1, bonsai: 1, flowers: 1, robot: 1, astronaut: 1, dino: 1, ps5: 1, xbox: 1, hstand: 1, mug: 1, desklamp: 1, pixel: 1, webcam: 1, streamdeck: 1 };
       // sillas: en la habitación se ven por detrás (foto real de la espalda o generada a partir de la frontal)
-      const fb = FOTOS[p.id + '__back'];
+      // torres: vista lateral recta (foto de la galería o la cara con cristal enderezada a partir de la foto en 3/4)
+      const fb = FOTOS[p.id + '__back'] || FOTOS[p.id + '__room'];
       if (fb) {
         const sb = window.FOTO_HOJAS[fb[3]];
         p.photoRoom = { src: sb[0], sw: sb[1], sh: sb[2], x: fb[4], y: fb[5], w: fb[6], h: fb[7] };
