@@ -668,12 +668,23 @@
 
   A.shelf = (o, W, H) => {
     const w = o.wood || '#a0703f', u = nid('sh');
-    let s = `<defs>${lg(u, [[0, shade(w, 0.15)], [1, shade(w, -0.2)]])}</defs><rect x="0" y="${H - 10}" width="${W}" height="10" rx="2" fill="url(#${u})"/><rect x="0" y="${H - 3}" width="${W}" height="3" fill="${shade(w, -0.35)}"/>`;
+    // balda de madera con textura real, canto y sombra bajo ella
+    let s = `<defs>${lg(u, [[0, shade(w, 0.15)], [1, shade(w, -0.2)]])}${lg(u + 'b', [[0, '#000', 0.35], [0.6, '#fff', 0.18], [1, '#000', 0.3]], 1, 0)}${blur(u + 'f', 3)}</defs>`;
+    s += `<rect x="4" y="${H - 2}" width="${W - 8}" height="10" fill="#000" opacity=".28" filter="url(#${u}f)"/>`;
     const items = o.items || 'books';
     if (items === 'books' || items === 'mix') {
-      ['#e76f51', '#2a9d8f', '#e9c46a', '#264653', '#8b5cf6'].forEach((b, i) => (s += `<rect x="${12 + i * 13}" y="${H - 10 - (44 + (i % 3) * 8)}" width="11" height="${44 + (i % 3) * 8}" rx="1" fill="${b}"/><rect x="${14 + i * 13}" y="${H - 10 - (36 + (i % 3) * 8)}" width="7" height="2" fill="#fff" opacity=".4"/>`));
-      s += `<rect x="82" y="${H - 52}" width="10" height="44" rx="1" fill="#f4a261" transform="rotate(14 92 ${H - 10})"/>`;
+      // libros: lomo con volumen (cilíndrico), cabezada de páginas y alguna franja dorada
+      const B = [['#7f2f24', 46], ['#2f5d55', 52], ['#c9a54a', 44], ['#24343f', 56], ['#5b4a7a', 48], ['#a65a3a', 42]];
+      let x = 10;
+      B.forEach(([c, h], i) => {
+        const bw = 10 + (i % 3) * 2;
+        s += `<rect x="${x}" y="${H - 10 - h}" width="${bw}" height="${h}" rx="1" fill="${c}"/><rect x="${x}" y="${H - 10 - h}" width="${bw}" height="${h}" rx="1" fill="url(#${u}b)"/>`;
+        s += `<rect x="${x + 1}" y="${H - 10 - h + 6}" width="${bw - 2}" height="2" fill="#e8d18a" opacity=".55"/><rect x="${x + 1}" y="${H - 10 - h + h * 0.7}" width="${bw - 2}" height="1.5" fill="#e8d18a" opacity=".4"/>`;
+        x += bw + 1;
+      });
+      s += `<g transform="rotate(16 ${x + 10} ${H - 10})"><rect x="${x + 4}" y="${H - 54}" width="11" height="44" rx="1" fill="#d08a4a"/><rect x="${x + 4}" y="${H - 54}" width="11" height="44" fill="url(#${u}b)"/></g>`;
     }
+    s += `<rect x="0" y="${H - 10}" width="${W}" height="10" rx="1.5" fill="${w}"/><image href="img/sala/tablero-madera.webp" x="0" y="${H - 10}" width="${W}" height="10" preserveAspectRatio="none" style="mix-blend-mode:multiply"/><rect x="0" y="${H - 10}" width="${W}" height="1.5" fill="#fff" opacity=".35"/><rect x="0" y="${H - 2.5}" width="${W}" height="2.5" fill="#000" opacity=".25"/>`;
     if (items === 'figures' || items === 'mix') {
       s += `<rect x="${W - 64}" y="${H - 44}" width="32" height="34" rx="3" fill="#30343f"/><circle cx="${W - 48}" cy="${H - 27}" r="9" fill="#22d3ee"/><rect x="${W - 54}" y="${H - 30}" width="12" height="3" fill="#0a0c12"/>`;
       s += `<path d="M${W * 0.52},${H - 10} l-7,-20 h28 l-7,20 Z" fill="#e8e2d6"/><ellipse cx="${W * 0.52 + 7}" cy="${H - 36}" rx="14" ry="10" fill="#3a9a5f"/>`;

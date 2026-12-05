@@ -384,6 +384,7 @@
   // Color de la luz que le llega a un objeto: ambiente + las luces RGB que tenga cerca
   function lightAt(it, st) {
     const p = byId[it.pid], l = st.light || 'dia', k = GLOW_STRENGTH[l];
+    rimBest = null; lightAt.rim = null;
     const amb = AMBIENT[l].slice();
     if (st.photo) return [1, 1, 1];
     const cx = it.x + (p.w * it.s) / 2, cy = it.y + (p.h * it.s) / 2;
@@ -397,9 +398,12 @@
       const f = Math.exp(-(((cx - ox) ** 2 + (cy - oy) ** 2) / (r * r))) * k * (q.glow ? 0.4 : 0.2);
       const rgb = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
       for (let i = 0; i < 3; i++) amb[i] += rgb[i] * f;
+      if (q.glow && f > (rimBest ? rimBest.f : 0.03)) rimBest = { f, c, dx: ox - cx, dy: oy - cy };
     });
+    lightAt.rim = rimBest;
     return amb.map((v) => Math.min(1.25, v));
   }
+  let rimBest = null;
   function itemSVG(it, interactive, st, pfx) {
     const p = byId[it.pid];
     const w = p.w * it.s, h = p.h * it.s;
@@ -424,17 +428,26 @@
     // luz que recibe el objeto (ambiente + RGB cercanas); los que emiten luz no se oscurecen
     // las pantallas emiten su propia luz: solo se oscurecen un poco de noche
     const half = (v) => v.map((x) => x + (1 - x) * 0.4); // PCs y mesas con RGB: el chasis sí recibe la luz de la habitación
+    lightAt.rim = null;
     const L = (p.cat === 'monitores' || p.cat === 'portatiles') ? (l === 'noche' ? [0.9, 0.9, 0.92] : [1, 1, 1])
       : (p.art === 'pc' || p.art === 'desk') ? half(lightAt(it, st)) : p.glow ? [1, 1, 1] : lightAt(it, st);
     const tint = Math.abs(L[0] - 1) + Math.abs(L[1] - 1) + Math.abs(L[2] - 1) > 0.02;
     const fid = `${pfx}lt${it.uid}`;
-    const filt = tint ? `<filter id="${fid}" color-interpolation-filters="sRGB"><feColorMatrix values="${L[0].toFixed(3)} 0 0 0 0  0 ${L[1].toFixed(3)} 0 0 0  0 0 ${L[2].toFixed(3)} 0 0  0 0 0 1 0"/></filter>` : '';
+    // luz de borde: el lado que mira a la luz RGB más cercana se tiñe de su color
+    const rim = (!p.glow || p.art === 'pc') && lightAt.rim && l !== 'dia' && p.img ? lightAt.rim : null;
+    let rimFx = '';
+    if (rim) {
+      const d = Math.hypot(rim.dx, rim.dy) || 1, ox = (-rim.dx / d) * 3 / it.s, oy = (-rim.dy / d) * 3 / it.s;
+      rimFx = `<feOffset in="SourceAlpha" dx="${ox.toFixed(2)}" dy="${oy.toFixed(2)}" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feGaussianBlur in="e" stdDeviation="${(1.4 / it.s).toFixed(2)}" result="eb"/>` +
+        `<feFlood flood-color="${rim.c}" flood-opacity="${Math.min(0.95, rim.f * 2.2).toFixed(2)}"/><feComposite in2="eb" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="r"/>`;
+    }
+    const filt = tint || rim ? `<filter id="${fid}" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%"><feColorMatrix in="SourceGraphic" values="${L[0].toFixed(3)} 0 0 0 0  0 ${L[1].toFixed(3)} 0 0 0  0 0 ${L[2].toFixed(3)} 0 0  0 0 0 1 0" result="t"/>${rimFx}${rim ? '<feBlend in="r" in2="t" mode="screen"/>' : ''}</filter>` : '';
     const wallShadow = p.place === 'wall' && !p.glow;
     // las luces dibujadas (neones, paneles, barras, tiras) brillan: copia desenfocada encima con "screen" (bloom)
     const bloom = p.glow && !p.img && !['monitor', 'laptop', 'desk', 'pc'].includes(p.art)
       ? `<g style="mix-blend-mode:screen" opacity="${{ dia: 0.35, tarde: 0.6, noche: 0.95 }[l]}" filter="url(#${pfx}bloom)" pointer-events="none"><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g>` : '';
     return `<g class="${interactive ? 'it' : ''}" data-uid="${it.uid}" transform="translate(${it.x},${it.y})">${filt}${refl}${shadow}
-      <g${tint ? ` filter="url(#${fid})"` : ''}><g${wallShadow && !p.blend ? ` filter="url(#${pfx}ds)"` : ''}${p.blend ? ` style="mix-blend-mode:${p.blend}" filter="url(#${pfx}crush)"` : ''}><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g></g>${bloom}
+      <g${tint || rim ? ` filter="url(#${fid})"` : ''}><g${wallShadow && !p.blend ? ` filter="url(#${pfx}ds)"` : ''}${p.blend ? ` style="mix-blend-mode:${p.blend}" filter="url(#${pfx}crush)"` : ''}><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g></g>${bloom}
       ${interactive ? `<rect class="hit" x="0" y="0" width="${w}" height="${Math.max(h, 10)}" fill="transparent"/>` : ''}</g>`;
   }
   let pfxN = 0;

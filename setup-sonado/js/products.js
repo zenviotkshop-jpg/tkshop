@@ -703,6 +703,9 @@ window.PRODUCTS.forEach((p, i) => {
 
     }
   }
+  // proporciones reales (≈3,7 px/cm con una mesa de 140 cm = 520 px): torres de ~50 cm y sillas gaming de ~125 cm
+  const REAL = { pc: 0.8, chair: 1.2 }[p.art];
+  if (REAL && p.place !== 'desk') { p.w = Math.round(p.w * REAL); p.h = Math.round(p.h * REAL); }
   p.layer = p.cat === 'mesas' ? LAYER.desk : { rug: LAYER.rug, wall: LAYER.wall, floor: LAYER.floor, front: LAYER.front, desk: LAYER.ondesk }[p.place];
   const o = p.o || {};
   if ((p.art === 'monitor' || p.art === 'laptop') && !o.scene) o.scene = SCENES[i % SCENES.length];
