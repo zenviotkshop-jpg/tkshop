@@ -302,3 +302,113 @@ input[type=search], select { background: #ffffff0d; border-color: var(--line); }
 .rp.on { border-color: var(--accent2); color: #fff; }
 .rp-up { cursor: pointer; }
 .room-panel.has-photo .room-row.inline, .room-panel.has-photo #wallSwatches, .room-panel.has-photo #wallName { opacity: .45; }
+
+/* ---------- Mosaico de categorías (v5) ---------- */
+.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 14px; }
+.cat-card { position: relative; display: block; padding: 0; overflow: hidden; text-align: left; border-radius: 22px; border: 1px solid #ffffff12;
+  background: radial-gradient(120% 90% at 75% 95%, color-mix(in srgb, var(--c) 42%, transparent) 0%, transparent 58%), linear-gradient(160deg, #1d1030, #120a1d 70%); 
+  transition: transform .25s, border-color .25s, box-shadow .25s; }
+.cat-card.big { grid-column: span 2; grid-row: span 2; }
+.cat-card.wide { grid-column: span 2; }
+.cat-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 70%, transparent); box-shadow: 0 18px 50px -18px var(--c); }
+.cat-card::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: 14px; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, #000a, transparent); pointer-events: none; }
+.cat-num { position: absolute; top: 14px; left: 16px; font: 700 .78rem/1 'Unbounded', sans-serif; letter-spacing: .08em; color: var(--c); opacity: .9; z-index: 2; }
+.cat-stage { position: absolute; inset: 26px 14px 54px 38%; display: grid; place-items: center; }
+.cat-card.big .cat-stage { inset: 44px 20px 112px 20px; }
+.cat-card.wide .cat-stage { inset: 16px 16px 16px 46%; }
+.cat-ph { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .35s; }
+.cat-ph > svg { width: 100%; height: 100%; filter: drop-shadow(0 14px 18px #0009); }
+.cat-card.big .cat-ph-0 { inset: 0 18% 0 18%; z-index: 3; }
+.cat-card.big .cat-ph-1 { inset: 22% 58% 6% 0; z-index: 2; opacity: .95; }
+.cat-card.big .cat-ph-2 { inset: 22% 0 6% 58%; z-index: 2; opacity: .95; }
+.cat-card:hover .cat-ph-0 { transform: translateY(-6px) scale(1.04); }
+.cat-text { position: absolute; left: 16px; bottom: 14px; right: 16px; z-index: 4; display: flex; flex-direction: column; gap: 2px; }
+.cat-card:not(.big):not(.wide) .cat-text { right: 50%; }
+.cat-text b { font: 700 1.05rem/1.15 'Unbounded', sans-serif; color: #fff; }
+.cat-card.big .cat-text b { font-size: 1.6rem; }
+.cat-text small { color: #cdbfe0; font-size: .82rem; }
+.cat-text em { font-style: normal; font-size: .75rem; font-weight: 700; color: var(--c); margin-top: 4px; }
+@media (max-width: 900px) { .cat-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; } .cat-card.big { grid-row: span 2; } .cat-card.big .cat-text b { font-size: 1.25rem; } }
+@media (max-width: 520px) { .cat-text small { display: none; } .cat-card:not(.big):not(.wide) .cat-text { right: 16px; } .cat-stage { inset: 28px 10px 50px 10px; } }
+
+/* ===================== Identidad propia (v6) ===================== */
+.brand-logo { width: 30px; height: 30px; background: none; border-radius: 0; overflow: visible; filter: drop-shadow(0 4px 10px #ff4fa355); }
+/* Cabeceras de sección: etiqueta tipo pegatina + garabato ondulado */
+.sec-head { position: relative; margin: 56px 0 18px; display: flex; flex-direction: column; align-items: flex-start; }
+.sec-head .section-title { margin: 6px 0 0; font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.kicker { font: 600 .72rem/1 'Outfit', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #1b0726;
+  background: var(--gold, #ffc21c); padding: 6px 10px 5px; border-radius: 6px; transform: rotate(-2deg); box-shadow: 3px 3px 0 #ff4fa3; }
+.squiggle { width: 150px; height: 14px; margin-top: 6px; }
+.squiggle path { fill: none; stroke: #ff4fa3; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: 0; }
+/* Cinta de marcas */
+.marquee { overflow: hidden; margin: 34px calc(-1 * clamp(14px, 4vw, 40px)) 0; padding: 14px 0; background: #ffc21c; transform: rotate(-1.2deg);
+  box-shadow: 0 10px 30px -12px #ffc21c88; border-block: 2px solid #1b0726; }
+.marquee-track { display: flex; gap: 22px; width: max-content; animation: cinta 45s linear infinite; align-items: center; }
+.marquee-track span { font: 800 1.35rem/1 'Unbounded', 'Outfit', sans-serif; color: #1b0726; white-space: nowrap; letter-spacing: -.01em; }
+.marquee-track b { color: #ff2d87; font-size: 1rem; }
+@keyframes cinta { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+/* Cómo funciona: una ruta de tres paradas */
+.ruta { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; position: relative; counter-reset: p; }
+.ruta::before { content: ''; position: absolute; left: 8%; right: 8%; top: 150px; border-top: 3px dashed #ff4fa366; z-index: 0; }
+.parada { position: relative; z-index: 1; padding: 0 6px; }
+.parada-vis { height: 170px; border-radius: 22px; position: relative; overflow: hidden; margin-bottom: 18px;
+  background: radial-gradient(120% 90% at 50% 100%, #ff4fa340, transparent 60%), linear-gradient(160deg, #2a0f3c, #170822); border: 1px solid var(--line); }
+.parada:nth-child(2) .parada-vis { background: radial-gradient(120% 90% at 50% 100%, #ffc21c3a, transparent 60%), linear-gradient(160deg, #2a0f3c, #170822); }
+.parada:nth-child(3) .parada-vis { background: radial-gradient(120% 90% at 50% 100%, #8b3dff50, transparent 60%), linear-gradient(160deg, #2a0f3c, #170822); }
+.parada-n { position: absolute; top: 132px; left: 22px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  font: 800 1.1rem 'Unbounded', sans-serif; color: #1b0726; background: #ffc21c; border: 3px solid #12061b; box-shadow: 0 0 0 3px #ff4fa3; }
+.parada h3 { margin: 6px 0 4px; font-family: 'Unbounded', 'Outfit', sans-serif; font-size: 1.15rem; }
+.parada p { margin: 0; color: var(--muted); }
+.fan { position: absolute; inset: 0; }
+.fan span { position: absolute; bottom: 16px; height: 120px; filter: drop-shadow(0 12px 14px #0009); }
+.fan span svg { height: 100%; width: auto; }
+.fan span:nth-child(1) { left: 12%; height: 135px; transform: rotate(-6deg); }
+.fan span:nth-child(2) { left: 48%; height: 62px; bottom: 26px; transform: rotate(8deg); }
+.fan span:nth-child(3) { right: 6%; height: 100px; transform: rotate(4deg); }
+.heart { position: absolute; top: 14px; right: 16px; font-style: normal; font-size: 1.1rem; color: #fff; background: #ff2d87; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; transform: rotate(12deg); box-shadow: 0 6px 16px #ff2d8777; }
+.drag span { position: absolute; left: 14%; bottom: 8px; height: 150px; filter: drop-shadow(0 14px 14px #000a); }
+.drag span svg { height: 100%; width: auto; }
+.drag svg:not(.ph) { position: absolute; right: 10%; top: 26px; width: 46%; }
+.drag svg path { fill: none; stroke: #ffc21c; stroke-width: 3; stroke-dasharray: 6 7; stroke-linecap: round; }
+.drag svg path.tip { stroke-dasharray: none; }
+.cursor { position: absolute; right: 12%; top: 76px; font-style: normal; font-size: 1.8rem; transform: rotate(-12deg); }
+.polaroid { position: absolute; left: 50%; top: 14px; width: 66%; transform: translateX(-50%) rotate(-4deg); background: #fbf7f2; padding: 7px 7px 26px; border-radius: 4px; box-shadow: 0 16px 30px -8px #000c; }
+.polaroid > div svg { width: 100%; height: auto; display: block; border-radius: 2px; }
+.polaroid em { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; font: italic 600 .9rem 'Outfit', cursive; color: #ff2d87; }
+/* Setups de ejemplo: el primero manda */
+.presets { grid-template-columns: repeat(4, 1fr); }
+.preset-card { position: relative; transition: transform .25s, box-shadow .25s; }
+.preset-card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 24px 50px -24px var(--v); }
+.preset-card.hero-card { grid-column: span 2; grid-row: span 2; }
+.preset-art { position: relative; }
+.vibe { position: absolute; top: 12px; left: 12px; font: 700 .72rem/1 'Outfit', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #1b0726; background: var(--v); padding: 6px 9px; border-radius: 6px; transform: rotate(-3deg); box-shadow: 2px 2px 0 #1b0726; }
+.preset-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.preset-foot small { display: block; color: var(--muted); font-size: .78rem; margin-top: 2px; }
+.preset-thumbs { display: flex; gap: 4px; margin-top: 8px; }
+.preset-thumbs span { width: 34px; height: 34px; border-radius: 9px; background: #ffffff10; display: grid; place-items: center; padding: 3px; }
+.preset-thumbs span svg { max-width: 100%; max-height: 100%; }
+.hero-card .preset-thumbs span { width: 46px; height: 46px; }
+.hero-card .preset-foot b { font-size: 1.25rem; }
+/* Pie con ola y palabra gigante */
+.footer { position: relative; overflow: hidden; padding-top: 0; }
+.foot-wave { display: block; width: 100%; height: 70px; margin-bottom: 10px; }
+.foot-word { font: 800 clamp(3.5rem, 14vw, 11rem)/.9 'Unbounded', sans-serif; letter-spacing: -.04em; text-align: center; margin: 0 0 18px;
+  background: linear-gradient(90deg, #ffc21c, #ff4fa3 50%, #8b3dff); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .9; }
+.foot-word span { color: #ffc21c; -webkit-text-fill-color: #ffc21c; }
+@media (max-width: 900px) {
+  .ruta { grid-template-columns: 1fr; } .ruta::before { display: none; }
+  .presets { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .presets { grid-template-columns: 1fr; } .preset-card.hero-card { grid-column: auto; grid-row: auto; }
+  .preset-foot { flex-direction: column; align-items: stretch; }
+}
+.footer { padding: 0 0 26px; border-top: 0; }
+.footer p { padding: 0 16px; }
+.drag svg.cursor { position: absolute; right: 9%; top: 70px; left: auto; width: 30px; height: 30px; transform: rotate(-8deg); filter: drop-shadow(0 4px 6px #0008); }
+.drag svg.cursor path { fill: #fff; stroke: #1b0726; stroke-width: 1.6; stroke-dasharray: none; stroke-linejoin: round; }
+.polaroid { width: 58%; }
+.hero-card { display: flex; flex-direction: column; }
+.hero-card .preset-art { flex: 1; display: flex; align-items: center; background: #0d0614; }
+.hero-card .preset-art > svg { width: 100%; }

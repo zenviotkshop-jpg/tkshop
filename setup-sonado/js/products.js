@@ -493,6 +493,160 @@ window.CATEGORIES = [
     ['Soporte vertical PS5 con ventilador', 'Carga mandos y refrigera la consola.', 1, 0, 'box', { color: '#f1f2f4', light: '#3b82f6' }, 90, 16],
   ]);
 
+  /* --- Ampliación: 100 productos más --- */
+  C('mesas', [
+    ['Mars Gaming MGD-ErgoPro', 'Mesa gaming elevable eléctrica.', 2, 0, 'desk', {}],
+    ['Mars Gaming MGD-X140RGB', 'Mesa gaming de 140 cm con iluminación ARGB.', 1, 0, 'desk', {}],
+    ['Escritorio en L blanco con estante para monitor', 'Esquinero con balda elevada y mucho espacio.', 1, 0, 'desk', {}],
+    ['Escritorio gaming con enchufes y USB', 'Con regleta integrada para tenerlo todo cargado.', 1, 0, 'desk', {}],
+  ]);
+  C('sillas', [
+    ['Razer Enki X', 'Base ancha y cómoda para sesiones muy largas.', 2, 0, 'chair', {}],
+    ['Mars Gaming MGC-PRO', 'Económica, reclinable y con cojines incluidos.', 1, 'p', 'chair', {}],
+    ['Drift DR90 Pro', 'Tela transpirable y ajustes completos.', 2, 0, 'chair', {}],
+  ]);
+  C('pcs', [
+    ['Lian Li Lancool 217', 'Torre con ventiladores grandes y frontal de madera.', 2, 0, 'pc', {}],
+    ['NZXT H6 Flow', 'Doble cámara y cristal panorámico.', 2, 'p', 'pc', {}],
+    ['Corsair Air 5400', 'Caja panorámica de triple cámara.', 3, 0, 'pc', {}],
+    ['Mars Gaming MC-3T', 'Caja con cristal y ventiladores ARGB muy barata.', 1, 'p', 'pc', {}],
+    ['Phanteks XT Pro Ultra', 'Vista panorámica a buen precio.', 2, 0, 'pc', {}],
+    ['PC gaming RTX 5060 Ti blanco', 'Torre blanca lista para jugar en 1440p.', 3, 0, 'pc', {}],
+    ['PC gaming Ryzen 7 RTX 5070 Ti', 'Potencia de sobra para jugar en 4K.', 3, 0, 'pc', {}],
+  ]);
+  C('portatiles', [
+    ['MSI Vector 16 HX', 'Rendimiento de sobremesa en un portátil de 16".', 3, 0, 'laptop', {}],
+    ['ASUS TUF Gaming A16', 'Resistente y con gran autonomía.', 2, 'p', 'laptop', {}],
+    ['Acer Nitro 16', 'Pantalla de 16" rápida a precio contenido.', 2, 0, 'laptop', {}],
+    ['MSI Crosshair 16', 'Portátil gaming con estética llamativa.', 2, 0, 'laptop', {}],
+    ['Gigabyte Aero X16', 'Portátil gaming fino con Ryzen AI y 165 Hz.', 3, 0, 'laptop', {}],
+    ['ASUS ROG Flow Z13', 'Tablet gaming 2 en 1 con teclado desmontable.', 3, 0, 'laptop', {}],
+  ]);
+  C('consolas', [
+    ['Lenovo Legion Go', 'Consola portátil con pantalla de 8,8 pulgadas y 144 Hz.', 3, 0, 'handheld', {}],
+    ['Turtle Beach Victrix Pro BFG', 'Mando pro modular para PS5 y PC.', 3, 0, 'controller', {}],
+    ['Razer Kishi V3 Pro', 'Mando para móvil y tablet con vibración avanzada.', 2, 0, 'controller', {}],
+    ['GameSir G7 Pro', 'Mando con sticks TMR sin drift para Xbox y PC.', 2, 'p', 'controller', {}],
+  ]);
+  C('monitores', [
+    ['MSI MAG 271QPX QD-OLED', 'QD-OLED de 27" y 360 Hz para competir.', 3, 0, 'monitor', {}],
+    ['Gigabyte MO27Q28G', 'OLED QHD de 280 Hz a buen precio.', 3, 0, 'monitor', {}],
+    ['Samsung Odyssey OLED G8', 'OLED 4K de 27" y 240 Hz.', 3, 'p', 'monitor', {}],
+    ['ASUS TUF Gaming VG34VQ3B', 'Curvo ultrapanorámico de 180 Hz.', 2, 0, 'monitor', {}],
+    ['Xiaomi Mini LED Gaming Monitor G Pro 27i', 'Mini LED con brillo altísimo.', 2, 'p', 'monitor', {}],
+    ['AOC Q27G42ZE', 'QHD de 260 Hz muy barato.', 2, 0, 'monitor', {}],
+    ['BenQ Mobiuz EX271QZ', 'QD-OLED con altavoces de calidad.', 3, 0, 'monitor', {}],
+  ]);
+  C('teclados', [
+    ['Razer BlackWidow V4 Pro', 'Teclado completo con dial y reposamuñecas RGB.', 3, 0, 'keyboard', {}],
+    ['Logitech G Pro X 60', 'Compacto 60 % inalámbrico para esports.', 3, 0, 'keyboard', {}],
+    ['Corsair K100 RGB', 'Teclado tope de gama con rueda de control.', 3, 0, 'keyboard', {}],
+    ['SteelSeries Apex Pro Mini', 'Interruptores magnéticos ajustables en 60 %.', 3, 0, 'keyboard', {}],
+    ['ASUS ROG Azoth', '75 % con pantalla OLED y montaje gasket.', 3, 0, 'keyboard', {}],
+    ['Newskill Serike TKL', 'Mecánico TKL con RGB a precio ajustado.', 1, 'p', 'keyboard', {}],
+  ]);
+  C('ratones', [
+    ['Logitech G502 X Lightspeed', 'El G502 de siempre, renovado e inalámbrico.', 2, 'p', 'mouse', {}],
+    ['Razer Basilisk V3 Pro', 'Inalámbrico, ergonómico y lleno de botones.', 3, 0, 'mouse', {}],
+    ['Razer Viper V3 HyperSpeed', 'Inalámbrico ligero para shooters.', 2, 0, 'mouse', {}],
+    ['SteelSeries Aerox 5 Wireless', 'Ultraligero con 9 botones para MMO y FPS.', 2, 0, 'mouse', {}],
+    ['Corsair M75 Wireless', 'Ambidiestro, ligero y muy preciso.', 2, 0, 'mouse', {}],
+    ['Glorious Model O Wireless', 'El clásico ratón de panal sin cables.', 2, 0, 'mouse', {}],
+    ['ASUS ROG Harpe II Ace', 'Ultraligero y rapidísimo para esports.', 3, 0, 'mouse', {}],
+  ]);
+  C('audio', [
+    ['Razer BlackShark V2 HyperSpeed', 'Inalámbricos ligeros pensados para esports.', 2, 0, 'headset', {}],
+    ['HyperX Cloud Alpha Wireless', '300 horas de batería, increíble.', 3, 'p', 'headset', {}],
+    ['SteelSeries Arctis Nova 5', 'Inalámbricos multiplataforma con app de EQ.', 2, 0, 'headset', {}],
+    ['Corsair Void Wireless v2', 'Cómodos y con sonido envolvente.', 2, 0, 'headset', {}],
+    ['Turtle Beach Stealth Pro', 'Cancelación de ruido y doble batería.', 3, 0, 'headset', {}],
+    ['Edifier G2000', 'Altavoces gaming con RGB y bluetooth.', 2, 0, 'speaker', {}],
+    ['Creative Pebble Pro', 'Altavoces compactos con RGB y USB-C.', 1, 'p', 'pebble', {}],
+  ]);
+  C('streaming', [
+    ['Elgato Wave Neo', 'Micro USB con luz y sonido limpio.', 2, 0, 'mic', {}],
+    ['Rode NT-USB+', 'Calidad de estudio por USB.', 3, 0, 'mic', {}],
+    ['Shure MV6', 'Micro compacto con cancelación de ruido.', 2, 0, 'mic', {}],
+    ['Logitech MX Brio', 'Webcam 4K con mucha nitidez.', 3, 0, 'webcam', {}],
+    ['Elgato Facecam Neo', 'Webcam Full HD con buena imagen.', 2, 0, 'webcam', {}],
+  ]);
+  C('iluminacion', [
+    ['BenQ ScreenBar Pro', 'Barra de monitor con sensor de presencia.', 3, 0, 'lightbar', {}],
+    ['Govee Glide Hexa Pro', 'Paneles hexagonales 3D con relieve.', 3, 0, 'hexpanels', {}],
+    ['Govee lámpara de mesa RGBIC', 'Lámpara pequeña de colores para el escritorio.', 1, 0, 'desklamp', {}],
+    ['Philips Hue Go', 'Lámpara portátil con millones de colores.', 3, 0, 'moonlamp', {}],
+    ['Paladone lámpara de iconos de PlayStation', 'Los iconos de PlayStation que se iluminan.', 1, 'p', 'lightbars', {}],
+    ['Bombilla inteligente RGB', 'Cambia el color de la habitación desde el móvil.', 1, 0, 'bulb', {}],
+  ]);
+  C('decoracion', [
+    ['LEGO Icons Jardín Meditativo', 'Jardín zen de piezas para relajarse mirando.', 2, 'p', 'flowers', {}],
+    ['LEGO Star Wars casco de Darth Vader', 'Casco de colección para la estantería.', 2, 0, 'robot', {}],
+    ['Planta monstera artificial', 'Monstera grande que da vida al rincón.', 1, 0, 'plant', {}, 90, 160, 'floor'],
+    ['Paladone lámpara Pac-Man', 'Lámpara retro de Pac-Man.', 1, 0, 'moonlamp', {}],
+    ['LEGO Super Mario Mario Kart', 'Kart de Mario para coleccionistas.', 3, 0, 'robot', {}],
+    ['Reloj digital de madera LED', 'Reloj de madera minimalista.', 1, 0, 'clock', {}],
+  ]);
+  C('accesorios', [
+    ['Corsair MM350 Pro XL', 'Alfombrilla XL resistente a salpicaduras.', 2, 0, 'mousepad', {}],
+    ['Logitech G Powerplay 2', 'Alfombrilla que carga el ratón mientras juegas.', 3, 0, 'mousepad', {}],
+    ['Corsair ST100 RGB', 'Soporte de auriculares con RGB y USB.', 2, 'p', 'hstand', {}],
+    ['Ergotron LX brazo de monitor', 'El brazo de monitor más fiable.', 3, 0, 'arm', {}],
+    ['Ugreen hub USB-C 9 en 1', 'Más puertos para el portátil.', 1, 0, 'box', {}],
+    ['Bandeja pasacables bajo escritorio', 'Esconde todos los cables bajo la mesa.', 1, 'p', 'box', {}],
+    ['Emsa Travel Mug taza térmica', 'Mantiene el café caliente durante horas.', 3, 0, 'mug', {}],
+  ]);
+  C('mesas', [
+  ]);
+  C('sillas', [
+  ]);
+  C('pcs', [
+    ['Corsair iCUE 4000X RGB', 'Caja con tres ventiladores RGB y cristal.', 2, 'p', 'pc', {}],
+    ['Lian Li O11 Dynamic Mini', 'La O11 en tamaño compacto.', 2, 0, 'pc', {}],
+    ['Fractal Design Meshify 2 Compact', 'Gran flujo de aire y diseño sobrio.', 2, 0, 'pc', {}],
+    ['NZXT H7 Flow', 'Amplia, limpia y muy fácil de montar.', 2, 0, 'pc', {}],
+  ]);
+  C('portatiles', [
+    ['MSI Katana 17', 'Pantalla grande de 17" para jugar.', 2, 0, 'laptop', {}],
+    ['ASUS ROG Strix Scar 18', 'El portátil gaming más bestia de ASUS.', 3, 0, 'laptop', {}],
+    ['Lenovo IdeaPad Gaming 3', 'Para empezar a jugar en portátil.', 1, 0, 'laptop', {}],
+  ]);
+  C('consolas', [
+    ['DualSense Midnight Black', 'El mando de PS5 en negro.', 2, 'p', 'controller', {}],
+  ]);
+  C('monitores', [
+    ['ASUS ROG Strix XG27ACSR', 'QHD de 180 Hz con buen color.', 2, 0, 'monitor', {}],
+  ]);
+  C('teclados', [
+    ['Razer Huntsman V3 Pro', 'Interruptores analógicos para esports.', 3, 0, 'keyboard', {}],
+    ['HyperX Alloy Rise', 'Teclado personalizable con placas magnéticas.', 3, 0, 'keyboard', {}],
+  ]);
+  C('ratones', [
+    ['Logitech G705', 'Ratón pequeño blanco con RGB.', 2, 0, 'mouse', {}],
+    ['Razer DeathAdder V3', 'Ergonómico, ligero y con cable.', 2, 0, 'mouse', {}],
+    ['HyperX Pulsefire Haste 2 Mini', 'Mini inalámbrico ultraligero.', 2, 0, 'mouse', {}],
+  ]);
+  C('audio', [
+    ['Logitech G Astro A50 X', 'Auriculares con base para PS5, Xbox y PC.', 3, 0, 'headset', {}],
+    ['Razer Kraken Kitty V2 Gengar', 'Auriculares con orejas de gato RGB.', 2, 'p', 'headset', {}],
+    ['Sony INZONE H3', 'Auriculares con cable para PS5 y PC.', 1, 0, 'headset', {}],
+    ['Creative Pebble Plus', 'Altavoces con subwoofer muy baratos.', 1, 0, 'pebble', {}],
+  ]);
+  C('streaming', [
+    ['Razer Seiren V3 Chroma', 'Micro USB con RGB y tap-to-mute.', 2, 0, 'mic', {}],
+    ['Logitech Litra Glow', 'Luz para streaming que se pone en el monitor.', 2, 'p', 'webcam', {}],
+  ]);
+  C('iluminacion', [
+    ['Philips Hue Play Gradient Lightstrip', 'Tira degradada para detrás del monitor.', 3, 0, 'ledstrip', {}],
+  ]);
+  C('decoracion', [
+    ['LEGO Icons ramo de rosas', 'Rosas de piezas que duran para siempre.', 2, 0, 'flowers', {}],
+    ['LEGO Technic Ferrari Daytona SP3', 'Superdeportivo de colección.', 3, 0, 'robot', {}],
+  ]);
+  C('accesorios', [
+    ['SteelSeries QcK Prism XL', 'Alfombrilla XL con RGB en el borde.', 2, 0, 'mousepad', {}],
+    ['Elgato Wave Mic Arm', 'Brazo de micrófono de perfil bajo.', 2, 0, 'arm', {}],
+  ]);
+
   window.PRODUCTS = out;
 })();
 
@@ -504,6 +658,10 @@ const FOTOS = window.FOTOS || {};
 // En la habitación se siguen dibujando estas cosas (las fotos de tienda no sirven: rollos de tira LED, alfombras vistas desde arriba, etc.)
 const DRAW_IN_ROOM = { desk: 1, ledstrip: 1, rug: 1, mousepad: 1, window: 1, lightbar: 1, lightbars: 1, hexpanels: 1, triangles: 1, lines: 1, neon: 1, neonshape: 1, acoustic: 1, shelf: 1, poster: 1, arm: 1, box: 1 };
 const AMZ = window.AMAZON || {};
+// productos nuevos sin opciones de dibujo: heredan las del primero del mismo tipo
+const ART_O = {};
+window.PRODUCTS.forEach((p) => { if (p.o && Object.keys(p.o).length && !ART_O[p.art]) ART_O[p.art] = p.o; });
+window.PRODUCTS.forEach((p) => { if ((!p.o || !Object.keys(p.o).length) && ART_O[p.art]) p.o = ART_O[p.art]; });
 window.PRODUCTS.forEach((p, i) => {
   const a = AMZ[p.id];
   if (a) { p.url = 'https://www.amazon.es/dp/' + a.asin; if (a.name) { p.name = a.name; p.q = a.name; } }
@@ -544,16 +702,16 @@ window.PRODUCTS.forEach((p, i) => {
 window.DESTACADOS = {
   mesas: ['escritorio-gamer-en-l-de-carbono-rgb', 'escritorio-gaming-en-l-con-led', 'escritorio-gaming-blanco-con-rgb', 'escritorio-de-madera-maciza-de-nogal', 'mesa-gaming-160-cm-con-portavasos', 'arozzi-arena', 'escritorio-elevable-doble-motor-180x80'],
   sillas: ['razer-iskur-v2-x', 'newskill-kitsune-v2', 'noblechairs-hero', 'herman-miller-x-logitech-g-vantum', 'cougar-armor-titan-pro', 'secretlab-titan-evo-blanca', 'corsair-tc200'],
-  pcs: ['pc-gaming-rtx-5070', 'lian-li-o11-vision-blanca', 'hyte-y60', 'nzxt-h9-flow', 'pc-gaming-rtx-5070-ti-blanco', 'lian-li-o11-dynamic-evo', 'fractal-design-pop-2-vision', 'msi-codex-r2'],
-  portatiles: ['asus-rog-strix-g16', 'razer-blade-16', 'asus-rog-zephyrus-g16', 'lenovo-legion-pro-7i', 'msi-raider-18', 'macbook-pro-14-m5', 'lenovo-legion-5', 'alienware-18-area-51'],
+  pcs: ['pc-gaming-rtx-5070', 'lian-li-o11-vision-blanca', 'hyte-y60', 'lian-li-o11-dynamic-mini', 'mars-gaming-mc-3t', 'nzxt-h9-flow', 'pc-gaming-rtx-5070-ti-blanco', 'lian-li-o11-dynamic-evo', 'fractal-design-pop-2-vision', 'msi-codex-r2'],
+  portatiles: ['asus-rog-strix-g16', 'asus-rog-strix-scar-18', 'razer-blade-16', 'asus-rog-zephyrus-g16', 'lenovo-legion-pro-7i', 'msi-raider-18', 'macbook-pro-14-m5', 'lenovo-legion-5', 'alienware-18-area-51'],
   consolas: ['playstation-5-pro', 'playstation-5-slim', 'xbox-series-x', 'nintendo-switch-2', 'steam-deck-oled', 'asus-rog-xbox-ally-x', 'meta-quest-3', 'dualsense-edge', 'playstation-portal'],
-  monitores: ['samsung-odyssey-oled-g6', 'asus-rog-swift-pg27aqdp', 'alienware-aw3425dw', 'lg-ultragear-32gs95ue-oled', 'asus-rog-strix-oled-xg27aqdmg', 'alienware-aw2725df', 'samsung-odyssey-g5-34-curvo', 'lg-ultragear-27gs75q-200-hz'],
+  monitores: ['samsung-odyssey-oled-g6', 'samsung-odyssey-oled-g8', 'asus-rog-swift-pg27aqdp', 'alienware-aw3425dw', 'lg-ultragear-32gs95ue-oled', 'asus-rog-strix-oled-xg27aqdmg', 'alienware-aw2725df', 'samsung-odyssey-g5-34-curvo', 'lg-ultragear-27gs75q-200-hz'],
   teclados: ['razer-blackwidow-v4', 'logitech-g915-x-tkl', 'corsair-k70-rgb-pro', 'steelseries-apex-pro-tkl', 'wooting-60he', 'keychron-q1-max', 'razer-huntsman-v3-pro-tkl', 'aula-f75'],
-  ratones: ['logitech-g-pro-x-superlight-2', 'razer-viper-v3-pro', 'logitech-g502-x-plus', 'razer-deathadder-v3-pro', 'razer-basilisk-v3', 'logitech-mx-master-3s'],
-  audio: ['steelseries-arctis-nova-pro-wireless', 'logitech-g-pro-x-2-lightspeed', 'razer-blackshark-v2-pro', 'corsair-virtuoso-rgb-wireless', 'sony-inzone-h9', 'hyperx-cloud-iii-wireless'],
+  ratones: ['logitech-g-pro-x-superlight-2', 'razer-viper-v3-pro', 'logitech-g502-x-plus', 'glorious-model-o-wireless', 'razer-deathadder-v3-pro', 'razer-basilisk-v3', 'logitech-mx-master-3s'],
+  audio: ['steelseries-arctis-nova-pro-wireless', 'logitech-g-pro-x-2-lightspeed', 'logitech-g-astro-a50-x', 'razer-blackshark-v2-pro', 'corsair-virtuoso-rgb-wireless', 'sony-inzone-h9', 'hyperx-cloud-iii-wireless'],
   streaming: ['elgato-wave-3', 'shure-mv7', 'hyperx-quadcast-s', 'elgato-stream-deck-mk-2', 'logitech-g-yeti-gx', 'rode-podmic-usb', 'elgato-stream-deck-xl', 'razer-kiyo-pro'],
   iluminacion: ['govee-glide-hexa-paneles', 'razer-aether-barras-de-luz', 'govee-neon-rope-light', 'govee-lampara-de-pie-rgbic', 'nanoleaf-shapes-hexagons', 'nanoleaf-lines'],
-  decoracion: ['divoom-pixoo-64', 'lego-botanicals-bonsai', 'divoom-times-gate', 'cuadro-retro-synthwave', 'estanteria-flotante-con-figuras', 'lego-botanicals-ramo-de-flores'],
+  decoracion: ['divoom-pixoo-64', 'lego-botanicals-bonsai', 'lego-technic-ferrari-daytona-sp3', 'paladone-lampara-pac-man', 'divoom-times-gate', 'cuadro-retro-synthwave', 'estanteria-flotante-con-figuras', 'lego-botanicals-ramo-de-flores'],
   accesorios: ['razer-base-station-v2-chroma', 'corsair-mm700-rgb', 'soporte-auriculares-rgb-con-usb', 'brazo-de-monitor-doble', 'steelseries-qck-heavy-xxl', 'alfombrilla-xxl-rgb'],
 };
 (function () {
@@ -600,7 +758,7 @@ window.PRESETS = {
     items: [
       ['alfombra-beige-pelo-corto', 600, 690], ['cuadro-japones-monte-fuji', 300, 270], ['neon-led-mando-de-consola', 870, 200], ['planta-colgante-artificial', 1060, 300],
       ['planta-serpiente-sansevieria', 140, 615], ['escritorio-nordico-con-patas-de-horquilla', 600, 615], ['asus-rog-strix-oled-xg27aqdmg', 560, 'D'],
-      ['playstation-5-pro', 750, 'D'], ['mando-dualsense', 560, 'D'], ['creative-pebble-v3', 410, 'D'], ['lampara-de-lava', 820, 'D'], ['puff-gaming-tipo-pera', 930, 690, 1.15],
+      ['playstation-5-pro', 750, 'D'], ['mando-dualsense', 560, 'D'], ['creative-pebble-v3', 410, 'D'], ['govee-lampara-de-mesa-rgbic', 840, 'D'], ['puff-gaming-tipo-pera', 930, 690, 1.15],
     ],
   },
   minimal: {
