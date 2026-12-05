@@ -347,7 +347,10 @@
         <filter id="${pfx}sh" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
         <filter id="${pfx}sh2" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="1.6"/></filter>
         <filter id="${pfx}ds" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="5" dy="9" stdDeviation="7" flood-color="#000" flood-opacity=".35"/></filter>
-        <filter id="${pfx}dim"><feComponentTransfer><feFuncR type="linear" slope=".42"/><feFuncG type="linear" slope=".42"/><feFuncB type="linear" slope=".5"/></feComponentTransfer></filter></defs>
+        <filter id="${pfx}dim"><feComponentTransfer><feFuncR type="linear" slope=".42"/><feFuncG type="linear" slope=".42"/><feFuncB type="linear" slope=".5"/></feComponentTransfer></filter>
+        <filter id="${pfx}bloom" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+        <filter id="${pfx}hot" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feColorMatrix values="1.86 -1.25 -0.23 0 0  -0.64 1.25 -0.23 0 0  -0.64 -1.25 2.27 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent="1.6" amplitude="1.3"/><feFuncG type="gamma" exponent="1.6" amplitude="1.3"/><feFuncB type="gamma" exponent="1.6" amplitude="1.3"/></feComponentTransfer><feGaussianBlur stdDeviation="4"/></filter>
+        <filter id="${pfx}crush" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" exponent="2.4"/><feFuncG type="gamma" exponent="2.4"/><feFuncB type="gamma" exponent="2.4"/></feComponentTransfer></filter></defs>
         <image href="${src}" x="0" y="0" width="${SCENE_W}" height="${SCENE_H}" preserveAspectRatio="xMidYMid slice"/>`;
     }
     // Habitación "fotográfica": texturas renderizadas (tools/render_sala.py) con la luz ya horneada.
@@ -358,6 +361,7 @@
       <filter id="${pfx}sh" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
       <filter id="${pfx}sh2" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="1.6"/></filter>
       <filter id="${pfx}bloom" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+      <filter id="${pfx}hot" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feColorMatrix values="1.86 -1.25 -0.23 0 0  -0.64 1.25 -0.23 0 0  -0.64 -1.25 2.27 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent="1.6" amplitude="1.3"/><feFuncG type="gamma" exponent="1.6" amplitude="1.3"/><feFuncB type="gamma" exponent="1.6" amplitude="1.3"/></feComponentTransfer><feGaussianBlur stdDeviation="4"/></filter>
       <filter id="${pfx}crush" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" exponent="2.4"/><feFuncG type="gamma" exponent="2.4"/><feFuncB type="gamma" exponent="2.4"/></feComponentTransfer></filter>
       <filter id="${pfx}rfb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.2"/></filter>
       <linearGradient id="${pfx}rfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -500,8 +504,10 @@
     const filt = tint || rim ? `<filter id="${fid}" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%"><feColorMatrix in="SourceGraphic" values="${L[0].toFixed(3)} 0 0 0 0  0 ${L[1].toFixed(3)} 0 0 0  0 0 ${L[2].toFixed(3)} 0 0  0 0 0 1 0" result="t"/>${rimFx}${rim ? '<feBlend in="r" in2="t" mode="screen"/>' : ''}</filter>` : '';
     const wallShadow = p.place === 'wall' && !p.glow;
     // las luces dibujadas (neones, paneles, barras, tiras) brillan: copia desenfocada encima con "screen" (bloom)
-    const bloom = p.glow && !p.img && !['monitor', 'laptop', 'desk', 'pc'].includes(p.art)
-      ? `<g style="mix-blend-mode:screen" opacity="${{ dia: 0.35, tarde: 0.6, noche: 0.95 }[l]}" filter="url(#${pfx}bloom)" pointer-events="none"><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g>` : '';
+    // torres 3D: de noche sus ventiladores RGB brillan (halo con lo más luminoso de la propia foto)
+    const boxGlow = box3d && l !== 'dia' ? `<g style="mix-blend-mode:screen" opacity="${l === 'noche' ? 0.85 : 0.45}" filter="url(#${pfx}hot)" pointer-events="none"><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g>` : '';
+    const bloom = boxGlow || (p.glow && !p.img && !['monitor', 'laptop', 'desk', 'pc'].includes(p.art)
+      ? `<g style="mix-blend-mode:screen" opacity="${{ dia: 0.35, tarde: 0.6, noche: 0.95 }[l]}" filter="url(#${pfx}bloom)" pointer-events="none"><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g>` : '');
     return `<g class="${interactive ? 'it' : ''}" data-uid="${it.uid}" transform="translate(${it.x},${it.y})">${filt}${refl}${shadow}
       <g${tint || rim ? ` filter="url(#${fid})"` : ''}><g${wallShadow && !p.blend ? ` filter="url(#${pfx}ds)"` : ''}${p.blend ? ` style="mix-blend-mode:${p.blend}" filter="url(#${pfx}crush)"` : ''}><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g></g>${bloom}
       ${interactive ? `<rect class="hit" x="0" y="0" width="${w}" height="${Math.max(h, 10)}" fill="transparent"/>` : ''}</g>`;
