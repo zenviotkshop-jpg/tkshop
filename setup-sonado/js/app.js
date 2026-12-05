@@ -71,10 +71,10 @@
   // dibujo o foto real (si existe en img/fotos/)
   function artHTML(p) {
     const f = p.photo;
-    return f ? `<svg class="ph" viewBox="0 0 ${f.w} ${f.h}" role="img" aria-label="${esc(p.name)}"><svg width="${f.w}" height="${f.h}" viewBox="${f.x} ${f.y} ${f.w} ${f.h}">${photoImg(p)}</svg></svg>` : SetupArt.render(p, { pad: true });
+    return f ? `<img class="ph" src="${f.src}" width="${f.w}" height="${f.h}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : SetupArt.render(p, { pad: true });
   }
   function photoImg(p, f = p.photo) {
-    return `<image href="${imgData[f.src] || f.src}" width="${f.sw}" height="${f.sh}"/>`;
+    return `<image href="${imgData[f.src] || f.src}" width="${p.w}" height="${p.h}" preserveAspectRatio="none"/>`;
   }
   // ---------- Tarjetas de producto ----------
   function card(p) {
@@ -177,7 +177,7 @@
       const heroes = prods.filter((p) => ['monitores', 'pcs', 'consolas', 'sillas', 'teclados', 'audio', 'ratones'].includes(p.cat)).slice(0, i ? 4 : 6);
       const [vibe, col] = VIBE[k] || ['Setup', '#ff4fa3'];
       return `<article class="preset-card${i ? '' : ' hero-card'}" style="--v:${col}">
-        <div class="preset-art">${sceneSVG(presetToSetup(pr), false)}<span class="vibe">${vibe}</span></div>
+        <div class="preset-art"><div class="lazy-scene" data-scene="${k}"></div><span class="vibe">${vibe}</span></div>
         <div class="preset-foot"><div><b>${pr.name}</b><small>${pr.items.length} productos reales</small>
         <div class="preset-thumbs">${heroes.map((p) => `<span title="${esc(p.name)}">${artHTML(p)}</span>`).join('')}</div></div>
         <button class="btn btn-small btn-primary" data-preset="${k}">Usar este setup</button></div></article>`;
@@ -189,13 +189,26 @@
     const STEPS = [
       ['Explora', `Más de ${Math.floor(P.length / 50) * 50} productos reales de Amazon. Guarda en favoritos lo que te flipe.`, `<div class="fan">${fan.map((p) => `<span>${artHTML(p)}</span>`).join('')}<i class="heart">♥</i></div>`],
       ['Colócalo', 'Arrastra cada cosa por tu habitación: muévela, gírala, ponla delante o detrás.', `<div class="drag">${silla ? `<span>${artHTML(silla)}</span>` : ''}<svg viewBox="0 0 120 60"><path d="M6 50 C30 0 80 0 112 30" /><path d="M104 22 L113 31 L101 35" class="tip"/></svg><svg class="cursor" viewBox="0 0 24 24"><path d="M4 2 L20 12 L12.5 13.5 L16 21 L13 22.5 L9.5 15 L4 19 Z"/></svg></div>`],
-      ['Hazlo real', 'Descarga tu setup en imagen, enséñaselo a tus amigos y consigue cada pieza.', `<div class="polaroid"><div>${sceneSVG(presetToSetup(PRESETS.rosa || PRESETS.gaming), false)}</div><em>mi setup ♡</em></div>`],
+      ['Hazlo real', 'Descarga tu setup en imagen, enséñaselo a tus amigos y consigue cada pieza.', `<div class="polaroid"><div class="lazy-scene" data-scene="${PRESETS.rosa ? 'rosa' : 'gaming'}"></div><em>mi setup ♡</em></div>`],
     ];
     $('#homeSteps').innerHTML = STEPS.map(([t, d, vis], i) => `<li class="parada"><div class="parada-vis">${vis}</div><span class="parada-n">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('');
     const MARCAS = ['PlayStation', 'Logitech G', 'Razer', 'ASUS ROG', 'Corsair', 'Secretlab', 'Elgato', 'Govee', 'Nanoleaf', 'SteelSeries', 'HyperX', 'NZXT', 'Samsung Odyssey', 'Alienware', 'LEGO', 'Xbox', 'Nintendo'];
     const fila = MARCAS.map((m, i) => `<span>${m}</span><b>${['✦', '◆', '●'][i % 3]}</b>`).join('');
     $('#brandTrack').innerHTML = fila + fila;
-    $('#heroScene').innerHTML = sceneSVG(presetToSetup(PRESETS.gaming), false);
+    $('#heroScene').innerHTML = '<div class="lazy-scene" data-scene="gaming"></div>';
+    // las habitaciones de ejemplo se dibujan solo cuando están a punto de verse (en el móvil, dibujarlas todas a la vez gastaba mucha memoria)
+    if (sceneObs) sceneObs.disconnect();
+    const fill = (el) => { if (!el.dataset.done) { el.dataset.done = 1; el.innerHTML = sceneSVG(presetToSetup(PRESETS[el.dataset.scene]), false); } };
+    if ('IntersectionObserver' in window) {
+      sceneObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { fill(e.target); sceneObs.unobserve(e.target); } }), { rootMargin: '300px 0px' });
+      $$('.lazy-scene').forEach((el) => sceneObs.observe(el));
+    } else $$('.lazy-scene').forEach(fill);
+  }
+  let sceneObs = null;
+  // al salir del inicio se vacía (libera las imágenes de las habitaciones de ejemplo)
+  function clearHome() {
+    if (sceneObs) { sceneObs.disconnect(); sceneObs = null; }
+    ['#homePresets', '#homeSteps', '#heroScene', '#homeCats'].forEach((q) => { const el = document.querySelector(q); if (el) el.innerHTML = ''; });
   }
   $('#homeCats').addEventListener('click', (e) => {
     const c = e.target.closest('.cat-card');
@@ -421,22 +434,36 @@
     const p = byId[it.pid];
     const w = p.w * it.s, h = p.h * it.s;
     const ph = p.photoRoom || p.photo;
-    let inner = p.img ? `<svg width="${p.w}" height="${p.h}" viewBox="${ph.x} ${ph.y} ${ph.w} ${ph.h}" preserveAspectRatio="none">${photoImg(p, ph)}</svg>` : SetupArt.inner(p);
-    const body = it.flip ? `<g transform="translate(${p.w},0) scale(-1,1)">${inner}</g>` : inner;
     const l = st.light || 'dia';
+    let inner = p.img ? photoImg(p, ph) : SetupArt.inner(p);
+    let box3d = null;
+    if (p.box && window.Caja3D) {
+      const bx = it.x + w / 2, by = it.y + h;
+      // ¿encima de una mesa? entonces se apoya a la profundidad de la mesa (un poco por detrás de su borde)
+      let z0 = null;
+      st.items.forEach((o) => {
+        const q = byId[o.pid]; if (q.cat !== 'mesas' || z0) return;
+        const dw = q.w * o.s, dh = q.h * o.s;
+        if (bx > o.x && bx < o.x + dw && by > o.y - 30 && by < o.y + dh * 0.6) z0 = (1400 * 210) / Math.max(20, o.y + dh - 330) + 28;
+      });
+      box3d = Caja3D.render({ side: p.box.side, front: p.box.front, fa: p.box.fa, sa: p.box.sa, bx, by, h, z0, flip: it.flip, light: [1, 1, 1] });
+      if (box3d) inner = `<image href="${box3d.href}" x="${((bx - box3d.w / 2 - it.x) / it.s).toFixed(1)}" y="${((box3d.y - it.y) / it.s).toFixed(1)}" width="${(box3d.w / it.s).toFixed(1)}" height="${(box3d.h / it.s).toFixed(1)}" preserveAspectRatio="none"/>`;
+    }
+    const body = it.flip && !box3d ? `<g transform="translate(${p.w},0) scale(-1,1)">${inner}</g>` : inner;
     const onFloor = p.place === 'floor' || p.place === 'front' || p.cat === 'mesas';
     const flat = p.art === 'rug' || p.art === 'mousepad';
     // sombras de contacto: una muy pegada y oscura + una penumbra amplia desplazada (la luz viene de la ventana, a la izquierda)
     const dx = l === 'noche' ? 0 : w * 0.06;
     let shadow = '';
     if (flat) shadow = '';
-    else if (onFloor) shadow = `<ellipse cx="${w / 2 + dx}" cy="${h - 3}" rx="${w * 0.52}" ry="${Math.max(7, 13 * it.s)}" fill="#000" opacity="${l === 'noche' ? 0.6 : 0.34}" filter="url(#${pfx}sh)"/><ellipse cx="${w / 2}" cy="${h - 1}" rx="${w * 0.4}" ry="${Math.max(2, 3 * it.s)}" fill="#000" opacity=".5" filter="url(#${pfx}sh2)"/>`;
-    else if (p.place === 'desk') shadow = `<ellipse cx="${w / 2 + dx * 0.6}" cy="${h - 1}" rx="${w * 0.48}" ry="${Math.max(3, 5 * it.s)}" fill="#000" opacity=".38" filter="url(#${pfx}sh)"/><ellipse cx="${w / 2}" cy="${h}" rx="${w * 0.42}" ry="${Math.max(1.2, 1.6 * it.s)}" fill="#000" opacity=".55" filter="url(#${pfx}sh2)"/>`;
+    // (degradados radiales en vez de desenfoque: mismo aspecto y mucho más ligero en el móvil)
+    else if (onFloor) shadow = `<ellipse cx="${w / 2 + dx}" cy="${h - 3}" rx="${w * 0.6}" ry="${Math.max(9, 17 * it.s)}" fill="url(#${pfx}shg)" opacity="${l === 'noche' ? 0.75 : 0.45}"/><ellipse cx="${w / 2}" cy="${h - 1}" rx="${w * 0.46}" ry="${Math.max(3, 4.5 * it.s)}" fill="url(#${pfx}shg)" opacity=".7"/>`;
+    else if (p.place === 'desk') shadow = `<ellipse cx="${w / 2 + dx * 0.6}" cy="${h - 1}" rx="${w * 0.56}" ry="${Math.max(4, 7 * it.s)}" fill="url(#${pfx}shg)" opacity=".5"/><ellipse cx="${w / 2}" cy="${h}" rx="${w * 0.48}" ry="${Math.max(1.6, 2.4 * it.s)}" fill="url(#${pfx}shg)" opacity=".75"/>`;
     // reflejo en el suelo (más en suelos brillantes)
     const gloss = st.photo ? 0 : FLOOR_GLOSS[st.floor] || 0;
     let refl = '';
     if (gloss && onFloor && !flat && it.y + h > FLOOR_Y + 10) {
-      refl = `<g mask="url(#${pfx}rfm)" opacity="${gloss}"><g transform="translate(0,${2 * h - 2}) scale(1,-1)" filter="url(#${pfx}rfb)"><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g></g>`;
+      refl = `<g mask="url(#${pfx}rfm)" opacity="${gloss}"><g transform="translate(0,${2 * h - 2}) scale(1,-1)"><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g></g>`;
     }
     // luz que recibe el objeto (ambiente + RGB cercanas); los que emiten luz no se oscurecen
     // las pantallas emiten su propia luz: solo se oscurecen un poco de noche
@@ -463,10 +490,19 @@
       <g${tint || rim ? ` filter="url(#${fid})"` : ''}><g${wallShadow && !p.blend ? ` filter="url(#${pfx}ds)"` : ''}${p.blend ? ` style="mix-blend-mode:${p.blend}" filter="url(#${pfx}crush)"` : ''}><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g></g>${bloom}
       ${interactive ? `<rect class="hit" x="0" y="0" width="${w}" height="${Math.max(h, 10)}" fill="transparent"/>` : ''}</g>`;
   }
+  // cuando llegan las caras de una torre 3D se vuelve a dibujar lo que esté a la vista
+  let boxT = 0;
+  if (window.Caja3D) Caja3D.onLoad = () => {
+    clearTimeout(boxT);
+    boxT = setTimeout(() => {
+      if (currentRoute === 'crear') renderScene();
+      $$('.lazy-scene[data-done]').forEach((el) => { el.innerHTML = sceneSVG(presetToSetup(PRESETS[el.dataset.scene]), false); });
+    }, 120);
+  };
   let pfxN = 0;
   function sceneSVG(st, interactive, extra = '') {
     const pfx = 's' + (++pfxN) + '_';
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SCENE_W} ${SCENE_H}">${bgSVG(st, pfx)}${lightOverlay(st)}${glowsSVG(st, pfx)}<g>${st.items.map((i) => itemSVG(i, interactive, st, pfx)).join('')}</g><rect width="${SCENE_W}" height="${SCENE_H}" fill="url(#${pfx}vig)" pointer-events="none"/>${gradeSVG(st)}${grainSVG(pfx)}${extra}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SCENE_W} ${SCENE_H}"><defs><radialGradient id="${pfx}shg"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>${bgSVG(st, pfx)}${lightOverlay(st)}${glowsSVG(st, pfx)}<g>${st.items.map((i) => itemSVG(i, interactive, st, pfx)).join('')}</g><rect width="${SCENE_W}" height="${SCENE_H}" fill="url(#${pfx}vig)" pointer-events="none"/>${gradeSVG(st)}${grainSVG(pfx)}${extra}</svg>`;
   }
 
   const scene = $('#scene');
@@ -479,8 +515,13 @@
       <rect x="-4" y="-4" width="${w + 8}" height="${h + 8}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 4" rx="4"/>
       <circle class="handle" cx="${w + 4}" cy="${h + 4}" r="11" fill="#7c5cff" stroke="#fff" stroke-width="3" pointer-events="all"/></g>`;
   }
+  // cambiar la selección sin redibujar toda la habitación (en el móvil, redibujar en cada toque iba muy lento)
+  function updateSelBox() {
+    const sb = $('#selbox'); if (sb) sb.remove();
+    if (selected) scene.insertAdjacentHTML('beforeend', selBox());
+  }
   function renderScene() {
-    scene.innerHTML = bgSVG(setup, 'b_') + lightOverlay(setup) + glowsSVG(setup, 'b_') + `<g id="items">${setup.items.map(liveItem).join('')}</g>` +
+    scene.innerHTML = `<defs><radialGradient id="b_shg"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>` + bgSVG(setup, 'b_') + lightOverlay(setup) + glowsSVG(setup, 'b_') + `<g id="items">${setup.items.map(liveItem).join('')}</g>` +
       `<rect width="${SCENE_W}" height="${SCENE_H}" fill="url(#b_vig)" pointer-events="none"/>` + gradeSVG(setup) + grainSVG('b_') + selBox();
     $('#stageEmpty').style.display = setup.items.length ? 'none' : '';
     syncRoomUI();
@@ -504,9 +545,9 @@
       selected = g.dataset.uid;
       const it = setup.items.find((i) => i.uid === selected);
       drag = { mode: 'move', it, dx: pt.x - it.x, dy: pt.y - it.y, before: JSON.stringify(setup), moved: false };
-      renderScene(); renderSelPanel();
+      updateSelBox(); renderSelPanel();
     } else {
-      selected = null; renderScene(); renderSelPanel(); return;
+      selected = null; updateSelBox(); renderSelPanel(); return;
     }
     scene.setPointerCapture(e.pointerId);
     e.preventDefault();
@@ -714,7 +755,7 @@
     const bg = roomPhotoSrc(st);
     if (bg && !bg.startsWith('data:') && !imgData[bg]) await inlineOne(bg);
     await Promise.all(salaFiles(st).filter((u) => !imgData[u]).map(inlineOne));
-    const srcs = [...new Set(st.items.map((i) => byId[i.pid]).filter((p) => p.img).map((p) => p.photo.src).filter((u) => !imgData[u]))];
+    const srcs = [...new Set(st.items.map((i) => byId[i.pid]).filter((p) => p.img).map((p) => (p.photoRoom || p.photo).src).filter((u) => !imgData[u]))];
     await Promise.all(srcs.map(async (u) => {
       try {
         const b = await (await fetch(u)).blob();
@@ -822,7 +863,7 @@
     $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + r));
     $$('.nav a').forEach((a) => a.classList.toggle('active', a.dataset.route === r));
     const safe = (fn) => { try { fn(); } catch (e) { setTimeout(() => { throw e; }); } };
-    if (r === 'inicio') safe(renderHome);
+    if (r === 'inicio') safe(renderHome); else safe(clearHome);
     if (r === 'catalogo') { safe(renderChips); safe(renderCatalog); }
     if (r === 'favoritos') safe(renderFavs);
     if (r === 'crear') { safe(renderPicker); safe(renderScene); safe(renderShopList); safe(renderSelPanel); }

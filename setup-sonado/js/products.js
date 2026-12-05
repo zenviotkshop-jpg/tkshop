@@ -669,6 +669,12 @@ const ROOM_PHOTO = {
 };
 // fotos que valen para el catálogo pero no en la habitación (caja vacía, panel quitado, con teclado...)
 const ROOM_NO = { 'nzxt-h9-flow': 1, 'nzxt-h6-flow': 1, 'cooler-master-masterbox-td500-mesh': 1, 'acer-nitro-n50': 1, 'corsair-air-5400': 1 };
+// ancho y fondo de cada caja respecto a su alto (fichas técnicas); por defecto una semitorre ATX (≈ 48 × 23 × 45 cm)
+const CAJA_DIM = {
+  'hyte-y60': [0.62, 1.0], 'hyte-y70-touch': [0.68, 1.0], 'lian-li-o11-dynamic-evo': [0.62, 1.0], 'lian-li-o11-dynamic-mini': [0.7, 1.1],
+  'lian-li-o11-vision-blanca': [0.66, 0.96], 'mars-gaming-mc-3t': [0.64, 1.0], 'caja-pc-rosa-con-cristal': [0.64, 0.98], 'pc-gaming-rtx-5080': [0.6, 0.98],
+  'phanteks-nv7': [0.49, 0.89], 'msi-codex-r2': [0.5, 0.95], 'nzxt-h5-flow': [0.5, 0.93], 'nzxt-h7-flow': [0.48, 0.96], 'fractal-design-north': [0.48, 0.95],
+};
 const AMZ = window.AMAZON || {};
 // productos nuevos sin opciones de dibujo: heredan las del primero del mismo tipo
 const ART_O = {};
@@ -679,8 +685,7 @@ window.PRODUCTS.forEach((p, i) => {
   if (a) { p.url = 'https://www.amazon.es/dp/' + a.asin; if (a.name) { p.name = a.name; p.q = a.name; } }
   const f = FOTOS[p.id];
   if (f) {
-    const sh = window.FOTO_HOJAS[f[3]];
-    p.photo = { src: sh[0], sw: sh[1], sh: sh[2], x: f[4], y: f[5], w: f[6], h: f[7] };
+    p.photo = { src: 'img/p/' + p.id + '.webp', w: f[3], h: f[4] };
     const rp = ROOM_PHOTO[p.id];
     if (rp && rp !== 'h') {
       p.img = true;
@@ -694,8 +699,7 @@ window.PRODUCTS.forEach((p, i) => {
       // torres: vista lateral recta (foto de la galería o la cara con cristal enderezada a partir de la foto en 3/4)
       const fb = FOTOS[p.id + '__back'] || FOTOS[p.id + '__room'];
       if (fb) {
-        const sb = window.FOTO_HOJAS[fb[3]];
-        p.photoRoom = { src: sb[0], sw: sb[1], sh: sb[2], x: fb[4], y: fb[5], w: fb[6], h: fb[7] };
+        p.photoRoom = { src: 'img/p/' + p.id + (FOTOS[p.id + '__back'] ? '__back' : '__room') + '.webp', w: fb[3], h: fb[4] };
         p.w = Math.round(p.h / fb[0]);
       } else if (KEEP_H[p.art]) {
         if (p.art === 'speaker' && f[0] < 0.75) p.h = Math.round(p.h * 0.8); // pareja de altavoces
@@ -704,9 +708,17 @@ window.PRODUCTS.forEach((p, i) => {
 
     }
   }
+  // torres con caras reales: se dibujan en 3D con la perspectiva de la habitación (js/caja3d.js)
+  if (p.art === 'pc' && FOTOS[p.id + '__lado'] && FOTOS[p.id + '__frente']) {
+    const d = CAJA_DIM[p.id] || [0.48, 0.95];
+    p.box = { side: 'img/p/' + p.id + '__lado.webp', front: 'img/p/' + p.id + '__frente.webp', fa: d[0], sa: d[1] };
+    p.img = true;
+    p.h = p.h || 260;
+  }
   // proporciones reales (≈3,7 px/cm con una mesa de 140 cm = 520 px): torres de ~50 cm y sillas gaming de ~125 cm
   const REAL = { pc: 0.8, chair: 1.2 }[p.art];
   if (REAL && p.place !== 'desk') { p.w = Math.round(p.w * REAL); p.h = Math.round(p.h * REAL); }
+  if (p.box) p.w = Math.round(p.h * 0.85); // caja de selección aproximada (la torre 3D se dibuja con su perspectiva)
   p.layer = p.cat === 'mesas' ? LAYER.desk : { rug: LAYER.rug, wall: LAYER.wall, floor: LAYER.floor, front: LAYER.front, desk: LAYER.ondesk }[p.place];
   const o = p.o || {};
   if ((p.art === 'monitor' || p.art === 'laptop') && !o.scene) o.scene = SCENES[i % SCENES.length];
@@ -751,9 +763,9 @@ window.PRESETS = {
     name: 'Gaming RGB', wall: '#1d2033', floor: 'dark', wallStyle: 'liso', light: 'noche',
     items: [
       ['alfombra-redonda-gaming', 600, 690], ['govee-tira-led-rgbic', 600, 200], ['govee-glide-hexa-paneles', 320, 235], ['letrero-neon-led-gg', 890, 175],
-      ['govee-lampara-de-pie-rgbic', 150, 615], ['mars-gaming-mgd140-rgb', 600, 615], ['pc-gaming-rtx-5070', 1010, 615],
-      ['govee-flow-plus-barras-de-luz', 575, 'D'], ['alienware-aw3425dw', 575, 'D'], ['alfombrilla-xxl-rgb', 590, 'D'], ['razer-blackwidow-v4', 560, 'D'], ['logitech-g502-x-plus', 700, 'D'],
-      ['steelseries-arctis-nova-pro-wireless', 390, 'D'], ['hyperx-quadcast-s', 780, 'D'], ['cougar-armor-titan-pro', 505, 700],
+      ['govee-lampara-de-pie-rgbic', 150, 615], ['mars-gaming-mgd140-rgb', 600, 615], ['pc-gaming-rtx-5070', 812, 'D'],
+      ['govee-flow-plus-barras-de-luz', 545, 'D'], ['alienware-aw3425dw', 545, 'D'], ['alfombrilla-xxl-rgb', 560, 'D'], ['razer-blackwidow-v4', 530, 'D'], ['logitech-g502-x-plus', 668, 'D'],
+      ['steelseries-arctis-nova-pro-wireless', 360, 'D'], ['hyperx-quadcast-s', 425, 'D'], ['cougar-armor-titan-pro', 490, 700],
     ],
   },
   rosa: {
