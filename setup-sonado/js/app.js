@@ -447,6 +447,7 @@
         if (bx > o.x && bx < o.x + dw && by > o.y - 30 && by < o.y + dh * 0.6) z0 = (1400 * 210) / Math.max(20, o.y + dh - 330) + 28;
       });
       box3d = Caja3D.render({ side: p.box.side, front: p.box.front, fa: p.box.fa, sa: p.box.sa, bx, by, h, z0, flip: it.flip, light: [1, 1, 1] });
+      if (!box3d) inner = inner.replace('preserveAspectRatio="none"', 'preserveAspectRatio="xMidYMax meet"');
       if (box3d) inner = `<image href="${box3d.href}" x="${((bx - box3d.w / 2 - it.x) / it.s).toFixed(1)}" y="${((box3d.y - it.y) / it.s).toFixed(1)}" width="${(box3d.w / it.s).toFixed(1)}" height="${(box3d.h / it.s).toFixed(1)}" preserveAspectRatio="none"/>`;
     }
     const body = it.flip && !box3d ? `<g transform="translate(${p.w},0) scale(-1,1)">${inner}</g>` : inner;

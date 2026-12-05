@@ -697,9 +697,9 @@ window.PRODUCTS.forEach((p, i) => {
       const KEEP_H = { chair: 1, puff: 1, pc: 1, floorlamp: 1, keylight: 1, ringlight: 1, speaker: 1, pebble: 1, headset: 1, mic: 1, tubemic: 1, lavalamp: 1, moonlamp: 1, plant: 1, bonsai: 1, flowers: 1, robot: 1, astronaut: 1, dino: 1, ps5: 1, xbox: 1, hstand: 1, mug: 1, desklamp: 1, pixel: 1, webcam: 1, streamdeck: 1 };
       // sillas: en la habitación se ven por detrás (foto real de la espalda o generada a partir de la frontal)
       // torres: vista lateral recta (foto de la galería o la cara con cristal enderezada a partir de la foto en 3/4)
-      const fb = FOTOS[p.id + '__back'] || FOTOS[p.id + '__room'];
+      const fb = FOTOS[p.id + '__back'];
       if (fb) {
-        p.photoRoom = { src: 'img/p/' + p.id + (FOTOS[p.id + '__back'] ? '__back' : '__room') + '.webp', w: fb[3], h: fb[4] };
+        p.photoRoom = { src: 'img/p/' + p.id + '__back.webp', w: fb[3], h: fb[4] };
         p.w = Math.round(p.h / fb[0]);
       } else if (KEEP_H[p.art]) {
         if (p.art === 'speaker' && f[0] < 0.75) p.h = Math.round(p.h * 0.8); // pareja de altavoces
