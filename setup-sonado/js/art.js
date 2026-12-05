@@ -663,7 +663,11 @@
         s += `<path d="M${ix},${H} L${ix + iw * 0.35},${iy + ih * 0.4} L${ix + iw * 0.55},${iy + ih * 0.65} L${ix + iw * 0.75},${iy + ih * 0.45} L${ix + iw},${H} Z" fill="#264653"/>`;
         s += `<path d="M${ix},${H} L${ix + iw * 0.2},${iy + ih * 0.7} L${ix + iw * 0.5},${H} Z" fill="#2a9d8f"/>`;
     }
-    return s + `</g><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="none" stroke="#000" stroke-opacity=".3"/><path d="M${ix},${iy} L${ix + iw * 0.6},${iy} L${ix},${iy + ih * 0.5} Z" fill="#fff" opacity=".06"/>`;
+    // papel con grano, sombra interior del marco, reflejo del cristal y moldura con volumen
+    return s + `</g><defs>${lg(id + 'g', [[0, '#fff', 0], [0.42, '#fff', 0], [0.5, '#fff', 0.13], [0.62, '#fff', 0.03], [1, '#fff', 0]], 1, 1)}${lg(id + 'fb', [[0, '#fff', 0.22], [0.5, '#000', 0], [1, '#000', 0.35]], 0, 1)}</defs>` +
+      `<image href="img/sala/tablero-mate.webp" x="${ix}" y="${iy}" width="${iw}" height="${ih}" preserveAspectRatio="none" style="mix-blend-mode:multiply" opacity=".6"/>` +
+      `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/><rect x="${ix + 1.5}" y="${iy + 1.5}" width="${iw - 3}" height="4" fill="#000" opacity=".18"/>` +
+      `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="url(#${id}g)"/><rect x="0" y="0" width="${W}" height="${H}" rx="2" fill="none" stroke="url(#${id}fb)" stroke-width="6"/>`;
   };
 
   A.shelf = (o, W, H) => {

@@ -340,9 +340,20 @@
     let s = `<defs>${defs}</defs><rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="${ws === 'rayas' ? `url(#${pfx}ray)` : wall}"/>` +
       `<image href="${salaSrc('pared-' + tex)}" x="0" y="0" width="${W}" height="${FLOOR_Y}" preserveAspectRatio="none" style="mix-blend-mode:multiply"/>` +
       `<image href="${salaSrc('suelo-' + floor)}" x="0" y="${FLOOR_Y}" width="${W}" height="${SCENE_H - FLOOR_Y}" preserveAspectRatio="none"/>`;
+    // paredes laterales en perspectiva (fugan hacia el punto de fuga 600,330): dan profundidad de habitación real
+    const SW = 58, fy = (x, y0) => 330 + (y0 - 330) * (600 - x) / (600 - SW); // y en el borde x de una recta que pasa por (SW, y0)
+    const side = (flip) => {
+      const X = (x) => (flip ? W - x : x);
+      const pts = `${X(0)},${fy(0, -10)} ${X(SW)},-10 ${X(SW)},${FLOOR_Y} ${X(0)},${fy(0, FLOOR_Y)}`;
+      return `<polygon points="${pts}" fill="${sh(wall, -0.22)}"/><polygon points="${pts}" fill="url(#${pfx}sd${flip ? 'r' : 'l'})"/>` +
+        `<polygon points="${X(0)},${fy(0, FLOOR_Y - 16)} ${X(SW)},${FLOOR_Y - 15} ${X(SW)},${FLOOR_Y} ${X(0)},${fy(0, FLOOR_Y)}" fill="${sh(wall, 0.2)}"/>`;
+    };
+    s += `<defs><linearGradient id="${pfx}sdl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".85" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+      <linearGradient id="${pfx}sdr" x1="1" x2="0"><stop offset="0" stop-color="#fff" stop-opacity=".02"/><stop offset=".85" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs>`;
     // rodapié con canto iluminado y sombra de contacto en el suelo
     const rod = sh(wall, ws === 'ladrillo' ? 0.55 : 0.4);
     s += `<rect x="0" y="${FLOOR_Y + 1}" width="${W}" height="5" fill="#000" opacity=".22"/><rect x="0" y="${FLOOR_Y - 15}" width="${W}" height="16" fill="${rod}"/><rect x="0" y="${FLOOR_Y - 15}" width="${W}" height="16" fill="url(#${pfx}rod)"/><rect x="0" y="${FLOOR_Y - 17}" width="${W}" height="2" fill="#000" opacity=".18"/>`;
+    s += side(false) + side(true);
     // luz de ventana (de día y al atardecer) que entra desde la izquierda
     if (l !== 'noche') s += `<image href="${salaSrc('luz-' + l)}" x="0" y="0" width="${W}" height="${SCENE_H}" preserveAspectRatio="none" style="mix-blend-mode:screen" pointer-events="none"/>`;
     return s;

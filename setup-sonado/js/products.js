@@ -752,7 +752,7 @@ window.PRESETS = {
       ['alfombra-redonda-gaming', 600, 690], ['govee-tira-led-rgbic', 600, 200], ['govee-glide-hexa-paneles', 320, 235], ['letrero-neon-led-gg', 890, 175],
       ['govee-lampara-de-pie-rgbic', 150, 615], ['mars-gaming-mgd140-rgb', 600, 615], ['pc-gaming-rtx-5070', 1010, 615],
       ['govee-flow-plus-barras-de-luz', 575, 'D'], ['alienware-aw3425dw', 575, 'D'], ['alfombrilla-xxl-rgb', 590, 'D'], ['razer-blackwidow-v4', 560, 'D'], ['logitech-g502-x-plus', 700, 'D'],
-      ['steelseries-arctis-nova-pro-wireless', 390, 'D'], ['hyperx-quadcast-s', 780, 'D'], ['cougar-armor-titan-pro', 600, 700],
+      ['steelseries-arctis-nova-pro-wireless', 390, 'D'], ['hyperx-quadcast-s', 780, 'D'], ['cougar-armor-titan-pro', 505, 700],
     ],
   },
   rosa: {
@@ -761,7 +761,7 @@ window.PRESETS = {
       ['alfombra-redonda-rosa', 600, 690], ['letrero-neon-led-game-on', 600, 165], ['cuadro-retro-synthwave', 290, 280], ['estanteria-flotante-de-libros', 910, 250],
       ['planta-artificial-grande', 1060, 615], ['escritorio-rosa-con-cajones', 600, 615], ['samsung-odyssey-oled-g6', 565, 'D'],
       ['alfombrilla-xl-rosa', 570, 'D'], ['redragon-k617-fizz', 555, 'D'], ['raton-gaming-rosa-inalambrico', 640, 'D'],
-      ['logitech-g435-inalambricos', 405, 'D'], ['lampara-luna-3d', 720, 'D'], ['silla-gaming-blanca-y-rosa', 590, 700],
+      ['logitech-g435-inalambricos', 405, 'D'], ['lampara-luna-3d', 720, 'D'], ['silla-gaming-blanca-y-rosa', 495, 700],
     ],
   },
   streamer: {
@@ -770,14 +770,14 @@ window.PRESETS = {
       ['alfombra-rectangular-gris', 600, 690], ['paneles-acusticos', 270, 265], ['nanoleaf-lines', 880, 215], ['govee-neon-rope-light', 600, 190],
       ['escritorio-gaming-en-l-con-led', 600, 615], ['phanteks-nv7', 1040, 615], ['asus-rog-swift-pg27aqdp', 520, 'D'], ['benq-mobiuz-ex2710q', 760, 'D'],
       ['logitech-c920-hd-pro', 520, 'W'], ['elgato-key-light-air', 345, 'D'], ['hyperx-alloy-origins-core', 540, 'D'], ['logitech-g-pro-x-superlight-2', 645, 'D'],
-      ['elgato-stream-deck-mk-2', 450, 'D'], ['hyperx-quadcast-s', 885, 'D'], ['razer-iskur-v2-x', 590, 700],
+      ['elgato-stream-deck-mk-2', 450, 'D'], ['hyperx-quadcast-s', 885, 'D'], ['razer-iskur-v2-x', 495, 700],
     ],
   },
   consola: {
     name: 'Consola y chill', wall: '#2b3a55', floor: 'oak', wallStyle: 'paneles', light: 'tarde',
     items: [
       ['alfombra-beige-pelo-corto', 600, 690], ['cuadro-japones-monte-fuji', 300, 270], ['neon-led-mando-de-consola', 870, 200], ['planta-colgante-artificial', 1060, 300],
-      ['planta-serpiente-sansevieria', 140, 615], ['escritorio-nordico-con-patas-de-horquilla', 600, 615], ['asus-rog-strix-oled-xg27aqdmg', 560, 'D'],
+      ['planta-artificial-grande', 150, 615], ['escritorio-nordico-con-patas-de-horquilla', 600, 615], ['asus-rog-strix-oled-xg27aqdmg', 560, 'D'],
       ['playstation-5-pro', 750, 'D'], ['mando-dualsense', 560, 'D'], ['creative-pebble-v3', 410, 'D'], ['govee-lampara-de-mesa-rgbic', 840, 'D'], ['puff-gaming-tipo-pera', 930, 690, 1.15],
     ],
   },
@@ -787,7 +787,7 @@ window.PRESETS = {
       ['ventana', 210, 330], ['alfombra-beige-pelo-corto', 600, 690], ['cuadro-de-montanas', 480, 250], ['estanteria-flotante-de-libros', 830, 240],
       ['planta-artificial-grande', 1070, 615], ['flexispot-eg1-elevable-blanco', 600, 615], ['xiaomi-gaming-monitor-g27i', 600, 'D'],
       ['benq-screenbar-halo', 600, 'M'], ['aula-f75', 590, 'D'], ['attack-shark-r1', 690, 'D'],
-      ['lego-botanicals-bonsai', 410, 'D'], ['edifier-r1280db', 780, 'D'], ['taza-blanca-minimalista', 735, 'D'], ['secretlab-titan-evo-blanca', 610, 700],
+      ['lego-botanicals-bonsai', 410, 'D'], ['edifier-r1280db', 780, 'D'], ['taza-blanca-minimalista', 735, 'D'], ['secretlab-titan-evo-blanca', 515, 700],
     ],
   },
 };
