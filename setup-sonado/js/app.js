@@ -302,6 +302,8 @@
   const grainSVG = (pfx) => `<defs><pattern id="${pfx}gr" width="96" height="96" patternUnits="userSpaceOnUse"><image href="${GRAIN}" width="96" height="96"/></pattern></defs><rect width="${SCENE_W}" height="${SCENE_H}" fill="url(#${pfx}gr)" opacity=".07" style="mix-blend-mode:overlay" pointer-events="none"/>`;
   // fondo con foto real: la subida por el usuario ('mia') o una de img/habitaciones (ROOM_PHOTOS en config.js)
   let myRoom = store.get('ms_room', null);
+  const salaSrc = (n) => imgData['img/sala/' + n + '.webp'] || 'img/sala/' + n + '.webp';
+  const salaFiles = (st) => st.photo ? [] : ['pared-' + (st.wallStyle === 'rayas' ? 'liso' : st.wallStyle || 'liso'), 'suelo-' + (FLOORS[st.floor] ? st.floor : 'dark')].concat((st.light || 'dia') !== 'noche' ? ['luz-' + (st.light || 'dia')] : []).map((n) => 'img/sala/' + n + '.webp');
   function roomPhotoSrc(st) {
     if (!st.photo) return null;
     if (st.photo === 'mia') return myRoom;
@@ -313,77 +315,36 @@
       const src = imgData[ph] || ph;
       return `<defs><radialGradient id="${pfx}vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
         <filter id="${pfx}sh" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="${pfx}sh2" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="1.6"/></filter>
         <filter id="${pfx}ds" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="5" dy="9" stdDeviation="7" flood-color="#000" flood-opacity=".35"/></filter>
         <filter id="${pfx}dim"><feComponentTransfer><feFuncR type="linear" slope=".42"/><feFuncG type="linear" slope=".42"/><feFuncB type="linear" slope=".5"/></feComponentTransfer></filter></defs>
         <image href="${src}" x="0" y="0" width="${SCENE_W}" height="${SCENE_H}" preserveAspectRatio="xMidYMid slice"/>`;
     }
-    const f = FLOORS[st.floor] || FLOORS.dark;
-    const wall = st.wall, ws = st.wallStyle || 'liso';
-    const W = SCENE_W, sh = SetupArt.shade;
-    let defs = `<linearGradient id="${pfx}wv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".55" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
-      <linearGradient id="${pfx}fv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
-      <radialGradient id="${pfx}vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+    // Habitación "fotográfica": texturas renderizadas (tools/render_sala.py) con la luz ya horneada.
+    // La pared es luminancia en gris que se multiplica por el color elegido.
+    const wall = st.wall, ws = st.wallStyle || 'liso', W = SCENE_W, sh = SetupArt.shade, l = st.light || 'dia';
+    const floor = FLOORS[st.floor] ? st.floor : 'dark';
+    const defs = `<radialGradient id="${pfx}vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
       <filter id="${pfx}sh" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="${pfx}sh2" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="1.6"/></filter>
+      <filter id="${pfx}bloom" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+      <filter id="${pfx}crush" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" exponent="2.4"/><feFuncG type="gamma" exponent="2.4"/><feFuncB type="gamma" exponent="2.4"/></feComponentTransfer></filter>
+      <filter id="${pfx}rfb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.2"/></filter>
+      <linearGradient id="${pfx}rfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="${pfx}rfm" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#${pfx}rfg)"/></mask>
       <filter id="${pfx}ds" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="5" dy="9" stdDeviation="7" flood-color="#000" flood-opacity=".35"/></filter>
-      <filter id="${pfx}grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 -.2"/></filter>
-      <filter id="${pfx}plaster" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .009" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .2 -.07"/></filter>
-      <filter id="${pfx}woodg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0035 .22" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .7 -.25"/></filter>
-      <radialGradient id="${pfx}sun" cx=".18" cy=".1" r=".9"><stop offset="0" stop-color="#fff6e0" stop-opacity=".28"/><stop offset=".55" stop-color="#fff6e0" stop-opacity=".06"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></radialGradient>
-      <linearGradient id="${pfx}ao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
-      <linearGradient id="${pfx}sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".09"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <filter id="${pfx}dim"><feComponentTransfer><feFuncR type="linear" slope=".42"/><feFuncG type="linear" slope=".42"/><feFuncB type="linear" slope=".5"/></feComponentTransfer></filter>`;
-    let wallFx = '';
-    if (ws === 'ladrillo') {
-      const m = sh(wall, 0.18), d = sh(wall, -0.08);
-      defs += `<pattern id="${pfx}pat" width="84" height="36" patternUnits="userSpaceOnUse"><rect width="84" height="36" fill="${wall}"/><rect x="2" y="2" width="38" height="14" fill="${d}" opacity=".5"/><rect x="44" y="20" width="38" height="14" fill="${d}" opacity=".35"/>
-        <path d="M0,18 H84 M0,36 H84 M42,0 V18 M0,18 V36 M84,18 V36 M21,18 V36 M63,18 V36" stroke="${m}" stroke-width="3" opacity=".8"/></pattern>`;
-      wallFx = `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="url(#${pfx}pat)"/>`;
-    } else if (ws === 'madera') {
-      defs += `<pattern id="${pfx}pat" width="46" height="540" patternUnits="userSpaceOnUse"><rect width="46" height="540" fill="${wall}"/><rect x="0" width="40" height="540" fill="${sh(wall, 0.06)}"/><rect x="40" width="6" height="540" fill="${sh(wall, -0.35)}"/></pattern>`;
-      wallFx = `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="url(#${pfx}pat)"/>`;
-    } else if (ws === 'rayas') {
-      defs += `<pattern id="${pfx}pat" width="70" height="10" patternUnits="userSpaceOnUse"><rect width="70" height="10" fill="${wall}"/><rect width="30" height="10" fill="${sh(wall, 0.12)}"/><rect x="30" width="3" height="10" fill="${sh(wall, -0.12)}"/></pattern>`;
-      wallFx = `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="url(#${pfx}pat)"/>`;
-    } else if (ws === 'paneles') {
-      const top = 300, lite = sh(wall, 0.14), dk = sh(wall, -0.18);
-      wallFx = `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="${wall}"/><rect x="0" y="${top}" width="${W}" height="10" fill="${lite}"/><rect x="0" y="${top + 10}" width="${W}" height="3" fill="${dk}" opacity=".6"/>`;
-      for (let x = 20; x < W; x += 150) wallFx += `<rect x="${x}" y="${top + 34}" width="128" height="${FLOOR_Y - top - 70}" rx="2" fill="none" stroke="${lite}" stroke-width="4"/><rect x="${x + 3}" y="${top + 37}" width="122" height="${FLOOR_Y - top - 76}" fill="none" stroke="${dk}" stroke-width="2" opacity=".5"/>`;
-    } else if (ws === 'hormigon') {
-      defs += `<filter id="${pfx}noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 -.18"/></filter>`;
-      wallFx = `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="${wall}"/><rect x="0" y="0" width="${W}" height="${FLOOR_Y}" filter="url(#${pfx}noise)"/>`;
-      for (let x = 300; x < W; x += 300) wallFx += `<line x1="${x}" y1="0" x2="${x}" y2="${FLOOR_Y}" stroke="${sh(wall, -0.2)}" stroke-width="1.5" opacity=".6"/>`;
-      for (let y = 180; y < FLOOR_Y; y += 180) wallFx += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${sh(wall, -0.2)}" stroke-width="1.5" opacity=".6"/>`;
-    } else {
-      wallFx = `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="${wall}"/>`;
-    }
-    let s = `<defs>${defs}</defs>` + wallFx +
-      `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" filter="url(#${pfx}plaster)"/><rect x="0" y="0" width="${W}" height="${FLOOR_Y}" filter="url(#${pfx}grain)" opacity=".28"/>` +
-      `<rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="url(#${pfx}wv)"/><rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="url(#${pfx}sun)"/>` +
-      `<rect x="0" y="${FLOOR_Y - 90}" width="${W}" height="90" fill="url(#${pfx}ao)"/>`;
-    // suelo
-    s += `<rect x="0" y="${FLOOR_Y}" width="${W}" height="${SCENE_H - FLOOR_Y}" fill="${f.base}"/>`;
-    if (f.kind === 'wood') {
-      // tablas en perspectiva, cada una con su tono, y veta encima
-      const rows = 9, FH = SCENE_H - FLOOR_Y;
-      for (let i = 0; i < rows; i++) {
-        const y1 = FLOOR_Y + Math.pow(i / rows, 1.6) * FH, y2 = FLOOR_Y + Math.pow((i + 1) / rows, 1.6) * FH;
-        const pl = 170 + i * 40;
-        for (let x0 = -((i * 97) % pl); x0 < W; x0 += pl) {
-          const v = (((i * 7 + Math.round(x0)) * 2654435761) >>> 0) % 100 / 100;
-          const c = sh(f.base, (v - 0.5) * 0.16);
-          const sk = (x) => x + (x - 600) * ((y2 - y1) / 700);
-          s += `<path d="M${x0},${y1} L${x0 + pl},${y1} L${sk(x0 + pl)},${y2} L${sk(x0)},${y2} Z" fill="${c}" stroke="${f.line}" stroke-width="1.1"/>`;
-        }
-      }
-      s += `<rect x="0" y="${FLOOR_Y}" width="${W}" height="${FH}" filter="url(#${pfx}woodg)"/>`;
-    } else if (f.kind === 'tile') {
-      for (let i = 1; i < 6; i++) { const y = FLOOR_Y + i * i * 5.5; s += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${f.line}" stroke-width="2"/>`; }
-      for (let i = -8; i <= 8; i++) s += `<line x1="${600 + i * 80}" y1="${FLOOR_Y}" x2="${600 + i * 210}" y2="${SCENE_H}" stroke="${f.line}" stroke-width="2"/>`;
-    }
-    s += `<rect x="0" y="${FLOOR_Y}" width="${W}" height="${SCENE_H - FLOOR_Y}" filter="url(#${pfx}grain)" opacity=".45"/>`;
-    s += `<rect x="0" y="${FLOOR_Y}" width="${W}" height="${SCENE_H - FLOOR_Y}" fill="url(#${pfx}sheen)"/><rect x="0" y="${FLOOR_Y}" width="${W}" height="${SCENE_H - FLOOR_Y}" fill="url(#${pfx}fv)"/>`;
-    // rodapié
-    s += `<rect x="0" y="${FLOOR_Y - 14}" width="${W}" height="14" fill="${sh(wall, 0.35)}"/><rect x="0" y="${FLOOR_Y - 14}" width="${W}" height="2" fill="#fff" opacity=".25"/><rect x="0" y="${FLOOR_Y}" width="${W}" height="3" fill="#000" opacity=".25"/>`;
+      <filter id="${pfx}dim"><feComponentTransfer><feFuncR type="linear" slope=".42"/><feFuncG type="linear" slope=".42"/><feFuncB type="linear" slope=".5"/></feComponentTransfer></filter>
+      <pattern id="${pfx}ray" width="70" height="10" patternUnits="userSpaceOnUse"><rect width="70" height="10" fill="${wall}"/><rect width="30" height="10" fill="${sh(wall, 0.1)}"/><rect x="30" width="2" height="10" fill="${sh(wall, -0.12)}"/></pattern>
+      <linearGradient id="${pfx}rod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".15" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>`;
+    const tex = ws === 'rayas' ? 'liso' : ws;
+    let s = `<defs>${defs}</defs><rect x="0" y="0" width="${W}" height="${FLOOR_Y}" fill="${ws === 'rayas' ? `url(#${pfx}ray)` : wall}"/>` +
+      `<image href="${salaSrc('pared-' + tex)}" x="0" y="0" width="${W}" height="${FLOOR_Y}" preserveAspectRatio="none" style="mix-blend-mode:multiply"/>` +
+      `<image href="${salaSrc('suelo-' + floor)}" x="0" y="${FLOOR_Y}" width="${W}" height="${SCENE_H - FLOOR_Y}" preserveAspectRatio="none"/>`;
+    // rodapié con canto iluminado y sombra de contacto en el suelo
+    const rod = sh(wall, ws === 'ladrillo' ? 0.55 : 0.4);
+    s += `<rect x="0" y="${FLOOR_Y + 1}" width="${W}" height="5" fill="#000" opacity=".22"/><rect x="0" y="${FLOOR_Y - 15}" width="${W}" height="16" fill="${rod}"/><rect x="0" y="${FLOOR_Y - 15}" width="${W}" height="16" fill="url(#${pfx}rod)"/><rect x="0" y="${FLOOR_Y - 17}" width="${W}" height="2" fill="#000" opacity=".18"/>`;
+    // luz de ventana (de día y al atardecer) que entra desde la izquierda
+    if (l !== 'noche') s += `<image href="${salaSrc('luz-' + l)}" x="0" y="0" width="${W}" height="${SCENE_H}" preserveAspectRatio="none" style="mix-blend-mode:screen" pointer-events="none"/>`;
     return s;
   }
   // brillo de las luces sobre la pared
@@ -405,7 +366,11 @@
       defs += `<radialGradient id="${id}"><stop offset="0" stop-color="${p.glow}" stop-opacity="${(p.softGlow ? 0.5 : 1) * k}"/><stop offset="1" stop-color="${p.glow}" stop-opacity="0"/></radialGradient>`;
       s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id})"/>`;
     });
-    return `<defs>${defs}</defs><g style="mix-blend-mode:screen">${s}</g>`;
+    // las luces también se reflejan en el suelo (difuminadas), sobre todo en suelos brillantes
+    let fl = '';
+    const gl = st.photo ? 0 : 0.35 + (FLOOR_GLOSS[st.floor] || 0) * 3;
+    if (gl > 0.35) fl = `<g clip-path="url(#${pfx}fcl)" opacity="${Math.min(0.9, gl * k * 1.4).toFixed(2)}">` + s.replace(/<ellipse cx="([\d.e-]+)" cy="([\d.e-]+)" rx="([\d.e-]+)" ry="([\d.e-]+)"/g, (m, x, y, rx, ry) => `<ellipse cx="${x}" cy="${2 * FLOOR_Y - +y}" rx="${rx}" ry="${+ry * 0.45}"`) + '</g>';
+    return `<defs>${defs}<clipPath id="${pfx}fcl"><rect x="0" y="${FLOOR_Y}" width="${SCENE_W}" height="${SCENE_H - FLOOR_Y}"/></clipPath></defs><g style="mix-blend-mode:screen">${s}${fl}</g>`;
   }
   function lightOverlay(st) {
     const l = st.light || 'dia';
@@ -413,21 +378,63 @@
     if (l === 'tarde') return `<rect x="0" y="0" width="${SCENE_W}" height="${SCENE_H}" fill="#3a1d0a" opacity=".22"/>`;
     return '';
   }
+  // Brillo del suelo (cuánto refleja) y luz ambiente de cada modo
+  const FLOOR_GLOSS = { light: 0.1, oak: 0.1, dark: 0.15, gray: 0.1, white: 0.14, tile: 0.12, carpet: 0, black: 0.24 };
+  const AMBIENT = { dia: [1, 1, 1], tarde: [1, 0.9, 0.78], noche: [0.42, 0.45, 0.56] };
+  // Color de la luz que le llega a un objeto: ambiente + las luces RGB que tenga cerca
+  function lightAt(it, st) {
+    const p = byId[it.pid], l = st.light || 'dia', k = GLOW_STRENGTH[l];
+    const amb = AMBIENT[l].slice();
+    if (st.photo) return [1, 1, 1];
+    const cx = it.x + (p.w * it.s) / 2, cy = it.y + (p.h * it.s) / 2;
+    st.items.forEach((o) => {
+      if (o === it) return;
+      const q = byId[o.pid];
+      const c = q.glow || ((q.cat === 'monitores' || q.cat === 'portatiles') ? '#8fb8ff' : null);
+      if (!c || c.length < 7) return;
+      const ox = o.x + (q.w * o.s) / 2, oy = o.y + (q.h * o.s) / 2;
+      const r = Math.max(160, Math.max(q.w, q.h) * o.s * 0.9);
+      const f = Math.exp(-(((cx - ox) ** 2 + (cy - oy) ** 2) / (r * r))) * k * (q.glow ? 0.4 : 0.2);
+      const rgb = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
+      for (let i = 0; i < 3; i++) amb[i] += rgb[i] * f;
+    });
+    return amb.map((v) => Math.min(1.25, v));
+  }
   function itemSVG(it, interactive, st, pfx) {
     const p = byId[it.pid];
     const w = p.w * it.s, h = p.h * it.s;
     const ph = p.photoRoom || p.photo;
     let inner = p.img ? `<svg width="${p.w}" height="${p.h}" viewBox="${ph.x} ${ph.y} ${ph.w} ${ph.h}" preserveAspectRatio="none">${photoImg(p, ph)}</svg>` : SetupArt.inner(p);
     const body = it.flip ? `<g transform="translate(${p.w},0) scale(-1,1)">${inner}</g>` : inner;
-    const night = st.light === 'noche' && !p.glow;
-    const evening = st.light === 'tarde' && !p.glow;
+    const l = st.light || 'dia';
+    const onFloor = p.place === 'floor' || p.place === 'front' || p.cat === 'mesas';
+    const flat = p.art === 'rug' || p.art === 'mousepad';
+    // sombras de contacto: una muy pegada y oscura + una penumbra amplia desplazada (la luz viene de la ventana, a la izquierda)
+    const dx = l === 'noche' ? 0 : w * 0.06;
     let shadow = '';
-    if (p.img && p.place === 'desk') shadow = `<ellipse cx="${w / 2}" cy="${h - 1}" rx="${w * 0.42}" ry="${Math.max(3, 4 * it.s)}" fill="#000" opacity=".55" filter="url(#${pfx}sh)"/>`;
-    else if (p.place === 'floor' || p.place === 'front' || (p.cat === 'mesas')) shadow = `<ellipse cx="${w / 2}" cy="${h - 2}" rx="${w * 0.46}" ry="${Math.max(6, 11 * it.s)}" fill="#000" opacity=".45" filter="url(#${pfx}sh)"/>`;
-    else if (p.place === 'desk' && p.art !== 'mousepad') shadow = `<ellipse cx="${w / 2}" cy="${h}" rx="${w * 0.5}" ry="${3 * it.s}" fill="#000" opacity=".4" filter="url(#${pfx}sh)"/>`;
+    if (flat) shadow = '';
+    else if (onFloor) shadow = `<ellipse cx="${w / 2 + dx}" cy="${h - 3}" rx="${w * 0.52}" ry="${Math.max(7, 13 * it.s)}" fill="#000" opacity="${l === 'noche' ? 0.6 : 0.34}" filter="url(#${pfx}sh)"/><ellipse cx="${w / 2}" cy="${h - 1}" rx="${w * 0.4}" ry="${Math.max(2, 3 * it.s)}" fill="#000" opacity=".5" filter="url(#${pfx}sh2)"/>`;
+    else if (p.place === 'desk') shadow = `<ellipse cx="${w / 2 + dx * 0.6}" cy="${h - 1}" rx="${w * 0.48}" ry="${Math.max(3, 5 * it.s)}" fill="#000" opacity=".38" filter="url(#${pfx}sh)"/><ellipse cx="${w / 2}" cy="${h}" rx="${w * 0.42}" ry="${Math.max(1.2, 1.6 * it.s)}" fill="#000" opacity=".55" filter="url(#${pfx}sh2)"/>`;
+    // reflejo en el suelo (más en suelos brillantes)
+    const gloss = st.photo ? 0 : FLOOR_GLOSS[st.floor] || 0;
+    let refl = '';
+    if (gloss && onFloor && !flat && it.y + h > FLOOR_Y + 10) {
+      refl = `<g mask="url(#${pfx}rfm)" opacity="${gloss}"><g transform="translate(0,${2 * h - 2}) scale(1,-1)" filter="url(#${pfx}rfb)"><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g></g>`;
+    }
+    // luz que recibe el objeto (ambiente + RGB cercanas); los que emiten luz no se oscurecen
+    // las pantallas emiten su propia luz: solo se oscurecen un poco de noche
+    const half = (v) => v.map((x) => x + (1 - x) * 0.4); // PCs y mesas con RGB: el chasis sí recibe la luz de la habitación
+    const L = (p.cat === 'monitores' || p.cat === 'portatiles') ? (l === 'noche' ? [0.9, 0.9, 0.92] : [1, 1, 1])
+      : (p.art === 'pc' || p.art === 'desk') ? half(lightAt(it, st)) : p.glow ? [1, 1, 1] : lightAt(it, st);
+    const tint = Math.abs(L[0] - 1) + Math.abs(L[1] - 1) + Math.abs(L[2] - 1) > 0.02;
+    const fid = `${pfx}lt${it.uid}`;
+    const filt = tint ? `<filter id="${fid}" color-interpolation-filters="sRGB"><feColorMatrix values="${L[0].toFixed(3)} 0 0 0 0  0 ${L[1].toFixed(3)} 0 0 0  0 0 ${L[2].toFixed(3)} 0 0  0 0 0 1 0"/></filter>` : '';
     const wallShadow = p.place === 'wall' && !p.glow;
-    return `<g class="${interactive ? 'it' : ''}" data-uid="${it.uid}" transform="translate(${it.x},${it.y})">${shadow}
-      <g${night ? ` filter="url(#${pfx}dim)"` : evening ? ' opacity=".92"' : ''}><g${wallShadow ? ` filter="url(#${pfx}ds)"` : ''}><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g></g>
+    // las luces dibujadas (neones, paneles, barras, tiras) brillan: copia desenfocada encima con "screen" (bloom)
+    const bloom = p.glow && !p.img && !['monitor', 'laptop', 'desk', 'pc'].includes(p.art)
+      ? `<g style="mix-blend-mode:screen" opacity="${{ dia: 0.35, tarde: 0.6, noche: 0.95 }[l]}" filter="url(#${pfx}bloom)" pointer-events="none"><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g>` : '';
+    return `<g class="${interactive ? 'it' : ''}" data-uid="${it.uid}" transform="translate(${it.x},${it.y})">${filt}${refl}${shadow}
+      <g${tint ? ` filter="url(#${fid})"` : ''}><g${wallShadow && !p.blend ? ` filter="url(#${pfx}ds)"` : ''}${p.blend ? ` style="mix-blend-mode:${p.blend}" filter="url(#${pfx}crush)"` : ''}><svg width="${w}" height="${h}" viewBox="0 0 ${p.w} ${p.h}" overflow="visible">${body}</svg></g></g>${bloom}
       ${interactive ? `<rect class="hit" x="0" y="0" width="${w}" height="${Math.max(h, 10)}" fill="transparent"/>` : ''}</g>`;
   }
   let pfxN = 0;
@@ -680,6 +687,7 @@
   async function inlinePhotos(st) {
     const bg = roomPhotoSrc(st);
     if (bg && !bg.startsWith('data:') && !imgData[bg]) await inlineOne(bg);
+    await Promise.all(salaFiles(st).filter((u) => !imgData[u]).map(inlineOne));
     const srcs = [...new Set(st.items.map((i) => byId[i.pid]).filter((p) => p.img).map((p) => p.photo.src).filter((u) => !imgData[u]))];
     await Promise.all(srcs.map(async (u) => {
       try {
@@ -691,7 +699,11 @@
   $('#downloadBtn').addEventListener('click', async () => {
     await inlinePhotos(setup);
     const mark = `<text x="${SCENE_W - 16}" y="${SCENE_H - 16}" text-anchor="end" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fff" opacity=".75">${esc(CFG.siteName)}</text>`;
-    const svg = sceneSVG(setup, false, mark);
+    let svg = sceneSVG(setup, false, mark);
+    // texturas que usan los dibujos (tableros, alfombras...): también van dentro de la imagen
+    const extra = [...new Set([...svg.matchAll(/href="(img\/[^"]+)"/g)].map((m) => m[1]))];
+    await Promise.all(extra.filter((u) => !imgData[u]).map(inlineOne));
+    svg = svg.replace(/href="(img\/[^"]+)"/g, (m, u) => (imgData[u] ? `href="${imgData[u]}"` : m));
     const img = new Image();
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
     img.onload = () => {

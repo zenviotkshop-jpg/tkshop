@@ -657,6 +657,18 @@ const SCENES = ['game', 'landscape', 'desktop', 'game', 'code'];
 const FOTOS = window.FOTOS || {};
 // En la habitación se siguen dibujando estas cosas (las fotos de tienda no sirven: rollos de tira LED, alfombras vistas desde arriba, etc.)
 const DRAW_IN_ROOM = { desk: 1, ledstrip: 1, rug: 1, mousepad: 1, window: 1, lightbar: 1, lightbars: 1, hexpanels: 1, triangles: 1, lines: 1, neon: 1, neonshape: 1, acoustic: 1, shelf: 1, poster: 1, arm: 1, box: 1 };
+// fotos de tienda que no son el producto (se dibuja en su lugar)
+['letrero-neon-led-gg', 'taza-blanca-minimalista', 'planta-serpiente-sansevieria', 'paneles-acusticos'].forEach((id) => delete FOTOS[id]);
+// cosas que normalmente se dibujan pero cuya foto sí sirve en la habitación: 'w' mantiene el ancho, 'h' el alto, 'n' = neón (se funde con la pared)
+const ROOM_PHOTO = {
+  'cuadro-retro-synthwave': 'w', 'cuadro-planeta-y-estrellas': 'w', 'cuadro-de-montanas': 'w', 'cuadro-abstracto-moderno': 'w', 'cuadro-ciudad-de-noche': 'w',
+  'letrero-neon-led-game-on': 'w', 'letrero-neon-led-player-1': 'w', 'neon-led-corazon': 'w', 'neon-led-luna': 'n', 'neon-led-mando-de-consola': 'n',
+  'estanteria-flotante-con-figuras': 'h', 'paneles-acusticos-grises': 'w',
+  'lego-botanicals-bonsai': 'h', 'lego-botanicals-ramo-de-flores': 'h', 'planta-colgante-artificial': 'h', 'planta-monstera-artificial': 'h', 'planta-artificial-grande': 'h',
+  'planta-pequena-de-escritorio': 'h', 'cactus-en-maceta': 'h', 'paladone-lampara-pac-man': 'h', 'reloj-despertador-led-digital': 'h', 'reloj-digital-de-madera-led': 'h', 'taza-gaming-gg': 'h',
+};
+// fotos que valen para el catálogo pero no en la habitación (caja vacía, panel quitado, con teclado...)
+const ROOM_NO = { 'lian-li-o11-vision-blanca': 1, 'nzxt-h9-flow': 1, 'nzxt-h6-flow': 1, 'cooler-master-masterbox-td500-mesh': 1, 'acer-nitro-n50': 1, 'corsair-air-5400': 1 };
 const AMZ = window.AMAZON || {};
 // productos nuevos sin opciones de dibujo: heredan las del primero del mismo tipo
 const ART_O = {};
@@ -669,7 +681,12 @@ window.PRODUCTS.forEach((p, i) => {
   if (f) {
     const sh = window.FOTO_HOJAS[f[3]];
     p.photo = { src: sh[0], sw: sh[1], sh: sh[2], x: f[4], y: f[5], w: f[6], h: f[7] };
-    if (f[1] && !DRAW_IN_ROOM[p.art]) {
+    const rp = ROOM_PHOTO[p.id];
+    if (rp && rp !== 'h') {
+      p.img = true;
+      p.h = Math.round(p.w * f[0]);
+      if (rp === 'n') p.blend = 'screen';
+    } else if ((f[1] && !DRAW_IN_ROOM[p.art] && !ROOM_NO[p.id]) || rp === 'h') {
       p.img = true;
       // tamaño en la habitación: se mantiene el ancho (pantallas, teclados…) o el alto (altavoces, micros, sillas…) del dibujo
       const KEEP_H = { chair: 1, puff: 1, pc: 1, floorlamp: 1, keylight: 1, ringlight: 1, speaker: 1, pebble: 1, headset: 1, mic: 1, tubemic: 1, lavalamp: 1, moonlamp: 1, plant: 1, bonsai: 1, flowers: 1, robot: 1, astronaut: 1, dino: 1, ps5: 1, xbox: 1, hstand: 1, mug: 1, desklamp: 1, pixel: 1, webcam: 1, streamdeck: 1 };
@@ -702,7 +719,7 @@ window.PRODUCTS.forEach((p, i) => {
 window.DESTACADOS = {
   mesas: ['escritorio-gamer-en-l-de-carbono-rgb', 'escritorio-gaming-en-l-con-led', 'escritorio-gaming-blanco-con-rgb', 'escritorio-de-madera-maciza-de-nogal', 'mesa-gaming-160-cm-con-portavasos', 'arozzi-arena', 'escritorio-elevable-doble-motor-180x80'],
   sillas: ['razer-iskur-v2-x', 'newskill-kitsune-v2', 'noblechairs-hero', 'herman-miller-x-logitech-g-vantum', 'cougar-armor-titan-pro', 'secretlab-titan-evo-blanca', 'corsair-tc200'],
-  pcs: ['pc-gaming-rtx-5070', 'lian-li-o11-vision-blanca', 'hyte-y60', 'lian-li-o11-dynamic-mini', 'mars-gaming-mc-3t', 'nzxt-h9-flow', 'pc-gaming-rtx-5070-ti-blanco', 'lian-li-o11-dynamic-evo', 'fractal-design-pop-2-vision', 'msi-codex-r2'],
+  pcs: ['pc-gaming-rtx-5070', 'phanteks-nv7', 'hyte-y60', 'lian-li-o11-dynamic-mini', 'mars-gaming-mc-3t', 'lian-li-o11-vision-blanca', 'pc-gaming-rtx-5070-ti-blanco', 'lian-li-o11-dynamic-evo', 'fractal-design-pop-2-vision', 'msi-codex-r2'],
   portatiles: ['asus-rog-strix-g16', 'asus-rog-strix-scar-18', 'razer-blade-16', 'asus-rog-zephyrus-g16', 'lenovo-legion-pro-7i', 'msi-raider-18', 'macbook-pro-14-m5', 'lenovo-legion-5', 'alienware-18-area-51'],
   consolas: ['playstation-5-pro', 'playstation-5-slim', 'xbox-series-x', 'nintendo-switch-2', 'steam-deck-oled', 'asus-rog-xbox-ally-x', 'meta-quest-3', 'dualsense-edge', 'playstation-portal'],
   monitores: ['samsung-odyssey-oled-g6', 'samsung-odyssey-oled-g8', 'asus-rog-swift-pg27aqdp', 'alienware-aw3425dw', 'lg-ultragear-32gs95ue-oled', 'asus-rog-strix-oled-xg27aqdmg', 'alienware-aw2725df', 'samsung-odyssey-g5-34-curvo', 'lg-ultragear-27gs75q-200-hz'],
@@ -738,7 +755,7 @@ window.PRESETS = {
   rosa: {
     name: 'Setup rosa', wall: '#f3d4e0', floor: 'white', wallStyle: 'paneles', light: 'dia',
     items: [
-      ['alfombra-redonda-rosa', 600, 690], ['letrero-neon-led-game-on', 600, 165], ['cuadro-retro-synthwave', 290, 280], ['estanteria-flotante-con-figuras', 910, 250],
+      ['alfombra-redonda-rosa', 600, 690], ['letrero-neon-led-game-on', 600, 165], ['cuadro-retro-synthwave', 290, 280], ['estanteria-flotante-de-libros', 910, 250],
       ['planta-artificial-grande', 1060, 615], ['escritorio-rosa-con-cajones', 600, 615], ['samsung-odyssey-oled-g6', 565, 'D'],
       ['alfombrilla-xl-rosa', 570, 'D'], ['redragon-k617-fizz', 555, 'D'], ['raton-gaming-rosa-inalambrico', 640, 'D'],
       ['logitech-g435-inalambricos', 405, 'D'], ['lampara-luna-3d', 720, 'D'], ['silla-gaming-blanca-y-rosa', 590, 700],
@@ -748,7 +765,7 @@ window.PRESETS = {
     name: 'Streamer', wall: '#16232b', floor: 'gray', wallStyle: 'ladrillo', light: 'noche',
     items: [
       ['alfombra-rectangular-gris', 600, 690], ['paneles-acusticos', 270, 265], ['nanoleaf-lines', 880, 215], ['govee-neon-rope-light', 600, 190],
-      ['escritorio-gaming-en-l-con-led', 600, 615], ['lian-li-o11-vision-blanca', 1040, 615], ['asus-rog-swift-pg27aqdp', 520, 'D'], ['benq-mobiuz-ex2710q', 760, 'D'],
+      ['escritorio-gaming-en-l-con-led', 600, 615], ['phanteks-nv7', 1040, 615], ['asus-rog-swift-pg27aqdp', 520, 'D'], ['benq-mobiuz-ex2710q', 760, 'D'],
       ['logitech-c920-hd-pro', 520, 'W'], ['elgato-key-light-air', 345, 'D'], ['hyperx-alloy-origins-core', 540, 'D'], ['logitech-g-pro-x-superlight-2', 645, 'D'],
       ['elgato-stream-deck-mk-2', 450, 'D'], ['hyperx-quadcast-s', 885, 'D'], ['razer-iskur-v2-x', 590, 700],
     ],

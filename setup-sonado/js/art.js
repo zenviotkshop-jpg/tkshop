@@ -36,7 +36,8 @@
     let defs = lg(u + 't', [[0, shade(top, -0.18)], [1, shade(top, 0.12)]]) + lg(u + 'e', [[0, shade(top, 0.05)], [1, shade(top, -0.45)]]) + metal(u + 'l', leg);
     defs += lg(u + 'h', [[0, '#fff', 0], [0.5, '#fff', 0.22], [1, '#fff', 0]], 1, 0);
     if (o.carbon) defs += `<pattern id="${u}c" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><rect width="10" height="10" fill="#000" opacity="0"/><rect width="5" height="5" fill="#fff" opacity=".06"/><rect x="5" y="5" width="5" height="5" fill="#fff" opacity=".06"/></pattern>`;
-    let s = '';
+    defs += lg(u + 'w', [[0, '#000', 0.42], [0.35, '#000', 0.16], [1, '#000', 0]]) + blur(u + 'b', 5);
+    let s = `<rect x="14" y="${D + t - 2}" width="${W - 28}" height="${Math.min(150, H - D - t)}" fill="url(#${u}w)" filter="url(#${u}b)"/>`;
     const legTop = D + t, L = `url(#${u}l)`;
     const foot = (x, w) => `<rect x="${x}" y="${H - 12}" width="${w}" height="12" rx="6" fill="${L}"/><rect x="${x + 4}" y="${H - 3}" width="10" height="3" fill="#000" opacity=".5"/><rect x="${x + w - 14}" y="${H - 3}" width="10" height="3" fill="#000" opacity=".5"/>`;
     switch (o.style) {
@@ -103,8 +104,10 @@
       s += `<path d="${face}" fill="${top}" opacity=".45"/><path d="${face}" fill="url(#${u}h)"/><path d="M18,0 L${W - 18},0" stroke="#fff" stroke-opacity=".6"/>`;
     } else {
       s += `<path d="${face}" fill="url(#${u}t)"/>`;
-      if (o.carbon) s += `<path d="${face}" fill="url(#${u}c)"/>`;
-      if (o.wood) {
+      // textura real del tablero (renderizada en tools/render_sala.py) multiplicada por su color
+      const tex = o.carbon ? 'carbono' : o.wood ? 'madera' : 'mate';
+      s += `<clipPath id="${u}k"><path d="${face}"/></clipPath><image href="img/sala/tablero-${tex}.webp" x="0" y="0" width="${W}" height="${D}" preserveAspectRatio="none" clip-path="url(#${u}k)" style="mix-blend-mode:multiply"/>`;
+      if (o.wood && false) {
         for (let i = 0; i < 14; i++) {
           const y = 3 + (i * 2.4), x0 = (hash(W + i) % 200) - 60;
           s += `<path d="M${x0},${y} C${x0 + 120},${y - 1.5} ${x0 + 260},${y + 2} ${x0 + W * 0.9},${y}" stroke="${shade(top, -0.22)}" stroke-width="${0.6 + (i % 3) * 0.4}" fill="none" opacity=".55"/>`;
@@ -682,17 +685,19 @@
   };
 
   A.rug = (o, W, H) => {
-    const u = nid('rg');
-    let s = `<defs>${rg(u, [[0, shade(o.color, 0.12)], [1, shade(o.color, -0.2)]])}</defs>`;
+    // color de la alfombra + textura de pelo renderizada (tools/render_sala.py) multiplicada encima
+    const u = nid('rg'), c = o.color || '#777', ring = o.ring || shade(c, 0.22);
+    let s = `<defs>${rg(u, [[0, shade(c, 0.06)], [1, shade(c, -0.12)]])}</defs>`;
     if (o.rect) {
-      s += `<path d="M${W * 0.08},0 L${W * 0.92},0 L${W},${H} L0,${H} Z" fill="url(#${u})"/>`;
-      if (o.ring) s += `<path d="M${W * 0.12},6 L${W * 0.88},6 L${W - 14},${H - 8} L14,${H - 8} Z" fill="none" stroke="${o.ring}" stroke-width="4"/>`;
-      return s;
+      const tr = (k) => `M${W * (0.08 + k)},${6 + k * H} L${W * (0.92 - k)},${6 + k * H} L${W * (1 - k * 0.9)},${H - 8 - k * H} L${W * k * 0.9},${H - 8 - k * H} Z`;
+      s += `<path d="M${W * 0.08},4 L${W * 0.92},4 L${W},${H} L0,${H} Z" fill="url(#${u})"/>`;
+      if (o.ring) s += `<path d="${tr(0.035)}" fill="none" stroke="${ring}" stroke-width="${Math.max(3, W * 0.012)}" stroke-linejoin="round"/>`;
+      return s + `<image href="img/sala/alfombra-rect.webp" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none" style="mix-blend-mode:multiply"/>`;
     }
-    s += `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${W / 2}" ry="${H / 2}" fill="url(#${u})"/>`;
-    s += `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${W / 2 - 18}" ry="${H / 2 - 7}" fill="none" stroke="${o.ring || shade(o.color, 0.2)}" stroke-width="5"/>`;
-    s += `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${W / 2 - 60}" ry="${H / 2 - 20}" fill="none" stroke="${o.ring || shade(o.color, 0.2)}" stroke-width="2" stroke-dasharray="8 6"/>`;
-    return s;
+    const cy = H * 0.475, ry = H * 0.46;
+    s += `<ellipse cx="${W / 2}" cy="${cy + H * 0.02}" rx="${W / 2}" ry="${ry + H * 0.02}" fill="${shade(c, -0.25)}"/><ellipse cx="${W / 2}" cy="${cy}" rx="${W / 2}" ry="${ry}" fill="url(#${u})"/>`;
+    s += `<ellipse cx="${W / 2}" cy="${cy}" rx="${W / 2 * 0.85}" ry="${ry * 0.85}" fill="none" stroke="${ring}" stroke-width="${Math.max(3, W * 0.018)}"/>`;
+    return s + `<image href="img/sala/alfombra-redonda.webp" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none" style="mix-blend-mode:multiply"/>`;
   };
 
   A.acoustic = (o, W, H) => {
@@ -700,8 +705,9 @@
     const n = 3, g = 6, sz = (W - g * (n - 1)) / n;
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
       const col = o.colors[(i + j) % o.colors.length];
-      s += `<rect x="${i * (sz + g)}" y="${j * (sz + g)}" width="${sz}" height="${sz}" rx="3" fill="${col}"/>`;
-      for (let k = 1; k < 4; k++) s += `<line x1="${i * (sz + g) + (k * sz) / 4}" y1="${j * (sz + g) + 4}" x2="${i * (sz + g) + (k * sz) / 4}" y2="${j * (sz + g) + sz - 4}" stroke="${shade(col, -0.25)}" stroke-width="3"/>`;
+      // panel de espuma: color + textura de cuñas renderizada (tools/render_sala.py)
+      const x = i * (sz + g), y = j * (sz + g);
+      s += `<rect x="${x}" y="${y}" width="${sz}" height="${sz}" rx="2" fill="${col}"/><image href="img/sala/espuma.webp" x="${x}" y="${y}" width="${sz}" height="${sz}" preserveAspectRatio="none" style="mix-blend-mode:multiply"/>`;
     }
     return s;
   };
@@ -761,16 +767,19 @@
     });
     return s;
   };
+  // ventana renderizada con aspecto fotográfico (tools/render_sala.py) + cortinas de tela
   A.window = (o, W, H) => {
     const id = nid('w');
-    let s = `<defs>${lg(id, [[0, '#7fb8f0'], [1, '#d6ecff']])}</defs>`;
-    s += `<rect x="0" y="0" width="${W}" height="${H - 14}" rx="3" fill="#f5f5f2"/><rect x="12" y="12" width="${W - 24}" height="${H - 38}" fill="url(#${id})"/>`;
-    s += `<ellipse cx="${W * 0.32}" cy="${H * 0.3}" rx="30" ry="10" fill="#fff" opacity=".85"/><ellipse cx="${W * 0.42}" cy="${H * 0.27}" rx="22" ry="12" fill="#fff" opacity=".85"/>`;
-    s += `<path d="M12,${H - 26} L${W * 0.3},${H * 0.62} L${W * 0.5},${H * 0.72} L${W * 0.75},${H * 0.55} L${W - 12},${H * 0.68} L${W - 12},${H - 26} Z" fill="#8fb3a0" opacity=".7"/>`;
-    s += `<rect x="${W / 2 - 4}" y="12" width="8" height="${H - 38}" fill="#f5f5f2"/><rect x="12" y="${(H - 14) / 2 - 3}" width="${W - 24}" height="6" fill="#f5f5f2"/>`;
-    s += `<rect x="-8" y="${H - 18}" width="${W + 16}" height="10" rx="2" fill="#e9e7e2"/>`;
-    s += `<path d="M-14,-6 L26,-6 Q20,${H * 0.5} 30,${H - 30} L-14,${H - 30} Z" fill="#e8dccb" opacity=".95"/><path d="M${W + 14},-6 L${W - 26},-6 Q${W - 20},${H * 0.5} ${W - 30},${H - 30} L${W + 14},${H - 30} Z" fill="#e8dccb" opacity=".95"/>`;
-    s += `<rect x="-20" y="-12" width="${W + 40}" height="7" rx="3" fill="#8a8f99"/>`;
+    let s = `<defs>${lg(id, [[0, '#efe6d8'], [0.5, '#e2d6c4'], [1, '#d3c4ae']], 1, 0)}${blur(id + 'b', 3)}</defs>`;
+    s += `<image href="img/sala/ventana.webp" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>`;
+    // cortinas con pliegues: franjas verticales de luz y sombra
+    const curtain = (x0, dir) => {
+      let c = `<path d="M${x0},-8 L${x0 + dir * 46},-8 Q${x0 + dir * 38},${H * 0.5} ${x0 + dir * 50},${H - 22} L${x0},${H - 22} Z" fill="url(#${id})" opacity=".97"/>`;
+      for (let i = 1; i < 5; i++) c += `<path d="M${x0 + dir * i * 10},-8 Q${x0 + dir * (i * 9)},${H * 0.5} ${x0 + dir * i * 11},${H - 22}" stroke="#000" stroke-opacity=".09" stroke-width="3" fill="none"/>`;
+      return c + `<path d="M${x0 + dir * 46},-8 Q${x0 + dir * 38},${H * 0.5} ${x0 + dir * 50},${H - 22}" stroke="#000" stroke-opacity=".18" stroke-width="5" fill="none" filter="url(#${id}b)"/>`;
+    };
+    s += curtain(-22, 1) + curtain(W + 22, -1);
+    s += `<rect x="-30" y="-14" width="${W + 60}" height="6" rx="3" fill="#6f7480"/><circle cx="-30" cy="-11" r="5" fill="#5b606b"/><circle cx="${W + 30}" cy="-11" r="5" fill="#5b606b"/>`;
     return s;
   };
 
