@@ -73,8 +73,7 @@
     const f = p.photo;
     return f ? `<svg class="ph" viewBox="0 0 ${f.w} ${f.h}" role="img" aria-label="${esc(p.name)}"><svg width="${f.w}" height="${f.h}" viewBox="${f.x} ${f.y} ${f.w} ${f.h}">${photoImg(p)}</svg></svg>` : SetupArt.render(p, { pad: true });
   }
-  function photoImg(p) {
-    const f = p.photo;
+  function photoImg(p, f = p.photo) {
     return `<image href="${imgData[f.src] || f.src}" width="${f.sw}" height="${f.sh}"/>`;
   }
   // ---------- Tarjetas de producto ----------
@@ -371,7 +370,8 @@
   function itemSVG(it, interactive, st, pfx) {
     const p = byId[it.pid];
     const w = p.w * it.s, h = p.h * it.s;
-    let inner = p.img ? `<svg width="${p.w}" height="${p.h}" viewBox="${p.photo.x} ${p.photo.y} ${p.photo.w} ${p.photo.h}" preserveAspectRatio="none">${photoImg(p)}</svg>` : SetupArt.inner(p);
+    const ph = p.photoRoom || p.photo;
+    let inner = p.img ? `<svg width="${p.w}" height="${p.h}" viewBox="${ph.x} ${ph.y} ${ph.w} ${ph.h}" preserveAspectRatio="none">${photoImg(p, ph)}</svg>` : SetupArt.inner(p);
     const body = it.flip ? `<g transform="translate(${p.w},0) scale(-1,1)">${inner}</g>` : inner;
     const night = st.light === 'noche' && !p.glow;
     const evening = st.light === 'tarde' && !p.glow;

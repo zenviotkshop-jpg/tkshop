@@ -515,7 +515,13 @@ window.PRODUCTS.forEach((p, i) => {
       p.img = true;
       // tamaño en la habitación: se mantiene el ancho (pantallas, teclados…) o el alto (altavoces, micros, sillas…) del dibujo
       const KEEP_H = { chair: 1, puff: 1, pc: 1, floorlamp: 1, keylight: 1, ringlight: 1, speaker: 1, pebble: 1, headset: 1, mic: 1, tubemic: 1, lavalamp: 1, moonlamp: 1, plant: 1, bonsai: 1, flowers: 1, robot: 1, astronaut: 1, dino: 1, ps5: 1, xbox: 1, hstand: 1, mug: 1, desklamp: 1, pixel: 1, webcam: 1, streamdeck: 1 };
-      if (KEEP_H[p.art]) {
+      // sillas: en la habitación se ven por detrás (foto real de la espalda o generada a partir de la frontal)
+      const fb = FOTOS[p.id + '__back'];
+      if (fb) {
+        const sb = window.FOTO_HOJAS[fb[3]];
+        p.photoRoom = { src: sb[0], sw: sb[1], sh: sb[2], x: fb[4], y: fb[5], w: fb[6], h: fb[7] };
+        p.w = Math.round(p.h / fb[0]);
+      } else if (KEEP_H[p.art]) {
         if (p.art === 'speaker' && f[0] < 0.75) p.h = Math.round(p.h * 0.8); // pareja de altavoces
         p.w = Math.round(p.h / f[0]);
       } else p.h = Math.round(p.w * f[0] * ({ keyboard: 0.55, mouse: 0.7, controller: 0.75 }[p.art] || 1));
@@ -568,7 +574,7 @@ window.PRESETS = {
       ['alfombra-redonda-gaming', 600, 690], ['govee-tira-led-rgbic', 600, 200], ['govee-glide-hexa-paneles', 320, 235], ['letrero-neon-led-gg', 890, 175],
       ['govee-lampara-de-pie-rgbic', 150, 615], ['mars-gaming-mgd140-rgb', 600, 615], ['pc-gaming-rtx-5070', 1010, 615],
       ['govee-flow-plus-barras-de-luz', 575, 'D'], ['alienware-aw3425dw', 575, 'D'], ['alfombrilla-xxl-rgb', 590, 'D'], ['razer-blackwidow-v4', 560, 'D'], ['logitech-g502-x-plus', 700, 'D'],
-      ['steelseries-arctis-nova-pro-wireless', 390, 'D'], ['hyperx-quadcast-s', 780, 'D'], ['noblechairs-hero', 600, 700],
+      ['steelseries-arctis-nova-pro-wireless', 390, 'D'], ['hyperx-quadcast-s', 780, 'D'], ['cougar-armor-titan-pro', 600, 700],
     ],
   },
   rosa: {

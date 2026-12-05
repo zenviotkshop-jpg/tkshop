@@ -9,7 +9,7 @@ cats = json.loads(subprocess.run(['node', '-e', "global.window={};eval(require('
 grupos = {}
 for pid in datos:
     if os.path.exists(f'{SITE}/img/recortes/{pid}.webp'):
-        grupos.setdefault(cats.get(pid, 'otros'), []).append(pid)
+        grupos.setdefault(cats.get(pid.split('__')[0], 'otros'), []).append(pid)
 MAXW, CELL, PAD = 2400, 360, 4
 atlas, out = [], {}
 os.makedirs(f'{SITE}/img/fotos', exist_ok=True)
