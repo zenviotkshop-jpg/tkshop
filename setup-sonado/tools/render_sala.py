@@ -215,7 +215,7 @@ def window_patch(color, skew, x0, wwid, top, bot, floor_len, soft):
     rgba = np.zeros((H * S, W * S, 4)); rgba[..., :3] = color; rgba[..., 3] = a * n * 255
     return rgba
 if 'luz' in which:
-    save(window_patch((255, 236, 200), .55, 40, 210, 70, FY + 1, 0, 10) * [1, 1, 1, .42], 'luz-dia', 'RGBA', 80)
+    save(window_patch((255, 236, 200), .55, 40, 210, 70, FY + 1, 120, 10) * [1, 1, 1, .42], 'luz-dia', 'RGBA', 80)
     save(window_patch((255, 170, 90), 1.25, -60, 230, 170, FY + 1, 0, 14) * [1, 1, 1, .5], 'luz-tarde', 'RGBA', 80)
 
 # ---------------- TABLEROS DE MESA (luminancia: se multiplica por el color del tablero) ----------------
