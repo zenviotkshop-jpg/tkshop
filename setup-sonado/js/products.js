@@ -673,8 +673,10 @@ const ROOM_NO = { 'nzxt-h9-flow': 1, 'nzxt-h6-flow': 1, 'cooler-master-masterbox
 const CAJA_DIM = {
   'hyte-y60': [0.62, 1.0], 'hyte-y70-touch': [0.68, 1.0], 'lian-li-o11-dynamic-evo': [0.62, 1.0], 'lian-li-o11-dynamic-mini': [0.7, 1.1],
   'lian-li-o11-vision-blanca': [0.66, 0.96], 'mars-gaming-mc-3t': [0.64, 1.0], 'caja-pc-rosa-con-cristal': [0.64, 0.98], 'pc-gaming-rtx-5080': [0.6, 0.98],
-  'phanteks-nv7': [0.49, 0.89], 'msi-codex-r2': [0.5, 0.95], 'nzxt-h5-flow': [0.5, 0.93], 'nzxt-h7-flow': [0.48, 0.96], 'fractal-design-north': [0.48, 0.95],
+  'phanteks-nv7': [0.49, 0.89], 'msi-codex-r2': [0.5, 0.95], 'nzxt-h5-flow': [0.5, 0.93], 'nzxt-h6-flow': [0.6, 0.95], 'nzxt-h9-flow': [0.62, 0.94], 'nzxt-h7-flow': [0.48, 0.96], 'fractal-design-north': [0.48, 0.95],
 };
+// color real de los ventiladores RGB de cada torre (sacado de sus fotos): con él ilumina la pared
+const PC_RGB = {'caja-pc-rosa-con-cristal': '#aa77ff',  'corsair-icue-4000x-rgb': '#ffc84b',  'fractal-design-pop-2-vision': '#43cbff',  'lenovo-legion-tower-5': '#ba4bff',  'lian-li-o11-dynamic-mini': '#7975ff',  'mars-gaming-mc-3t': '#80e2ff',  'msi-codex-r2': '#7c8aff',  'pc-gaming-completo-rtx-5060': '#c56fff',  'pc-gaming-rtx-5060-ti-blanco': '#45b2ff',  'pc-gaming-rtx-5070': '#df4fff',  'pc-gaming-rx-9060-xt': '#5bc8ff',  'pc-gaming-ryzen-5-rtx-3050': '#73ffda',  'pc-gaming-ryzen-7-rtx-5070-ti': '#ffda65',  'phanteks-nv7': '#d96fff',  'phanteks-xt-pro-ultra': '#d96fff'};
 const AMZ = window.AMAZON || {};
 // productos nuevos sin opciones de dibujo: heredan las del primero del mismo tipo
 const ART_O = {};
@@ -727,7 +729,7 @@ window.PRODUCTS.forEach((p, i) => {
   if ((p.art === 'monitor' || p.art === 'laptop') && !o.scene) o.scene = SCENES[i % SCENES.length];
   // color con el que "ilumina" la pared (para el modo noche)
   if (GLOW_ART[p.art]) p.glow = o.color && p.art !== 'desklamp' && p.art !== 'clock' ? o.color : o.light || o.glow || o.digits || (o.colors && o.colors[0]) || '#fff3c4';
-  else if (p.art === 'pc' && o.rgb) p.glow = o.rgb;
+  else if (p.art === 'pc' && (PC_RGB[p.id] || o.rgb)) p.glow = PC_RGB[p.id] || o.rgb;
   else if (p.art === 'monitor' || p.art === 'laptop') p.glow = (o.screen || ['#6d28d9'])[0];
   else if (p.art === 'desk' && o.accent) p.glow = o.accent;
   if (p.glow === 'rgb') p.glow = '#8b5cf6';
