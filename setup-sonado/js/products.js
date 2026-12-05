@@ -685,7 +685,8 @@ window.PRODUCTS.forEach((p, i) => {
   if (a) { p.url = 'https://www.amazon.es/dp/' + a.asin; if (a.name) { p.name = a.name; p.q = a.name; } }
   const f = FOTOS[p.id];
   if (f) {
-    p.photo = { src: 'img/p/' + p.id + '.webp', w: f[3], h: f[4] };
+    const sh = window.FOTO_HOJAS[f[3]];
+    p.photo = { src: sh[0], sw: sh[1], sh: sh[2], x: f[4], y: f[5], w: f[6], h: f[7] };
     const rp = ROOM_PHOTO[p.id];
     if (rp && rp !== 'h') {
       p.img = true;
@@ -699,7 +700,8 @@ window.PRODUCTS.forEach((p, i) => {
       // torres: vista lateral recta (foto de la galería o la cara con cristal enderezada a partir de la foto en 3/4)
       const fb = FOTOS[p.id + '__back'];
       if (fb) {
-        p.photoRoom = { src: 'img/p/' + p.id + '__back.webp', w: fb[3], h: fb[4] };
+        const sb = window.FOTO_HOJAS[fb[3]];
+        p.photoRoom = { src: sb[0], sw: sb[1], sh: sb[2], x: fb[4], y: fb[5], w: fb[6], h: fb[7] };
         p.w = Math.round(p.h / fb[0]);
       } else if (KEEP_H[p.art]) {
         if (p.art === 'speaker' && f[0] < 0.75) p.h = Math.round(p.h * 0.8); // pareja de altavoces
@@ -711,7 +713,8 @@ window.PRODUCTS.forEach((p, i) => {
   // torres con caras reales: se dibujan en 3D con la perspectiva de la habitación (js/caja3d.js)
   if (p.art === 'pc' && FOTOS[p.id + '__lado'] && FOTOS[p.id + '__frente']) {
     const d = CAJA_DIM[p.id] || [0.48, 0.95];
-    p.box = { side: 'img/p/' + p.id + '__lado.webp', front: 'img/p/' + p.id + '__frente.webp', fa: d[0], sa: d[1] };
+    const cut = (k) => { const g = FOTOS[p.id + k], h = window.FOTO_HOJAS[g[3]]; return { src: h[0], x: g[4], y: g[5], w: g[6], h: g[7] }; };
+    p.box = { side: cut('__lado'), front: cut('__frente'), fa: d[0], sa: d[1] };
     p.img = true;
     p.h = p.h || 260;
   }

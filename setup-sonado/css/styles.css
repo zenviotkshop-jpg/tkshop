@@ -413,17 +413,6 @@ input[type=search], select { background: #ffffff0d; border-color: var(--line); }
 .hero-card .preset-art { flex: 1; display: flex; align-items: center; background: #0d0614; }
 .hero-card .preset-art > svg { width: 100%; }
 
-/* fotos de producto como <img> (carga diferida, una por producto) */
-img.ph { display: block; object-fit: contain; max-width: 100%; height: auto; margin: 0 auto; }
-.card-art img.ph { max-height: 138px; width: auto; }
-.cat-art img.ph { max-height: 80px; width: auto; }
-.pick-art img.ph { max-height: 60px; width: auto; }
-.sel-art img.ph { max-height: 50px; width: auto; }
-.shop-art img.ph { max-height: 34px; width: auto; }
-.cat-ph > img.ph { width: 100%; height: 100%; filter: drop-shadow(0 14px 18px #0009); }
-.fan span img.ph, .drag span img.ph { height: 100%; width: auto; max-width: none; }
-.preset-thumbs span img.ph { max-height: 100%; width: auto; }
-
 /* habitaciones de ejemplo que se dibujan al verse */
 .lazy-scene { aspect-ratio: 1200 / 700; width: 100%; }
 .lazy-scene > svg { display: block; width: 100%; height: auto; }

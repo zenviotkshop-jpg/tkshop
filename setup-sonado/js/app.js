@@ -71,10 +71,25 @@
   // dibujo o foto real (si existe en img/fotos/)
   function artHTML(p) {
     const f = p.photo;
-    return f ? `<img class="ph" src="${f.src}" width="${f.w}" height="${f.h}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : SetupArt.render(p, { pad: true });
+    // recorte de su hoja; la imagen se pide solo cuando la tarjeta está a la vista (ver lazyPhotos)
+    return f ? `<svg class="ph lz" viewBox="0 0 ${f.w} ${f.h}" role="img" aria-label="${esc(p.name)}"><svg width="${f.w}" height="${f.h}" viewBox="${f.x} ${f.y} ${f.w} ${f.h}"><image data-src="${f.src}" width="${f.sw}" height="${f.sh}"/></svg></svg>` : SetupArt.render(p, { pad: true });
   }
+  // carga diferida de las fotos de las tarjetas: evita decodificar cientos de hojas a la vez (memoria del móvil)
+  const photoObs = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const im = e.target.querySelector('image[data-src]');
+    if (im) { im.setAttribute('href', im.getAttribute('data-src')); im.removeAttribute('data-src'); }
+    e.target.classList.remove('lz'); photoObs.unobserve(e.target);
+  }), { rootMargin: '250px' }) : null;
+  function lazyPhotos(root) {
+    (root || document).querySelectorAll('svg.lz').forEach((el) => {
+      if (photoObs) photoObs.observe(el);
+      else { const im = el.querySelector('image[data-src]'); if (im) im.setAttribute('href', im.getAttribute('data-src')); el.classList.remove('lz'); }
+    });
+  }
+  new MutationObserver((ms) => { if (ms.some((m) => m.addedNodes.length)) lazyPhotos(); }).observe(document.body, { childList: true, subtree: true });
   function photoImg(p, f = p.photo) {
-    return `<image href="${imgData[f.src] || f.src}" width="${p.w}" height="${p.h}" preserveAspectRatio="none"/>`;
+    return `<svg width="${p.w}" height="${p.h}" viewBox="${f.x} ${f.y} ${f.w} ${f.h}" preserveAspectRatio="none"><image href="${imgData[f.src] || f.src}" width="${f.sw}" height="${f.sh}"/></svg>`;
   }
   // ---------- Tarjetas de producto ----------
   function card(p) {

@@ -25,8 +25,8 @@
   const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
 
   // dibuja la imagen img (completa) en la cara 3D con esquinas A (arriba-izq), B (arriba-der), C (abajo-der), D (abajo-izq)
-  function face(ctx, img, A, B, C, D, ox, oy, sc, shade, mirror) {
-    const NU = 10, NV = 6, iw = img.naturalWidth, ih = img.naturalHeight;
+  function face(ctx, img, r, A, B, C, D, ox, oy, sc, shade, mirror) {
+    const NU = 10, NV = 6;
     const pt = (u, v) => {
       const top = add(A, add(B, A, -1), u), bot = add(D, add(C, D, -1), u);
       const P = add(top, add(bot, top, -1), v);
@@ -35,7 +35,8 @@
     };
     const grid = [];
     for (let j = 0; j <= NV; j++) { const row = []; for (let i = 0; i <= NU; i++) row.push(pt(i / NU, j / NV)); grid.push(row); }
-    const tex = (u, v) => [(mirror ? 1 - u : u) * iw, v * ih];
+    // coordenadas dentro de la hoja (r = recorte de la cara), un pelín hacia dentro para no coger el borde
+    const tex = (u, v) => [r.x + 0.5 + (mirror ? 1 - u : u) * (r.w - 1), r.y + 0.5 + v * (r.h - 1)];
     for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) {
       const u0 = i / NU, u1 = (i + 1) / NU, v0 = j / NV, v1 = (j + 1) / NV;
       tri(ctx, img, grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], tex(u0, v0), tex(u1, v0), tex(u1, v1));
@@ -74,16 +75,18 @@
     ctx.restore();
   }
   // color de la tapa: el del borde de arriba del frontal, algo más oscuro
-  function topColor(img) {
-    if (img._top) return img._top;
+  const tops = {};
+  function topColor(img, rc) {
+    const k = img.src + '|' + rc.x + '|' + rc.y;
+    if (tops[k]) return tops[k];
     try {
       const c = document.createElement('canvas'); c.width = 8; c.height = 1;
-      const x = c.getContext('2d'); x.drawImage(img, 0, 0, img.naturalWidth, Math.max(2, img.naturalHeight * 0.05), 0, 0, 8, 1);
-      const d = x.getImageData(0, 0, 8, 1).data; let r = 0, g = 0, b = 0;
-      for (let i = 0; i < 32; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
-      img._top = `rgb(${Math.round(r / 8 * 0.82)},${Math.round(g / 8 * 0.82)},${Math.round(b / 8 * 0.84)})`;
-    } catch (e) { img._top = '#1a1b20'; }
-    return img._top;
+      const x = c.getContext('2d'); x.drawImage(img, rc.x, rc.y + 1, rc.w, Math.max(2, rc.h * 0.05), 0, 0, 8, 1);
+      const d = x.getImageData(0, 0, 8, 1).data; let R = 0, G = 0, B = 0;
+      for (let i = 0; i < 32; i += 4) { R += d[i]; G += d[i + 1]; B += d[i + 2]; }
+      tops[k] = `rgb(${Math.round(R / 8 * 0.82)},${Math.round(G / 8 * 0.82)},${Math.round(B / 8 * 0.84)})`;
+    } catch (e) { tops[k] = '#1a1b20'; }
+    return tops[k];
   }
   function poly(ctx, pts, fill) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach((p) => ctx.lineTo(p[0], p[1])); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); }
 
@@ -91,9 +94,9 @@
              h: alto en pantalla; z0: profundidad del apoyo (null = suelo); flip; phi: giro (0 = cristal de cara, 90 = frontal de cara);
              light: [r,g,b] luz ambiente; top: color de la tapa } */
   function render(o) {
-    const side = load(o.side), front = load(o.front);
+    const side = load(o.side.src), front = load(o.front.src);
     if (!side || !front) return null;
-    const key = [o.side, o.flip ? 1 : 0, Math.round(o.bx / 4), Math.round(o.by / 3), Math.round(o.h / 3), Math.round((o.z0 || 0) / 5), o.light.map((v) => v.toFixed(2)).join(','), o.phi].join('|');
+    const key = [o.side.src, o.side.x, o.side.y, o.flip ? 1 : 0, Math.round(o.bx / 4), Math.round(o.by / 3), Math.round(o.h / 3), Math.round((o.z0 || 0) / 5), o.light.map((v) => v.toFixed(2)).join(','), o.phi].join('|');
     if (cache.has(key)) return cache.get(key);
     // a la izquierda del punto de fuga se calcula como su imagen en espejo y luego se refleja (la proyección es simétrica)
     // sin girar: el cristal mira hacia el centro; girada (flip): hacia fuera
@@ -131,7 +134,7 @@
     // tapa (si la cámara la ve desde arriba)
     if (Y0 + Hw < HC) {
       const tp = t.map((p) => { const s = proj(p); return [(s[0] - x0) * sc, (s[1] - y0) * sc]; });
-      poly(ctx, tp, topColor(front));
+      poly(ctx, tp, topColor(front, o.front));
       const gr = ctx.createLinearGradient(tp[0][0], tp[0][1], tp[2][0], tp[2][1]);
       gr.addColorStop(0, 'rgba(255,255,255,.10)'); gr.addColorStop(1, 'rgba(0,0,0,.12)');
       poly(ctx, tp, gr);
@@ -140,15 +143,15 @@
     const bC = add(c, nf, -Dw / 2), rC = add(c, ng, -Ww / 2);
     if (vis([-nf[0], 0, -nf[2]], bC)) {
       const q = [add(add(bC, ng, -Ww / 2), up), add(add(bC, ng, Ww / 2), up), add(bC, ng, Ww / 2), add(bC, ng, -Ww / 2)].map((p) => { const s = proj(p); return [(s[0] - x0) * sc, (s[1] - y0) * sc]; });
-      poly(ctx, q, topColor(front));
+      poly(ctx, q, topColor(front, o.front));
     }
     if (vis([-ng[0], 0, -ng[2]], rC)) {
       const q = [add(add(rC, nf, Dw / 2), up), add(add(rC, nf, -Dw / 2), up), add(rC, nf, -Dw / 2), add(rC, nf, Dw / 2)].map((p) => { const s = proj(p); return [(s[0] - x0) * sc, (s[1] - y0) * sc]; });
-      poly(ctx, q, topColor(front));
+      poly(ctx, q, topColor(front, o.front));
     }
     const gVis = vis(ng, gC), fVis = vis(nf, fC);
-    if (gVis) face(ctx, side, gA, gB, gCc, gD, x0, y0, sc, { k: 0.93 }, left);
-    if (fVis) face(ctx, front, fA, fB, fCc, fD, x0, y0, sc, { k: 0.86 }, left);
+    if (gVis) face(ctx, side, o.side, gA, gB, gCc, gD, x0, y0, sc, { k: 0.93 }, left);
+    if (fVis) face(ctx, front, o.front, fA, fB, fCc, fD, x0, y0, sc, { k: 0.86 }, left);
     // arista vertical entre cristal y frontal: brillo fino
     if (gVis && fVis) {
       const a = proj(gB), b = proj(gCc);
