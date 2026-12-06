@@ -141,6 +141,17 @@ ul.clean{margin:6px 0 0;padding-left:20px}
 ul.clean li{margin:4px 0}
 /* buscador */
 .fbox{margin:12px 0 18px}.fbox summary{display:none}
+.savebox{margin-top:22px;padding:18px;border-radius:16px;background:linear-gradient(140deg,#eef5fd,#f4fbf7);border:1.5px solid var(--line)}
+.savebox h3{margin:0 0 4px;font-size:19px}
+.sbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sb{display:inline-flex;align-items:center;gap:7px;font:700 15px Archivo,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid transparent;cursor:pointer;color:#fff}
+.sb svg{width:19px;height:19px}
+.sb.wa{background:#1fa855}.sb.tg{background:#229ed9}.sb.ml{background:#5b4bd1}.sb.cp{background:#fff;color:var(--ink);border-color:var(--line)}.sb.nt{background:#0f2a3d}
+.sb.im{background:linear-gradient(100deg,#e8456b,#f5a623)}.sb.dl{background:#fff;color:var(--ink);border-color:var(--line)}
+.sb:hover{filter:brightness(1.07)}.sb.cp:hover,.sb.dl:hover{border-color:var(--soft)}
+.svmsg{min-height:1.4em;margin-top:8px;font-weight:600;color:#0f6b43}
+.shban{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:16px;padding:14px 18px;border-radius:14px;background:#fff6dc;border:1.5px solid #f0d48a;font-weight:600}
+@media(max-width:620px){.sb{flex:1 1 calc(50% - 8px);justify-content:center;padding:8px 10px;font-size:14px}}
 .filt{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px 12px;margin:10px 0 0;align-items:end}
 .filt label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft)}
 .filt select{font:600 15px Archivo,sans-serif;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
@@ -846,7 +857,8 @@ const quiz=document.getElementById("quiz");
 const blank=()=>({i:0,a:Array(Q.length).fill(null),done:false,go:false});
 let st=blank();
 try{const s=JSON.parse(localStorage.getItem("ruta-test-unico")||"null");if(s&&s.a&&s.a.length===Q.length)st=s}catch(e){}
-const save=()=>{try{localStorage.setItem("ruta-test-unico",JSON.stringify(st))}catch(e){}};
+const SHV={u:false,f:false};
+const save=()=>{if(SHV.u)return;try{localStorage.setItem("ruta-test-unico",JSON.stringify(st))}catch(e){}};
 const answered=()=>st.a.filter(x=>x!==null).length;
 const score=()=>{const s={h:0,fp:0,open:0},g=[];K.forEach(k=>s[k]=0);
   Q.forEach((q,i)=>{const v=st.a[i];if(v===null)return;
@@ -892,14 +904,15 @@ const renderRes=()=>{
   const pct=x=>Math.round(s[x]/tot*100);
   SHARE.u={kick:"Mi resultado en el test de orientación",title:a.n,sub:"Bachillerato de "+ba[0],lh:"Carreras que encajan conmigo",list:recs.slice(0,4).map(c=>short(c.n)),foot:"Como estudiante: "+ty[1],col:a.c};
   const top4=recs.slice(0,4);
-  quiz.innerHTML=`<div class="card top" style="--c:${a.c}">
-    <span class="tag" style="background:${a.c}">Tu resultado</span>
+  quiz.innerHTML=sharedBanner("u")+`<div class="card top" style="--c:${a.c}">
+    <span class="tag" style="background:${a.c}">${SHV.u?"Resultado compartido":"Tu resultado"}</span>
     <h2>${esc(a.n)}</h2>
     <p class="big1">Coge el <b>Bachillerato de ${esc(ba[0])}</b>${ba[1]?` (${esc(ba[1])})`:""}.</p>
     ${close&&diffB?`<p class="warn">Estás casi empatado con ${esc(A[k2].n)}, que va por ${esc(BA[k2][0])}. Si dudas, Ciencias y Tecnología es el que deja más carreras abiertas.</p>`:""}
     <h3 style="margin-top:22px">Las carreras que más encajan contigo</h3>
     <div class="plan">${top4.map(prow2).join("")}</div>
-    <div class="btns" style="margin-top:18px"><button class="btn share" data-share="u">Compartir mi resultado</button><a class="btn go-car" href="#carreras">Ver todas las carreras</a></div>
+    <div class="btns" style="margin-top:18px"><a class="btn go-car" href="#carreras">Ver todas las carreras</a></div>
+   ${saveBox("u")}
    </div>
    ${more("Ver más sobre tu resultado","Tu ruta en el mapa, un día de trabajo, cómo estudias, tus asignaturas y más carreras",`<div class="res"><div>
    <div class="card"><h3>Tu camino</h3>
@@ -932,7 +945,7 @@ quiz.addEventListener("click",e=>{
   if(id==="start"){st.go=true;const f=st.a.indexOf(null);st.i=f<0?Q.length-1:f;save();renderQuiz()}
   if(id==="prev"){if(st.i>0)st.i--;else st.go=false;save();renderQuiz()}
   if(id==="next"&&st.a[st.i]!==null){if(st.i<Q.length-1)st.i++;else{st.done=true;scrollTo(0,0)}save();renderQuiz()}
-  if(id==="again"){st=blank();st.go=true;save();renderQuiz();scrollTo(0,0)}
+  if(id==="again"){SHV.u=false;st=blank();st.go=true;save();renderQuiz();scrollTo(0,0)}
 });
 
 /* buscador en acordeón */
@@ -1005,6 +1018,52 @@ if(!matchMedia("(max-width:620px)").matches)document.getElementById("fbox").open
 document.getElementById("f-reset").addEventListener("click",()=>{FS.forEach(x=>x.value=x.options[0].value);renderAcc()});
 
 const SHARE={};
+/* ===== guardar y compartir el resultado ===== */
+const enc=a=>a.map(v=>v===null?"-":v.toString(36)).join("");
+const dec=(c,n)=>{if(!c||c.length!==n||!/^[0-9a-z-]+$/.test(c))return null;return [...c].map(x=>x==="-"?null:parseInt(x,36))};
+const shareBase=()=>{const d=window.SITE&&SITE.dominio;return d&&!/tu-dominio/.test(d)?d.replace(/\/$/,"")+"/":location.href.split("#")[0]};
+const shareUrl=k=>shareBase()+"#ver-"+k+"-"+enc(k==="u"?st.a:fst.a);
+const shareText=k=>{const d=SHARE[k];if(!d)return "";return (k==="u"?"He hecho el test de orientación de Tu Ruta Académica 🎓\nMe sale: "+d.title+" ("+d.sub+").\nCarreras que encajan conmigo: ":"He hecho el test de FP de Tu Ruta Académica 🛠️\nMe sale: "+d.title+" ("+d.sub+").\nCiclos para mí: ")+d.list.join(", ")+".\n\nMira mi resultado completo aquí:"};
+const IC={wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.1-3.5-.9-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2l2 1c.3.1.5.2.6.3 0 .2 0 .8-.2 1.5Z"/></svg>'};
+const saveBox=k=>SHV[k]?"":`<div class="savebox" data-k="${k}">
+  <h3>💾 Guarda y comparte tu resultado</h3>
+  <p class="mini">Ya queda guardado en este navegador. Para tenerlo en otro sitio o enseñárselo a tu familia, amigos o tutor/a:</p>
+  <div class="sbtns">
+   <button type="button" class="sb wa" data-sv="wa">${IC.wa}WhatsApp</button>
+   <button type="button" class="sb tg" data-sv="tg">✈️ Telegram</button>
+   <button type="button" class="sb ml" data-sv="mail">✉️ Email</button>
+   <button type="button" class="sb cp" data-sv="copy">🔗 Copiar enlace</button>
+   <button type="button" class="sb nt" data-sv="native" ${navigator.share?"":"hidden"}>📤 Más opciones</button>
+   <button type="button" class="sb im" data-share="${k}">📸 Imagen para historias</button>
+   <button type="button" class="sb dl" data-sv="file">⬇️ Descargar resumen</button>
+  </div><p class="mini svmsg" role="status"></p></div>`;
+const sharedBanner=k=>SHV[k]?`<div class="shban"><span>👀 Estás viendo el resultado que te ha compartido otra persona.</span><button class="btn" type="button" data-mine="${k}">Hacer el test yo →</button></div>`:"";
+const restoreOwn=k=>{SHV[k]=false;
+  if(k==="u"){st=blank();try{const x=JSON.parse(localStorage.getItem("ruta-test-unico")||"null");if(x&&x.a&&x.a.length===Q.length)st=x}catch(err){}}
+  else{fst=fblank();try{const x=JSON.parse(localStorage.getItem("ruta-test-fp")||"null");if(x&&x.a&&x.a.length===FQ.length)fst=x}catch(err){}}};
+const openUrl=u=>{const w=window.open(u,"_blank","noopener");if(!w)location.href=u};
+const copyTxt=t=>navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):new Promise((ok,ko)=>{const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")?ok():ko()}catch(e){ko(e)}ta.remove()});
+const summaryHtml=k=>{const d=SHARE[k],u=shareUrl(k),fecha=new Date().toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.kick)}</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;color:#0f2a3d;max-width:640px;margin:40px auto;padding:0 20px}h1{font-size:30px;line-height:1.15;margin:4px 0 6px;color:${d.col}}.k{color:#4c6577;font-weight:600}li{margin:4px 0}.f{margin-top:22px;padding:14px 16px;border-radius:12px;background:#eef5fd}a{color:#2a5bd7}</style></head>
+<body><p class="k">${esc(d.kick)} · ${esc(fecha)}</p><h1>${esc(d.title)}</h1><p><b>${esc(d.sub)}</b></p><h2 style="font-size:19px">${esc(d.lh)}</h2><ul>${d.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p>${esc(d.foot)}</p>
+<p class="f">Resultado completo, con sueldos, notas de corte y universidades:<br><a href="${esc(u)}">${esc(u)}</a></p><p class="k" style="font-size:13px">Tu Ruta Académica · información orientativa.</p></body></html>`};
+document.addEventListener("click",e=>{
+  const m=e.target.closest("[data-mine]");
+  if(m){location.hash=m.dataset.mine==="u"?"#test":"#test-fp";return}
+  const b=e.target.closest("[data-sv]");if(!b)return;
+  const box=b.closest(".savebox"),k=box.dataset.k,msg=box.querySelector(".svmsg"),u=shareUrl(k),t=shareText(k);
+  const say=x=>{msg.textContent=x;clearTimeout(msg._t);msg._t=setTimeout(()=>msg.textContent="",4000)};
+  const sv=b.dataset.sv;
+  if(sv==="wa")openUrl("https://wa.me/?text="+encodeURIComponent(t+"\n"+u));
+  else if(sv==="tg")openUrl("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(t));
+  else if(sv==="mail")openUrl("mailto:?subject="+encodeURIComponent(SHARE[k].kick+": "+SHARE[k].title)+"&body="+encodeURIComponent(t+"\n"+u));
+  else if(sv==="copy")copyTxt(t+"\n"+u).then(()=>say("✅ Copiado. Pégalo donde quieras: Instagram, Classroom, un mensaje…"),()=>{prompt("Copia este enlace:",u)});
+  else if(sv==="native")navigator.share({title:SHARE[k].kick,text:t,url:u}).catch(()=>{});
+  else if(sv==="file"){const blob=new Blob([summaryHtml(k)],{type:"text/html"}),fn=(k==="u"?"mi-resultado-test-orientacion":"mi-resultado-test-fp")+".html";
+    if(DL){DL.save({filename:fn,data:blob}).then(()=>say("✅ Resumen descargado."),()=>{})}
+    else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);say("✅ Resumen descargado.")}}
+});
 const cssCol=c=>c.startsWith("var(")?getComputedStyle(document.documentElement).getPropertyValue(c.slice(4,-1)).trim()||"#2a5bd7":c;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-share]");if(b&&SHARE[b.dataset.share]){const d=Object.assign({},SHARE[b.dataset.share]);d.col=cssCol(d.col);openShare(d)}});
 const adHtml=(k,slot)=>`<div class="ad ${k}" data-ad-slot="${slot}"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>`;
@@ -1068,7 +1127,7 @@ const fpq=document.getElementById("fpquiz");
 const fblank=()=>({i:0,a:Array(FQ.length).fill(null),done:false,go:false});
 let fst=fblank();
 try{const s=JSON.parse(localStorage.getItem("ruta-test-fp")||"null");if(s&&s.a&&s.a.length===FQ.length)fst=s}catch(e){}
-const fsave=()=>{try{localStorage.setItem("ruta-test-fp",JSON.stringify(fst))}catch(e){}};
+const fsave=()=>{if(SHV.f)return;try{localStorage.setItem("ruta-test-fp",JSON.stringify(fst))}catch(e){}};
 const fans=()=>fst.a.filter(x=>x!==null).length;
 const fblocks=()=>FBL.map((b,bi)=>{const qs=FQ.map((q,i)=>i).filter(i=>FQ[i].b===bi),d=qs.every(i=>fst.a[i]!==null),cur=fst.go&&!fst.done&&FQ[fst.i].b===bi;
   return `<div class="stn ${d?"done":""} ${cur?"cur":""}"><i></i><span><b>${esc(b.t)}</b><small>${qs.length} preguntas · ${esc(b.s)}</small></span></div>`}).join("");
@@ -1114,14 +1173,14 @@ const renderFpRes=()=>{
   const rord=RK.slice().sort((a,b)=>ri[b]-ri[a]),rmax=Math.max(...RK.map(k=>ri[k]),1);
   SHARE.f={kick:"Mi resultado en el test de FP",title:f.n,sub:"Mi nivel: "+lev[0],lh:"Ciclos para mí",list:(list(f,L)||list(f,nextL||"gs")||f.s).slice(0,4),foot:"Mi perfil: "+RI[rord[0]][0]+" y "+RI[rord[1]][0],col:f.c};
   const fp0=DIA["f_"+ord[0]],cyc0=(list(f,L)||list(f,nextL||"gs")||f.s);
-  fpq.innerHTML=`<div class="card top" style="--c:${f.c}">
-    <span class="tag" style="background:${f.c}">Tu resultado</span>
+  fpq.innerHTML=sharedBanner("f")+`<div class="card top" style="--c:${f.c}">
+    <span class="tag" style="background:${f.c}">${SHV.f?"Resultado compartido":"Tu resultado"}</span>
     <h2>${esc(f.n)}</h2>
     <p class="big1">Tu nivel: <b>${esc(lev[0])}</b>. ${esc(note)}</p>
     ${ess([["💶 Sueldo al empezar",money(fp0),"brutos al año · "+esc(fp0[0]),"money"],["⏱️ Duración","2 años","con prácticas en empresa"],["🏢 Dónde se trabaja",esc(f.w.split(",").slice(0,2).join(",")),""],["💸 Coste","Gratis","en centros públicos"]])}
     <h3 style="margin-top:22px">Ciclos de ${esc(lev[0])} que te encajan</h3>${cyc(f,L)}
     ${!LOC?`<p class="warn"><button class="linkbtn" data-loc>Dime dónde vives</button> y buscaremos los centros cerca de ti en Google Maps.</p>`:""}
-    <div class="btns" style="margin-top:18px"><button class="btn share" data-share="f">Compartir mi resultado</button></div>
+    ${saveBox("f")}
    </div>
    ${more("Ver más sobre tu resultado","Tu ruta, un día de trabajo, qué estudiar después, otras familias y tu perfil",`<div class="res"><div>
    <div class="card"><h3>Tu camino</h3>
@@ -1148,7 +1207,7 @@ fpq.addEventListener("click",e=>{
   if(id==="fstart"){fst.go=true;const f=fst.a.indexOf(null);fst.i=f<0?FQ.length-1:f;fsave();renderFp()}
   if(id==="fprev"){if(fst.i>0)fst.i--;else fst.go=false;fsave();renderFp()}
   if(id==="fnext"&&fst.a[fst.i]!==null){if(fst.i<FQ.length-1)fst.i++;else{fst.done=true;scrollTo(0,0)}fsave();renderFp()}
-  if(id==="fagain"){fst=fblank();fst.go=true;fsave();renderFp();scrollTo(0,0)}
+  if(id==="fagain"){SHV.f=false;fst=fblank();fst.go=true;fsave();renderFp();scrollTo(0,0)}
 });
 
 document.getElementById("d-fp").textContent=`Empezar · ${FQ.length} preguntas →`;
@@ -1404,6 +1463,10 @@ const go=()=>{
   let h=location.hash.slice(1)||"inicio",v=h;
   if(h==="test-carrera"||h==="test-bachillerato")v="test";
   if(h==="test-fp")v="fp";
+  const vm=h.match(/^ver-([uf])-([0-9a-z-]+)$/);
+  if(vm){const k=vm[1],a=dec(vm[2],k==="u"?Q.length:FQ.length);
+    if(a){SHV[k]=true;if(k==="u"){st={i:Q.length-1,a,done:true,go:true};v="test"}else{fst={i:FQ.length-1,a,done:true,go:true};v="fp"}}else{restoreOwn(k);v=k==="u"?"test":"fp"}}
+  else{if(SHV.u)restoreOwn("u");if(SHV.f)restoreOwn("f")}
   if(h.startsWith("carrera-")){v="carreras";const id=h.slice(8);cur=C.some(c=>c.id===id)?id:""}else if(h==="carreras"){cur="";area="";fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.a===""))}
   else if(h.startsWith("carreras-")&&A[h.slice(9)]){v="carreras";cur="";area=h.slice(9);fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.a===area))}
   if(!["inicio","test","fp","carreras","nota","comparar"].includes(v))v="inicio";
