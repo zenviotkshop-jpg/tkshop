@@ -1293,6 +1293,8 @@ const openShare=d=>{
   const go=()=>{const cv=makeCard(d);shimg.src=cv.toDataURL("image/png");shdl.href=shimg.src;shm.classList.add("on");
     cv.toBlob(b=>{SHB=b?new File([b],"mi-ruta-academica.png",{type:"image/png"}):null;shsh.hidden=!(SHB&&navigator.canShare&&navigator.canShare({files:[SHB]}))})};
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go,go)};
+let DL=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(d=>{DL=d}).catch(()=>{});
+shdl.addEventListener("click",e=>{if(!DL||!SHB)return;e.preventDefault();DL.save({filename:"mi-ruta-academica.png",data:SHB}).catch(()=>{})});
 shsh.addEventListener("click",()=>{if(SHB)navigator.share({files:[SHB],title:"Mi ruta académica"}).catch(()=>{})});
 document.getElementById("shclose").addEventListener("click",()=>shm.classList.remove("on"));
 shm.addEventListener("click",e=>{if(e.target===shm)shm.classList.remove("on")});
