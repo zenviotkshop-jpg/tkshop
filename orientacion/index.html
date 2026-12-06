@@ -3,11 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tu Ruta Académica</title>
-<!-- Google AdSense: cuando tengas cuenta, pega aquí el script de AdSense (pagead2.googlesyndication.com) con tu ca-pub. Solo funciona con la web en tu propio dominio. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<title>Tu Ruta Académica: test de orientación, notas de corte y FP</title>
+<meta name="description" content="Test de orientación gratis para saber qué carrera o ciclo de FP estudiar y qué bachillerato coger. Notas de corte, calculadora de nota, universidades cerca de ti y plan B.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tu Ruta Académica">
+<meta property="og:title" content="Tu Ruta Académica: ¿qué estudio?"><meta property="og:description" content="Test de orientación, notas de corte, FP y la universidad más cercana a tu casa.">
+<meta name="twitter:card" content="summary_large_image">
+<!--seo-->
+<link rel="canonical" href="https://www.tu-dominio.es/">
+<meta property="og:url" content="https://www.tu-dominio.es/"><meta property="og:image" content="https://www.tu-dominio.es/og.png">
+<!--/seo-->
+<meta name="theme-color" content="#2a5bd7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- configuración, aviso de cookies y anuncios: todo se ajusta en sitio.js -->
+<script src="sitio.js"></script>
 <style>
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* VOICE everyday y serio: una guía de orientación clara para estudiantes y familias
    IDEA un plano de metro impreso: cada área es una línea, cada etapa una estación, tu resultado es tu línea
    PICTURE en inicio el plano desde 4º ESO; en los tests el avance es una línea con estaciones; en cada carrera, su escala de nota de corte
@@ -164,6 +176,7 @@ ul.clean li{margin:4px 0}
 .uni small{color:var(--soft);font-size:13px}
 .uni em{font-style:normal;font-size:13px;font-weight:600;color:var(--blue);white-space:nowrap}
 .ad{display:grid;place-items:center;border:1.5px dashed #b9cfdc;border-radius:12px;background:rgba(255,255,255,.55);color:var(--soft);font-size:13px;margin:18px 0}
+.ad.live{border:0;background:none;display:block;min-height:0}
 .ad.banner{min-height:100px}.ad.box{min-height:260px;margin:0}.ad.inlist{min-height:90px;margin:10px 0}
 .locbtn{display:inline-flex;align-items:center;gap:6px;font:600 13px Archivo,sans-serif;color:var(--ink);background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;flex:none;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}
 .locbtn:hover{border-color:var(--blue)}
@@ -388,9 +401,12 @@ select.num{font-size:15px}
 #csug{margin-top:6px}
 /* compartir */
 .shimg{width:100%;max-width:340px;display:block;margin:0 auto;border-radius:14px;box-shadow:0 12px 30px -14px rgba(15,42,61,.5)}
+footer .flinks{flex-basis:100%}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}.flinks a,.flinks .linkbtn{color:var(--ink);font-size:14px;font-weight:600}
 </style>
 </head>
-<body>
+<body data-raiz="">
+<noscript><p style="padding:20px;font:16px sans-serif">Para hacer los tests necesitas activar JavaScript. Mientras, puedes ver <a href="carreras/index.html">todas las carreras</a> y <a href="fp/index.html">los ciclos de FP</a>.</p></noscript>
 <nav class="top"><div class="wrap">
   <a class="logo" href="#inicio" aria-label="Tu Ruta Académica, inicio"><i></i><span>Tu Ruta Académica</span></a>
   <div class="tabs">
@@ -481,8 +497,8 @@ select.num{font-size:15px}
 
 <div class="band" style="padding-block:0"><div class="wrap"><div class="ad banner" data-ad-slot="pie-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div></div></div>
 <footer class="band"><div class="wrap">
-  <p>Tu Ruta Académica · boceto</p>
-  <p>Información orientativa del sistema español (LOMLOE, PAU). Comprueba siempre ponderaciones y notas de corte en la web de cada universidad.</p>
+  <nav class="flinks"><a href="carreras/index.html">Todas las carreras</a><a href="fp/index.html">Ciclos de FP</a><a href="contacto.html">Contacto</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><button class="linkbtn" type="button" onclick="abrirCookies()">Configurar cookies</button></nav>
+  <p>© 2026 Tu Ruta Académica · Información orientativa del sistema español (LOMLOE, PAU). Comprueba siempre ponderaciones y notas de corte en la web de cada universidad.</p>
 </div></footer>
 
 <div class="modal" id="locm" role="dialog" aria-modal="true" aria-labelledby="loct"><div class="mbox">
