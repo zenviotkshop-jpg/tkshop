@@ -403,6 +403,35 @@ select.num{font-size:15px}
 .shimg{width:100%;max-width:340px;display:block;margin:0 auto;border-radius:14px;box-shadow:0 12px 30px -14px rgba(15,42,61,.5)}
 footer .flinks{flex-basis:100%}
 .flinks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}.flinks a,.flinks .linkbtn{color:var(--ink);font-size:14px;font-weight:600}
+
+/* ===== lo esencial primero ===== */
+.ess{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0 6px}
+.et{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px;align-content:start}
+.et span{font-size:13px;font-weight:600;color:var(--soft)}
+.et b{font-size:19px;line-height:1.2}
+.et small{font-size:12.5px;color:var(--soft);line-height:1.3}
+.et.money{background:linear-gradient(140deg,#e3f5ec,#f3fbf6);border-color:#9fd8bb;grid-column:span 2}
+.et.money b{font-size:28px;color:#0f6b43}
+@media(max-width:520px){.et.money{grid-column:1/-1}}
+.salidas{margin-top:12px;font-size:16.5px}
+.status{margin-top:12px;padding:10px 14px;border-radius:12px;font-weight:600;font-size:15px}
+.status.ok{background:#e3f5ec;color:#0f5c3a}.status.mid{background:#fdf3e1;color:#8a5a06}.status.far{background:#fdecea;color:#9a3324}
+details.more2{margin-top:20px;border-radius:16px;border:2px solid var(--line);background:rgba(255,255,255,.65)}
+details.more2>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:2px 12px;align-items:center;padding:14px 18px;border-radius:14px}
+details.more2>summary::-webkit-details-marker{display:none}
+details.more2>summary span{font-weight:700;font-size:17px;color:var(--blue)}
+details.more2>summary small{grid-column:1;font-size:13.5px;color:var(--soft)}
+details.more2>summary::after{content:"+";grid-row:1/3;grid-column:2;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700;transition:transform .2s}
+details.more2[open]>summary::after{transform:rotate(45deg)}
+details.more2>summary:hover{background:#eef5fd}
+.more2b{padding:4px 18px 20px}
+.more2b .res{margin-top:6px}
+.card.top{border-top:6px solid var(--c)}
+.big1{font-size:19px;margin-top:8px}
+.prow.p2 b small{display:block;font-weight:500;font-size:13px;color:var(--soft);margin-top:2px}
+.prow .money{font-weight:800;font-size:18px;color:#0f6b43}
+.prow .money small{font-weight:500}
+.rmoney{display:block;font-weight:700;color:#0f6b43;font-size:14px}
 </style>
 </head>
 <body data-raiz="">
@@ -842,28 +871,26 @@ const renderRes=()=>{
   const need={sal:["Biología y Geología","Física y Química"],tec:["Matemáticas","Física y Química"],soc:["Matemáticas"],hum:["Lengua Castellana y Literatura"],art:["Expresión Artística, Plástica o Música"]}[k].filter(n=>{const v=gv(n);return v!==null&&v<=1});
   const pct=x=>Math.round(s[x]/tot*100);
   SHARE.u={kick:"Mi resultado en el test de orientación",title:a.n,sub:"Bachillerato de "+ba[0],lh:"Carreras que encajan conmigo",list:recs.slice(0,4).map(c=>short(c.n)),foot:"Como estudiante: "+ty[1],col:a.c};
-  quiz.innerHTML=`<div class="res"><div>
-   <div class="card">
+  const top4=recs.slice(0,4);
+  quiz.innerHTML=`<div class="card top" style="--c:${a.c}">
     <span class="tag" style="background:${a.c}">Tu resultado</span>
     <h2>${esc(a.n)}</h2>
-    <p style="margin-top:10px;font-size:18px">Bachillerato que tienes que coger: <b>${esc(ba[0])}</b>${ba[1]?`, ${esc(ba[1])}`:""}.</p>
+    <p class="big1">Coge el <b>Bachillerato de ${esc(ba[0])}</b>${ba[1]?` (${esc(ba[1])})`:""}.</p>
+    ${close&&diffB?`<p class="warn">Estás casi empatado con ${esc(A[k2].n)}, que va por ${esc(BA[k2][0])}. Si dudas, Ciencias y Tecnología es el que deja más carreras abiertas.</p>`:""}
+    <h3 style="margin-top:22px">Las carreras que más encajan contigo</h3>
+    <div class="plan">${top4.map(prow2).join("")}</div>
+    <div class="btns" style="margin-top:18px"><button class="btn share" data-share="u">Compartir mi resultado</button><a class="btn go-car" href="#carreras">Ver todas las carreras</a></div>
+   </div>
+   ${more("Ver más sobre tu resultado","Tu ruta en el mapa, un día de trabajo, cómo estudias, tus asignaturas y más carreras",`<div class="res"><div>
+   <div class="card"><h3>Tu camino</h3>
     ${route(a.c,[["4º ESO","Ahora"],[k==="soc"?"Ciencias Sociales":k==="hum"?"Humanidades":ba[0],"Bachillerato"],["PAU","Selectividad"],[short(recs[0].n),"Carrera"]])}
     <h4 style="margin-top:18px">Asignaturas que te conviene elegir</h4><p>${esc(OP[k])}.</p>
     ${need.length?`<p class="warn">Ojo: para este camino te conviene subir la nota en ${esc(need.join(" y "))}.</p>`:""}
-    ${close&&diffB?`<p class="warn">Estás casi empatado con ${esc(A[k2].n)}, que va por ${esc(BA[k2][0])}. Si dudas, Ciencias y Tecnología es el que deja más carreras abiertas.</p>`:""}
-    ${s.fp>=6?`<p class="mini" style="margin-top:14px">Te atrae lo práctico: ${esc(a.fp)} también es buena opción, y desde un Grado Superior puedes entrar después en la universidad.</p>`:""}
-   </div>
-   <div class="card"><h3>Tus carreras y qué bachillerato coger para cada una</h3>
-    <p class="mini" style="margin-top:6px">Toca una para ver nota de corte, asignaturas y universidades.</p>
-    ${(()=>{const top=recs.find(c=>c.u),n=top&&nearList(top)[0];
-      return n?`<div class="near" style="margin-bottom:6px"><span><small>Para estudiar ${esc(short(top.n))}, la universidad más cercana a ${esc(LOC.n)}</small><b>${esc(n.u[0])}</b><small>${esc(n.u[1])} · a unos ${n.d} km</small></span><a href="${dirLink(n.u)}" target="_blank" rel="noopener">Ver en Google Maps ↗</a></div>`
-      :LOC?"":`<p class="warn"><button class="linkbtn" data-loc>Dime dónde vives</button> y te diremos qué universidad te queda más cerca para cada carrera.</p>`})()}
-    <div class="plan">${recs.map(c=>{const nr=nearList(c)[0];return `<a class="prow" href="#carrera-${c.id}" style="--c:${A[c.a].c}"><b>${esc(c.n)}</b><span>${esc(c.b)}<small>Bachillerato${nr?` · más cerca: ${esc(nr.u[1])}, ${nr.d} km`:""}</small></span><em>${fmt(c.nc[0])}–${fmt(c.nc[1])}</em></a>`}).join("")}</div>
-   </div>
+    ${s.fp>=6?`<p class="mini" style="margin-top:14px">Te atrae lo práctico: ${esc(a.fp)} también es buena opción, y desde un Grado Superior puedes entrar después en la universidad.</p>`:""}</div>
    <div class="card">${rutaUni(recs.find(c=>c.u)||recs[0])}</div>
-   <div class="card">${diaHtml(profOf(recs[0]),a.c)}</div></div>
-   <div>
-   <div class="card share"><h3>Compártelo</h3><p class="mini" style="margin:4px 0 12px">Crea una tarjeta con tu resultado para subirla a Instagram o TikTok.</p><button class="btn share" data-share="u">Crear mi tarjeta</button></div>
+   <div class="card">${diaHtml(profOf(recs[0]),a.c)}</div>
+   ${recs.length>4?`<div class="card"><h3>Más carreras que te pueden encajar</h3><div class="plan">${recs.slice(4).map(prow2).join("")}</div></div>`:""}
+   </div><div>
    <div class="card beige"><span class="mini">Tu perfil como estudiante</span><h3 style="margin-top:4px">${esc(ty[1])}</h3>
     <div class="meter"><b style="width:${hp}%"></b></div><p class="mini">Hábitos de estudio: ${hp} de 100</p>
     <p style="margin-top:12px">${esc(ty[2])}</p><ul class="clean">${ty[3].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
@@ -873,9 +900,9 @@ const renderRes=()=>{
     ${weak.length?`<p style="margin-top:8px"><b>A reforzar:</b> ${esc(weak.join(", "))}.</p>`:""}</div>
    <div class="card"><h3>Afinidad con cada área</h3><p class="mini" style="margin:6px 0 18px">Según tus gustos, habilidades y notas.</p>
     <div class="bars">${ord.map(x=>`<div class="bar"><span>${esc(A[x].n)}</span><span class="t"><b style="width:${pct(x)}%;background:${A[x].c}"></b></span><span class="v">${pct(x)}%</span></div>`).join("")}</div></div>
-   <div class="ad box" data-ad-slot="resultado"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
-   <div class="btns"><button class="btn redo" id="again">Repetir el test</button><a class="btn go-car" href="#carreras">Ver todas las carreras</a><a class="btn go-fp" href="#test-fp">Hacer el test de FP</a></div>
-  </div></div>`;
+   </div></div>`)}
+   ${adHtml("banner","resultado")}
+   <div class="btns"><button class="btn redo" id="again">Repetir el test</button><a class="btn go-fp" href="#test-fp">Hacer el test de FP</a></div>`;
 };
 quiz.addEventListener("click",e=>{
   const o=e.target.closest(".opt,.lik button");
@@ -895,7 +922,19 @@ const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const pc=v=>((v-5)/9*100).toFixed(2);
 const gmap=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 fa.innerHTML=`<button class="chip on" data-a="">Todas</button>`+K.map(k=>`<button class="chip" data-a="${k}"><i style="background:${A[k].c}"></i>${esc(A[k].n)}</button>`).join("");
-const detail=c=>{const a=A[c.a];return `<div class="rb" style="--c:${a.c}">
+/* lo esencial primero */
+const money=p=>`${p[1][0]}.000–${p[1][1]}.000 €`;
+const ess=items=>`<div class="ess">${items.filter(Boolean).map(i=>`<div class="et ${i[3]||""}"><span>${i[0]}</span><b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</div>`).join("")}</div>`;
+const more=(label,hint,body)=>`<details class="more2"><summary><span>${label}</span><small>${hint}</small></summary><div class="more2b">${body}</div></details>`;
+const prow2=c=>{const p=profOf(c),nr=nearList(c)[0];return `<a class="prow p2" href="#carrera-${c.id}" style="--c:${A[c.a].c}"><b>${esc(c.n)}<small>Bach. ${esc(bachOf(c))}${nr?` · ${esc(nr.u[1])}, ${nr.d} km`:""}</small></b><span class="money">≈ ${p[1][0]}–${p[1][1]} mil €<small>al año al empezar</small></span><em>Nota ${fmt(c.nc[0])}–${fmt(c.nc[1])}</em></a>`};
+const notaLine=c=>{const n=myNota();if(n===null)return "";
+  return n>=c.nc[1]?`<p class="status ok">Con tu nota (${fmt(n,2)}) entras en casi todas las universidades.</p>`:n>=c.nc[0]?`<p class="status mid">Con tu nota (${fmt(n,2)}) entras en algunas universidades. Mira tu plan B en «Ver más».</p>`:`<p class="status far">Con tu nota (${fmt(n,2)}) te faltan ${fmt(c.nc[0]-n,2)} puntos. Mira tu plan B en «Ver más».</p>`};
+const detail=c=>{const a=A[c.a],p=profOf(c),n=nearList(c)[0];return `<div class="rb" style="--c:${a.c}">
+   ${ess([["💶 Sueldo al empezar",money(p),"brutos al año · "+esc(p[0]),"money"],["🎯 Nota de corte",`${fmt(c.nc[0])} – ${fmt(c.nc[1])}`,"sobre 14 · orientativa"],["📚 Bachillerato",esc(bachOf(c).replace("Humanidades y Ciencias Sociales","Humanidades y CC. SS.")),""],["⏱️ Duración",esc(durOf(c)),"grado universitario"],n?["📍 La más cercana",`${n.d} km`,esc(n.u[0])]:null])}
+   <p class="salidas"><b>De qué trabajarás:</b> ${esc(c.s)}.</p>
+   ${notaLine(c)}
+   <div class="btns" style="margin-top:14px">${n?`<a class="btn go-uni" href="${dirLink(n.u)}" target="_blank" rel="noopener">Cómo llegar a la más cercana</a>`:`<button class="btn go-uni" data-loc>Dime dónde vives</button>`}<button class="btn go-cmp" data-cmp="c:${c.id}">Comparar con otra</button><a class="btn go-nota" href="#nota">Calcular mi nota</a></div>
+   ${more("Ver más información","Nota de corte, asignaturas, un día de trabajo, plan B, tu ruta y todas las universidades",`
    ${route(a.c,[["4º ESO","Elige optativas afines"],[bachOf(c).replace("Humanidades y Ciencias Sociales","Humanidades y CC. SS."),"Bachillerato"],["PAU","Selectividad"],[short(c.n),"Grado, 4 años"]])}
    <div class="nota"><div class="nhead"><div><h4>Nota de corte · admisión 2025</h4><span class="big">${fmt(c.nc[0])} – ${fmt(c.nc[1])}</span></div>
     <p class="mini" style="max-width:34ch">Rango aproximado entre universidades públicas, sobre 14.${c.nc[0]<=5?" Con un 5 se entra en algunas.":""}</p></div>
@@ -909,9 +948,8 @@ const detail=c=>{const a=A[c.a];return `<div class="rb" style="--c:${a.c}">
     <div><h4>Otra vía: Formación Profesional</h4><p>${esc(c.fp)}. Al terminar un Grado Superior puedes entrar en la universidad con la nota del ciclo y subirla con la PAU.</p></div>
    </div>
    ${planB(c)}
-   <div class="grid">${diaHtml(profOf(c),a.c)}${rutaUni(c)}</div>
-   <div class="unis">${unisHtml(c)}</div>
-   <div class="btns" style="margin-top:20px"><button class="btn go-cmp" data-cmp="c:${c.id}">Comparar con otra</button><a class="btn go-nota" href="#nota">Calcular mi nota</a></div>
+   <div class="grid">${diaHtml(p,a.c)}${rutaUni(c)}</div>
+   <div class="unis">${unisHtml(c)}</div>`)}
    </div>`};
 const unisHtml=c=>{const nl=nearList(c),n=nl[0];
   let h=`<div class="nhead"><h4>Dónde estudiarla</h4><a class="maplink" href="${LOC?gmap("Universidad grado "+short(c.n)+" cerca de "+LOC.n):gmap("Universidades públicas grado "+short(c.n)+" España")}" target="_blank" rel="noopener">${LOC?"Buscar cerca de "+esc(LOC.n):"Ver todas"} en Google Maps ↗</a></div>`;
@@ -925,7 +963,7 @@ const renderAcc=()=>{
   cnt.textContent=`${r.length} ${r.length===1?"carrera":"carreras"}`;
   acc.innerHTML=r.length?r.map((c,ix)=>{const on=c.id===cur;return (ix&&ix%15===0?`<div class="ad inlist" data-ad-slot="lista-${ix}"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>`:"")+`<div class="row ${on?"on":""}" id="r-${c.id}" style="--c:${A[c.a].c}">
     <a class="rh" href="${on?"#carreras"+(area?"-"+area:""):"#carrera-"+c.id}" aria-expanded="${on}"><i></i><span>${esc(c.n)}<small>${esc(A[c.a].n)} · Bach. ${esc(bachOf(c))}</small></span>
-    <span class="rng"><span><b style="left:${pc(c.nc[0])}%;width:${(pc(c.nc[1])-pc(c.nc[0])).toFixed(2)}%"></b></span>Nota de corte ${fmt(c.nc[0])}–${fmt(c.nc[1])}</span><span class="ch">+</span></a>
+    <span class="rng"><strong class="rmoney">≈ ${profOf(c)[1][0]}–${profOf(c)[1][1]} mil €/año</strong>Nota de corte ${fmt(c.nc[0])}–${fmt(c.nc[1])}</span><span class="ch">+</span></a>
     ${on?detail(c):""}</div>`}).join(""):`<p class="empty">No encontramos esa carrera. Prueba con otra palabra o <a href="#test">haz el test</a>.</p>`;
 };
 fa.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;area=b.dataset.a;try{history.replaceState(null,"","#carreras"+(area?"-"+area:""))}catch(err){}fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));renderAcc()});
@@ -1040,28 +1078,32 @@ const renderFpRes=()=>{
   const nextL=L==="gb"?"gm":L==="gm"?"gs":null;
   const rord=RK.slice().sort((a,b)=>ri[b]-ri[a]),rmax=Math.max(...RK.map(k=>ri[k]),1);
   SHARE.f={kick:"Mi resultado en el test de FP",title:f.n,sub:"Mi nivel: "+lev[0],lh:"Ciclos para mí",list:(list(f,L)||list(f,nextL||"gs")||f.s).slice(0,4),foot:"Mi perfil: "+RI[rord[0]][0]+" y "+RI[rord[1]][0],col:f.c};
-  fpq.innerHTML=`<div class="res"><div>
-   <div class="card"><span class="tag" style="background:var(--blue)">Tu nivel</span><h2>${esc(lev[0])}</h2>
-    <p style="margin-top:10px">${esc(note)}</p>
+  const fp0=DIA["f_"+ord[0]],cyc0=(list(f,L)||list(f,nextL||"gs")||f.s);
+  fpq.innerHTML=`<div class="card top" style="--c:${f.c}">
+    <span class="tag" style="background:${f.c}">Tu resultado</span>
+    <h2>${esc(f.n)}</h2>
+    <p class="big1">Tu nivel: <b>${esc(lev[0])}</b>. ${esc(note)}</p>
+    ${ess([["💶 Sueldo al empezar",money(fp0),"brutos al año · "+esc(fp0[0]),"money"],["⏱️ Duración","2 años","con prácticas en empresa"],["🏢 Dónde se trabaja",esc(f.w.split(",").slice(0,2).join(",")),""],["💸 Coste","Gratis","en centros públicos"]])}
+    <h3 style="margin-top:22px">Ciclos de ${esc(lev[0])} que te encajan</h3>${cyc(f,L)}
+    ${!LOC?`<p class="warn"><button class="linkbtn" data-loc>Dime dónde vives</button> y buscaremos los centros cerca de ti en Google Maps.</p>`:""}
+    <div class="btns" style="margin-top:18px"><button class="btn share" data-share="f">Compartir mi resultado</button></div>
+   </div>
+   ${more("Ver más sobre tu resultado","Tu ruta, un día de trabajo, qué estudiar después, otras familias y tu perfil",`<div class="res"><div>
+   <div class="card"><h3>Tu camino</h3>
     ${route("var(--blue)",[["Ahora",lv==="bach"?"Bachillerato":lv==="gm"?"Grado Medio":lv==="gb"?"Grado Básico":"ESO"],[lev[0],"2 años"],[lev[2],"Después"],["Trabajo","Técnico/a"]])}
-    <p class="mini">${esc(lev[1])}</p></div>
-   <div class="card"><span class="tag" style="background:${f.c}">Tu familia profesional</span><h2>${esc(f.n)}</h2>
-    <p style="margin-top:8px"><b>Dónde se trabaja:</b> ${esc(f.w)}.</p>
-    <h4 style="margin-top:18px">Ciclos de ${esc(lev[0])} que te encajan</h4>${cyc(f,L)}
-    ${nextL&&list(f,nextL)?`<h4 style="margin-top:18px">Después puedes seguir con (${esc(LEV[nextL][0])})</h4><p>${esc(list(f,nextL).join(", "))}.</p>`:""}
-    ${!LOC?`<p class="warn"><button class="linkbtn" data-loc>Dime dónde vives</button> y buscaremos los centros cerca de ti en Google Maps.</p>`:""}</div>
-   <div class="card">${rutaFp(f,L,(list(f,L)||list(f,nextL||"gs")||f.s)[0])}</div>
-   <div class="card">${diaHtml(DIA["f_"+ord[0]],f.c)}</div>
-   <div class="card"><h3>Otras familias que te encajan</h3>${ord.slice(1,3).map(k=>`<div style="margin-top:16px"><h4 style="color:${FAM[k].c}">${esc(FAM[k].n)}</h4>${cyc(FAM[k],L)}</div>`).join("")}</div>
+    <p class="mini">${esc(lev[1])}</p>
+    ${nextL&&list(f,nextL)?`<h4 style="margin-top:18px">Después puedes seguir con (${esc(LEV[nextL][0])})</h4><p>${esc(list(f,nextL).join(", "))}.</p>`:""}</div>
+   <div class="card">${rutaFp(f,L,cyc0[0])}</div>
+   <div class="card">${diaHtml(fp0,f.c)}</div>
+   <div class="card"><h3>Otras familias que te encajan</h3>${ord.slice(1,3).map(k=>`<div style="margin-top:16px"><h4 style="color:${FAM[k].c}">${esc(FAM[k].n)} <small class="mini">· ≈ ${DIA["f_"+k][1][0]}–${DIA["f_"+k][1][1]} mil €/año al empezar</small></h4>${cyc(FAM[k],L)}</div>`).join("")}</div>
    </div><div>
    <div class="card beige"><h3>Tu perfil</h3><p class="mini" style="margin:6px 0 16px">Tus intereses según el modelo RIASEC de Holland.</p>
     <div class="bars">${rord.map(k=>`<div class="bar"><span>${RI[k][0]}</span><span class="t"><b style="width:${Math.round(ri[k]/rmax*100)}%;background:var(--grad)"></b></span><span class="v">${ri[k]}</span></div>`).join("")}</div>
     <p style="margin-top:16px"><b>${RI[rord[0]][0]}:</b> ${esc(RI[rord[0]][1])}</p><p style="margin-top:6px"><b>${RI[rord[1]][0]}:</b> ${esc(RI[rord[1]][1])}</p></div>
    <div class="card"><h3>Afinidad con cada familia</h3><div class="bars" style="margin-top:14px">${ord.slice(0,6).map(k=>`<div class="bar"><span>${esc(FAM[k].n)}</span><span class="t"><b style="width:${Math.round(s[k]/s[ord[0]]*100)}%;background:${FAM[k].c}"></b></span><span class="v">${Math.round(s[k]/s[ord[0]]*100)}</span></div>`).join("")}</div></div>
-   <div class="card share"><h3>Compártelo</h3><p class="mini" style="margin:4px 0 12px">Crea una tarjeta con tu resultado para subirla a Instagram o TikTok.</p><button class="btn share" data-share="f">Crear mi tarjeta</button></div>
-   ${adHtml("box","fp-resultado")}
-   <div class="btns"><button class="btn redo" id="fagain">Repetir el test</button><a class="btn go-uni" href="#test">Hacer el test de universidad</a></div>
-  </div></div>`;
+   </div></div>`)}
+   ${adHtml("banner","fp-resultado")}
+   <div class="btns"><button class="btn redo" id="fagain">Repetir el test</button><a class="btn go-uni" href="#test">Hacer el test de universidad</a></div>`;
 };
 fpq.addEventListener("click",e=>{
   const o=e.target.closest(".opt,.lik button");
@@ -1259,12 +1301,12 @@ const addCmp=k=>{if(!CMP.includes(k)){if(CMP.length>=3)CMP.shift();CMP.push(k);s
 const cmpEl=document.getElementById("cmp");
 const cmpCol=k=>{
   if(k.startsWith("c:")){const c=C.find(x=>x.id===k.slice(2)),p=profOf(c),nr=nearList(c)[0],my=myNota();
-    return {n:c.n,col:A[c.a].c,href:"#carrera-"+c.id,rows:[["Tipo","Grado universitario"],["Duración",durOf(c)],["Para entrar",`Nota de corte ${fmt(c.nc[0])}–${fmt(c.nc[1])}${my!==null?` <small class="${my>=c.nc[0]?"okc":"farc"}">(tú: ${fmt(my,2)})</small>`:""}`],["Bachillerato",esc(bachOf(c))],
+    return {n:c.n,col:A[c.a].c,href:"#carrera-"+c.id,rows:[["Sueldo al empezar",`<b class="okc">${money(p)}</b> al año`],["Tipo","Grado universitario"],["Duración",durOf(c)],["Para entrar",`Nota de corte ${fmt(c.nc[0])}–${fmt(c.nc[1])}${my!==null?` <small class="${my>=c.nc[0]?"okc":"farc"}">(tú: ${fmt(my,2)})</small>`:""}`],["Bachillerato",esc(bachOf(c))],
       ["Coste aprox.",(c.a==="sal"||c.a==="tec"?"≈ 1.000–2.000 €":"≈ 700–1.500 €")+" al año en una pública"+(nr&&nr.d>80?" + piso o residencia":"")],
-      ["Lo más cerca",nr?`${esc(nr.u[1])} · ${nr.d} km`:LOC?"Busca en la ficha":`<button class="linkbtn" data-loc>Dime dónde vives</button>`],["Sueldo al empezar",salTxt(p)],["Salidas",esc(c.s)]]}}
+      ["Lo más cerca",nr?`${esc(nr.u[1])} · ${nr.d} km`:LOC?"Busca en la ficha":`<button class="linkbtn" data-loc>Dime dónde vives</button>`],["Salidas",esc(c.s)]]}}
   const [,fk,l,i]=k.split(":"),f=FAM[fk],n=f[l][+i],p=DIA["f_"+fk];
-  return {n,col:f.c,href:gmap("Ciclo "+n+(LOC?" cerca de "+LOC.n:" España")),ext:1,rows:[["Tipo",l==="s"?"Grado Superior de FP":"Grado Medio de FP"],["Duración","2 años, con prácticas en empresa"],["Para entrar",l==="s"?"Bachillerato o Grado Medio (o prueba de acceso). Sin nota de corte fija: si hay más solicitudes que plazas, por nota media":"Título de la ESO o Grado Básico (o prueba de acceso)"],["Bachillerato",l==="s"?"Cualquier modalidad":"No hace falta"],
-    ["Coste aprox.","Gratis en centros públicos"],["Lo más cerca",LOC?`<a href="${gmap("Centro FP "+n+" cerca de "+LOC.n)}" target="_blank" rel="noopener">Centros cerca de ${esc(LOC.n)} ↗</a>`:`<button class="linkbtn" data-loc>Dime dónde vives</button>`],["Sueldo al empezar",salTxt(p)],["Salidas",esc(f.w)]]}};
+  return {n,col:f.c,href:gmap("Ciclo "+n+(LOC?" cerca de "+LOC.n:" España")),ext:1,rows:[["Sueldo al empezar",`<b class="okc">${money(p)}</b> al año`],["Tipo",l==="s"?"Grado Superior de FP":"Grado Medio de FP"],["Duración","2 años, con prácticas en empresa"],["Para entrar",l==="s"?"Bachillerato o Grado Medio (o prueba de acceso). Sin nota de corte fija: si hay más solicitudes que plazas, por nota media":"Título de la ESO o Grado Básico (o prueba de acceso)"],["Bachillerato",l==="s"?"Cualquier modalidad":"No hace falta"],
+    ["Coste aprox.","Gratis en centros públicos"],["Lo más cerca",LOC?`<a href="${gmap("Centro FP "+n+" cerca de "+LOC.n)}" target="_blank" rel="noopener">Centros cerca de ${esc(LOC.n)} ↗</a>`:`<button class="linkbtn" data-loc>Dime dónde vives</button>`],["Salidas",esc(f.w)]]}};
 let CS=[];
 const renderCmp=()=>{
   const cols=CMP.map(cmpCol);
