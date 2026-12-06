@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tu Ruta Académica</title>
+<!-- Google AdSense: cuando tengas cuenta, pega aquí el script de AdSense (pagead2.googlesyndication.com) con tu ca-pub. Solo funciona con la web en tu propio dominio. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
@@ -160,6 +161,8 @@ ul.clean li{margin:4px 0}
 .uni b{display:block;font-size:15px;line-height:1.25}
 .uni small{color:var(--soft);font-size:13px}
 .uni em{font-style:normal;font-size:13px;font-weight:600;color:var(--blue);white-space:nowrap}
+.ad{display:grid;place-items:center;border:1.5px dashed #b9cfdc;border-radius:12px;background:rgba(255,255,255,.55);color:var(--soft);font-size:13px;margin:18px 0}
+.ad.banner{min-height:100px}.ad.box{min-height:260px;margin:0}.ad.inlist{min-height:90px;margin:10px 0}
 .empty{color:var(--soft);padding:18px 8px}
 footer{border-top:1px solid rgba(214,229,238,.8);background:linear-gradient(180deg,rgba(255,255,255,0),rgba(226,242,248,.7))}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;color:var(--soft);font-size:14px}
@@ -179,7 +182,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-bet
 .bstart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .node{position:absolute;left:0;top:50%;transform:translateY(-50%);display:grid;justify-items:center;gap:6px;width:74px;text-align:center;z-index:1}
 .node i{width:40px;height:40px;border-radius:50%;background:#fff;border:8px solid var(--ink)}
-.node b{font-size:15px;line-height:1.1}
+.node b{font-size:15px;line-height:1.1;background:#f6fafc;padding:2px 6px;border-radius:6px}
 .node small{font-size:12px;color:var(--soft);line-height:1.2}
 .brows{display:grid;gap:10px}
 .brow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;padding:6px 0;position:relative}
@@ -190,6 +193,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-bet
 .bchips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 300px;padding:4px 0}
 .bchip{font:600 14px Archivo,sans-serif;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.9);border:2px solid var(--c);border-radius:999px;padding:6px 12px;min-height:38px;display:inline-flex;align-items:center;white-space:nowrap}
 .bchip:hover{background:var(--c);color:#fff}
+.bchip.more{background:var(--c);color:#fff;border-color:transparent}
 .bhead{display:grid;grid-template-columns:132px minmax(0,1fr);font-size:13px;color:var(--soft);margin-bottom:8px}
 .bhead span:last-child{display:flex;gap:16px;flex-wrap:wrap}
 /* resultado: tabla carrera → bachillerato */
@@ -225,6 +229,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-bet
     <a class="door" href="#test" style="--c:var(--blue)"><i class="dot"></i><b>Hacer el test de orientación</b><span>Tus gustos, tus notas y cómo estudias. Al final: tu carrera y tu bachillerato.</span><em id="d-test"></em></a>
     <a class="door" href="#carreras" style="--c:var(--green)"><i class="dot"></i><b>Ya sé qué quiero estudiar</b><span>Bachillerato, asignaturas, nota de corte y universidades de cada carrera.</span><em id="d-bus"></em></a>
   </div>
+<div class="ad banner" data-ad-slot="inicio-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
   <div class="mapbox">
     <h3 style="margin-bottom:4px">Del instituto a la carrera</h3>
     <p class="mini" style="margin-bottom:18px">Cada línea es un área. Toca una carrera para ver su ficha.</p>
@@ -247,10 +252,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-bet
     <p class="mini" id="count"></p>
   </div>
   <div class="chips" id="fa" style="margin-bottom:18px"></div>
+  <div class="ad banner" data-ad-slot="carreras-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
   <div class="acc" id="acc"></div>
 </div></section>
 </main>
 
+<div class="band" style="padding-block:0"><div class="wrap"><div class="ad banner" data-ad-slot="pie-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div></div></div>
 <footer class="band"><div class="wrap">
   <p>Tu Ruta Académica · boceto</p>
   <p>Información orientativa del sistema español (LOMLOE, PAU). Comprueba siempre ponderaciones y notas de corte en la web de cada universidad.</p>
@@ -259,7 +266,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-bet
 <script>
 {
 const A={
-  sal:{n:"Ciencias de la salud",c:"var(--sal)",bach:"Bachillerato de Ciencias y Tecnología",bc:"Ciencias y Tecnología",mat:"Biología, Química y Matemáticas II",fp:"Grado Superior de Laboratorio Clínico y Biomédico"},
+  sal:{n:"Ciencias y salud",c:"var(--sal)",bach:"Bachillerato de Ciencias y Tecnología",bc:"Ciencias y Tecnología",mat:"Biología, Química y Matemáticas II",fp:"Grado Superior de Laboratorio Clínico y Biomédico"},
   tec:{n:"Ingeniería y tecnología",c:"var(--tec)",bach:"Bachillerato de Ciencias y Tecnología",bc:"Ciencias y Tecnología",mat:"Matemáticas II, Física y Dibujo Técnico II o Tecnología e Ingeniería II",fp:"Grado Superior de Desarrollo de Aplicaciones (DAM/DAW)"},
   soc:{n:"Empresa y ciencias sociales",c:"var(--soc)",bach:"Bachillerato de Humanidades y Ciencias Sociales (itinerario de Sociales)",bc:"Ciencias Sociales",mat:"Matemáticas Aplicadas a las CC. SS. II y Empresa y Diseño de Modelos de Negocio",fp:"Grado Superior de Marketing y Publicidad"},
   hum:{n:"Humanidades y comunicación",c:"var(--hum)",bach:"Bachillerato de Humanidades y Ciencias Sociales (itinerario de Humanidades)",bc:"Humanidades",mat:"Latín II, Historia del Arte y Griego II o Literatura Dramática",fp:"Grado Superior de Producción de Audiovisuales y Espectáculos"},
@@ -295,6 +302,114 @@ const C=[
 ];
 
 
+/* más carreras: datos compactos [id, nombre, área, bachillerato, ponderan, nota mín, nota máx, salidas, universidades] */
+const BC={C:"Ciencias y Tecnología",S:"Humanidades y Ciencias Sociales (Sociales)",H:"Humanidades y Ciencias Sociales (Humanidades)",CS:"Ciencias y Tecnología o Humanidades y Ciencias Sociales",HS:"Humanidades y Ciencias Sociales",A:"Artes",AH:"Artes o Humanidades y Ciencias Sociales",X:"Cualquier modalidad"};
+const DAS={sal:["Biología","Química","Matemáticas II"],tec:["Matemáticas II","Física","Dibujo Técnico II o Tecnología e Ingeniería II"],soc:["Matemáticas Aplicadas a las CC. SS. I y II","Economía y Empresa y Diseño de Modelos de Negocio","Geografía"],hum:["Historia del Arte","Latín I y II","Literatura Universal o Griego"],art:["Dibujo Artístico I y II","Diseño o Cultura Audiovisual","Proyectos Artísticos"]};
+const DY={sal:["Refuerza Biología y Química desde 1º","Busca divulgación científica, ferias y campamentos de ciencia","Mejora tu inglés científico"],
+ tec:["Cuida Matemáticas II y Física: son las que más ponderan","Haz un proyecto propio: programar, montar un circuito o un robot","Ve a las jornadas de puertas abiertas de las escuelas de ingeniería"],
+ soc:["Cuida Matemáticas Aplicadas a las CC. SS.: suele ponderar alto","Sigue la actualidad económica y social","Practica con hojas de cálculo y presentaciones"],
+ hum:["Lee mucho y escribe a menudo","Mejora tus idiomas con certificados oficiales","Participa en debates, revistas o clubes de lectura"],
+ art:["Monta un porfolio con tus mejores trabajos","Visita exposiciones y sigue a creadores que te inspiren","Aprende una herramienta digital del sector"]};
+const MORE=[
+ ["odontologia","Odontología","sal","C","Biología, Química",11.5,13.2,"Clínica dental, ortodoncia, salud pública","ucm ub uv us ugr usc um ehu"],
+ ["farmacia","Farmacia","sal","C","Química, Biología",9,12.5,"Farmacia comunitaria y hospitalaria, industria farmacéutica, análisis clínicos","ucm ub uv us ugr usc usal ehu"],
+ ["nutricion","Nutrición Humana y Dietética","sal","C","Biología, Química",8,12,"Consulta de nutrición, hospitales, industria alimentaria, deporte",""],
+ ["optica","Óptica y Optometría","sal","C","Física, Biología, Matemáticas II",5,10,"Ópticas, clínicas oftalmológicas, industria óptica",""],
+ ["logopedia","Logopedia","sal","CS","Biología, Matemáticas Aplicadas a las CC. SS. II",6,11,"Centros de logopedia, colegios, hospitales, atención temprana",""],
+ ["terapia-ocupacional","Terapia Ocupacional","sal","CS","Biología",6,11,"Hospitales, residencias, centros de rehabilitación",""],
+ ["podologia","Podología","sal","C","Biología, Química",5,10.5,"Clínica podológica, deporte, hospitales",""],
+ ["biomedicina","Ciencias Biomédicas","sal","C","Biología, Química",11,13,"Investigación biomédica, laboratorio, industria farmacéutica",""],
+ ["bioquimica","Bioquímica","sal","C","Química, Biología, Matemáticas II",10,12.8,"Investigación, laboratorios, biotecnología","ucm uam ub uv us um"],
+ ["biotecnologia","Biotecnología","sal","C","Biología, Química, Matemáticas II",11,13,"Biotecnología sanitaria y agroalimentaria, investigación","uab usal upv ugr"],
+ ["genetica","Genética","sal","C","Biología, Química",11,12.8,"Investigación genética, diagnóstico, consejo genético",""],
+ ["microbiologia","Microbiología","sal","C","Biología, Química",9,12,"Laboratorios clínicos, seguridad alimentaria, investigación",""],
+ ["cafd","Ciencias de la Actividad Física y del Deporte","sal","CS","Biología, Matemáticas (según universidad); en algunas hay prueba física",7,11.5,"Entrenamiento, educación física, gestión deportiva, readaptación","upm ugr uv us udc unileon"],
+ ["alimentos","Ciencia y Tecnología de los Alimentos","sal","C","Química, Biología",5,10,"Industria alimentaria, control de calidad, seguridad alimentaria",""],
+ ["quimica","Química","sal","C","Química, Matemáticas II, Física",6,11.5,"Industria química y farmacéutica, laboratorios, medio ambiente","ucm uam ub uv us ugr usc udc"],
+ ["ambientales","Ciencias Ambientales","sal","C","Biología, Geología y Ciencias Ambientales, Química",5,10,"Consultoría ambiental, gestión de residuos, administración",""],
+ ["geologia","Geología","sal","C","Geología y Ciencias Ambientales, Química, Física",5,9,"Recursos minerales y agua, obra civil, riesgos naturales",""],
+ ["mar","Ciencias del Mar","sal","C","Biología, Química, Física",5,10.5,"Oceanografía, acuicultura, gestión costera, investigación",""],
+ ["aeroespacial","Ingeniería Aeroespacial","tec","C","Matemáticas II, Física",10.5,13.2,"Industria aeronáutica y espacial, aerolíneas, aeropuertos","upm upc us upv unileon"],
+ ["civil","Ingeniería Civil","tec","C","Matemáticas II, Física, Dibujo Técnico II",5,10,"Obras públicas, carreteras, puertos, consultoras","upm upc upv ugr udc"],
+ ["mecanica","Ingeniería Mecánica","tec","C","Matemáticas II, Física",5,11.5,"Diseño de máquinas, automoción, energía, mantenimiento","upm uc3m upc upv us unizar"],
+ ["electrica","Ingeniería Eléctrica","tec","C","Matemáticas II, Física",5,10,"Redes eléctricas, energías renovables, instalaciones",""],
+ ["electronica","Ingeniería Electrónica Industrial y Automática","tec","C","Matemáticas II, Física",5,11,"Automatización, robótica industrial, electrónica",""],
+ ["ing-quimica","Ingeniería Química","tec","C","Matemáticas II, Química, Física",5,11.5,"Industria química, energía, farmacéutica, medio ambiente","ucm upm ub uv us usc ugr"],
+ ["biomedica","Ingeniería Biomédica","tec","C","Matemáticas II, Física, Biología",10,13,"Tecnología sanitaria, prótesis, imagen médica",""],
+ ["teleco","Ingeniería de Tecnologías de Telecomunicación","tec","C","Matemáticas II, Física",5,12,"Telecomunicaciones, redes, electrónica, 5G","upm upc upv us ugr uvigo uc3m"],
+ ["telematica","Ingeniería Telemática","tec","C","Matemáticas II, Física",5,10,"Redes, internet de las cosas, servicios en la nube",""],
+ ["sonido","Ingeniería de Sistemas Audiovisuales (Sonido e Imagen)","tec","C","Matemáticas II, Física",5,10,"Televisión, sonido, streaming, producción técnica",""],
+ ["software","Ingeniería del Software","tec","C","Matemáticas II, Física",5,12,"Desarrollo de software, gestión de proyectos tecnológicos",""],
+ ["computadores","Ingeniería de Computadores","tec","C","Matemáticas II, Física",5,11,"Hardware, sistemas embebidos, redes",""],
+ ["sistemas-info","Ingeniería de Sistemas de Información","tec","C","Matemáticas II",5,10,"Sistemas de empresa, bases de datos, consultoría tecnológica",""],
+ ["ciberseguridad","Ingeniería en Ciberseguridad","tec","C","Matemáticas II, Física",8,12,"Seguridad informática, auditoría, defensa",""],
+ ["datos","Ciencia e Ingeniería de Datos","tec","C","Matemáticas II",10,13,"Ciencia de datos, analítica, inteligencia artificial",""],
+ ["ia","Inteligencia Artificial","tec","C","Matemáticas II, Física",11,13.3,"Aprendizaje automático, robótica, empresas tecnológicas",""],
+ ["robotica","Ingeniería Robótica","tec","C","Matemáticas II, Física",9,12.5,"Robótica, automatización, inteligencia artificial",""],
+ ["videojuegos","Diseño y Desarrollo de Videojuegos","tec","C","Matemáticas II, Física (según universidad)",6,11.5,"Estudios de videojuegos, programación gráfica, simulación",""],
+ ["multimedia","Ingeniería Multimedia","tec","C","Matemáticas II",5,10,"Desarrollo web y de apps, contenidos interactivos",""],
+ ["matematica-ing","Ingeniería Matemática","tec","C","Matemáticas II, Física",11,13.5,"Modelización, finanzas cuantitativas, datos",""],
+ ["fisica-ing","Ingeniería Física","tec","C","Matemáticas II, Física",11,13.5,"Investigación, tecnología cuántica, industria de alta tecnología",""],
+ ["fisica","Física","tec","C","Física, Matemáticas II",11,13.5,"Investigación, tecnología, datos, docencia","ucm uam ub uv us ugr usc usal"],
+ ["estadistica","Estadística","tec","CS","Matemáticas II o Matemáticas Aplicadas a las CC. SS. II",5,11,"Análisis de datos, encuestas, banca, institutos de estadística",""],
+ ["energia","Ingeniería de la Energía","tec","C","Matemáticas II, Física, Química",5,11.5,"Renovables, eficiencia energética, compañías eléctricas",""],
+ ["mecatronica","Ingeniería Mecatrónica","tec","C","Matemáticas II, Física",5,11,"Automoción, robótica, fabricación avanzada",""],
+ ["organizacion","Ingeniería en Organización Industrial","tec","C","Matemáticas II, Física",5,11,"Gestión de producción, logística, consultoría",""],
+ ["diseno-industrial","Ingeniería en Diseño Industrial y Desarrollo de Producto","tec","C","Matemáticas II, Dibujo Técnico II, Física",5,11,"Diseño de productos, ergonomía, fabricación",""],
+ ["materiales","Ingeniería de Materiales","tec","C","Matemáticas II, Física, Química",5,10,"Industria de materiales, automoción, aeroespacial",""],
+ ["ambiental","Ingeniería Ambiental","tec","C","Matemáticas II, Química, Biología",5,10,"Tratamiento de aguas y residuos, consultoría ambiental",""],
+ ["naval","Ingeniería Naval y Oceánica","tec","C","Matemáticas II, Física",5,9,"Astilleros, diseño de barcos, eólica marina",""],
+ ["minas","Ingeniería de Recursos Minerales y Energía (Minas)","tec","C","Matemáticas II, Física, Química",5,8,"Minería, geotecnia, energía",""],
+ ["agronomica","Ingeniería Agrícola y Agroalimentaria","tec","C","Matemáticas II, Biología, Química",5,8,"Explotaciones agrícolas, agroindustria, regadíos",""],
+ ["forestal","Ingeniería Forestal y del Medio Natural","tec","C","Matemáticas II, Biología",5,7,"Gestión de montes, incendios, espacios naturales",""],
+ ["alimentaria","Ingeniería Alimentaria","tec","C","Matemáticas II, Química, Biología",5,8,"Industria alimentaria, calidad, producción",""],
+ ["geomatica","Ingeniería Geomática y Topografía","tec","C","Matemáticas II, Dibujo Técnico II",5,7,"Topografía, cartografía, drones, sistemas de información geográfica",""],
+ ["edificacion","Edificación (Arquitectura Técnica)","tec","C","Matemáticas II, Dibujo Técnico II, Física",5,9,"Dirección de obra, seguridad, rehabilitación",""],
+ ["paisajismo","Paisajismo","tec","C","Biología, Dibujo Técnico II, Matemáticas II",5,8,"Diseño de parques y jardines, urbanismo, medio ambiente",""],
+ ["finanzas","Finanzas y Contabilidad","soc","S","Matemáticas Aplicadas a las CC. SS. II, Empresa y Diseño de Modelos de Negocio",5,11,"Banca, auditoría, asesoría fiscal, dirección financiera",""],
+ ["negocios-int","Negocios Internacionales","soc","S","Matemáticas Aplicadas a las CC. SS. II, Inglés, Empresa y Diseño de Modelos de Negocio",8,12.5,"Comercio exterior, multinacionales, exportación",""],
+ ["business-analytics","Business Analytics","soc","S","Matemáticas Aplicadas a las CC. SS. II o Matemáticas II",9,12.5,"Analítica de negocio, consultoría, datos",""],
+ ["actuarial","Economía Financiera y Actuarial","soc","S","Matemáticas Aplicadas a las CC. SS. II",5,10,"Seguros, banca, gestión de riesgos",""],
+ ["comercio","Comercio","soc","S","Matemáticas Aplicadas a las CC. SS. II, Empresa y Diseño de Modelos de Negocio",5,8,"Gestión comercial, distribución, retail",""],
+ ["rrhh","Relaciones Laborales y Recursos Humanos","soc","S","Matemáticas Aplicadas a las CC. SS. II, Economía, Historia",5,9,"Recursos humanos, asesoría laboral, graduado social",""],
+ ["gap","Gestión y Administración Pública","soc","S","Matemáticas Aplicadas a las CC. SS. II, Geografía",5,7,"Oposiciones, administración, gestión pública",""],
+ ["politicas","Ciencias Políticas y de la Administración","soc","S","Historia, Economía, Matemáticas Aplicadas a las CC. SS. II (según universidad)",5,11.5,"Administración pública, partidos, consultoría política, ONG","ucm uam uc3m ub ugr usc uv"],
+ ["sociologia","Sociología","soc","S","Matemáticas Aplicadas a las CC. SS. II, Geografía, Historia",5,10,"Investigación social, encuestas, políticas públicas",""],
+ ["rrii","Relaciones Internacionales","soc","S","Historia, Geografía, Segunda Lengua Extranjera II",9,12.8,"Diplomacia, organismos internacionales, ONG, empresas globales",""],
+ ["criminologia","Criminología","soc","CS","Biología, Matemáticas Aplicadas a las CC. SS. II (según universidad)",7,11.5,"Seguridad, prisiones, investigación criminal, oposiciones",""],
+ ["trabajo-social","Trabajo Social","soc","HS","Matemáticas Aplicadas a las CC. SS. II, Historia, Geografía",5,10,"Servicios sociales, ONG, sanidad, educación",""],
+ ["publicidad","Publicidad y Relaciones Públicas","soc","AH","Historia del Arte, Cultura Audiovisual, Matemáticas Aplicadas a las CC. SS. II",6,12,"Agencias de publicidad, comunicación de marcas, redes sociales",""],
+ ["eventos","Protocolo y Organización de Eventos","soc","HS","Geografía, Segunda Lengua Extranjera II",5,9,"Eventos, protocolo institucional, turismo",""],
+ ["gastronomia","Gastronomía y Artes Culinarias","soc","X","Química, Biología o Empresa (según universidad)",5,9,"Restauración, innovación culinaria, gestión de restaurantes",""],
+ ["filosofia","Filosofía","hum","H","Historia de la Filosofía, Latín II, Griego II",5,10,"Docencia, investigación, cultura, ética en empresas","ucm uam ub uv us ugr usc usal"],
+ ["hispanicas","Lengua y Literatura Españolas (Filología Hispánica)","hum","H","Latín II, Literatura Dramática, Historia del Arte",5,9,"Docencia, edición, corrección, gestión cultural",""],
+ ["ingleses","Estudios Ingleses","hum","H","Inglés, Latín II, Historia del Arte",5,11,"Docencia, traducción, empresas internacionales","ucm uam ub uv us ugr usc usal"],
+ ["clasica","Filología Clásica","hum","H","Latín II, Griego II",5,8,"Docencia, investigación, edición",""],
+ ["lenguas-modernas","Lenguas Modernas y sus Literaturas","hum","H","Segunda Lengua Extranjera II, Latín II",5,10,"Docencia, traducción, cultura, turismo",""],
+ ["linguistica","Lingüística","hum","H","Latín II, Griego II, Segunda Lengua Extranjera II",5,9,"Tecnologías del lenguaje, docencia, edición",""],
+ ["humanidades","Humanidades","hum","H","Historia del Arte, Latín II, Geografía",5,8,"Gestión cultural, edición, docencia",""],
+ ["historia-arte","Historia del Arte","hum","H","Historia del Arte, Latín II, Geografía",5,10,"Museos, galerías, patrimonio, gestión cultural","ucm uam ub uv us ugr usc usal"],
+ ["arqueologia","Arqueología","hum","H","Historia del Arte, Latín II, Geografía",5,9,"Excavaciones, patrimonio, museos",""],
+ ["geografia","Geografía y Ordenación del Territorio","hum","HS","Geografía, Historia, Matemáticas Aplicadas a las CC. SS. II",5,8,"Urbanismo, cartografía, medio ambiente, docencia",""],
+ ["antropologia","Antropología Social y Cultural","hum","HS","Historia, Geografía, Historia del Arte",5,9,"Investigación social, cooperación, museos",""],
+ ["comunicacion","Comunicación","hum","HS","Historia del Arte, Geografía, Cultura Audiovisual",6,11,"Comunicación corporativa, redes sociales, gabinetes de prensa",""],
+ ["documentacion","Información y Documentación","hum","X","Historia, Geografía",5,6,"Bibliotecas, archivos, gestión de la información",""],
+ ["asia","Estudios de Asia Oriental","hum","H","Geografía, Historia, Segunda Lengua Extranjera II",8,11,"Comercio con Asia, traducción, turismo, diplomacia",""],
+ ["arabes","Estudios Árabes e Islámicos","hum","H","Latín II, Geografía, Historia",5,7,"Traducción, cooperación, diplomacia, docencia",""],
+ ["gestion-cultural","Gestión Cultural","hum","HS","Historia del Arte, Geografía",5,9,"Teatros, festivales, museos, industrias culturales",""],
+ ["pedagogia","Pedagogía","hum","X","Matemáticas Aplicadas a las CC. SS. II, Historia, Biología (según universidad)",5,10,"Orientación educativa, formación en empresas, editoriales",""],
+ ["educacion-social","Educación Social","hum","X","Historia, Geografía, Matemáticas Aplicadas a las CC. SS. II",5,9,"Centros de menores, servicios sociales, inserción laboral",""],
+ ["restauracion","Conservación y Restauración del Patrimonio Cultural","art","A","Dibujo Artístico II, Química, Historia del Arte",5,9,"Museos, restauración de obras, patrimonio",""],
+ ["moda","Diseño de Moda","art","A","Dibujo Artístico II, Diseño",5,10,"Diseño de moda, estilismo, marcas textiles",""],
+ ["diseno-interiores","Diseño de Interiores","art","A","Dibujo Artístico II, Dibujo Técnico II, Diseño",5,10,"Interiorismo, decoración, escaparatismo",""],
+ ["diseno-multimedia","Diseño Multimedia y Gráfico","art","A","Diseño, Dibujo Artístico II, Cultura Audiovisual",5,10,"Diseño web, motion graphics, branding",""],
+ ["animacion","Animación","art","A","Dibujo Artístico II, Cultura Audiovisual",7,11.5,"Estudios de animación, videojuegos, publicidad",""],
+ ["cine","Cinematografía y Artes Audiovisuales","art","AH","Cultura Audiovisual, Historia del Arte",6,11,"Dirección, guion, montaje, producción",""],
+ ["fotografia","Fotografía y Creación Audiovisual","art","A","Cultura Audiovisual, Dibujo Artístico II",5,9,"Fotografía profesional, publicidad, prensa",""],
+ ["musicologia","Historia y Ciencias de la Música (Musicología)","art","AH","Análisis Musical II, Historia del Arte",5,9,"Investigación musical, gestión cultural, crítica, docencia",""],
+ ["artes-escenicas","Artes Escénicas e Interpretación","art","AH","Artes Escénicas II, Literatura Dramática; a menudo hay prueba específica",5,9,"Teatro, cine, televisión, docencia",""]
+];
+MORE.forEach(([id,n,a,b,p,mn,mx,s,u])=>C.push({id,n,a,b:BC[b],as:b==="X"?["Las que más te gusten: puedes entrar desde cualquier bachillerato"]:DAS[a],p,y:DY[a],s,fp:A[a].fp,nc:[mn,mx],u}));
 /* universidades públicas (selección) */
 const U={
  ucm:["Universidad Complutense de Madrid","Madrid"],uam:["Universidad Autónoma de Madrid","Madrid"],uc3m:["Universidad Carlos III de Madrid","Getafe (Madrid)"],urjc:["Universidad Rey Juan Carlos","Madrid"],upm:["Universidad Politécnica de Madrid","Madrid"],
@@ -360,7 +475,7 @@ document.getElementById("d-bus").textContent=`${C.length} carreras →`;
 /* plano del inicio */
 const board=document.getElementById("board"),brows=document.getElementById("brows"),bsvg=document.getElementById("bsvg");
 brows.innerHTML=K.map(k=>`<div class="brow" style="--c:${A[k].c}"><span class="bpill"><small>${esc(A[k].n)}</small><b>${esc(A[k].bc)}</b></span><span class="blink"></span>
-  <span class="bchips">${C.filter(c=>c.a===k).map(c=>`<a class="bchip" href="#carrera-${c.id}">${esc(short(c.n))}</a>`).join("")}</span></div>`).join("");
+  <span class="bchips">${C.filter(c=>c.a===k).slice(0,8).map(c=>`<a class="bchip" href="#carrera-${c.id}">${esc(short(c.n))}</a>`).join("")}<a class="bchip more" href="#carreras-${k}">Ver las ${C.filter(c=>c.a===k).length} →</a></span></div>`).join("");
 const drawBoard=()=>{
   const st=board.querySelector(".bstart"),W=st.clientWidth,H=st.clientHeight;if(!W||getComputedStyle(bsvg).display==="none")return;
   const bt=board.getBoundingClientRect().top,cy=H/2,x0=37;
@@ -392,7 +507,7 @@ const renderQuiz=()=>{
     quiz.innerHTML=`<div class="intro"><div class="card beige"><h1>Test de orientación</h1><p class="lead">Un solo test para saber qué carrera encaja contigo y qué bachillerato tienes que coger para llegar a ella. También te diremos qué tipo de estudiante eres.</p>
       <p style="margin-top:14px;font-weight:600">${Q.length} preguntas · unos 12 minutos · se guarda solo</p>
       <div class="btns" style="margin-top:22px"><button class="btn y" id="start">${n?`Seguir donde lo dejaste (${n}/${Q.length})`:"Empezar el test"}</button>${n?`<button class="btn ghost" id="again">Empezar de nuevo</button>`:""}</div></div>
-      <div class="card"><h3 style="margin-bottom:16px">Qué te vamos a preguntar</h3><div class="blocks">${blocksHtml()}</div></div></div>`;return}
+      <div class="card"><h3 style="margin-bottom:16px">Qué te vamos a preguntar</h3><div class="blocks">${blocksHtml()}</div></div></div><div class="ad banner" data-ad-slot="test-intro"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>`;return}
   const q=Q[st.i],v=st.a[st.i];let body;
   if(q.k==="L")body=`<div class="lik" role="group">${LK.map((l,i)=>`<button data-i="${i}" class="${v===i?"sel":""}" style="--k:${i}"><i></i>${l}</button>`).join("")}</div>`;
   else if(q.k==="G")body=`<div class="lik g6" role="group">${GR.slice(0,q.opt?6:5).map((l,i)=>`<button data-i="${i}" class="${v===i?"sel":""}" style="--k:${i<5?i:0}">${i<5?"<i></i>":""}${l}${GS[i]?`<small>${GS[i]}</small>`:""}</button>`).join("")}</div>`;
@@ -404,7 +519,7 @@ const renderQuiz=()=>{
     <h3 class="qtext">${qt}</h3>${body}
     <div class="qnav"><button class="btn ghost" id="prev">${st.i===0?"Volver":"Anterior"}</button>
     <button class="btn y" id="next" ${v===null?"disabled":""}>${st.i===Q.length-1?"Ver mi resultado":"Siguiente"}</button></div></div>
-    <div class="card beige side"><div class="blocks">${blocksHtml()}</div><p class="mini">${answered()} de ${Q.length} respondidas</p></div></div>`;
+    <div class="side" style="display:grid;gap:18px"><div class="card beige"><div class="blocks">${blocksHtml()}</div><p class="mini">${answered()} de ${Q.length} respondidas</p></div><div class="ad box" data-ad-slot="test-lateral"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div></div></div>`;
 };
 const TY=[[80,"Constante y organizado/a","Estudias con tiempo y tienes método. Puedes con cualquier bachillerato, incluido Ciencias, que pide trabajo diario.",["Sigue planificando por semanas","Cuida el descanso en época de exámenes","Explica los temas en voz alta para fijarlos"]],
  [55,"Trabajador/a con altibajos","Estudias, pero tu ritmo depende de la época. Con un poco más de rutina subirías bastante la nota.",["Fija una hora diaria de estudio, aunque sea corta","Apunta exámenes y entregas en una agenda","Empieza a repasar tres días antes, no uno"]],
@@ -416,7 +531,7 @@ const renderRes=()=>{
   const hmax=Q.reduce((n,q)=>n+(q.k==="Q"&&typeof q.x[0][1]!=="string"?Math.max(0,...q.x.map(o=>o[1].h||0)):0),0)||1;
   const hp=Math.round(Math.min(1,s.h/hmax)*100),ty=TY.find(x=>hp>=x[0]);
   const gv=n=>{const x=g.find(y=>y[0]===n);return x?x[1]:null};
-  const recs=C.filter(c=>c.a===k).concat(C.filter(c=>c.a===k2).slice(0,2));
+  const recs=C.filter(c=>c.a===k).slice(0,6).concat(C.filter(c=>c.a===k2).slice(0,2));
   const best=g.filter(x=>x[1]>=3).map(x=>x[0]),weak=g.filter(x=>x[1]<=1).map(x=>x[0]);
   const need={sal:["Biología y Geología","Física y Química"],tec:["Matemáticas","Física y Química"],soc:["Matemáticas"],hum:["Lengua Castellana y Literatura"],art:["Expresión Artística, Plástica o Música"]}[k].filter(n=>{const v=gv(n);return v!==null&&v<=1});
   const pct=x=>Math.round(s[x]/tot*100);
@@ -445,6 +560,7 @@ const renderRes=()=>{
     ${weak.length?`<p style="margin-top:8px"><b>A reforzar:</b> ${esc(weak.join(", "))}.</p>`:""}</div>
    <div class="card"><h3>Afinidad con cada área</h3><p class="mini" style="margin:6px 0 18px">Según tus gustos, habilidades y notas.</p>
     <div class="bars">${ord.map(x=>`<div class="bar"><span>${esc(A[x].n)}</span><span class="t"><b style="width:${pct(x)}%;background:${A[x].c}"></b></span><span class="v">${pct(x)}%</span></div>`).join("")}</div></div>
+   <div class="ad box" data-ad-slot="resultado"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
    <div class="btns"><button class="btn ghost" id="again">Repetir el test</button><a class="btn" href="#carreras">Ver todas las carreras</a></div>
   </div></div>`;
 };
@@ -480,25 +596,26 @@ const detail=c=>{const a=A[c.a];return `<div class="rb" style="--c:${a.c}">
     <div><h4>Otra vía: Formación Profesional</h4><p>${esc(c.fp)}. Al terminar un Grado Superior puedes entrar en la universidad con la nota del ciclo y subirla con la PAU.</p></div>
    </div>
    <div class="unis"><div class="nhead"><h4>Dónde estudiarla</h4><a class="maplink" href="${gmap("Universidades públicas grado "+short(c.n)+" España")}" target="_blank" rel="noopener">Ver todas en Google Maps ↗</a></div>
-    <p class="mini" style="margin-top:4px">Algunas universidades públicas que la ofrecen. Toca una para abrir su ubicación en Google Maps.</p>
-    <div class="ulist">${c.u.split(" ").map(k=>U[k]).sort((a,b)=>a[1].localeCompare(b[1],"es")).map(x=>`<a class="uni" href="${gmap(x[0]+", "+x[1])}" target="_blank" rel="noopener"><i></i><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span><em>Mapa ↗</em></a>`).join("")}</div></div>
+    ${c.u?`<p class="mini" style="margin-top:4px">Algunas universidades públicas que la ofrecen. Toca una para abrir su ubicación en Google Maps.</p>
+    <div class="ulist">${c.u.split(" ").map(k=>U[k]).sort((a,b)=>a[1].localeCompare(b[1],"es")).map(x=>`<a class="uni" href="${gmap(x[0]+", "+x[1])}" target="_blank" rel="noopener"><i></i><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span><em>Mapa ↗</em></a>`).join("")}</div>`:`<p class="mini" style="margin-top:4px">Toca «Ver todas en Google Maps» para ver dónde se imparte cerca de ti. La lista oficial está en el buscador QEDU del Ministerio de Universidades.</p>`}</div>
    </div>`};
 const renderAcc=()=>{
   const f=norm(qIn.value.trim()),r=C.filter(c=>(!area||c.a===area)&&(!f||norm(c.n+" "+A[c.a].n).includes(f)));
   cnt.textContent=`${r.length} ${r.length===1?"carrera":"carreras"}`;
-  acc.innerHTML=r.length?r.map(c=>{const on=c.id===cur;return `<div class="row ${on?"on":""}" id="r-${c.id}" style="--c:${A[c.a].c}">
-    <a class="rh" href="${on?"#carreras":"#carrera-"+c.id}" aria-expanded="${on}"><i></i><span>${esc(c.n)}<small>${esc(A[c.a].n)} · Bach. ${esc(bachOf(c))}</small></span>
+  acc.innerHTML=r.length?r.map((c,ix)=>{const on=c.id===cur;return (ix&&ix%15===0?`<div class="ad inlist" data-ad-slot="lista-${ix}"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>`:"")+`<div class="row ${on?"on":""}" id="r-${c.id}" style="--c:${A[c.a].c}">
+    <a class="rh" href="${on?"#carreras"+(area?"-"+area:""):"#carrera-"+c.id}" aria-expanded="${on}"><i></i><span>${esc(c.n)}<small>${esc(A[c.a].n)} · Bach. ${esc(bachOf(c))}</small></span>
     <span class="rng"><span><b style="left:${pc(c.nc[0])}%;width:${(pc(c.nc[1])-pc(c.nc[0])).toFixed(2)}%"></b></span>Nota de corte ${fmt(c.nc[0])}–${fmt(c.nc[1])}</span><span class="ch">+</span></a>
     ${on?detail(c):""}</div>`}).join(""):`<p class="empty">No encontramos esa carrera. Prueba con otra palabra o <a href="#test">haz el test</a>.</p>`;
 };
-fa.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;area=b.dataset.a;fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));renderAcc()});
+fa.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;area=b.dataset.a;try{history.replaceState(null,"","#carreras"+(area?"-"+area:""))}catch(err){}fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));renderAcc()});
 qIn.addEventListener("input",renderAcc);
 
 /* apartados */
 const go=()=>{
   let h=location.hash.slice(1)||"inicio",v=h;
   if(h==="test-carrera"||h==="test-bachillerato")v="test";
-  if(h.startsWith("carrera-")){v="carreras";const id=h.slice(8);cur=C.some(c=>c.id===id)?id:""}else if(h==="carreras")cur="";
+  if(h.startsWith("carrera-")){v="carreras";const id=h.slice(8);cur=C.some(c=>c.id===id)?id:""}else if(h==="carreras"){cur="";area="";fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.a===""))}
+  else if(h.startsWith("carreras-")&&A[h.slice(9)]){v="carreras";cur="";area=h.slice(9);fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.a===area))}
   if(!["inicio","test","carreras"].includes(v))v="inicio";
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   document.querySelectorAll(".tab").forEach(t=>{if(t.dataset.v===v)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")});
