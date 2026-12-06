@@ -140,6 +140,17 @@ svg text{font-family:Archivo,sans-serif;paint-order:stroke;stroke:#e9f8ee;stroke
 ul.clean{margin:6px 0 0;padding-left:20px}
 ul.clean li{margin:4px 0}
 /* buscador */
+.fbox{margin:12px 0 18px}.fbox summary{display:none}
+.filt{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px 12px;margin:10px 0 0;align-items:end}
+.filt label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft)}
+.filt select{font:600 15px Archivo,sans-serif;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.filt select.on{border-color:var(--c-car,#17955a);background:#eaf8f0}
+.filt .linkbtn{justify-self:start;min-height:44px;font-weight:700}
+@media(max-width:620px){.fbox summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;font-weight:700;min-height:46px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.fbox summary::-webkit-details-marker{display:none}.fbox summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--soft)}.fbox[open] summary::after{content:"–"}
+.fbox summary b{background:#17955a;color:#fff;border-radius:999px;padding:0 8px;font-size:13px}.fbox summary b:empty{display:none}
+#fa{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}#fa .chip{flex:none}
+.filt{grid-template-columns:1fr 1fr}.filt label{font-size:12px}.filt select{font-size:14px;padding:6px 8px}}
 .ftop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:end;margin-bottom:12px}
 .search{width:100%;font:16px Archivo,sans-serif;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 .acc{border-top:1px solid var(--line)}
@@ -518,7 +529,16 @@ details.more2>summary:hover{background:#eef5fd}
     <div><label for="q" class="mini">Buscar por nombre o área</label><input id="q" class="search" type="search" placeholder="Marketing, Medicina, Derecho…" autocomplete="off"></div>
     <p class="mini" id="count"></p>
   </div>
-  <div class="chips" id="fa" style="margin-bottom:18px"></div>
+  <div class="chips" id="fa"></div>
+  <details class="fbox" id="fbox"><summary>Filtrar por sueldo, jornada, nota… <b id="fnum"></b></summary><div class="filt" id="filt">
+    <label><span>💶 Sueldo al empezar</span><select id="f-sue"><option value="0">Cualquiera</option><option value="18">Desde 18.000 €</option><option value="20">Desde 20.000 €</option><option value="22">Desde 22.000 €</option><option value="24">Desde 24.000 €</option></select></label>
+    <label><span>🕘 Jornada</span><select id="f-jor"><option value="">Cualquiera</option><option value="oficina">Horario de oficina</option><option value="turnos">Turnos, guardias o fines de semana</option><option value="consulta">Consulta o atención al público</option><option value="escolar">Horario escolar, con vacaciones</option><option value="variable">Variable o por proyectos</option></select></label>
+    <label><span>🎯 Nota de corte</span><select id="f-nota"><option value="0">Cualquiera</option><option value="mi">Me llega con mi nota</option><option value="6">Nota menor de 6</option><option value="8">Nota menor de 8</option><option value="10">Nota menor de 10</option><option value="12">Nota menor de 12</option></select></label>
+    <label><span>📚 Bachillerato</span><select id="f-bach"><option value="">Cualquiera</option><option value="Ciencias y Tecnología">Ciencias y Tecnología</option><option value="Humanidades">Humanidades y CC. SS.</option><option value="Artes">Artes</option></select></label>
+    <label><span>⏱️ Duración</span><select id="f-dur"><option value="">Cualquiera</option><option value="4">4 años</option><option value="5">5 años o más</option></select></label>
+    <label><span>↕️ Ordenar por</span><select id="f-ord"><option value="">Recomendado</option><option value="sue">Más sueldo primero</option><option value="nota">Nota más baja primero</option><option value="nom">Nombre (A-Z)</option></select></label>
+    <button class="linkbtn" type="button" id="f-reset" hidden>Quitar filtros</button>
+  </div></details>
   <div class="ad banner" data-ad-slot="carreras-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
   <div class="acc" id="acc"></div>
 </div></div></section>
@@ -930,7 +950,7 @@ const prow2=c=>{const p=profOf(c),nr=nearList(c)[0];return `<a class="prow p2" h
 const notaLine=c=>{const n=myNota();if(n===null)return "";
   return n>=c.nc[1]?`<p class="status ok">Con tu nota (${fmt(n,2)}) entras en casi todas las universidades.</p>`:n>=c.nc[0]?`<p class="status mid">Con tu nota (${fmt(n,2)}) entras en algunas universidades. Mira tu plan B en «Ver más».</p>`:`<p class="status far">Con tu nota (${fmt(n,2)}) te faltan ${fmt(c.nc[0]-n,2)} puntos. Mira tu plan B en «Ver más».</p>`};
 const detail=c=>{const a=A[c.a],p=profOf(c),n=nearList(c)[0];return `<div class="rb" style="--c:${a.c}">
-   ${ess([["💶 Sueldo al empezar",money(p),"brutos al año · "+esc(p[0]),"money"],["🎯 Nota de corte",`${fmt(c.nc[0])} – ${fmt(c.nc[1])}`,"sobre 14 · orientativa"],["📚 Bachillerato",esc(bachOf(c).replace("Humanidades y Ciencias Sociales","Humanidades y CC. SS.")),""],["⏱️ Duración",esc(durOf(c)),"grado universitario"],n?["📍 La más cercana",`${n.d} km`,esc(n.u[0])]:null])}
+   ${ess([["💶 Sueldo al empezar",money(p),"brutos al año · "+esc(p[0]),"money"],["🎯 Nota de corte",`${fmt(c.nc[0])} – ${fmt(c.nc[1])}`,"sobre 14 · orientativa"],["📚 Bachillerato",esc(bachOf(c).replace("Humanidades y Ciencias Sociales","Humanidades y CC. SS.")),""],["⏱️ Duración",esc(durOf(c)),"grado universitario"],["🕘 Jornada",JOR[jorOf(c)],"lo más habitual"],n?["📍 La más cercana",`${n.d} km`,esc(n.u[0])]:null])}
    <p class="salidas"><b>De qué trabajarás:</b> ${esc(c.s)}.</p>
    ${notaLine(c)}
    <div class="btns" style="margin-top:14px">${n?`<a class="btn go-uni" href="${dirLink(n.u)}" target="_blank" rel="noopener">Cómo llegar a la más cercana</a>`:`<button class="btn go-uni" data-loc>Dime dónde vives</button>`}<button class="btn go-cmp" data-cmp="c:${c.id}">Comparar con otra</button><a class="btn go-nota" href="#nota">Calcular mi nota</a></div>
@@ -958,16 +978,31 @@ const unisHtml=c=>{const nl=nearList(c),n=nl[0];
   if(n)h+=`<div class="near"><span><small>La más cercana a ti</small><b>${esc(n.u[0])}</b><small>${esc(n.u[1])} · a unos ${n.d} km</small></span><a href="${dirLink(n.u)}" target="_blank" rel="noopener">Cómo llegar ↗</a></div>`;
   const items=n?nl:c.u.split(" ").map(k=>({k,u:U[k]})).sort((a,b)=>a.u[1].localeCompare(b.u[1],"es"));
   return h+`<div class="ulist">${items.map(x=>`<a class="uni" href="${LOC?dirLink(x.u):gmap(x.u[0]+", "+x.u[1])}" target="_blank" rel="noopener"><i></i><span><b>${esc(x.u[0])}</b><small>${esc(x.u[1])}</small></span><em>${x.d!==undefined?x.d+" km":"Mapa ↗"}</em></a>`).join("")}</div>`};
+const FS=["f-sue","f-jor","f-nota","f-bach","f-dur","f-ord"].map(id=>document.getElementById(id));
+const durN=c=>parseInt(durOf(c));
 const renderAcc=()=>{
-  const f=norm(qIn.value.trim()),r=C.filter(c=>(!area||c.a===area)&&(!f||norm(c.n+" "+A[c.a].n).includes(f)));
+  const [sue,jor,nota,bach,dur,ord]=FS.map(x=>x.value);let mi=null;
+  if(nota==="mi"){mi=myNota();const o=FS[2].querySelector('[value="mi"]');o.textContent=mi===null?"Me llega (calcula tu nota antes)":`Me llega con mi nota (${fmt(mi,2)})`}
+  FS.forEach(x=>x.classList.toggle("on",!!x.value&&x.value!=="0"));
+  const nf=FS.filter(x=>x.value&&x.value!=="0").length;document.getElementById("f-reset").hidden=!nf;document.getElementById("fnum").textContent=nf||"";
+  const f=norm(qIn.value.trim());let r=C.filter(c=>(!area||c.a===area)&&(!f||norm(c.n+" "+A[c.a].n).includes(f))
+    &&profOf(c)[1][0]>=+sue&&(!jor||jorOf(c)===jor)&&(!bach||c.b.includes(bach)||c.b.startsWith("Cualquier"))
+    &&(!dur||(dur==="4"?durN(c)===4:durN(c)>=5))
+    &&(nota==="0"||(nota==="mi"?(mi!==null&&c.nc[0]<=mi):c.nc[0]<+nota)));
+  if(ord==="sue")r=[...r].sort((a,b)=>profOf(b)[1][0]+profOf(b)[1][1]-profOf(a)[1][0]-profOf(a)[1][1]);
+  else if(ord==="nota")r=[...r].sort((a,b)=>a.nc[0]-b.nc[0]||a.nc[1]-b.nc[1]);
+  else if(ord==="nom")r=[...r].sort((a,b)=>a.n.localeCompare(b.n,"es"));
   cnt.textContent=`${r.length} ${r.length===1?"carrera":"carreras"}`;
   acc.innerHTML=r.length?r.map((c,ix)=>{const on=c.id===cur;return (ix&&ix%15===0?`<div class="ad inlist" data-ad-slot="lista-${ix}"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>`:"")+`<div class="row ${on?"on":""}" id="r-${c.id}" style="--c:${A[c.a].c}">
     <a class="rh" href="${on?"#carreras"+(area?"-"+area:""):"#carrera-"+c.id}" aria-expanded="${on}"><i></i><span>${esc(c.n)}<small>${esc(A[c.a].n)} · Bach. ${esc(bachOf(c))}</small></span>
     <span class="rng"><strong class="rmoney">≈ ${profOf(c)[1][0]}–${profOf(c)[1][1]} mil €/año</strong>Nota de corte ${fmt(c.nc[0])}–${fmt(c.nc[1])}</span><span class="ch">+</span></a>
-    ${on?detail(c):""}</div>`}).join(""):`<p class="empty">No encontramos esa carrera. Prueba con otra palabra o <a href="#test">haz el test</a>.</p>`;
+    ${on?detail(c):""}</div>`}).join(""):`<p class="empty">No hay carreras con esos filtros. ${nota==="mi"&&mi===null?`Primero <a href="#nota">calcula tu nota</a>. `:""}Prueba a quitar alguno o <a href="#test">haz el test</a>.</p>`;
 };
 fa.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;area=b.dataset.a;try{history.replaceState(null,"","#carreras"+(area?"-"+area:""))}catch(err){}fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));renderAcc()});
 qIn.addEventListener("input",renderAcc);
+FS.forEach(x=>x.addEventListener("change",renderAcc));
+if(!matchMedia("(max-width:620px)").matches)document.getElementById("fbox").open=true;
+document.getElementById("f-reset").addEventListener("click",()=>{FS.forEach(x=>x.value=x.options[0].value);renderAcc()});
 
 const SHARE={};
 const cssCol=c=>c.startsWith("var(")?getComputedStyle(document.documentElement).getPropertyValue(c.slice(4,-1)).trim()||"#2a5bd7":c;
@@ -1187,6 +1222,12 @@ const PROF={medicina:"med",enfermeria:"enf",fisioterapia:"fisio",psicologia:"psi
  "trabajo-social":"social","educacion-social":"social",pedagogia:"social",sociologia:"socio",antropologia:"socio",criminologia:"crim",derecho:"der",periodismo:"perio",comunicacion:"perio",
  traduccion:"idio",ingleses:"idio","lenguas-modernas":"idio",linguistica:"idio",hispanicas:"idio",primaria:"maes",infantil:"maes",
  diseno:"dis","diseno-multimedia":"dis","diseno-interiores":"dis",moda:"dis","diseno-industrial":"dis",animacion:"anim",audiovisual:"audio",cine:"audio",fotografia:"audio",sonido:"audio","bellas-artes":"arte",restauracion:"arte","artes-escenicas":"arte",musicologia:"hum"};
+const JOR={oficina:"Horario de oficina",turnos:"Turnos, guardias o fines de semana",consulta:"Consulta o atención al público",escolar:"Horario escolar, con vacaciones",variable:"Variable o por proyectos"};
+const JORP={dev:"oficina",datos:"oficina",ciber:"oficina",ing:"oficina",empresa:"oficina",mkt:"oficina",rrhh:"oficina",inter:"oficina",socio:"oficina",crim:"oficina",lab:"oficina",idio:"oficina",anim:"oficina",der:"oficina",
+ med:"turnos",enf:"turnos",tur:"turnos",cafd:"turnos",maes:"escolar",hum:"escolar",
+ fisio:"consulta",psico:"consulta",farma:"consulta",vet:"consulta",odonto:"consulta",nutri:"consulta",sani:"consulta",social:"consulta",
+ obra:"variable",agro:"variable",amb:"variable",perio:"variable",dis:"variable",audio:"variable",arte:"variable"};
+const jorOf=c=>JORP[Object.keys(DIA).find(k=>DIA[k]===profOf(c))]||"oficina";
 const profOf=c=>DIA[PROF[c.id]||({sal:"sani",tec:"ing",soc:"empresa",hum:"hum",art:"dis"})[c.a]];
 const salTxt=p=>`≈ ${p[1][0]}.000–${p[1][1]}.000 € brutos al año`;
 const diaHtml=(p,c)=>`<div class="dia" style="--c:${c}"><div class="nhead"><h4>Un día como ${esc(p[0].toLowerCase().replace(/^./,m=>m))}</h4><span class="sal">${salTxt(p)} al empezar</span></div>
