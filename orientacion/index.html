@@ -38,6 +38,8 @@ nav.top .wrap{display:flex;align-items:center;gap:4px 18px;padding:8px max(5vw,1
 .logo i{width:18px;height:18px;border-radius:50%;background:var(--grad);box-shadow:inset 0 0 0 4px #fff,0 0 0 2px var(--blue)}
 .tab{text-decoration:none;font-weight:600;font-size:14px;padding:8px 2px;color:var(--soft);border-bottom:3px solid transparent;flex:none;white-space:nowrap}
 .tab:hover{color:var(--ink)}
+.tab .sh{display:none}
+@media(max-width:480px){.tab .lg{display:none}.tab .sh{display:inline}.locbtn{max-width:120px}}
 .tab[aria-current=page]{color:var(--ink);border-image:var(--grad) 1}
 .view{display:none}.view.on{display:block;animation:open .35s ease both}
 @keyframes open{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -247,8 +249,9 @@ background:radial-gradient(55% 75% at 0% 15%,#3d80f7 0%,rgba(61,128,247,0) 65%),
 <body>
 <nav class="top"><div class="wrap">
   <a class="logo" href="#inicio" aria-label="Tu Ruta Académica, inicio"><i></i><span>Tu Ruta Académica</span></a>
-  <a class="tab" href="#test" data-v="test">Test de orientación</a>
-  <a class="tab" href="#carreras" data-v="carreras">Buscar carrera</a>
+  <a class="tab" href="#test" data-v="test"><span class="lg">Test de orientación</span><span class="sh">Test</span></a>
+  <a class="tab" href="#test-fp" data-v="fp"><span class="lg">Test de FP</span><span class="sh">FP</span></a>
+  <a class="tab" href="#carreras" data-v="carreras"><span class="lg">Buscar carrera</span><span class="sh">Carreras</span></a>
   <button class="locbtn" id="locbtn" type="button" aria-label="Cambiar dónde vives"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg><span id="locname">¿Dónde vives?</span></button>
 </div></nav>
 
@@ -262,6 +265,7 @@ background:radial-gradient(55% 75% at 0% 15%,#3d80f7 0%,rgba(61,128,247,0) 65%),
   <div class="doors" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
     <a class="door" href="#test" style="--c:var(--blue)"><i class="dot"></i><b>Hacer el test de orientación</b><span>Tus gustos, tus notas y cómo estudias. Al final: tu carrera y tu bachillerato.</span><em id="d-test"></em></a>
     <a class="door" href="#carreras" style="--c:var(--green)"><i class="dot"></i><b>Ya sé qué quiero estudiar</b><span>Bachillerato, asignaturas, nota de corte y universidades de cada carrera.</span><em id="d-bus"></em></a>
+    <a class="door" href="#test-fp" style="--c:#1f8a9a"><i class="dot"></i><b>Test de Formación Profesional</b><span>Grado Básico, Medio o Superior: a qué nivel puedes entrar, qué familia te encaja y qué ciclos mirar.</span><em id="d-fp"></em></a>
   </div>
 <div class="ad banner" data-ad-slot="inicio-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
   <div class="mapbox">
@@ -280,6 +284,16 @@ background:radial-gradient(55% 75% at 0% 15%,#3d80f7 0%,rgba(61,128,247,0) 65%),
  </div><div class="tear" data-tear="7"></div></header>
  <div class="band after-hero"><div class="wrap">
   <div id="quiz"></div>
+</div></div></section>
+
+<section class="view" id="v-fp">
+ <header class="hero sm"><div class="wrap">
+  <div class="crumb"><a href="#inicio">Inicio</a><span>›</span><span>Test de FP</span></div>
+  <h1>Test de Formación Profesional</h1>
+  <p style="margin-top:10px;max-width:62ch">Grado Básico, Grado Medio o Grado Superior: tu nivel, tu familia profesional y los ciclos que te encajan.</p>
+ </div><div class="tear" data-tear="23"></div></header>
+ <div class="band after-hero"><div class="wrap">
+  <div id="fpquiz"></div>
 </div></div></section>
 
 <section class="view" id="v-carreras">
@@ -722,17 +736,157 @@ const renderAcc=()=>{
 fa.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;area=b.dataset.a;try{history.replaceState(null,"","#carreras"+(area?"-"+area:""))}catch(err){}fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));renderAcc()});
 qIn.addEventListener("input",renderAcc);
 
+const adHtml=(k,slot)=>`<div class="ad ${k}" data-ad-slot="${slot}"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>`;
+/* test de FP: nivel (Grado Básico, Medio o Superior) y familia profesional. Basado en el modelo RIASEC de Holland y en las familias de TodoFP */
+const RI={R:["Realista","Te gusta lo práctico: herramientas, máquinas, trabajar con las manos y moverte."],I:["Investigador","Te gusta entender por qué pasan las cosas, analizar y comprobar."],A:["Artístico","Te gusta crear, diseñar y expresarte con imagen, música o estilo."],S:["Social","Te gusta ayudar, enseñar y cuidar de otras personas."],E:["Emprendedor","Te gusta convencer, vender, liderar y tomar decisiones."],C:["Convencional","Te gusta el orden, los datos y seguir un plan."]};
+const RK=Object.keys(RI);
+const FAM={
+ ifc:{n:"Informática y Comunicaciones",c:"#2a5bd7",r:"IC",b:["Informática de Oficina","Informática y Comunicaciones"],m:["Sistemas Microinformáticos y Redes"],s:["Desarrollo de Aplicaciones Multiplataforma (DAM)","Desarrollo de Aplicaciones Web (DAW)","Administración de Sistemas Informáticos en Red (ASIR)"],w:"Técnico/a de sistemas, programador/a, soporte informático, ciberseguridad"},
+ san:{n:"Sanidad",c:"#1a9b73",r:"SI",b:[],m:["Cuidados Auxiliares de Enfermería","Farmacia y Parafarmacia","Emergencias Sanitarias"],s:["Laboratorio Clínico y Biomédico","Higiene Bucodental","Imagen para el Diagnóstico y Medicina Nuclear","Dietética","Anatomía Patológica y Citodiagnóstico"],w:"Hospitales, centros de salud, laboratorios, farmacias, ambulancias"},
+ ssc:{n:"Servicios Socioculturales y a la Comunidad",c:"#c2503a",r:"SA",b:["Actividades Domésticas y Limpieza de Edificios"],m:["Atención a Personas en Situación de Dependencia"],s:["Educación Infantil","Integración Social","Animación Sociocultural y Turística","Promoción de Igualdad de Género","Mediación Comunicativa"],w:"Escuelas infantiles, residencias, servicios sociales, ocio y tiempo libre"},
+ adg:{n:"Administración y Gestión",c:"#5b7083",r:"CE",b:["Servicios Administrativos"],m:["Gestión Administrativa"],s:["Administración y Finanzas","Asistencia a la Dirección"],w:"Oficinas, gestorías, bancos, departamentos de administración"},
+ com:{n:"Comercio y Marketing",c:"#d39b0c",r:"EC",b:["Servicios Comerciales"],m:["Actividades Comerciales"],s:["Marketing y Publicidad","Comercio Internacional","Transporte y Logística","Gestión de Ventas y Espacios Comerciales"],w:"Tiendas, ventas, marketing digital, logística, exportación"},
+ hot:{n:"Hostelería y Turismo",c:"#e07b39",r:"RE",b:["Cocina y Restauración"],m:["Cocina y Gastronomía","Servicios en Restauración"],s:["Dirección de Cocina","Gestión de Alojamientos Turísticos","Agencias de Viajes y Gestión de Eventos","Guía, Información y Asistencias Turísticas"],w:"Restaurantes, hoteles, agencias de viajes, eventos"},
+ imp:{n:"Imagen Personal",c:"#b0478f",r:"AS",b:["Peluquería y Estética"],m:["Peluquería y Cosmética Capilar","Estética y Belleza"],s:["Estética Integral y Bienestar","Estilismo y Dirección de Peluquería","Caracterización y Maquillaje Profesional"],w:"Peluquerías, centros de estética, spas, cine y teatro"},
+ ims:{n:"Imagen y Sonido",c:"#8a4a8c",r:"AR",b:[],m:["Vídeo Disc-jockey y Sonido"],s:["Realización de Proyectos Audiovisuales y Espectáculos","Producción de Audiovisuales y Espectáculos","Animaciones 3D, Juegos y Entornos Interactivos","Iluminación, Captación y Tratamiento de Imagen","Sonido para Audiovisuales y Espectáculos"],w:"Televisión, cine, radio, productoras, videojuegos, conciertos"},
+ ele:{n:"Electricidad y Electrónica",c:"#2f7fc0",r:"RI",b:["Electricidad y Electrónica"],m:["Instalaciones Eléctricas y Automáticas","Instalaciones de Telecomunicaciones"],s:["Automatización y Robótica Industrial","Sistemas Electrotécnicos y Automatizados","Mantenimiento Electrónico","Sistemas de Telecomunicaciones e Informáticos"],w:"Instaladoras eléctricas, industria, telecomunicaciones, robótica"},
+ tmv:{n:"Transporte y Mantenimiento de Vehículos",c:"#22647a",r:"RI",b:["Mantenimiento de Vehículos"],m:["Electromecánica de Vehículos Automóviles","Carrocería","Electromecánica de Maquinaria"],s:["Automoción","Mantenimiento Aeromecánico de Aviones con Motor de Turbina"],w:"Talleres, concesionarios, aeropuertos, flotas de transporte"},
+ fme:{n:"Fabricación Mecánica",c:"#3d6f8f",r:"RC",b:["Fabricación y Montaje"],m:["Soldadura y Calderería","Mecanizado"],s:["Diseño en Fabricación Mecánica","Programación de la Producción en Fabricación Mecánica"],w:"Industria del metal, automoción, astilleros, fabricación de piezas"},
+ ima:{n:"Instalación y Mantenimiento",c:"#2c8fb0",r:"RI",b:[],m:["Mantenimiento Electromecánico","Instalaciones de Producción de Calor","Instalaciones Frigoríficas y de Climatización"],s:["Mecatrónica Industrial","Mantenimiento de Instalaciones Térmicas y de Fluidos"],w:"Mantenimiento industrial, climatización, fontanería, calefacción"},
+ eoc:{n:"Edificación y Obra Civil",c:"#7a6a52",r:"RC",b:["Reforma y Mantenimiento de Edificios"],m:["Construcción"],s:["Proyectos de Edificación","Proyectos de Obra Civil"],w:"Constructoras, reformas, estudios de arquitectura e ingeniería"},
+ afd:{n:"Actividades Físicas y Deportivas",c:"#22a866",r:"SR",b:["Acceso y Conservación en Instalaciones Deportivas"],m:["Guía en el Medio Natural y de Tiempo Libre"],s:["Acondicionamiento Físico","Enseñanza y Animación Sociodeportiva"],w:"Gimnasios, clubes, campamentos, turismo activo"},
+ aga:{n:"Agraria",c:"#4f9a3a",r:"RI",b:["Agro-jardinería y Composiciones Florales"],m:["Producción Agropecuaria","Jardinería y Floristería","Aprovechamiento y Conservación del Medio Natural"],s:["Paisajismo y Medio Rural","Gestión Forestal y del Medio Natural","Ganadería y Asistencia en Sanidad Animal"],w:"Explotaciones agrarias, viveros, jardinería, guardería forestal"},
+ ina:{n:"Industrias Alimentarias",c:"#a07a1c",r:"RC",b:[],m:["Panadería, Repostería y Confitería","Elaboración de Productos Alimenticios"],s:["Procesos y Calidad en la Industria Alimentaria","Vitivinicultura"],w:"Panaderías, pastelerías, bodegas, industria alimentaria"},
+ qui:{n:"Química",c:"#3a8a8a",r:"IR",b:[],m:["Operaciones de Laboratorio","Planta Química"],s:["Laboratorio de Análisis y de Control de Calidad","Química Industrial"],w:"Laboratorios, industria química y farmacéutica, control de calidad"},
+ arg:{n:"Artes Gráficas",c:"#6b5bb5",r:"AC",b:["Artes Gráficas"],m:["Preimpresión Digital","Impresión Gráfica"],s:["Diseño y Edición de Publicaciones Impresas y Multimedia","Diseño y Gestión de la Producción Gráfica"],w:"Imprentas, editoriales, agencias de diseño, packaging"},
+ ena:{n:"Energía y Agua",c:"#1f86a8",r:"RI",b:[],m:["Redes y Estaciones de Tratamiento de Aguas"],s:["Energías Renovables","Eficiencia Energética y Energía Solar Térmica"],w:"Parques eólicos y solares, empresas de agua, eficiencia energética"},
+ sea:{n:"Seguridad y Medio Ambiente",c:"#3b7f5a",r:"SR",b:[],m:["Emergencias y Protección Civil"],s:["Coordinación de Emergencias y Protección Civil","Educación y Control Ambiental","Química y Salud Ambiental"],w:"Bomberos y protección civil, educación ambiental, control sanitario"},
+ tcp:{n:"Textil, Confección y Piel",c:"#c25a7a",r:"AR",b:["Arreglo y Reparación de Artículos Textiles y de Piel"],m:["Confección y Moda"],s:["Patronaje y Moda","Vestuario a Medida y de Espectáculos"],w:"Talleres de moda, marcas de ropa, vestuario de teatro y cine"},
+ mam:{n:"Madera, Mueble y Corcho",c:"#8a5a32",r:"RA",b:["Carpintería y Mueble"],m:["Carpintería y Mueble","Instalación y Amueblamiento"],s:["Diseño y Amueblamiento"],w:"Carpinterías, fábricas de muebles, montaje de cocinas e interiores"},
+ map:{n:"Marítimo-Pesquera",c:"#1d5d74",r:"RE",b:[],m:["Navegación y Pesca de Litoral","Cultivos Acuícolas"],s:["Transporte Marítimo y Pesca de Altura","Acuicultura"],w:"Barcos de pesca y transporte, puertos, piscifactorías"}
+};
+const FK=Object.keys(FAM);
+const FBL=[
+ {t:"Tu situación",s:"Para saber a qué nivel puedes entrar",q:[
+  ["Q","¿Qué estudios tienes terminados, o terminarás este curso?",[["No voy a terminar la ESO (estoy en 3º o 4º)",{lv:"sin"}],["Terminaré 4º de ESO con el título",{lv:"eso"}],["Tengo, o tendré, el Bachillerato",{lv:"bach"}],["Tengo un Grado Medio",{lv:"gm"}],["Tengo un Grado Básico",{lv:"gb"}],["Ya no estudio y no tengo el título de la ESO",{lv:"adulto"}]]],
+  ["Q","¿Cuántos años tienes?",[["15 o 16",{age:16}],["17",{age:17}],["18 o 19",{age:19}],["20 o más",{age:20}]]],
+  ["Q","Cuando acabes la FP, ¿qué te gustaría hacer?",[["Empezar a trabajar cuanto antes",{nx:1}],["Seguir con otro ciclo de nivel más alto",{nx:2}],["Ir a la universidad",{nx:3}],["Todavía no lo sé",{}]]],
+  ["Q","¿Cómo prefieres aprender?",[["Haciendo cosas prácticas",{R:3}],["Mitad práctica y mitad teoría",{I:1,C:1}],["Leyendo y entendiendo la teoría",{I:3}]]],
+  ["Q","¿Te gustaría hacer parte de la formación dentro de una empresa?",[["Sí, cuanto más tiempo en la empresa mejor",{R:1,E:1}],["Sí, pero sin agobios",{}],["Prefiero estar en el centro de estudios",{I:1,C:1}]]]]},
+ {t:"Cómo eres",s:"Afirmaciones",q:[
+  ["L","Me gusta arreglar cosas con mis manos","R"],["L","Me gusta averiguar por qué pasan las cosas","I"],["L","Me gusta dibujar, diseñar o crear cosas originales","A"],["L","Me gusta ayudar y enseñar a otras personas","S"],["L","Me gusta convencer a los demás de mis ideas","E"],["L","Me gusta hacer las cosas con orden y siguiendo instrucciones","C"],
+  ["L","Prefiero estar en movimiento a estar sentado/a todo el día","R"],["L","Disfruto con experimentos, pruebas y análisis","I"],["L","Me fijo mucho en la estética y en los detalles","A"],["L","Se me da bien escuchar y tengo paciencia","S"],["L","Me vería con mi propio negocio","E"],["L","Me siento cómodo/a con números, tablas y datos","C"],
+  ["L","Me gusta usar herramientas y máquinas","R"],["L","Me gusta resolver problemas difíciles paso a paso","I"],["L","Me gusta expresarme con música, imagen o vídeo","A"],["L","Me gustaría un trabajo en el que trate con mucha gente","S"],["L","Me gusta liderar un grupo","E"],["L","Me gusta que todo esté planificado","C"]]},
+ {t:"Trabajos que te imaginas",s:"Afirmaciones",q:[
+  ["L","Me gustaría montar ordenadores, redes o programar aplicaciones","ifc"],["L","Me vería trabajando en un hospital, un laboratorio o una farmacia","san"],["L","Me gustaría cuidar de niños, personas mayores o con discapacidad","ssc"],["L","Me gusta tener papeles, cuentas y archivos bien organizados","adg"],
+  ["L","Me gustaría vender, atender a clientes o llevar las redes de una marca","com"],["L","Me encanta cocinar o atender a la gente en un hotel o restaurante","hot"],["L","Me gusta peinar, maquillar o cuidar la imagen de otras personas","imp"],["L","Me gustaría grabar y editar vídeo, hacer fotos o trabajar con sonido","ims"],
+  ["L","Me interesa la electricidad: instalar, conectar y reparar circuitos","ele"],["L","Me gustaría reparar coches, motos o incluso aviones","tmv"],["L","Me gusta trabajar el metal: soldar, cortar y fabricar piezas","fme"],["L","Me vería instalando y reparando calefacción, aire acondicionado o maquinaria","ima"],
+  ["L","Me gustaría trabajar en obras: construir, reformar o hacer planos","eoc"],["L","Me gustaría ser monitor/a deportivo o entrenador/a","afd"],["L","Me gusta el campo: plantas, jardines, animales o el monte","aga"],["L","Me gustaría hacer pan y pasteles, o trabajar en una bodega","ina"],
+  ["L","Me gustaría hacer análisis en un laboratorio químico","qui"],["L","Me gusta maquetar revistas, diseñar carteles o imprimir","arg"],["L","Me gustaría trabajar en emergencias o cuidando el medio ambiente","sea"],["L","Me gustaría diseñar y coser ropa","tcp"]]},
+ {t:"Situaciones",s:"Elige una opción",q:[
+  ["Q","¿Dónde te gustaría trabajar?",[["En una oficina",{adg:3,com:1}],["En un taller o una fábrica",{fme:2,tmv:2,mam:1}],["En un hospital o centro de salud",{san:4}],["Al aire libre",{aga:2,afd:2,eoc:1,map:1}],["En una cocina, un hotel o una tienda",{hot:3,com:1}],["En un estudio creativo o un plató",{ims:3,arg:1,tcp:1}]]],
+  ["Q","¿Con qué te gusta trabajar?",[["Con personas",{ssc:2,san:1,afd:1,imp:1}],["Con máquinas y herramientas",{fme:2,tmv:2,ima:1}],["Con ordenadores",{ifc:4}],["Con números y documentos",{adg:3,com:1}],["Con materiales: madera, tela o comida",{mam:2,tcp:1,ina:1,hot:1}],["Con plantas, animales o en el mar",{aga:3,map:2}]]],
+  ["Q","¿Qué arreglarías con más gusto?",[["Un enchufe o la instalación de luz",{ele:4}],["Un ordenador que no arranca",{ifc:3,ele:1}],["Un coche que hace un ruido raro",{tmv:4}],["Una tubería o la calefacción",{ima:4}],["Un mueble roto",{mam:4}],["La herida leve de un amigo",{san:3,sea:1}]]],
+  ["Q","¿Qué te parece más importante en un trabajo?",[["Ayudar a otras personas",{ssc:2,san:2}],["Crear algo con mis manos",{fme:1,mam:1,tcp:1,ina:1,hot:1}],["Que la tecnología funcione",{ifc:2,ele:2}],["Ganar dinero vendiendo",{com:3,adg:1}],["Cuidar el planeta",{ena:3,sea:2,aga:1}],["Expresar mi creatividad",{ims:2,arg:1,imp:1,tcp:1}]]],
+  ["Q","¿Qué tema te llama más?",[["Energía solar y renovables",{ena:4}],["Deporte y vida sana",{afd:4}],["Moda y belleza",{imp:2,tcp:2}],["Videojuegos y animación 3D",{ims:2,ifc:2}],["Gastronomía",{hot:3,ina:1}],["Barcos y pesca",{map:4}]]],
+  ["Q","En un equipo prefieres…",[["Organizar y repartir tareas",{adg:2,com:2}],["Hacer la parte práctica",{fme:1,ele:1,eoc:1,tmv:1}],["Cuidar del grupo",{ssc:3}],["Diseñar y aportar ideas",{arg:2,ims:2}],["Investigar y comprobar que todo está bien",{qui:2,san:1,ifc:1}]]],
+  ["Q","¿Qué horario llevarías mejor?",[["Turnos de noche o fines de semana",{san:1,hot:1,sea:1}],["Horario de oficina",{adg:1,ifc:1,com:1}],["Temporadas fuertes y otras más tranquilas",{hot:1,aga:1,afd:1}],["Me da igual",{}]]]]}
+];
+const FQ=[];FBL.forEach((b,bi)=>b.q.forEach(q=>FQ.push({k:q[0],t:q[1],x:q[2],b:bi})));
+const fpq=document.getElementById("fpquiz");
+const fblank=()=>({i:0,a:Array(FQ.length).fill(null),done:false,go:false});
+let fst=fblank();
+try{const s=JSON.parse(localStorage.getItem("ruta-test-fp")||"null");if(s&&s.a&&s.a.length===FQ.length)fst=s}catch(e){}
+const fsave=()=>{try{localStorage.setItem("ruta-test-fp",JSON.stringify(fst))}catch(e){}};
+const fans=()=>fst.a.filter(x=>x!==null).length;
+const fblocks=()=>FBL.map((b,bi)=>{const qs=FQ.map((q,i)=>i).filter(i=>FQ[i].b===bi),d=qs.every(i=>fst.a[i]!==null),cur=fst.go&&!fst.done&&FQ[fst.i].b===bi;
+  return `<div class="stn ${d?"done":""} ${cur?"cur":""}"><i></i><span><b>${esc(b.t)}</b><small>${qs.length} preguntas · ${esc(b.s)}</small></span></div>`}).join("");
+const renderFp=()=>{
+  if(fst.done)return renderFpRes();
+  if(!fst.go){const n=fans();
+    fpq.innerHTML=`<div class="intro"><div class="card beige"><h2>Antes de empezar</h2><p class="lead">Te diremos a qué nivel de FP puedes entrar (Grado Básico, Medio o Superior), qué familia profesional encaja contigo y qué ciclos mirar.</p>
+      <p style="margin-top:14px;font-weight:600">${FQ.length} preguntas · unos 10 minutos · se guarda solo</p>
+      <div class="btns" style="margin-top:22px"><button class="btn y" id="fstart">${n?`Seguir donde lo dejaste (${n}/${FQ.length})`:"Empezar el test"}</button>${n?`<button class="btn ghost" id="fagain">Empezar de nuevo</button>`:""}</div></div>
+      <div class="card"><h3 style="margin-bottom:16px">Qué te vamos a preguntar</h3><div class="blocks">${fblocks()}</div></div></div>${adHtml("banner","fp-intro")}`;return}
+  const q=FQ[fst.i],v=fst.a[fst.i];
+  const body=q.k==="L"?`<div class="lik" role="group">${LK.map((l,i)=>`<button data-i="${i}" class="${v===i?"sel":""}" style="--k:${i}"><i></i>${l}</button>`).join("")}</div>`
+    :`<div class="opts">${q.x.map((o,i)=>`<button class="opt ${v===i?"sel":""}" data-i="${i}">${esc(o[0])}</button>`).join("")}</div>`;
+  fpq.innerHTML=`<div class="tgrid"><div class="card">
+    <div class="bar1"><b style="width:${Math.round(fans()/FQ.length*100)}%"></b></div>
+    <p class="qn">Pregunta ${fst.i+1} de ${FQ.length} · ${esc(FBL[q.b].t)}</p>
+    <h3 class="qtext">${q.k==="L"?`¿Cuánto te identificas con «${esc(q.t)}»?`:esc(q.t)}</h3>${body}
+    <div class="qnav"><button class="btn ghost" id="fprev">${fst.i===0?"Volver":"Anterior"}</button>
+    <button class="btn y" id="fnext" ${v===null?"disabled":""}>${fst.i===FQ.length-1?"Ver mi resultado":"Siguiente"}</button></div></div>
+    <div class="side" style="display:grid;gap:18px"><div class="card beige"><div class="blocks">${fblocks()}</div><p class="mini">${fans()} de ${FQ.length} respondidas</p></div>${adHtml("box","fp-lateral")}</div></div>`;
+};
+const LEV={gb:["Grado Básico","Dura 2 años y es gratuito. Al aprobarlo obtienes también el título de la ESO y puedes pasar a un Grado Medio.","Grado Medio"],
+ gm:["Grado Medio","Dura 2 años (unas 2.000 horas, con prácticas en empresa). Con el título puedes trabajar como técnico/a o pasar a un Grado Superior.","Grado Superior"],
+ gs:["Grado Superior","Dura 2 años (unas 2.000 horas, con prácticas en empresa). Con el título puedes trabajar como técnico/a superior o entrar en la universidad.","Universidad"]};
+const renderFpRes=()=>{
+  const s={},ri={};FK.forEach(k=>s[k]=0);RK.forEach(k=>ri[k]=0);let lv="eso",age=16,nx=0;
+  FQ.forEach((q,i)=>{const v=fst.a[i];if(v===null)return;
+    if(q.k==="L"){if(RI[q.x])ri[q.x]+=v;else s[q.x]+=v*2}
+    else{const m=q.x[v][1];for(const k in m){if(k==="lv")lv=m[k];else if(k==="age")age=m[k];else if(k==="nx")nx=m[k];else if(RI[k])ri[k]+=m[k];else s[k]+=m[k]}}});
+  FK.forEach(k=>{for(const L of FAM[k].r)s[k]+=ri[L]*.6});
+  let L="gm",note="Con el título de la ESO entras directamente en un Grado Medio.";
+  if(lv==="sin"){if(age<=17){L="gb";note="Como no terminarás la ESO y tienes entre 15 y 17 años, puedes entrar en un Grado Básico, que además te da el título de la ESO."}else{L="gm";note="Sin el título de la ESO puedes entrar en un Grado Medio con la prueba de acceso (desde los 17 años) o con un curso de acceso."}}
+  else if(lv==="adulto"){L=age>=19?"gs":"gm";note=age>=19?"Sin título, puedes entrar en un Grado Medio con la prueba de acceso (17 años) o en un Grado Superior con su prueba de acceso (19 años).":"Sin título, puedes entrar en un Grado Medio con la prueba de acceso a partir de los 17 años."}
+  else if(lv==="gb")note="Con el Grado Básico entras directamente en un Grado Medio.";
+  else if(lv==="bach"){L="gs";note="Con el Bachillerato entras directamente en un Grado Superior."}
+  else if(lv==="gm"){L="gs";note="Con un Grado Medio entras directamente en un Grado Superior."}
+  if(lv==="eso"&&nx===3)note+=" Si quieres ir a la universidad, también puedes hacer Bachillerato, o hacer un Grado Medio y después un Grado Superior.";
+  const ord=FK.slice().sort((a,b)=>s[b]-s[a]),f=FAM[ord[0]],lev=LEV[L];
+  const list=(fam,l)=>{const c=l==="gb"?fam.b:l==="gm"?fam.m:fam.s;return c.length?c:null};
+  const cyc=(fam,l)=>{const c=list(fam,l);return c?`<div class="plan">${c.map(n=>`<a class="prow" style="--c:${fam.c}" href="${gmap("Ciclo "+(l==="gb"?"Grado Básico":l==="gm"?"Grado Medio":"Grado Superior")+" "+n+(LOC?" cerca de "+LOC.n:" España"))}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(LEV[l][0])}<small>${LOC?"Buscar centros cerca de "+esc(LOC.n):"Buscar centros en Google Maps"}</small></span><em>Mapa ↗</em></a>`).join("")}</div>`
+    :`<p class="mini" style="margin-top:8px">Esta familia no tiene Grado Básico. Puedes hacer uno de una familia cercana y después pasar a su Grado Medio.</p>`};
+  const nextL=L==="gb"?"gm":L==="gm"?"gs":null;
+  const rord=RK.slice().sort((a,b)=>ri[b]-ri[a]),rmax=Math.max(...RK.map(k=>ri[k]),1);
+  fpq.innerHTML=`<div class="res"><div>
+   <div class="card"><span class="tag" style="background:var(--blue)">Tu nivel</span><h2>${esc(lev[0])}</h2>
+    <p style="margin-top:10px">${esc(note)}</p>
+    ${route("var(--blue)",[["Ahora",lv==="bach"?"Bachillerato":lv==="gm"?"Grado Medio":lv==="gb"?"Grado Básico":"ESO"],[lev[0],"2 años"],[lev[2],"Después"],["Trabajo","Técnico/a"]])}
+    <p class="mini">${esc(lev[1])}</p></div>
+   <div class="card"><span class="tag" style="background:${f.c}">Tu familia profesional</span><h2>${esc(f.n)}</h2>
+    <p style="margin-top:8px"><b>Dónde se trabaja:</b> ${esc(f.w)}.</p>
+    <h4 style="margin-top:18px">Ciclos de ${esc(lev[0])} que te encajan</h4>${cyc(f,L)}
+    ${nextL&&list(f,nextL)?`<h4 style="margin-top:18px">Después puedes seguir con (${esc(LEV[nextL][0])})</h4><p>${esc(list(f,nextL).join(", "))}.</p>`:""}
+    ${!LOC?`<p class="warn"><button class="linkbtn" data-loc>Dime dónde vives</button> y buscaremos los centros cerca de ti en Google Maps.</p>`:""}</div>
+   <div class="card"><h3>Otras familias que te encajan</h3>${ord.slice(1,3).map(k=>`<div style="margin-top:16px"><h4 style="color:${FAM[k].c}">${esc(FAM[k].n)}</h4>${cyc(FAM[k],L)}</div>`).join("")}</div>
+   </div><div>
+   <div class="card beige"><h3>Tu perfil</h3><p class="mini" style="margin:6px 0 16px">Tus intereses según el modelo RIASEC de Holland.</p>
+    <div class="bars">${rord.map(k=>`<div class="bar"><span>${RI[k][0]}</span><span class="t"><b style="width:${Math.round(ri[k]/rmax*100)}%;background:var(--grad)"></b></span><span class="v">${ri[k]}</span></div>`).join("")}</div>
+    <p style="margin-top:16px"><b>${RI[rord[0]][0]}:</b> ${esc(RI[rord[0]][1])}</p><p style="margin-top:6px"><b>${RI[rord[1]][0]}:</b> ${esc(RI[rord[1]][1])}</p></div>
+   <div class="card"><h3>Afinidad con cada familia</h3><div class="bars" style="margin-top:14px">${ord.slice(0,6).map(k=>`<div class="bar"><span>${esc(FAM[k].n)}</span><span class="t"><b style="width:${Math.round(s[k]/s[ord[0]]*100)}%;background:${FAM[k].c}"></b></span><span class="v">${Math.round(s[k]/s[ord[0]]*100)}</span></div>`).join("")}</div></div>
+   ${adHtml("box","fp-resultado")}
+   <div class="btns"><button class="btn ghost" id="fagain">Repetir el test</button><a class="btn" href="#test">Test de universidad</a></div>
+  </div></div>`;
+};
+fpq.addEventListener("click",e=>{
+  const o=e.target.closest(".opt,.lik button");
+  if(o){fst.a[fst.i]=+o.dataset.i;fsave();renderFp();const cur=fst;
+    if(fst.i<FQ.length-1)setTimeout(()=>{if(cur===fst&&fst.go&&!fst.done&&fst.a[fst.i]!==null){fst.i++;fsave();renderFp()}},230);return}
+  const id=e.target.closest("button")?.id;
+  if(id==="fstart"){fst.go=true;const f=fst.a.indexOf(null);fst.i=f<0?FQ.length-1:f;fsave();renderFp()}
+  if(id==="fprev"){if(fst.i>0)fst.i--;else fst.go=false;fsave();renderFp()}
+  if(id==="fnext"&&fst.a[fst.i]!==null){if(fst.i<FQ.length-1)fst.i++;else{fst.done=true;scrollTo(0,0)}fsave();renderFp()}
+  if(id==="fagain"){fst=fblank();fst.go=true;fsave();renderFp();scrollTo(0,0)}
+});
+
+document.getElementById("d-fp").textContent=`${FQ.length} preguntas · unos 10 minutos →`;
+
 /* apartados */
 const go=()=>{
   let h=location.hash.slice(1)||"inicio",v=h;
   if(h==="test-carrera"||h==="test-bachillerato")v="test";
+  if(h==="test-fp")v="fp";
   if(h.startsWith("carrera-")){v="carreras";const id=h.slice(8);cur=C.some(c=>c.id===id)?id:""}else if(h==="carreras"){cur="";area="";fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.a===""))}
   else if(h.startsWith("carreras-")&&A[h.slice(9)]){v="carreras";cur="";area=h.slice(9);fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.a===area))}
-  if(!["inicio","test","carreras"].includes(v))v="inicio";
+  if(!["inicio","test","fp","carreras"].includes(v))v="inicio";
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   document.querySelectorAll(".tab").forEach(t=>{if(t.dataset.v===v)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")});
   if(v==="carreras"){renderAcc();if(cur){document.getElementById("r-"+cur)?.scrollIntoView({block:"start"});return}}
   if(v==="test")renderQuiz();
+  if(v==="fp")renderFp();
   if(v==="inicio")requestAnimationFrame(drawBoard);
   scrollTo(0,0);
 };
