@@ -303,14 +303,103 @@ body[data-v=carreras]{--acc:var(--c-car);--acc-t:#e3f5ec}
 .prow:hover em{background:var(--c);color:#fff}
 .near a{background:#fff;color:var(--blue);padding:8px 14px;border-radius:999px;text-decoration:none}
 .near a:hover{background:#eef5fd}
+
+/* ===== extras: nota, comparar, ruta, un día, plan B, compartir ===== */
+:root{--c-nota:#e0761b;--c-cmp:#0f8fa0}
+body[data-v=nota]{--acc:var(--c-nota);--acc-t:#fdf0e3}
+body[data-v=comparar]{--acc:var(--c-cmp);--acc-t:#e2f4f6}
+.tab[data-v=nota]{--tc:var(--c-nota)}.tab[data-v=comparar]{--tc:var(--c-cmp)}
+.btn.go-nota,.btn.go-cmp{color:#fff}.btn.go-nota{background:var(--c-nota);border-color:var(--c-nota)}.btn.go-cmp{background:var(--c-cmp);border-color:var(--c-cmp)}
+.btn.go-nota::after,.btn.go-cmp::after{content:"→"}
+.btn.share{color:#fff;border-color:transparent;background:linear-gradient(100deg,#e0457b,#f08a3c 55%,#f6c343)}
+.btn.share::before{content:"📸"}
+.card.share{background:linear-gradient(150deg,#fff 40%,#fdeef2)}
+.tabs{display:flex;align-items:center;gap:4px 14px}
+@media(max-width:620px){nav.top .wrap{flex-wrap:wrap;overflow:visible;row-gap:4px;padding-bottom:6px}.logo{order:0}.locbtn{order:1}.tabs{order:2;width:100%;overflow-x:auto;gap:4px;scrollbar-width:none;padding-bottom:2px}#locname{display:inline}.logo span{display:inline}.locbtn{max-width:180px}}
+.ctab tbody th{position:sticky;left:0;background:#f7fbfd;z-index:1}
+@media(max-width:640px){.ctab{min-width:560px}.ctab tbody th{width:88px}.ctab th,.ctab td{padding:10px;font-size:14px}}
+details.more summary{cursor:pointer;font-weight:600;color:var(--blue);margin-top:8px;font-size:14px}
+details.more .cchips{margin-top:8px}
+/* ruta en el mapa */
+.tmap h4{margin-bottom:4px}
+.tstops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 10px;position:relative}
+.tstops::before{content:"";position:absolute;left:12%;right:12%;top:25px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c),#2fbf71)}
+.tstop{display:grid;justify-items:center;text-align:center;gap:8px;position:relative}
+.tstop i{font-style:normal;font-size:24px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#fff;border:5px solid var(--c);box-shadow:0 6px 14px -8px var(--c)}
+.tstop b{display:block;font-size:15px;line-height:1.2}
+.tstop small{display:block;font-size:12.5px;color:var(--soft);line-height:1.3}
+.tstop a{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--blue);text-decoration:none;border:2px solid #c9dcf5;border-radius:999px;padding:3px 10px;background:#fff}
+.tstop a:hover{border-color:var(--blue)}
+.tinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.tinfo span{background:linear-gradient(120deg,#e9f2fd,#e6f6ee);border-radius:12px;padding:10px 12px}
+.tinfo b{display:block;font-size:19px}.tinfo small{color:var(--soft);font-size:12.5px}
+.verdict{margin-top:10px;padding:10px 14px;border-radius:12px;font-weight:600;font-size:15px}
+.verdict.ok{background:#e3f5ec;color:#0f5c3a}.verdict.mid{background:#fdf3e1;color:#8a5a06}.verdict.far{background:#fdecea;color:#9a3324}
+@media(max-width:640px){.tstops{grid-template-columns:minmax(0,1fr);gap:14px}.tstops::before{left:25px;right:auto;top:20px;bottom:20px;width:8px;height:auto;background:linear-gradient(180deg,var(--c),#2fbf71)}
+ .tstop{grid-template-columns:58px minmax(0,1fr);justify-items:start;text-align:left;align-items:center;gap:12px}.tstop a{margin-top:4px}}
+/* un día */
+.dia .nhead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
+.dia .sal{font-weight:700;font-size:14px;color:#0f5c3a;background:#e3f5ec;border-radius:999px;padding:3px 10px}
+.dia ol{list-style:none;padding:0;margin:12px 0 8px;display:grid;gap:8px}
+.dia li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:rgba(229,240,251,.55);border-left:5px solid var(--c)}
+.dia li b{font-variant-numeric:tabular-nums;font-size:14px}
+.dia li span{font-size:15px;line-height:1.35}
+/* plan B */
+.planb{margin-top:24px;padding:18px;border-radius:16px;background:linear-gradient(150deg,#fff7ef,#fff 60%);border:2px solid #f5d3b3}
+.planb.good{background:#effaf4;border-color:#b8e6cd}
+.pbl{display:grid;gap:10px;margin-top:14px}
+.pbi{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.pbi i{font-style:normal;font-size:20px;width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px -6px rgba(15,42,61,.4)}
+.pbi b{display:block}.pbi small{display:block;font-size:14.5px;color:var(--soft);line-height:1.45}
+.pbi small a{color:var(--blue);font-weight:600}
+/* calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+#cout{display:grid;gap:18px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:#eef3f7;margin:14px 0 18px}
+.seg button{font:600 15px Archivo,sans-serif;border:0;border-radius:999px;padding:9px 16px;min-height:42px;background:transparent;color:var(--soft);cursor:pointer}
+.seg button.on{background:var(--c-nota);color:#fff}
+.fgrid{display:grid;gap:12px}.fgrid.two{grid-template-columns:minmax(0,1fr) minmax(0,150px);align-items:end;margin-top:10px}
+.fld{display:grid;gap:5px}.fld span{font-size:14px;font-weight:600}
+.num{font:600 18px Archivo,sans-serif;width:100%;padding:10px 14px;min-height:48px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.num:focus{border-color:var(--c-nota);outline:none}
+select.num{font-size:15px}
+.nbig{background:linear-gradient(130deg,#e0761b,#f2a33a);color:#fff;border:0}
+.nbig .mini{color:#fff;opacity:.9}
+.nbig .big{font:800 64px/1.05 Archivo,sans-serif;margin:4px 0}.nbig .big small{font-size:24px;opacity:.85}
+.cg{margin:18px 0 8px;display:flex;align-items:center;gap:8px;font-size:15px}
+.cg::before{content:"";width:12px;height:12px;border-radius:50%}
+.cg.ok::before{background:#22a866}.cg.mid::before{background:#e0a21b}.cg.far::before{background:#d9573f}
+.cchips{display:flex;flex-wrap:wrap;gap:6px}
+.cchips a{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);padding:5px 11px;border-radius:999px;background:#fff;border:2px solid color-mix(in srgb,var(--c) 40%,#fff)}
+.cchips a:hover{border-color:var(--c)}
+.cchips small{color:#9a3324;font-weight:700}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+/* comparador */
+.ctwrap{overflow-x:auto;margin-top:18px;border-radius:16px;background:rgba(255,255,255,.85);border:1px solid var(--line)}
+.ctab{border-collapse:collapse;width:100%;min-width:640px}
+.ctab th,.ctab td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+.ctab tbody th{font-size:13px;color:var(--soft);width:130px;font-weight:600}
+.ctab thead th{position:relative;padding-right:40px;border-bottom:4px solid var(--c);font-size:17px}
+.ctab thead th a{color:var(--ink);text-decoration:none}
+.ctab thead th a:hover{text-decoration:underline}
+.cx{position:absolute;right:8px;top:10px;width:28px;height:28px;border-radius:50%;border:2px solid #efc3b8;background:#fff;color:var(--warn);font-size:17px;line-height:1;cursor:pointer}
+.cx:hover{background:#fdf1ee}
+.okc{color:#17955a;font-weight:700}.farc{color:#c2503a;font-weight:700}
+#csug{margin-top:6px}
+/* compartir */
+.shimg{width:100%;max-width:340px;display:block;margin:0 auto;border-radius:14px;box-shadow:0 12px 30px -14px rgba(15,42,61,.5)}
 </style>
 </head>
 <body>
 <nav class="top"><div class="wrap">
   <a class="logo" href="#inicio" aria-label="Tu Ruta Académica, inicio"><i></i><span>Tu Ruta Académica</span></a>
+  <div class="tabs">
   <a class="tab" href="#test" data-v="test"><span class="lg">Test de orientación</span><span class="sh">Test</span></a>
   <a class="tab" href="#test-fp" data-v="fp"><span class="lg">Test de FP</span><span class="sh">FP</span></a>
   <a class="tab" href="#carreras" data-v="carreras"><span class="lg">Buscar carrera</span><span class="sh">Carreras</span></a>
+  <a class="tab" href="#nota" data-v="nota"><span class="lg">Calcular nota</span><span class="sh">Nota</span></a>
+  <a class="tab" href="#comparar" data-v="comparar"><span class="lg">Comparar</span><span class="sh">Comparar</span></a>
+  </div>
   <button class="locbtn" id="locbtn" type="button" aria-label="Cambiar dónde vives"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg><span id="locname">¿Dónde vives?</span></button>
 </div></nav>
 
@@ -325,6 +414,8 @@ body[data-v=carreras]{--acc:var(--c-car);--acc-t:#e3f5ec}
     <a class="door" href="#test" style="--c:var(--c-uni)"><i class="dot"></i><b>Hacer el test de orientación</b><span>Tus gustos, tus notas y cómo estudias. Al final: tu carrera y tu bachillerato.</span><em id="d-test"></em></a>
     <a class="door" href="#carreras" style="--c:var(--c-car)"><i class="dot"></i><b>Ya sé qué quiero estudiar</b><span>Bachillerato, asignaturas, nota de corte y universidades de cada carrera.</span><em id="d-bus"></em></a>
     <a class="door" href="#test-fp" style="--c:var(--c-fp)"><i class="dot"></i><b>Test de Formación Profesional</b><span>Grado Básico, Medio o Superior: a qué nivel puedes entrar, qué familia te encaja y qué ciclos mirar.</span><em id="d-fp"></em></a>
+    <a class="door" href="#nota" style="--c:var(--c-nota)"><i class="dot"></i><b>Calcula tu nota</b><span>Tu nota sobre 14, a qué carreras llegas, cuánto te falta y tu plan B si no llegas.</span><em>Calcular mi nota →</em></a>
+    <a class="door" href="#comparar" style="--c:var(--c-cmp)"><i class="dot"></i><b>Compara opciones</b><span>Pon 2 o 3 carreras o ciclos lado a lado: años, nota, coste, distancia, sueldo y salidas.</span><em>Comparar →</em></a>
   </div>
 <div class="ad banner" data-ad-slot="inicio-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
   <div class="mapbox">
@@ -354,6 +445,22 @@ body[data-v=carreras]{--acc:var(--c-car);--acc-t:#e3f5ec}
  <div class="band after-hero"><div class="wrap">
   <div id="fpquiz"></div>
 </div></div></section>
+
+<section class="view" id="v-nota">
+ <header class="hero sm"><div class="wrap">
+  <div class="crumb"><a href="#inicio">Inicio</a><span>›</span><span>Calcular nota</span></div>
+  <h1>Calcula tu nota</h1>
+  <p style="margin-top:10px;max-width:62ch">Tu nota de admisión sobre 14, las carreras a las que llegas y cuánto te falta para la que quieres.</p>
+ </div><div class="tear" data-tear="29"></div></header>
+ <div class="band after-hero"><div class="wrap"><div id="calc"></div></div></div></section>
+
+<section class="view" id="v-comparar">
+ <header class="hero sm"><div class="wrap">
+  <div class="crumb"><a href="#inicio">Inicio</a><span>›</span><span>Comparar</span></div>
+  <h1>Compara opciones</h1>
+  <p style="margin-top:10px;max-width:62ch">Carreras y ciclos de FP lado a lado, para decidir con todo delante.</p>
+ </div><div class="tear" data-tear="31"></div></header>
+ <div class="band after-hero"><div class="wrap"><div id="cmp"></div></div></div></section>
 
 <section class="view" id="v-carreras">
  <header class="hero sm"><div class="wrap">
@@ -385,6 +492,12 @@ body[data-v=carreras]{--acc:var(--c-car);--acc-t:#e3f5ec}
    <label for="locq" class="mini">Pueblo o ciudad</label><input id="locq" class="search" autocomplete="off" placeholder="Por ejemplo, Vilagarcía de Arousa">
    <div class="sugg" id="sugg"></div><p class="mini" id="locmsg" style="margin-top:8px"></p>
    <div class="btns" style="margin-top:14px"><button class="btn ghost" id="locskip" type="button">Ahora no</button></div></div>
+</div></div>
+<div class="modal" id="sharem" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="mbox">
+  <div class="mbody" style="padding-top:22px"><h2 id="sht">Tu tarjeta para compartir</h2>
+   <p class="mini" style="margin:6px 0 14px">Descárgala y súbela a tus historias. En el móvil también puedes mantenerla pulsada para guardarla.</p>
+   <img id="shimg" alt="Tarjeta con tu resultado" class="shimg">
+   <div class="btns" style="margin-top:16px"><a class="btn y" id="shdl" download="mi-ruta-academica.png">Descargar imagen</a><button class="btn go-fp" id="shsh" type="button" hidden>Compartir</button><button class="btn ghost" id="shclose" type="button">Cerrar</button></div></div>
 </div></div>
 <script>
 {
@@ -712,6 +825,7 @@ const renderRes=()=>{
   const best=g.filter(x=>x[1]>=3).map(x=>x[0]),weak=g.filter(x=>x[1]<=1).map(x=>x[0]);
   const need={sal:["Biología y Geología","Física y Química"],tec:["Matemáticas","Física y Química"],soc:["Matemáticas"],hum:["Lengua Castellana y Literatura"],art:["Expresión Artística, Plástica o Música"]}[k].filter(n=>{const v=gv(n);return v!==null&&v<=1});
   const pct=x=>Math.round(s[x]/tot*100);
+  SHARE.u={kick:"Mi resultado en el test de orientación",title:a.n,sub:"Bachillerato de "+ba[0],lh:"Carreras que encajan conmigo",list:recs.slice(0,4).map(c=>short(c.n)),foot:"Como estudiante: "+ty[1],col:a.c};
   quiz.innerHTML=`<div class="res"><div>
    <div class="card">
     <span class="tag" style="background:${a.c}">Tu resultado</span>
@@ -729,8 +843,11 @@ const renderRes=()=>{
       return n?`<div class="near" style="margin-bottom:6px"><span><small>Para estudiar ${esc(short(top.n))}, la universidad más cercana a ${esc(LOC.n)}</small><b>${esc(n.u[0])}</b><small>${esc(n.u[1])} · a unos ${n.d} km</small></span><a href="${dirLink(n.u)}" target="_blank" rel="noopener">Ver en Google Maps ↗</a></div>`
       :LOC?"":`<p class="warn"><button class="linkbtn" data-loc>Dime dónde vives</button> y te diremos qué universidad te queda más cerca para cada carrera.</p>`})()}
     <div class="plan">${recs.map(c=>{const nr=nearList(c)[0];return `<a class="prow" href="#carrera-${c.id}" style="--c:${A[c.a].c}"><b>${esc(c.n)}</b><span>${esc(c.b)}<small>Bachillerato${nr?` · más cerca: ${esc(nr.u[1])}, ${nr.d} km`:""}</small></span><em>${fmt(c.nc[0])}–${fmt(c.nc[1])}</em></a>`}).join("")}</div>
-   </div></div>
+   </div>
+   <div class="card">${rutaUni(recs.find(c=>c.u)||recs[0])}</div>
+   <div class="card">${diaHtml(profOf(recs[0]),a.c)}</div></div>
    <div>
+   <div class="card share"><h3>Compártelo</h3><p class="mini" style="margin:4px 0 12px">Crea una tarjeta con tu resultado para subirla a Instagram o TikTok.</p><button class="btn share" data-share="u">Crear mi tarjeta</button></div>
    <div class="card beige"><span class="mini">Tu perfil como estudiante</span><h3 style="margin-top:4px">${esc(ty[1])}</h3>
     <div class="meter"><b style="width:${hp}%"></b></div><p class="mini">Hábitos de estudio: ${hp} de 100</p>
     <p style="margin-top:12px">${esc(ty[2])}</p><ul class="clean">${ty[3].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
@@ -775,7 +892,10 @@ const detail=c=>{const a=A[c.a];return `<div class="rb" style="--c:${a.c}">
     <div><h4>Qué puedes hacer desde ya</h4><ol class="steps">${c.y.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
     <div><h4>Otra vía: Formación Profesional</h4><p>${esc(c.fp)}. Al terminar un Grado Superior puedes entrar en la universidad con la nota del ciclo y subirla con la PAU.</p></div>
    </div>
+   ${planB(c)}
+   <div class="grid">${diaHtml(profOf(c),a.c)}${rutaUni(c)}</div>
    <div class="unis">${unisHtml(c)}</div>
+   <div class="btns" style="margin-top:20px"><button class="btn go-cmp" data-cmp="c:${c.id}">Comparar con otra</button><a class="btn go-nota" href="#nota">Calcular mi nota</a></div>
    </div>`};
 const unisHtml=c=>{const nl=nearList(c),n=nl[0];
   let h=`<div class="nhead"><h4>Dónde estudiarla</h4><a class="maplink" href="${LOC?gmap("Universidad grado "+short(c.n)+" cerca de "+LOC.n):gmap("Universidades públicas grado "+short(c.n)+" España")}" target="_blank" rel="noopener">${LOC?"Buscar cerca de "+esc(LOC.n):"Ver todas"} en Google Maps ↗</a></div>`;
@@ -795,6 +915,9 @@ const renderAcc=()=>{
 fa.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;area=b.dataset.a;try{history.replaceState(null,"","#carreras"+(area?"-"+area:""))}catch(err){}fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));renderAcc()});
 qIn.addEventListener("input",renderAcc);
 
+const SHARE={};
+const cssCol=c=>c.startsWith("var(")?getComputedStyle(document.documentElement).getPropertyValue(c.slice(4,-1)).trim()||"#2a5bd7":c;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-share]");if(b&&SHARE[b.dataset.share]){const d=Object.assign({},SHARE[b.dataset.share]);d.col=cssCol(d.col);openShare(d)}});
 const adHtml=(k,slot)=>`<div class="ad ${k}" data-ad-slot="${slot}"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>`;
 /* test de FP: nivel (Grado Básico, Medio o Superior) y familia profesional. Basado en el modelo RIASEC de Holland y en las familias de TodoFP */
 const RI={R:["Realista","Te gusta lo práctico: herramientas, máquinas, trabajar con las manos y moverte."],I:["Investigador","Te gusta entender por qué pasan las cosas, analizar y comprobar."],A:["Artístico","Te gusta crear, diseñar y expresarte con imagen, música o estilo."],S:["Social","Te gusta ayudar, enseñar y cuidar de otras personas."],E:["Emprendedor","Te gusta convencer, vender, liderar y tomar decisiones."],C:["Convencional","Te gusta el orden, los datos y seguir un plan."]};
@@ -900,6 +1023,7 @@ const renderFpRes=()=>{
     :`<p class="mini" style="margin-top:8px">Esta familia no tiene Grado Básico. Puedes hacer uno de una familia cercana y después pasar a su Grado Medio.</p>`};
   const nextL=L==="gb"?"gm":L==="gm"?"gs":null;
   const rord=RK.slice().sort((a,b)=>ri[b]-ri[a]),rmax=Math.max(...RK.map(k=>ri[k]),1);
+  SHARE.f={kick:"Mi resultado en el test de FP",title:f.n,sub:"Mi nivel: "+lev[0],lh:"Ciclos para mí",list:(list(f,L)||list(f,nextL||"gs")||f.s).slice(0,4),foot:"Mi perfil: "+RI[rord[0]][0]+" y "+RI[rord[1]][0],col:f.c};
   fpq.innerHTML=`<div class="res"><div>
    <div class="card"><span class="tag" style="background:var(--blue)">Tu nivel</span><h2>${esc(lev[0])}</h2>
     <p style="margin-top:10px">${esc(note)}</p>
@@ -910,12 +1034,15 @@ const renderFpRes=()=>{
     <h4 style="margin-top:18px">Ciclos de ${esc(lev[0])} que te encajan</h4>${cyc(f,L)}
     ${nextL&&list(f,nextL)?`<h4 style="margin-top:18px">Después puedes seguir con (${esc(LEV[nextL][0])})</h4><p>${esc(list(f,nextL).join(", "))}.</p>`:""}
     ${!LOC?`<p class="warn"><button class="linkbtn" data-loc>Dime dónde vives</button> y buscaremos los centros cerca de ti en Google Maps.</p>`:""}</div>
+   <div class="card">${rutaFp(f,L,(list(f,L)||list(f,nextL||"gs")||f.s)[0])}</div>
+   <div class="card">${diaHtml(DIA["f_"+ord[0]],f.c)}</div>
    <div class="card"><h3>Otras familias que te encajan</h3>${ord.slice(1,3).map(k=>`<div style="margin-top:16px"><h4 style="color:${FAM[k].c}">${esc(FAM[k].n)}</h4>${cyc(FAM[k],L)}</div>`).join("")}</div>
    </div><div>
    <div class="card beige"><h3>Tu perfil</h3><p class="mini" style="margin:6px 0 16px">Tus intereses según el modelo RIASEC de Holland.</p>
     <div class="bars">${rord.map(k=>`<div class="bar"><span>${RI[k][0]}</span><span class="t"><b style="width:${Math.round(ri[k]/rmax*100)}%;background:var(--grad)"></b></span><span class="v">${ri[k]}</span></div>`).join("")}</div>
     <p style="margin-top:16px"><b>${RI[rord[0]][0]}:</b> ${esc(RI[rord[0]][1])}</p><p style="margin-top:6px"><b>${RI[rord[1]][0]}:</b> ${esc(RI[rord[1]][1])}</p></div>
    <div class="card"><h3>Afinidad con cada familia</h3><div class="bars" style="margin-top:14px">${ord.slice(0,6).map(k=>`<div class="bar"><span>${esc(FAM[k].n)}</span><span class="t"><b style="width:${Math.round(s[k]/s[ord[0]]*100)}%;background:${FAM[k].c}"></b></span><span class="v">${Math.round(s[k]/s[ord[0]]*100)}</span></div>`).join("")}</div></div>
+   <div class="card share"><h3>Compártelo</h3><p class="mini" style="margin:4px 0 12px">Crea una tarjeta con tu resultado para subirla a Instagram o TikTok.</p><button class="btn share" data-share="f">Crear mi tarjeta</button></div>
    ${adHtml("box","fp-resultado")}
    <div class="btns"><button class="btn redo" id="fagain">Repetir el test</button><a class="btn go-uni" href="#test">Hacer el test de universidad</a></div>
   </div></div>`;
@@ -933,6 +1060,244 @@ fpq.addEventListener("click",e=>{
 
 document.getElementById("d-fp").textContent=`Empezar · ${FQ.length} preguntas →`;
 
+/* ===== 3. Un día en… (sueldos orientativos, brutos al año al empezar, en miles de euros) ===== */
+const DIA={
+ med:["Médico/a (residente MIR)",[22,30],[["8:00","Pase de planta: revisas a tus pacientes con el equipo"],["10:30","Consulta: exploras, pides pruebas y explicas diagnósticos"],["14:00","Sesión clínica para comentar casos difíciles"],["Algunos días","Guardia de 24 horas en urgencias"]]],
+ enf:["Enfermero/a",[24,30],[["7:45","Relevo de turno: te cuentan cómo ha ido la noche"],["9:00","Medicación, curas y control de constantes"],["12:00","Atiendes urgencias y hablas con las familias"],["14:30","Registras todo en la historia clínica y das el relevo"]]],
+ fisio:["Fisioterapeuta",[18,23],[["9:00","Sesión con un paciente operado de rodilla"],["11:00","Ejercicios de rehabilitación y masaje"],["13:00","Valoras a un paciente nuevo y le haces un plan"],["18:00","Por la tarde, con un club deportivo"]]],
+ psico:["Psicólogo/a",[18,24],[["9:00","Sesión de terapia con un adolescente"],["11:00","Escribes informes y preparas sesiones"],["13:00","Reunión con un colegio o un centro de salud"],["17:00","Terapia de grupo o sesiones online"]]],
+ farma:["Farmacéutico/a",[20,25],[["9:30","Atiendes recetas y das consejo sobre medicamentos"],["11:00","Preparas fórmulas magistrales"],["13:00","Controlas pedidos y caducidades"],["17:00","Seguimiento a pacientes crónicos"]]],
+ vet:["Veterinario/a",[18,23],[["9:00","Consulta: vacunas y revisiones"],["11:00","Quirófano: una esterilización"],["14:00","Análisis y radiografías"],["17:00","Visita a una granja de la zona"]]],
+ odonto:["Dentista",[22,35],[["9:00","Revisiones y limpiezas"],["11:00","Empastes y endodoncias"],["13:00","Radiografías y planes de tratamiento"],["16:00","Ortodoncia y prótesis"]]],
+ lab:["Investigador/a o técnico/a de laboratorio",[18,24],[["9:00","Preparas muestras y reactivos"],["11:00","Experimentos: cultivos, PCR, análisis"],["14:00","Analizas los datos en el ordenador"],["16:00","Reunión del grupo y lectura de artículos"]]],
+ nutri:["Dietista-nutricionista",[17,22],[["9:00","Consulta: dietas personalizadas"],["11:00","Planificas menús de un hospital o comedor escolar"],["13:00","Charla de alimentación en un colegio"],["17:00","Contenido para redes y consulta online"]]],
+ cafd:["Entrenador/a o preparador/a físico/a",[16,21],[["7:30","Entrenamiento personal antes del trabajo del cliente"],["10:00","Planificas las sesiones de la semana"],["17:00","Preparación física de un club"],["20:00","Clase en grupo en un gimnasio"]]],
+ sani:["Profesional sanitario/a",[18,22],[["9:00","Primera valoración de un paciente"],["10:30","Sesiones de tratamiento"],["13:00","Informes y coordinación con médicos"],["16:00","Consulta en un centro privado o colegio"]]],
+ amb:["Técnico/a de medio ambiente",[18,23],[["8:00","Salida de campo a tomar muestras"],["12:00","Análisis en el laboratorio"],["15:00","Redactas un informe de impacto ambiental"],["17:00","Reunión con un ayuntamiento o una empresa"]]],
+ dev:["Programador/a",[22,30],[["9:00","Reunión rápida con el equipo (daily)"],["9:30","Programas una nueva función de la app"],["13:00","Revisas el código de un compañero"],["16:00","Pruebas y subes los cambios"]]],
+ datos:["Científico/a de datos",[24,32],[["9:00","Limpias y preparas datos"],["11:00","Entrenas un modelo de predicción"],["14:00","Haces gráficos para explicar resultados"],["16:00","Lo presentas al equipo de negocio"]]],
+ ciber:["Analista de ciberseguridad",[24,30],[["9:00","Revisas alertas de seguridad de la noche"],["11:00","Pruebas de intrusión a una web (hacking ético)"],["14:00","Informe de fallos y cómo arreglarlos"],["16:00","Formación al personal sobre phishing"]]],
+ ing:["Ingeniero/a",[24,30],[["8:30","Reunión de proyecto"],["10:00","Diseño en ordenador (CAD) y cálculos"],["12:00","Visita a la planta o a un cliente"],["16:00","Informes y presupuestos"]]],
+ obra:["Arquitecto/a o ingeniero/a de obra",[20,26],[["8:00","Visita de obra: compruebas que todo va según el plano"],["10:30","Reunión con el cliente y el constructor"],["13:00","Planos y modelos 3D en el estudio"],["16:00","Mediciones, presupuestos y licencias"]]],
+ agro:["Ingeniero/a agrónomo/a o forestal",[21,26],[["8:00","Visita a cultivos o al monte"],["11:00","Planificas riego, plagas o repoblación"],["14:00","Datos de sensores y mapas en el ordenador"],["16:00","Asesoras a agricultores o a una cooperativa"]]],
+ empresa:["Analista o consultor/a de empresa",[21,27],[["9:00","Revisas cuentas e indicadores"],["11:00","Reunión con un cliente"],["14:00","Preparas una presentación con propuestas"],["17:00","Hojas de cálculo y previsiones"]]],
+ mkt:["Especialista en marketing",[18,24],[["9:00","Miras los resultados de las campañas de ayer"],["10:30","Lluvia de ideas para una campaña nueva"],["13:00","Redes sociales y anuncios online"],["16:00","Reunión con diseño y ventas"]]],
+ rrhh:["Técnico/a de recursos humanos",[19,24],[["9:00","Entrevistas a candidatos"],["11:00","Preparas formaciones para la plantilla"],["14:00","Nóminas y contratos"],["16:00","Ayudas a resolver un conflicto en un equipo"]]],
+ tur:["Profesional del turismo y los eventos",[16,20],[["8:00","Recibes a un grupo de turistas"],["10:00","Organizas un evento: proveedores y espacios"],["14:00","Atiendes reservas y redes"],["18:00","Coordinas el evento en directo"]]],
+ inter:["Técnico/a internacional",[20,26],[["9:00","Lees la prensa internacional del día"],["10:30","Reunión en inglés con otro país"],["13:00","Redactas un informe o un contrato de exportación"],["16:00","Preparas un viaje o una negociación"]]],
+ social:["Trabajador/a o educador/a social",[20,26],[["9:00","Atiendes a familias en servicios sociales"],["11:00","Visita a domicilio"],["13:00","Coordinación con colegios y centros de salud"],["16:00","Taller con jóvenes"]]],
+ socio:["Investigador/a social",[18,23],[["9:00","Diseñas una encuesta"],["11:00","Entrevistas y grupos de discusión"],["14:00","Analizas los datos"],["16:00","Escribes el informe para una administración"]]],
+ crim:["Criminólogo/a",[18,23],[["9:00","Estudias un expediente"],["11:00","Entrevista en un centro penitenciario o de menores"],["14:00","Informe para un juzgado"],["16:00","Prevención del delito con un ayuntamiento"]]],
+ der:["Abogado/a",[18,26],[["9:00","Juicio o visita al juzgado"],["11:30","Reunión con un cliente"],["14:00","Redactas demandas y contratos"],["17:00","Estudias leyes y sentencias"]]],
+ perio:["Periodista",[16,21],[["9:00","Reunión de redacción: temas del día"],["10:30","Entrevistas y llamadas a fuentes"],["14:00","Escribes y editas la noticia o el vídeo"],["18:00","Publicas en la web y en redes"]]],
+ idio:["Traductor/a o profesor/a de idiomas",[17,22],[["9:00","Traduces un contrato o una web"],["12:00","Revisas la traducción de un compañero"],["16:00","Clases de idiomas"],["18:00","Interpretación en una reunión online"]]],
+ maes:["Maestro/a",[26,30],[["9:00","Clase: matemáticas, lengua, ciencias…"],["11:30","Recreo y vigilancia"],["12:00","Proyectos y actividades en grupo"],["14:00","Corriges, preparas clases y hablas con familias"]]],
+ hum:["Profesor/a, investigador/a o gestor/a cultural",[17,22],[["9:00","Clases en un instituto o academia"],["12:00","Investigas en un archivo o museo"],["15:00","Preparas una exposición o actividad cultural"],["17:00","Escribes artículos o divulgación"]]],
+ dis:["Diseñador/a",[17,22],[["9:00","Hablas con el cliente sobre lo que necesita"],["10:30","Bocetos e ideas"],["13:00","Diseño en el ordenador"],["16:00","Presentas propuestas y haces cambios"]]],
+ anim:["Animador/a 3D",[18,23],[["9:00","Revisión de la escena de ayer con el director"],["10:00","Animas personajes plano a plano"],["14:00","Arreglas detalles de movimiento"],["17:00","Renderizado y pruebas"]]],
+ audio:["Realizador/a o editor/a audiovisual",[16,21],[["8:00","Rodaje: cámaras, luz y sonido"],["12:00","Revisas el material grabado"],["15:00","Montaje y color"],["18:00","Entregas al cliente o a la cadena"]]],
+ arte:["Artista, restaurador/a o intérprete",[15,20],[["9:00","Trabajo en el taller o ensayo"],["12:00","Proyecto para una galería, museo o compañía"],["16:00","Clases o talleres"],["20:00","Función, exposición o inauguración"]]],
+ /* familias de FP */
+ f_ifc:["Técnico/a informático/a",[18,26],[["9:00","Resuelves incidencias de los usuarios"],["11:00","Configuras ordenadores y redes"],["14:00","Programas o mantienes una web"],["16:00","Copias de seguridad y seguridad"]]],
+ f_san:["Técnico/a sanitario/a",[18,22],[["8:00","Preparas el material y las muestras"],["10:00","Atiendes a pacientes junto al equipo"],["13:00","Pruebas de laboratorio o de imagen"],["14:30","Registras resultados y relevo"]]],
+ f_ssc:["Educador/a o técnico/a social",[15,19],[["8:30","Recibes a los niños o a los usuarios"],["10:00","Actividades y juegos educativos"],["13:00","Comida y cuidados"],["15:00","Hablas con las familias"]]],
+ f_adg:["Administrativo/a",[16,19],[["9:00","Facturas y correos"],["11:00","Atiendes a clientes y proveedores"],["13:00","Contabilidad y pagos"],["16:00","Archivo y documentación"]]],
+ f_com:["Técnico/a comercial o de marketing",[17,20],[["9:00","Revisas ventas y stock"],["11:00","Visitas a clientes o atiendes la tienda"],["14:00","Redes sociales y promociones"],["16:00","Pedidos y logística"]]],
+ f_hot:["Cocinero/a o técnico/a de turismo",[16,19],[["10:00","Preparas la mise en place"],["13:00","Servicio de comidas"],["17:00","Pedidos y limpieza"],["20:00","Servicio de cenas"]]],
+ f_imp:["Peluquero/a o esteticista",[15,17],[["10:00","Cortes, color y peinados"],["12:00","Tratamientos de estética"],["16:00","Maquillaje para un evento"],["18:00","Asesoras a clientes y vendes productos"]]],
+ f_ims:["Técnico/a de imagen y sonido",[16,20],[["9:00","Montas cámaras, luces y micrófonos"],["11:00","Grabación o directo"],["15:00","Edición de vídeo y sonido"],["20:00","Concierto o evento en directo"]]],
+ f_ele:["Electricista o técnico/a en electrónica",[18,22],[["8:00","Revisas la obra o la avería del día"],["9:00","Instalas cuadros, cables y enchufes"],["13:00","Programas un autómata o un sistema domótico"],["15:00","Pruebas y certificados"]]],
+ f_tmv:["Mecánico/a de vehículos",[17,21],[["8:00","Diagnosis por ordenador de una avería"],["10:00","Cambias frenos, embrague o distribución"],["13:00","Revisión de un coche eléctrico o híbrido"],["16:00","Pruebas en carretera"]]],
+ f_fme:["Soldador/a o técnico/a de fabricación",[20,25],[["7:00","Lees los planos de la pieza"],["8:00","Soldadura y corte de metal"],["11:00","Mecanizado con máquinas de control numérico"],["14:00","Control de calidad"]]],
+ f_ima:["Técnico/a de mantenimiento",[19,23],[["8:00","Revisión preventiva de máquinas"],["10:00","Reparas una avería urgente"],["13:00","Instalas un aire acondicionado"],["15:00","Partes de trabajo y pedidos"]]],
+ f_eoc:["Técnico/a de construcción",[18,22],[["8:00","Replanteo en la obra"],["10:00","Coordinas a los oficios"],["13:00","Planos y mediciones"],["15:00","Control de materiales y seguridad"]]],
+ f_afd:["Monitor/a deportivo/a o guía",[15,18],[["8:00","Ruta guiada por la montaña"],["12:00","Actividad con un grupo de niños"],["17:00","Entrenamiento en un club"],["19:00","Clase en un gimnasio"]]],
+ f_aga:["Técnico/a agrario/a o jardinero/a",[16,19],[["7:30","Riego y cuidado de plantas o animales"],["10:00","Poda, siembra o cosecha"],["13:00","Manejo de maquinaria"],["15:00","Control de plagas"]]],
+ f_ina:["Panadero/a, pastelero/a o técnico/a alimentario/a",[16,18],[["5:00","Masas y hornos"],["8:00","Pastelería y decoración"],["11:00","Control de calidad y etiquetado"],["13:00","Pedidos y limpieza"]]],
+ f_qui:["Técnico/a de laboratorio químico",[18,22],[["8:00","Tomas muestras en la planta"],["10:00","Análisis en el laboratorio"],["13:00","Controlas los equipos"],["15:00","Informes de calidad"]]],
+ f_arg:["Técnico/a de artes gráficas",[16,19],[["9:00","Maquetas una revista o un catálogo"],["11:00","Preparas los archivos para imprenta"],["14:00","Controlas la impresión y el color"],["16:00","Diseño para la web"]]],
+ f_ena:["Técnico/a en energías renovables",[20,24],[["8:00","Revisión de placas solares o de un molino eólico"],["11:00","Montaje de una instalación nueva"],["14:00","Mides la eficiencia energética de un edificio"],["16:00","Informes y presupuestos"]]],
+ f_sea:["Técnico/a de emergencias o de medio ambiente",[18,22],[["8:00","Revisión del material y los vehículos"],["10:00","Simulacro o actividad de prevención"],["13:00","Educación ambiental con un grupo"],["Guardia","Salidas a emergencias"]]],
+ f_tcp:["Técnico/a de moda y confección",[16,19],[["9:00","Patrones para una colección"],["11:00","Corte y confección de prototipos"],["14:00","Pruebas con modelos"],["16:00","Arreglos y pedidos"]]],
+ f_mam:["Carpintero/a o montador/a de muebles",[17,20],[["8:00","Tomas medidas en casa del cliente"],["10:00","Cortas y montas piezas en el taller"],["13:00","Diseñas en el ordenador"],["15:00","Instalas una cocina o un armario"]]],
+ f_map:["Profesional marítimo-pesquero/a",[22,30],[["5:00","Salida del puerto"],["8:00","Maniobras y pesca o carga"],["13:00","Mantenimiento del barco"],["16:00","Vuelta a puerto y descarga"]]]
+};
+const PROF={medicina:"med",enfermeria:"enf",fisioterapia:"fisio",psicologia:"psico",farmacia:"farma",veterinaria:"vet",odontologia:"odonto",biologia:"lab",bioquimica:"lab",biotecnologia:"lab",genetica:"lab",microbiologia:"lab",biomedicina:"lab",quimica:"lab",nutricion:"nutri",cafd:"cafd",optica:"sani",logopedia:"sani","terapia-ocupacional":"sani",podologia:"sani",ambientales:"amb",geologia:"amb",mar:"amb",alimentos:"lab",
+ informatica:"dev",software:"dev",computadores:"dev","sistemas-info":"dev",videojuegos:"dev",multimedia:"dev",telematica:"dev",datos:"datos",ia:"datos",matematicas:"datos",estadistica:"datos","matematica-ing":"datos",fisica:"datos","fisica-ing":"datos",actuarial:"datos","business-analytics":"datos",ciberseguridad:"ciber",
+ arquitectura:"obra",civil:"obra",edificacion:"obra",geomatica:"obra",paisajismo:"obra",agronomica:"agro",forestal:"agro",alimentaria:"agro",ambiental:"amb",
+ ade:"empresa",economia:"empresa",finanzas:"empresa",comercio:"mkt",marketing:"mkt",publicidad:"mkt",rrhh:"rrhh",turismo:"tur",eventos:"tur",gastronomia:"tur","negocios-int":"inter",rrii:"inter",politicas:"inter",gap:"empresa",asia:"inter",arabes:"idio",
+ "trabajo-social":"social","educacion-social":"social",pedagogia:"social",sociologia:"socio",antropologia:"socio",criminologia:"crim",derecho:"der",periodismo:"perio",comunicacion:"perio",
+ traduccion:"idio",ingleses:"idio","lenguas-modernas":"idio",linguistica:"idio",hispanicas:"idio",primaria:"maes",infantil:"maes",
+ diseno:"dis","diseno-multimedia":"dis","diseno-interiores":"dis",moda:"dis","diseno-industrial":"dis",animacion:"anim",audiovisual:"audio",cine:"audio",fotografia:"audio",sonido:"audio","bellas-artes":"arte",restauracion:"arte","artes-escenicas":"arte",musicologia:"hum"};
+const profOf=c=>DIA[PROF[c.id]||({sal:"sani",tec:"ing",soc:"empresa",hum:"hum",art:"dis"})[c.a]];
+const salTxt=p=>`≈ ${p[1][0]}.000–${p[1][1]}.000 € brutos al año`;
+const diaHtml=(p,c)=>`<div class="dia" style="--c:${c}"><div class="nhead"><h4>Un día como ${esc(p[0].toLowerCase().replace(/^./,m=>m))}</h4><span class="sal">${salTxt(p)} al empezar</span></div>
+  <ol>${p[2].map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ol>
+  <p class="mini">Sueldo orientativo en España al empezar; cambia mucho según la empresa, la comunidad y si es público o privado.</p></div>`;
+
+/* ===== 1. Tu ruta en el mapa ===== */
+const hm=m=>m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:""}`;
+const transitLink=u=>"https://www.google.com/maps/dir/?api=1&travelmode=transit&origin="+encodeURIComponent(LOC.n+", España")+"&destination="+encodeURIComponent(u[0]+", "+u[1]);
+const verdict=d=>d<=12?["ok","Está en tu zona: puedes ir y volver cada día."]:d<=35?["ok","Puedes ir y volver cada día sin problema."]:d<=80?["mid","Se puede ir y volver cada día, pero cansa: mucha gente acaba compartiendo piso."]:["far","Te tocaría mudarte: piso compartido o residencia (≈ 350–700 € al mes)."];
+const stops=(c,list)=>`<div class="tstops" style="--c:${c}">${list.map(s=>`<div class="tstop"><i>${s[0]}</i><span><b>${s[1]}</b><small>${s[2]}</small>${s[3]?`<a href="${s[3]}" target="_blank" rel="noopener">${s[4]||"Ver en el mapa ↗"}</a>`:""}</span></div>`).join("")}</div>`;
+const rutaUni=c=>{
+  const col=A[c.a].c,bach=bachOf(c);
+  if(!LOC)return `<div class="tmap"><h4>Tu ruta en el mapa</h4><p class="mini" style="margin-top:6px"><button class="linkbtn" data-loc>Dime dónde vives</button> y te dibujamos el camino desde tu casa hasta la universidad, con kilómetros y tiempo.</p></div>`;
+  const n=nearList(c)[0];
+  const uni=n?["🎓",esc(n.u[0]),`${esc(n.u[1])} · ${n.d} km`,transitLink(n.u),"Cómo llegar ↗"]:["🎓",esc(short(c.n)),"Busca la universidad",gmap("Universidad grado "+short(c.n)+" cerca de "+LOC.n),"Buscar en el mapa ↗"];
+  let h=`<div class="tmap"><h4>Tu ruta en el mapa</h4>${stops(col,[["🏠",esc(LOC.n),"Tu casa"],["🏫","Bachillerato",esc(bach),gmap("Instituto bachillerato "+bach+" cerca de "+LOC.n),"Institutos cerca ↗"],["📝","PAU",LOC.r?`En ${esc(LOC.r)}`:"Selectividad"],uni])}`;
+  if(n){const road=n.d*1.25,car=Math.max(5,Math.round(road/80*60)),bus=Math.round(road/55*60)+20,v=verdict(n.d);
+    h+=`<div class="tinfo"><span><b>${n.d} km</b><small>en línea recta</small></span><span><b>≈ ${hm(car)}</b><small>en coche</small></span><span><b>≈ ${hm(bus)}</b><small>en bus o tren</small></span></div><p class="verdict ${v[0]}">${v[1]}</p>`}
+  return h+`</div>`};
+const rutaFp=(f,lvl,ciclo)=>{
+  if(!LOC)return `<div class="tmap"><h4>Tu ruta en el mapa</h4><p class="mini" style="margin-top:6px"><button class="linkbtn" data-loc>Dime dónde vives</button> y te enseñamos los centros de FP cerca de tu casa.</p></div>`;
+  const next=lvl==="gb"?"Grado Medio":lvl==="gm"?"Grado Superior":"Universidad";
+  return `<div class="tmap"><h4>Tu ruta en el mapa</h4>${stops(f.c,[["🏠",esc(LOC.n),"Tu casa"],["🏫","Centro de FP",esc(ciclo),gmap("Centro FP "+ciclo+" cerca de "+LOC.n),"Centros cerca ↗"],["🔧","Prácticas","En una empresa de tu zona",gmap(f.w.split(",")[0]+" cerca de "+LOC.n),"Empresas cerca ↗"],["🚀","Trabajo o "+next,"Al terminar, en 2 años"]])}
+   <p class="verdict ok">Los ciclos se dan en institutos y centros de FP de casi todas las comarcas: suele haber uno cerca de casa.</p></div>`};
+
+/* ===== 6. Plan B ===== */
+const FAMOF={medicina:"san",enfermeria:"san",fisioterapia:"san",odontologia:"san",farmacia:"san",nutricion:"san",optica:"san",logopedia:"ssc","terapia-ocupacional":"ssc",podologia:"san",psicologia:"ssc",veterinaria:"aga",biologia:"qui",bioquimica:"qui",biotecnologia:"qui",genetica:"san",microbiologia:"san",biomedicina:"san",quimica:"qui","ing-quimica":"qui",alimentos:"ina",alimentaria:"ina",cafd:"afd",ambientales:"sea",ambiental:"sea",geologia:"sea",mar:"map",naval:"map",
+ informatica:"ifc",software:"ifc",computadores:"ifc","sistemas-info":"ifc",telematica:"ifc",ciberseguridad:"ifc",datos:"ifc",ia:"ifc",videojuegos:"ims",multimedia:"ifc",teleco:"ele",electronica:"ele",electrica:"ele",robotica:"ele",mecatronica:"ima",energia:"ena",industrial:"fme",mecanica:"fme",organizacion:"fme",materiales:"fme","diseno-industrial":"fme",aeroespacial:"tmv",minas:"eoc",
+ arquitectura:"eoc",civil:"eoc",edificacion:"eoc",geomatica:"eoc",paisajismo:"aga",agronomica:"aga",forestal:"aga",sonido:"ims",
+ marketing:"com",publicidad:"com",comercio:"com","negocios-int":"com",turismo:"hot",eventos:"hot",gastronomia:"hot",
+ primaria:"ssc",infantil:"ssc","educacion-social":"ssc","trabajo-social":"ssc",pedagogia:"ssc",
+ audiovisual:"ims",cine:"ims",fotografia:"ims",animacion:"ims",periodismo:"ims",comunicacion:"ims",moda:"tcp","diseno-multimedia":"arg",diseno:"arg","diseno-interiores":"mam"};
+const famOf=c=>FAM[FAMOF[c.id]||({sal:"san",tec:"ifc",soc:"adg",hum:"ssc",art:"arg"})[c.a]];
+const tok=s=>new Set(norm(s).split(/[^a-z]+/).filter(w=>w.length>4));
+const simil=(a,b)=>{const x=tok(a.n+" "+a.s),y=tok(b.n+" "+b.s);let k=0;x.forEach(w=>{if(y.has(w))k++});return k/((x.size+y.size-k)||1)+(a.a===b.a?.15:0)};
+const planB=c=>{
+  const n=myNota(),f=famOf(c),gap=n===null?null:+(c.nc[0]-n).toFixed(2);
+  let head;
+  if(n===null)head=`<h4>Plan B: ¿y si no te llega la nota?</h4><p class="mini" style="margin-top:4px"><a href="#nota">Calcula tu nota</a> y te diremos exactamente cuánto te falta.</p>`;
+  else if(n>=c.nc[1])return `<div class="planb good"><h4>Con tu nota (${fmt(n,2)}) entras en casi todas las universidades</h4><p class="mini">No necesitas plan B para esta carrera. <a href="#nota">Cambiar mi nota</a></p></div>`;
+  else if(n>=c.nc[0])head=`<h4>Con tu nota (${fmt(n,2)}) entras en algunas universidades, pero no en todas</h4><p class="mini" style="margin-top:4px">Por si no entras en la que quieres, aquí tienes tu plan B.</p>`;
+  else head=`<h4>Con tu nota (${fmt(n,2)}) te faltan ${fmt(gap,2)} puntos</h4><p class="mini" style="margin-top:4px">No pasa nada: hay otros caminos para llegar.</p>`;
+  const sims=C.filter(x=>x!==c&&x.nc[0]<c.nc[0]-.3&&(n===null||x.nc[0]<=n+.2)).map(x=>[x,simil(c,x)]).filter(x=>x[1]>.03).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+  const opts=[];
+  if(gap!==null&&gap>0){const e=gap/.2;opts.push(["📈","Sube la nota en la PAU",e<=10?`Con ${fmt(e,1)} puntos más en una asignatura específica que pondere 0,2 lo alcanzas. También puedes presentarte de nuevo en la convocatoria extraordinaria o el año que viene para subir nota.`:"Puedes presentarte de nuevo a la PAU (extraordinaria o el año que viene) y sumar más asignaturas específicas que ponderen 0,2."])}
+  else opts.push(["📈","Asegura la nota con la fase específica","Examínate de dos asignaturas que ponderen 0,2 para esta carrera: pueden sumarte hasta 4 puntos sobre 14."]);
+  opts.push(["🛠️","Entra por FP (Grado Superior)",`Haz un Grado Superior como ${f.s.slice(0,2).map(x=>`<b>${esc(x)}</b>`).join(" o ")}. Con el título entras en la universidad sin hacer la PAU general (tu nota es la del ciclo, y puedes subirla a 14 con la específica), y te pueden convalidar créditos de la carrera.`]);
+  if(sims.length)opts.push(["🔀","Carreras parecidas con nota más baja",sims.map(x=>`<a href="#carrera-${x.id}">${esc(x.n)}</a> (${fmt(x.nc[0])}–${fmt(x.nc[1])})`).join(", ")+". Algunas permiten cambiarte después de carrera convalidando asignaturas."]);
+  opts.push(["⏳","Listas de espera y otras universidades",`La nota de corte de esta carrera va de ${fmt(c.nc[0])} a ${fmt(c.nc[1])}: en universidades más pequeñas es más baja, y en las listas de espera de julio a septiembre suele bajar algo más. Pide varias universidades en tu preinscripción.`]);
+  return `<div class="planb">${head}<div class="pbl">${opts.map(o=>`<div class="pbi"><i>${o[0]}</i><span><b>${o[1]}</b><small>${o[2]}</small></span></div>`).join("")}</div></div>`};
+
+/* ===== 2. Calculadora de nota ===== */
+const NK="ruta-nota";
+let NT={src:"bach",m1:"",m2:"",pau:"",ciclo:"",e1:"",w1:".2",e2:"",w2:".2",goal:""};
+try{Object.assign(NT,JSON.parse(localStorage.getItem(NK)||"{}"))}catch(e){}
+const num=v=>{const x=parseFloat(String(v).replace(",","."));return isNaN(x)?null:Math.max(0,Math.min(10,x))};
+const calcN=()=>{
+  let acc=null,ok=true,why="";
+  if(NT.src==="fp"){const c=num(NT.ciclo);if(c===null)return null;acc=c;if(c<5){ok=false;why="Necesitas aprobar el ciclo (5 o más)."}}
+  else{const a=num(NT.m1),b=num(NT.m2),p=num(NT.pau);if(a===null&&b===null||p===null)return null;
+    const m=a!==null&&b!==null?(a+b)/2:a!==null?a:b;acc=.6*m+.4*p;
+    if(p<4){ok=false;why="En la fase general de la PAU necesitas al menos un 4."}else if(acc<5){ok=false;why="Tu nota de acceso tiene que llegar a 5."}}
+  let adm=acc;[[NT.e1,NT.w1],[NT.e2,NT.w2]].forEach(([e,w])=>{const v=num(e);if(v!==null&&v>=5)adm+=v*parseFloat(w)});
+  return {acc,adm:Math.min(14,adm),ok,why}};
+const myNota=()=>{const r=calcN();return r&&r.ok?+r.adm.toFixed(3):null};
+const saveNT=()=>{try{localStorage.setItem(NK,JSON.stringify(NT))}catch(e){}};
+const calcEl=document.getElementById("calc");
+const field=(id,label,ph)=>`<label class="fld"><span>${label}</span><input class="num" inputmode="decimal" data-k="${id}" value="${esc(NT[id])}" placeholder="${ph}"></label>`;
+const wsel=k=>`<select class="num wsel" data-k="${k}"><option value=".1" ${NT[k]===".1"?"selected":""}>pondera 0,1</option><option value=".2" ${NT[k]===".2"?"selected":""}>pondera 0,2</option></select>`;
+const renderCalc=()=>{
+  calcEl.innerHTML=`<div class="calc"><div class="card"><h2>Tus notas</h2>
+   <div class="seg" role="group" aria-label="De dónde vienes"><button data-src="bach" class="${NT.src==="bach"?"on":""}">Vengo de Bachillerato</button><button data-src="fp" class="${NT.src==="fp"?"on":""}">Vengo de un Grado Superior</button></div>
+   ${NT.src==="bach"?`<div class="fgrid">${field("m1","Nota media de 1º de Bachillerato","7,5")}${field("m2","Nota media de 2º de Bachillerato","7,8")}${field("pau","Nota de la fase general de la PAU","6,5")}</div><p class="mini">Si aún no has hecho la PAU, pon la que crees que sacarás.</p>`
+   :`<div class="fgrid">${field("ciclo","Nota media del ciclo","8,2")}</div><p class="mini">Con un Grado Superior no haces la fase general: tu nota de acceso es la del ciclo.</p>`}
+   <h3 style="margin-top:22px">Fase específica (opcional)</h3><p class="mini">Hasta dos asignaturas. Solo suman si sacas un 5 o más. Cuánto pondera cada una depende de la carrera y la universidad.</p>
+   <div class="fgrid two">${field("e1","Asignatura 1","8")}${wsel("w1")}${field("e2","Asignatura 2","7")}${wsel("w2")}</div>
+   <label class="fld" style="margin-top:18px"><span>¿Qué carrera quieres? (opcional)</span><select class="num" data-k="goal"><option value="">Elige una carrera</option>${C.slice().sort((a,b)=>a.n.localeCompare(b.n,"es")).map(c=>`<option value="${c.id}" ${NT.goal===c.id?"selected":""}>${esc(c.n)}</option>`).join("")}</select></label>
+  </div><div id="cout"></div></div>`;
+  renderCout()};
+const renderCout=()=>{
+  const o=document.getElementById("cout"),r=calcN();
+  if(!r){o.innerHTML=`<div class="card beige"><h3>Tu nota de admisión</h3><p style="margin-top:8px">Rellena tus notas y aquí verás tu nota sobre 14 y a qué carreras llegas.</p>
+   <p class="mini" style="margin-top:12px"><b>Cómo se calcula:</b> 60 % la media de Bachillerato + 40 % la fase general de la PAU (sobre 10). Después se suman hasta dos asignaturas de la fase específica multiplicadas por 0,1 o 0,2 (hasta 14).</p></div>`;return}
+  if(!r.ok){o.innerHTML=`<div class="card"><h3>Todavía no llegas al aprobado</h3><p class="warn">${esc(r.why)}</p><p style="margin-top:10px">Mira el <a href="#test-fp">test de FP</a>: un Grado Superior también te lleva a la universidad.</p></div>`;return}
+  const n=r.adm,all=C.filter(c=>n>=c.nc[1]),some=C.filter(c=>n>=c.nc[0]&&n<c.nc[1]),near=C.filter(c=>n<c.nc[0]&&c.nc[0]-n<=1).sort((a,b)=>a.nc[0]-b.nc[0]);
+  const chip1=(l,c)=>`<a href="#carrera-${c.id}" style="--c:${A[c.a].c}">${esc(short(c.n))}${l===near?` <small>−${fmt(c.nc[0]-n,2)}</small>`:""}</a>`;
+  const chips=l=>l.length?`<div class="cchips">${l.slice(0,16).map(c=>chip1(l,c)).join("")}</div>`+(l.length>16?`<details class="more"><summary>Ver ${l.length-16} más</summary><div class="cchips">${l.slice(16).map(c=>chip1(l,c)).join("")}</div></details>`:""):`<p class="mini">Ninguna.</p>`;
+  const g=C.find(c=>c.id===NT.goal);
+  let goal="";
+  if(g){const gap=g.nc[0]-n;
+    const ways=gap>0?[["una asignatura específica que pondere 0,2",gap/.2],["la fase general de la PAU",NT.src==="bach"?gap/.4:null],["la media de Bachillerato",NT.src==="bach"?gap/.6:null],["la nota del ciclo",NT.src==="fp"?gap:null]].filter(w=>w[1]!==null&&w[1]<=10):[];
+    goal=`<div class="card"><span class="tag" style="background:${A[g.a].c}">Tu objetivo</span><h3>${esc(g.n)}</h3><p class="mini">Nota de corte ${fmt(g.nc[0])}–${fmt(g.nc[1])}</p>
+     ${gap>0?`<p style="margin-top:10px">Te faltan <b>${fmt(gap,2)} puntos</b>. Para llegar a la nota más baja necesitas subir:</p><ul class="clean">${ways.map(w=>`<li><b>${fmt(w[1],2)} puntos</b> en ${w[0]}</li>`).join("")}</ul>`
+       :n<g.nc[1]?`<p style="margin-top:10px">Entras en las universidades con la nota más baja. Para entrar en todas necesitas <b>${fmt(g.nc[1]-n,2)} puntos</b> más.</p>`:`<p style="margin-top:10px">¡Entras en casi todas las universidades!</p>`}
+     ${planB(g)}<a class="btn go-car" href="#carrera-${g.id}" style="margin-top:14px">Ver la carrera</a></div>`}
+  o.innerHTML=`<div class="card nbig"><span class="mini">Tu nota de admisión</span><div class="big">${fmt(n,2)}<small> / 14</small></div><p class="mini">Nota de acceso: ${fmt(r.acc,2)} / 10</p></div>${goal}
+   <div class="card"><h3>A qué carreras llegas</h3><p class="mini" style="margin-top:4px">Comparado con las notas de corte orientativas de 2025.</p>
+    <h4 class="cg ok">Entras en casi todas las universidades · ${all.length}</h4>${chips(all)}
+    <h4 class="cg mid">Entras en algunas · ${some.length}</h4>${chips(some)}
+    <h4 class="cg far">Te falta menos de 1 punto · ${near.length}</h4>${chips(near)}</div>`};
+calcEl.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;NT[k]=e.target.value;saveNT();renderCout()});
+calcEl.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;NT[k]=e.target.value;saveNT();renderCout()});
+calcEl.addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(b){NT.src=b.dataset.src;saveNT();renderCalc()}});
+
+/* ===== 4. Comparador ===== */
+const durOf=c=>({medicina:"6 años",farmacia:"5 años",veterinaria:"5 años",odontologia:"5 años",arquitectura:"5 años + 1 de máster para ejercer"})[c.id]||"4 años";
+const ITEMS=C.map(c=>({k:"c:"+c.id,n:c.n,t:"Carrera"})).concat(...FK.map(fk=>[["m","Grado Medio"],["s","Grado Superior"]].flatMap(([l,ln])=>FAM[fk][l].map((n,i)=>({k:`f:${fk}:${l}:${i}`,n,t:ln+" · "+FAM[fk].n})))));
+let CMP=[];try{CMP=JSON.parse(localStorage.getItem("ruta-cmp")||"[]").filter(k=>ITEMS.some(x=>x.k===k))}catch(e){}
+const saveCmp=()=>{try{localStorage.setItem("ruta-cmp",JSON.stringify(CMP))}catch(e){}};
+const addCmp=k=>{if(!CMP.includes(k)){if(CMP.length>=3)CMP.shift();CMP.push(k);saveCmp()}};
+const cmpEl=document.getElementById("cmp");
+const cmpCol=k=>{
+  if(k.startsWith("c:")){const c=C.find(x=>x.id===k.slice(2)),p=profOf(c),nr=nearList(c)[0],my=myNota();
+    return {n:c.n,col:A[c.a].c,href:"#carrera-"+c.id,rows:[["Tipo","Grado universitario"],["Duración",durOf(c)],["Para entrar",`Nota de corte ${fmt(c.nc[0])}–${fmt(c.nc[1])}${my!==null?` <small class="${my>=c.nc[0]?"okc":"farc"}">(tú: ${fmt(my,2)})</small>`:""}`],["Bachillerato",esc(bachOf(c))],
+      ["Coste aprox.",(c.a==="sal"||c.a==="tec"?"≈ 1.000–2.000 €":"≈ 700–1.500 €")+" al año en una pública"+(nr&&nr.d>80?" + piso o residencia":"")],
+      ["Lo más cerca",nr?`${esc(nr.u[1])} · ${nr.d} km`:LOC?"Busca en la ficha":`<button class="linkbtn" data-loc>Dime dónde vives</button>`],["Sueldo al empezar",salTxt(p)],["Salidas",esc(c.s)]]}}
+  const [,fk,l,i]=k.split(":"),f=FAM[fk],n=f[l][+i],p=DIA["f_"+fk];
+  return {n,col:f.c,href:gmap("Ciclo "+n+(LOC?" cerca de "+LOC.n:" España")),ext:1,rows:[["Tipo",l==="s"?"Grado Superior de FP":"Grado Medio de FP"],["Duración","2 años, con prácticas en empresa"],["Para entrar",l==="s"?"Bachillerato o Grado Medio (o prueba de acceso). Sin nota de corte fija: si hay más solicitudes que plazas, por nota media":"Título de la ESO o Grado Básico (o prueba de acceso)"],["Bachillerato",l==="s"?"Cualquier modalidad":"No hace falta"],
+    ["Coste aprox.","Gratis en centros públicos"],["Lo más cerca",LOC?`<a href="${gmap("Centro FP "+n+" cerca de "+LOC.n)}" target="_blank" rel="noopener">Centros cerca de ${esc(LOC.n)} ↗</a>`:`<button class="linkbtn" data-loc>Dime dónde vives</button>`],["Sueldo al empezar",salTxt(p)],["Salidas",esc(f.w)]]}};
+let CS=[];
+const renderCmp=()=>{
+  const cols=CMP.map(cmpCol);
+  cmpEl.innerHTML=`<div class="card"><label for="cq" class="mini">Añade hasta 3 carreras o ciclos de FP</label><input id="cq" class="search" type="search" autocomplete="off" placeholder="Enfermería, Laboratorio Clínico, Fisioterapia…"><div class="sugg" id="csug"></div>
+   ${!CMP.length?`<p class="mini" style="margin-top:10px">Prueba: <button class="linkbtn" data-ex="c:enfermeria,f:san:s:0,c:fisioterapia">Enfermería, Laboratorio Clínico y Fisioterapia</button> · <button class="linkbtn" data-ex="c:informatica,f:ifc:s:0,c:datos">Informática, DAM y Datos</button></p>`:""}</div>
+   ${cols.length?`<div class="ctwrap"><table class="ctab"><thead><tr><th></th>${cols.map((c,i)=>`<th style="--c:${c.col}"><a href="${c.href}" ${c.ext?'target="_blank" rel="noopener"':""}>${esc(c.n)}</a><button class="cx" data-rm="${i}" aria-label="Quitar ${esc(c.n)}">×</button></th>`).join("")}</tr></thead>
+    <tbody>${cols[0].rows.map((r,ri)=>`<tr><th>${r[0]}</th>${cols.map(c=>`<td>${c.rows[ri][1]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <p class="mini" style="margin-top:10px">Datos orientativos. Notas de corte de 2025; costes de matrícula de primera vez en universidades públicas (en Andalucía, los créditos aprobados salen casi gratis).</p>`:""}
+`;
+  const cq=document.getElementById("cq"),cs=document.getElementById("csug");
+  cq.addEventListener("input",()=>{const f=norm(cq.value.trim());CS=f.length<2?[]:ITEMS.filter(x=>!CMP.includes(x.k)&&norm(x.n+" "+x.t).includes(f)).slice(0,8);
+    cs.innerHTML=CS.map((x,i)=>`<button type="button" data-i="${i}">${esc(x.n)} <small>${esc(x.t)}</small></button>`).join("")});
+  cq.addEventListener("keydown",e=>{if(e.key==="Enter"&&CS[0]){addCmp(CS[0].k);renderCmp()}});
+  cs.addEventListener("click",e=>{const b=e.target.closest("button");if(b){addCmp(CS[+b.dataset.i].k);renderCmp();document.getElementById("cq").focus()}})};
+cmpEl.addEventListener("click",e=>{const r=e.target.closest("[data-rm]");if(r){CMP.splice(+r.dataset.rm,1);saveCmp();renderCmp()}
+  const x=e.target.closest("[data-ex]");if(x){CMP=x.dataset.ex.split(",");saveCmp();renderCmp()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cmp]");if(b){e.preventDefault();addCmp(b.dataset.cmp);location.hash="#comparar"}});
+
+/* ===== 5. Tarjeta para compartir ===== */
+const shm=document.getElementById("sharem"),shimg=document.getElementById("shimg"),shdl=document.getElementById("shdl"),shsh=document.getElementById("shsh");
+let SHB=null;
+const wrapT=(x,t,w)=>{const ws=t.split(" "),out=[];let l="";ws.forEach(wd=>{const s=l?l+" "+wd:wd;if(x.measureText(s).width>w&&l){out.push(l);l=wd}else l=s});if(l)out.push(l);return out};
+const makeCard=d=>{
+  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#2a5bd7");g.addColorStop(.55,"#1f6f86");g.addColorStop(1,"#2fbf71");x.fillStyle=g;x.fillRect(0,0,W,H);
+  [[160,180,520,"rgba(90,160,255,.55)"],[960,320,480,"rgba(80,220,140,.5)"],[880,1220,620,"rgba(255,255,255,.28)"],[120,1100,420,"rgba(40,90,200,.45)"]].forEach(([cx,cy,r,c])=>{const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,c);rg.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=rg;x.fillRect(0,0,W,H)});
+  const F="Archivo, system-ui, sans-serif";
+  x.fillStyle="#fff";x.font=`800 34px ${F}`;x.fillText("TU RUTA ACADÉMICA",80,110);
+  x.globalAlpha=.85;x.font=`600 40px ${F}`;x.fillText(d.kick,80,215);x.globalAlpha=1;
+  x.font=`800 96px ${F}`;let y=320;wrapT(x,d.title,W-160).slice(0,3).forEach(l=>{x.fillText(l,80,y);y+=104});
+  x.font=`500 40px ${F}`;wrapT(x,d.sub,W-160).slice(0,2).forEach(l=>{x.fillText(l,80,y+6);y+=52});
+  x.font=`700 42px ${F}`;const LL=d.list.slice(0,4).map(t=>wrapT(x,t,W-300).slice(0,2));
+  const ph=110+LL.reduce((a,l)=>a+l.length*48+34,0)+(d.foot?70:10),py=Math.min(Math.max(y+40,600),H-170-ph);
+  x.fillStyle="rgba(255,255,255,.94)";x.beginPath();if(x.roundRect)x.roundRect(60,py,W-120,ph,40);else x.rect(60,py,W-120,ph);x.fill();
+  x.fillStyle="#4c6577";x.font=`700 30px ${F}`;x.fillText(d.lh.toUpperCase(),110,py+70);
+  let ly=py+140;LL.forEach((ls,i)=>{x.fillStyle=d.col;x.beginPath();x.arc(132,ly-14,26,0,7);x.fill();x.fillStyle="#fff";x.font=`800 28px ${F}`;x.textAlign="center";x.fillText(i+1,132,ly-4);x.textAlign="left";
+    x.fillStyle="#0f2a3d";x.font=`700 42px ${F}`;ls.forEach((l,j)=>x.fillText(l,182,ly+j*48));ly+=ls.length*48+34});
+  if(d.foot){x.fillStyle="#4c6577";x.font=`600 32px ${F}`;x.fillText(d.foot,110,py+ph-40)}
+  x.fillStyle="#fff";x.font=`800 40px ${F}`;x.fillText("¿Y tú? Haz el test gratis",80,H-80);
+  return cv};
+const openShare=d=>{
+  const go=()=>{const cv=makeCard(d);shimg.src=cv.toDataURL("image/png");shdl.href=shimg.src;shm.classList.add("on");
+    cv.toBlob(b=>{SHB=b?new File([b],"mi-ruta-academica.png",{type:"image/png"}):null;shsh.hidden=!(SHB&&navigator.canShare&&navigator.canShare({files:[SHB]}))})};
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go,go)};
+shsh.addEventListener("click",()=>{if(SHB)navigator.share({files:[SHB],title:"Mi ruta académica"}).catch(()=>{})});
+document.getElementById("shclose").addEventListener("click",()=>shm.classList.remove("on"));
+shm.addEventListener("click",e=>{if(e.target===shm)shm.classList.remove("on")});
+addEventListener("keydown",e=>{if(e.key==="Escape")shm.classList.remove("on")});
+
 /* apartados */
 const go=()=>{
   let h=location.hash.slice(1)||"inicio",v=h;
@@ -940,12 +1305,14 @@ const go=()=>{
   if(h==="test-fp")v="fp";
   if(h.startsWith("carrera-")){v="carreras";const id=h.slice(8);cur=C.some(c=>c.id===id)?id:""}else if(h==="carreras"){cur="";area="";fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.a===""))}
   else if(h.startsWith("carreras-")&&A[h.slice(9)]){v="carreras";cur="";area=h.slice(9);fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.a===area))}
-  if(!["inicio","test","fp","carreras"].includes(v))v="inicio";
+  if(!["inicio","test","fp","carreras","nota","comparar"].includes(v))v="inicio";
   document.body.dataset.v=v;document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   document.querySelectorAll(".tab").forEach(t=>{if(t.dataset.v===v)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")});
   if(v==="carreras"){renderAcc();if(cur){document.getElementById("r-"+cur)?.scrollIntoView({block:"start"});return}}
   if(v==="test")renderQuiz();
   if(v==="fp")renderFp();
+  if(v==="nota")renderCalc();
+  if(v==="comparar")renderCmp();
   if(v==="inicio")requestAnimationFrame(drawBoard);
   scrollTo(0,0);
 };
