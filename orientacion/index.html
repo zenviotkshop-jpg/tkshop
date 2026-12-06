@@ -244,6 +244,65 @@ background:radial-gradient(55% 75% at 0% 15%,#3d80f7 0%,rgba(61,128,247,0) 65%),
 .brows{border-left:6px solid var(--ink);margin-left:12px;padding-left:0;gap:14px}.brow{padding-left:16px}.brow::before{content:"";position:absolute;left:0;top:26px;width:16px;height:6px;background:var(--c)}
 .blink{display:none}.bpill{max-width:none}.bchips{flex-basis:100%;padding-top:8px}
 .prow{grid-template-columns:minmax(0,1fr) auto}.prow span{grid-column:1/-1;grid-row:2}}
+
+/* ===== botones y colores por apartado (más intuitivo) ===== */
+:root{--c-uni:#2a5bd7;--c-fp:#7a4fd1;--c-car:#17955a;--acc:var(--c-uni);--acc-t:#e8effd;--warn:#c2503a}
+body[data-v=fp]{--acc:var(--c-fp);--acc-t:#f0eafc}
+body[data-v=carreras]{--acc:var(--c-car);--acc-t:#e3f5ec}
+/* menú: cada apartado su color */
+.tab{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:2px solid transparent;color:var(--ink)}
+.tab::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--tc);flex:none}
+.tab[data-v=test]{--tc:var(--c-uni)}.tab[data-v=fp]{--tc:var(--c-fp)}.tab[data-v=carreras]{--tc:var(--c-car)}
+.tab:hover{border-color:var(--tc);color:var(--ink)}
+.tab[aria-current=page]{background:var(--tc);color:#fff;border-image:none;border-color:var(--tc)}
+.tab[aria-current=page]::before{background:#fff}
+@media(max-width:480px){#locname{display:none}.locbtn{padding:6px 10px}.locbtn svg{width:18px;height:18px}.tab{padding:6px 9px;gap:5px}.tab::before{width:8px;height:8px}nav.top .wrap{gap:4px 6px}}
+.locbtn{background:#e3f5ec;border-color:#9fd8bb;color:#0f5c3a}
+.locbtn:hover{border-color:var(--c-car)}
+/* tipos de botón */
+.btn{transition:transform .12s,box-shadow .12s,background .12s}
+.btn:active{transform:scale(.97)}
+.btn.y{background:var(--acc);border-color:var(--acc);box-shadow:0 8px 20px -10px var(--acc);font-weight:700}
+.btn.y::after{content:"→";font-size:18px}
+.btn.y:hover{filter:brightness(1.08);box-shadow:0 10px 24px -10px var(--acc)}
+.btn.y[disabled]{opacity:1;background:#e6edf2;border-color:#e6edf2;color:#7d93a3;box-shadow:none}
+.btn.y[disabled]::after{content:none}
+.btn.ghost{background:#fff;border-color:#c5d5e0;color:var(--ink)}
+.btn.ghost::before{content:"←";font-size:18px}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.redo{background:#fff;border-color:#efc3b8;color:var(--warn)}
+.btn.redo::before{content:"↺";font-size:18px}
+.btn.redo:hover{border-color:var(--warn);background:#fdf1ee}
+.btn.go-uni,.btn.go-fp,.btn.go-car{color:#fff}
+.btn.go-uni{background:var(--c-uni);border-color:var(--c-uni)}.btn.go-fp{background:var(--c-fp);border-color:var(--c-fp)}.btn.go-car{background:var(--c-car);border-color:var(--c-car)}
+.btn.go-uni::after,.btn.go-fp::after,.btn.go-car::after{content:"→"}
+#locskip::before{content:none}
+.hint{margin-top:10px;font-size:13.5px;color:var(--soft);text-align:center}
+/* respuestas */
+.opt{transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--acc);background:var(--acc-t)}
+.opt.sel{border-color:var(--acc);background:var(--acc-t);font-weight:600}
+.opt.sel::before{border-color:var(--acc);background:var(--acc)}
+.opt.sel::after{content:"✓";position:absolute;left:21px;top:50%;transform:translateY(-52%);color:#fff;font-size:12px;font-weight:800}
+.lik button{--lc:hsl(calc(8 + var(--k)*34) 62% 48%);transition:border-color .12s,background .12s}
+.lik button i{background:color-mix(in srgb,var(--lc) 35%,#fff)}
+.lik button:hover{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 8%,#fff)}
+.lik button.sel{border-color:var(--lc);background:var(--lc);color:#fff}
+.lik button.sel i{background:#fff}
+.lik button.sel small{color:#fff}
+/* puertas del inicio: tarjetas de color con botón */
+.door{border:2px solid color-mix(in srgb,var(--c) 30%,#fff);background:linear-gradient(160deg,#fff 40%,color-mix(in srgb,var(--c) 9%,#fff));transition:transform .15s,box-shadow .15s}
+.door:hover{border-color:var(--c);background:linear-gradient(160deg,#fff 30%,color-mix(in srgb,var(--c) 14%,#fff));transform:translateY(-2px);box-shadow:0 14px 30px -18px var(--c)}
+.door em{justify-self:start;margin-top:8px;background:var(--c);color:#fff;padding:8px 16px;border-radius:999px}
+/* lista de carreras */
+.rh .ch{background:var(--c-car);border-color:var(--c-car);color:#fff;font-weight:700}
+.row.on .ch{background:#fff;color:var(--c-car);border-color:var(--c-car)}
+.chip.on{background:var(--c-car)}
+/* enlaces a mapas */
+.prow em{background:#fff;border:2px solid var(--c);color:var(--ink);padding:5px 12px;border-radius:999px}
+.prow:hover em{background:var(--c);color:#fff}
+.near a{background:#fff;color:var(--blue);padding:8px 14px;border-radius:999px;text-decoration:none}
+.near a:hover{background:#eef5fd}
 </style>
 </head>
 <body>
@@ -263,9 +322,9 @@ background:radial-gradient(55% 75% at 0% 15%,#3d80f7 0%,rgba(61,128,247,0) 65%),
  </div><div class="tear" data-tear="3"></div></header>
  <div class="band after-hero"><div class="wrap home">
   <div class="doors" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
-    <a class="door" href="#test" style="--c:var(--blue)"><i class="dot"></i><b>Hacer el test de orientación</b><span>Tus gustos, tus notas y cómo estudias. Al final: tu carrera y tu bachillerato.</span><em id="d-test"></em></a>
-    <a class="door" href="#carreras" style="--c:var(--green)"><i class="dot"></i><b>Ya sé qué quiero estudiar</b><span>Bachillerato, asignaturas, nota de corte y universidades de cada carrera.</span><em id="d-bus"></em></a>
-    <a class="door" href="#test-fp" style="--c:#1f8a9a"><i class="dot"></i><b>Test de Formación Profesional</b><span>Grado Básico, Medio o Superior: a qué nivel puedes entrar, qué familia te encaja y qué ciclos mirar.</span><em id="d-fp"></em></a>
+    <a class="door" href="#test" style="--c:var(--c-uni)"><i class="dot"></i><b>Hacer el test de orientación</b><span>Tus gustos, tus notas y cómo estudias. Al final: tu carrera y tu bachillerato.</span><em id="d-test"></em></a>
+    <a class="door" href="#carreras" style="--c:var(--c-car)"><i class="dot"></i><b>Ya sé qué quiero estudiar</b><span>Bachillerato, asignaturas, nota de corte y universidades de cada carrera.</span><em id="d-bus"></em></a>
+    <a class="door" href="#test-fp" style="--c:var(--c-fp)"><i class="dot"></i><b>Test de Formación Profesional</b><span>Grado Básico, Medio o Superior: a qué nivel puedes entrar, qué familia te encaja y qué ciclos mirar.</span><em id="d-fp"></em></a>
   </div>
 <div class="ad banner" data-ad-slot="inicio-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
   <div class="mapbox">
@@ -533,8 +592,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fmt=(n,d=1)=>n.toFixed(d).replace(".",",");
 const short=n=>n.replace(/^Magisterio \(Educación (\S+)\)/,"Magisterio $1").replace(/ \(.*\)/,"");
 const bachOf=c=>c.b.split(" (")[0];
-document.getElementById("d-test").textContent=`${Q.length} preguntas · unos 12 minutos →`;
-document.getElementById("d-bus").textContent=`${C.length} carreras →`;
+document.getElementById("d-test").textContent=`Empezar · ${Q.length} preguntas →`;
+document.getElementById("d-bus").textContent=`Ver las ${C.length} carreras →`;
 
 /* bordes de acuarela rasgada (como papel pintado) */
 const tear=seed=>{let s=seed*7919;const r=()=>(s=s*16807%2147483647)/2147483647,W=1440,H=200;
@@ -624,7 +683,7 @@ const renderQuiz=()=>{
   if(!st.go){const n=answered();
     quiz.innerHTML=`<div class="intro"><div class="card beige"><h2>Antes de empezar</h2><p class="lead">Un solo test para saber qué carrera encaja contigo y qué bachillerato tienes que coger para llegar a ella. También te diremos qué tipo de estudiante eres.</p>
       <p style="margin-top:14px;font-weight:600">${Q.length} preguntas · unos 12 minutos · se guarda solo</p>
-      <div class="btns" style="margin-top:22px"><button class="btn y" id="start">${n?`Seguir donde lo dejaste (${n}/${Q.length})`:"Empezar el test"}</button>${n?`<button class="btn ghost" id="again">Empezar de nuevo</button>`:""}</div></div>
+      <div class="btns" style="margin-top:22px"><button class="btn y" id="start">${n?`Seguir donde lo dejaste (${n}/${Q.length})`:"Empezar el test"}</button>${n?`<button class="btn redo" id="again">Empezar de nuevo</button>`:""}</div></div>
       <div class="card"><h3 style="margin-bottom:16px">Qué te vamos a preguntar</h3><div class="blocks">${blocksHtml()}</div></div></div><div class="ad banner" data-ad-slot="test-intro"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>`;return}
   const q=Q[st.i],v=st.a[st.i];let body;
   if(q.k==="L")body=`<div class="lik" role="group">${LK.map((l,i)=>`<button data-i="${i}" class="${v===i?"sel":""}" style="--k:${i}"><i></i>${l}</button>`).join("")}</div>`;
@@ -636,7 +695,7 @@ const renderQuiz=()=>{
     <p class="qn">Pregunta ${st.i+1} de ${Q.length} · ${esc(BL[q.b].t)}</p>
     <h3 class="qtext">${qt}</h3>${body}
     <div class="qnav"><button class="btn ghost" id="prev">${st.i===0?"Volver":"Anterior"}</button>
-    <button class="btn y" id="next" ${v===null?"disabled":""}>${st.i===Q.length-1?"Ver mi resultado":"Siguiente"}</button></div></div>
+    <button class="btn y" id="next" ${v===null?"disabled":""}>${v===null?"Elige una respuesta":st.i===Q.length-1?"Ver mi resultado":"Siguiente"}</button></div><p class="hint">Toca una respuesta y pasarás sola a la siguiente pregunta.</p></div>
     <div class="side" style="display:grid;gap:18px"><div class="card beige"><div class="blocks">${blocksHtml()}</div><p class="mini">${answered()} de ${Q.length} respondidas</p></div><div class="ad box" data-ad-slot="test-lateral"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div></div></div>`;
 };
 const TY=[[80,"Constante y organizado/a","Estudias con tiempo y tienes método. Puedes con cualquier bachillerato, incluido Ciencias, que pide trabajo diario.",["Sigue planificando por semanas","Cuida el descanso en época de exámenes","Explica los temas en voz alta para fijarlos"]],
@@ -682,7 +741,7 @@ const renderRes=()=>{
    <div class="card"><h3>Afinidad con cada área</h3><p class="mini" style="margin:6px 0 18px">Según tus gustos, habilidades y notas.</p>
     <div class="bars">${ord.map(x=>`<div class="bar"><span>${esc(A[x].n)}</span><span class="t"><b style="width:${pct(x)}%;background:${A[x].c}"></b></span><span class="v">${pct(x)}%</span></div>`).join("")}</div></div>
    <div class="ad box" data-ad-slot="resultado"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
-   <div class="btns"><button class="btn ghost" id="again">Repetir el test</button><a class="btn" href="#carreras">Ver todas las carreras</a></div>
+   <div class="btns"><button class="btn redo" id="again">Repetir el test</button><a class="btn go-car" href="#carreras">Ver todas las carreras</a><a class="btn go-fp" href="#test-fp">Hacer el test de FP</a></div>
   </div></div>`;
 };
 quiz.addEventListener("click",e=>{
@@ -806,7 +865,7 @@ const renderFp=()=>{
   if(!fst.go){const n=fans();
     fpq.innerHTML=`<div class="intro"><div class="card beige"><h2>Antes de empezar</h2><p class="lead">Te diremos a qué nivel de FP puedes entrar (Grado Básico, Medio o Superior), qué familia profesional encaja contigo y qué ciclos mirar.</p>
       <p style="margin-top:14px;font-weight:600">${FQ.length} preguntas · unos 10 minutos · se guarda solo</p>
-      <div class="btns" style="margin-top:22px"><button class="btn y" id="fstart">${n?`Seguir donde lo dejaste (${n}/${FQ.length})`:"Empezar el test"}</button>${n?`<button class="btn ghost" id="fagain">Empezar de nuevo</button>`:""}</div></div>
+      <div class="btns" style="margin-top:22px"><button class="btn y" id="fstart">${n?`Seguir donde lo dejaste (${n}/${FQ.length})`:"Empezar el test"}</button>${n?`<button class="btn redo" id="fagain">Empezar de nuevo</button>`:""}</div></div>
       <div class="card"><h3 style="margin-bottom:16px">Qué te vamos a preguntar</h3><div class="blocks">${fblocks()}</div></div></div>${adHtml("banner","fp-intro")}`;return}
   const q=FQ[fst.i],v=fst.a[fst.i];
   const body=q.k==="L"?`<div class="lik" role="group">${LK.map((l,i)=>`<button data-i="${i}" class="${v===i?"sel":""}" style="--k:${i}"><i></i>${l}</button>`).join("")}</div>`
@@ -816,7 +875,7 @@ const renderFp=()=>{
     <p class="qn">Pregunta ${fst.i+1} de ${FQ.length} · ${esc(FBL[q.b].t)}</p>
     <h3 class="qtext">${q.k==="L"?`¿Cuánto te identificas con «${esc(q.t)}»?`:esc(q.t)}</h3>${body}
     <div class="qnav"><button class="btn ghost" id="fprev">${fst.i===0?"Volver":"Anterior"}</button>
-    <button class="btn y" id="fnext" ${v===null?"disabled":""}>${fst.i===FQ.length-1?"Ver mi resultado":"Siguiente"}</button></div></div>
+    <button class="btn y" id="fnext" ${v===null?"disabled":""}>${v===null?"Elige una respuesta":fst.i===FQ.length-1?"Ver mi resultado":"Siguiente"}</button></div><p class="hint">Toca una respuesta y pasarás sola a la siguiente pregunta.</p></div>
     <div class="side" style="display:grid;gap:18px"><div class="card beige"><div class="blocks">${fblocks()}</div><p class="mini">${fans()} de ${FQ.length} respondidas</p></div>${adHtml("box","fp-lateral")}</div></div>`;
 };
 const LEV={gb:["Grado Básico","Dura 2 años y es gratuito. Al aprobarlo obtienes también el título de la ESO y puedes pasar a un Grado Medio.","Grado Medio"],
@@ -858,7 +917,7 @@ const renderFpRes=()=>{
     <p style="margin-top:16px"><b>${RI[rord[0]][0]}:</b> ${esc(RI[rord[0]][1])}</p><p style="margin-top:6px"><b>${RI[rord[1]][0]}:</b> ${esc(RI[rord[1]][1])}</p></div>
    <div class="card"><h3>Afinidad con cada familia</h3><div class="bars" style="margin-top:14px">${ord.slice(0,6).map(k=>`<div class="bar"><span>${esc(FAM[k].n)}</span><span class="t"><b style="width:${Math.round(s[k]/s[ord[0]]*100)}%;background:${FAM[k].c}"></b></span><span class="v">${Math.round(s[k]/s[ord[0]]*100)}</span></div>`).join("")}</div></div>
    ${adHtml("box","fp-resultado")}
-   <div class="btns"><button class="btn ghost" id="fagain">Repetir el test</button><a class="btn" href="#test">Test de universidad</a></div>
+   <div class="btns"><button class="btn redo" id="fagain">Repetir el test</button><a class="btn go-uni" href="#test">Hacer el test de universidad</a></div>
   </div></div>`;
 };
 fpq.addEventListener("click",e=>{
@@ -872,7 +931,7 @@ fpq.addEventListener("click",e=>{
   if(id==="fagain"){fst=fblank();fst.go=true;fsave();renderFp();scrollTo(0,0)}
 });
 
-document.getElementById("d-fp").textContent=`${FQ.length} preguntas · unos 10 minutos →`;
+document.getElementById("d-fp").textContent=`Empezar · ${FQ.length} preguntas →`;
 
 /* apartados */
 const go=()=>{
@@ -882,7 +941,7 @@ const go=()=>{
   if(h.startsWith("carrera-")){v="carreras";const id=h.slice(8);cur=C.some(c=>c.id===id)?id:""}else if(h==="carreras"){cur="";area="";fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.a===""))}
   else if(h.startsWith("carreras-")&&A[h.slice(9)]){v="carreras";cur="";area=h.slice(9);fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.a===area))}
   if(!["inicio","test","fp","carreras"].includes(v))v="inicio";
-  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  document.body.dataset.v=v;document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   document.querySelectorAll(".tab").forEach(t=>{if(t.dataset.v===v)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")});
   if(v==="carreras"){renderAcc();if(cur){document.getElementById("r-"+cur)?.scrollIntoView({block:"start"});return}}
   if(v==="test")renderQuiz();
