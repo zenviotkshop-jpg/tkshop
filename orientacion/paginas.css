@@ -49,3 +49,4 @@ footer a{color:var(--ink)}
 .et.money{background:linear-gradient(140deg,#e3f5ec,#f3fbf6);border-color:#9fd8bb;grid-column:1/-1}.et.money b{font-size:32px;color:#0f6b43}
 h2.sec{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:30px 4px 0}
 nav.top .grp{display:inline-flex;flex-wrap:wrap;gap:4px 14px;padding:6px 14px;border-radius:999px;background:rgba(15,42,61,.055)}
+.ad{display:grid;place-items:center;min-height:100px;border:1.5px dashed #b9cfdc;border-radius:12px;background:rgba(255,255,255,.55);color:var(--soft);font-size:13px;margin:18px 0}.ad.live{border:0;background:none;display:block;min-height:0}

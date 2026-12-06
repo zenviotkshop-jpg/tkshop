@@ -454,6 +454,7 @@ details.more2>summary:hover{background:#eef5fd}
 .prow .money{font-weight:800;font-size:18px;color:#0f6b43}
 .prow .money small{font-weight:500}
 .rmoney{display:block;font-weight:700;color:#0f6b43;font-size:14px}
+html{overflow-x:clip}
 /* ===== estructura: tests juntos, herramientas aparte ===== */
 .tabs{gap:8px}
 .tgrp{display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(15,42,61,.055);flex:none}
@@ -534,6 +535,7 @@ details.more2>summary:hover{background:#eef5fd}
    </div>
    <p class="which"><span aria-hidden="true">🤔</span><span><b>¿Cuál hago?</b> Si quieres ir a la universidad, el de universidad. Si prefieres algo práctico y empezar a trabajar antes, el de FP. ¿No lo tienes claro? Haz los dos.</span></p>
   </section>
+  <div class="ad banner" data-ad-slot="inicio-entre-secciones"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
   <section class="hsec" aria-labelledby="h-tools">
    <div class="hsh"><span class="hnum">2</span><div><h2 id="h-tools">🧰 Herramientas</h2><p>Para cuando ya tienes una idea de lo que quieres.</p></div></div>
    <div class="tools3">
@@ -549,6 +551,7 @@ details.more2>summary:hover{background:#eef5fd}
     <div class="bhead"><span></span><span><b>Bachillerato</b><span>→ carreras a las que lleva</span></span></div>
     <div class="board" id="board"><div class="bstart"><svg id="bsvg" aria-hidden="true"></svg><div class="node"><i></i><b>4º ESO</b><small>Aquí estás</small></div></div><div class="brows" id="brows"></div></div>
   </div>
+
 </div></div></section>
 
 <section class="view" id="v-test">
@@ -579,7 +582,7 @@ details.more2>summary:hover{background:#eef5fd}
   <h1>Calcula tu nota</h1>
   <p style="margin-top:10px;max-width:62ch">Tu nota de admisión sobre 14, las carreras a las que llegas y cuánto te falta para la que quieres.</p>
  </div><div class="tear" data-tear="29"></div></header>
- <div class="band after-hero"><div class="wrap"><div id="calc"></div></div></div></section>
+ <div class="band after-hero"><div class="wrap"><div id="calc"></div><div class="ad banner" data-ad-slot="nota-final"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div></div></div></section>
 
 <section class="view" id="v-comparar">
  <header class="hero sm"><div class="wrap">
@@ -587,7 +590,7 @@ details.more2>summary:hover{background:#eef5fd}
   <h1>Compara opciones</h1>
   <p style="margin-top:10px;max-width:62ch">Carreras y ciclos de FP lado a lado, para decidir con todo delante.</p>
  </div><div class="tear" data-tear="31"></div></header>
- <div class="band after-hero"><div class="wrap"><div id="cmp"></div></div></div></section>
+ <div class="band after-hero"><div class="wrap"><div id="cmp"></div><div class="ad banner" data-ad-slot="comparar-final"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div></div></div></section>
 
 <section class="view" id="v-carreras">
  <header class="hero sm"><div class="wrap">
@@ -981,6 +984,7 @@ const renderRes=()=>{
     ${need.length?`<p class="warn">Ojo: para este camino te conviene subir la nota en ${esc(need.join(" y "))}.</p>`:""}
     ${s.fp>=6?`<p class="mini" style="margin-top:14px">Te atrae lo práctico: ${esc(a.fp)} también es buena opción, y desde un Grado Superior puedes entrar después en la universidad.</p>`:""}</div>
    <div class="card">${rutaUni(recs.find(c=>c.u)||recs[0])}</div>
+   ${adHtml("banner","resultado-medio")}
    <div class="card">${diaHtml(profOf(recs[0]),a.c)}</div>
    ${recs.length>4?`<div class="card"><h3>Más carreras que te pueden encajar</h3><div class="plan">${recs.slice(4).map(prow2).join("")}</div></div>`:""}
    </div><div>
@@ -1040,6 +1044,7 @@ const detail=c=>{const a=A[c.a],p=profOf(c),n=nearList(c)[0];return `<div class=
     <div><h4>Qué puedes hacer desde ya</h4><ol class="steps">${c.y.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
     <div><h4>Otra vía: Formación Profesional</h4><p>${esc(c.fp)}. Al terminar un Grado Superior puedes entrar en la universidad con la nota del ciclo y subirla con la PAU.</p></div>
    </div>
+   ${adHtml("banner","ficha-medio")}
    ${planB(c)}
    <div class="grid">${diaHtml(p,a.c)}${rutaUni(c)}</div>
    <div class="unis">${unisHtml(c)}</div>`)}
@@ -1066,7 +1071,7 @@ const renderAcc=()=>{
   else if(ord==="nota")r=[...r].sort((a,b)=>a.nc[0]-b.nc[0]||a.nc[1]-b.nc[1]);
   else if(ord==="nom")r=[...r].sort((a,b)=>a.n.localeCompare(b.n,"es"));
   cnt.textContent=`${r.length} ${r.length===1?"carrera":"carreras"}`;
-  acc.innerHTML=r.length?r.map((c,ix)=>{const on=c.id===cur;return (ix&&ix%15===0?`<div class="ad inlist" data-ad-slot="lista-${ix}"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>`:"")+`<div class="row ${on?"on":""}" id="r-${c.id}" style="--c:${A[c.a].c}">
+  acc.innerHTML=r.length?r.map((c,ix)=>{const on=c.id===cur;return (ix&&ix%8===0?`<div class="ad inlist" data-ad-slot="lista-${ix}"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>`:"")+`<div class="row ${on?"on":""}" id="r-${c.id}" style="--c:${A[c.a].c}">
     <a class="rh" href="${on?"#carreras"+(area?"-"+area:""):"#carrera-"+c.id}" aria-expanded="${on}"><i></i><span>${esc(c.n)}<small>${esc(A[c.a].n)} · Bach. ${esc(bachOf(c))}</small></span>
     <span class="rng"><strong class="rmoney">≈ ${profOf(c)[1][0]}–${profOf(c)[1][1]} mil €/año</strong>Nota de corte ${fmt(c.nc[0])}–${fmt(c.nc[1])}</span><span class="ch">+</span></a>
     ${on?detail(c):""}</div>`}).join(""):`<p class="empty">No hay carreras con esos filtros. ${nota==="mi"&&mi===null?`Primero <a href="#nota">calcula tu nota</a>. `:""}Prueba a quitar alguno o <a href="#test">haz el test</a>.</p>`;
@@ -1248,6 +1253,7 @@ const renderFpRes=()=>{
     <p class="mini">${esc(lev[1])}</p>
     ${nextL&&list(f,nextL)?`<h4 style="margin-top:18px">Después puedes seguir con (${esc(LEV[nextL][0])})</h4><p>${esc(list(f,nextL).join(", "))}.</p>`:""}</div>
    <div class="card">${rutaFp(f,L,cyc0[0])}</div>
+   ${adHtml("banner","fp-resultado-medio")}
    <div class="card">${diaHtml(fp0,f.c)}</div>
    <div class="card"><h3>Otras familias que te encajan</h3>${ord.slice(1,3).map(k=>`<div style="margin-top:16px"><h4 style="color:${FAM[k].c}">${esc(FAM[k].n)} <small class="mini">· ≈ ${DIA["f_"+k][1][0]}–${DIA["f_"+k][1][1]} mil €/año al empezar</small></h4>${cyc(FAM[k],L)}</div>`).join("")}</div>
    </div><div>

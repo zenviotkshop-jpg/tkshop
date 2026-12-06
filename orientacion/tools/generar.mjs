@@ -113,6 +113,7 @@ for (const c of C) {
   ${tile("⏱️ Duración", esc(durOf(c)), "grado universitario")}
   </div><p><b>De qué trabajarás:</b> ${esc(c.s)}</p>
   <div class="btns"><a class="btn o" href="../index.html#nota">Calcula tu nota y mira si llegas</a><a class="btn" href="../index.html#carrera-${c.id}">Ver la más cercana a tu casa</a></div></div>
+<div class="ad banner" data-ad-slot="carrera-arriba"><span>Publicidad</span></div>
 <h2 class="sec">Más información</h2>
 <div class="card"><h2>La nota de corte, con detalle</h2>
   <p class="mini">Rango orientativo entre universidades públicas españolas en la admisión de 2025 (curso 2025-26), sobre 14.${c.r ? ` Dato publicado: ${fmt(c.r[1], 3)} en ${esc(c.r[0])}.` : ""} Comprueba la nota exacta en la web de cada universidad.</p>
@@ -126,9 +127,11 @@ for (const c of C) {
 <div class="card"><h2>Dónde estudiar ${esc(c.n)}</h2>
   ${unis.length ? `<p>Algunas universidades públicas que la ofrecen:</p><div class="list">${unis.map(u => `<a href="${gmap(u[0] + ", " + u[1])}" target="_blank" rel="noopener">${esc(u[0])}<small>${esc(u[1])}</small></a>`).join("")}</div>` : `<p>Consulta todas las universidades que la imparten en el buscador QEDU del Ministerio de Universidades.</p>`}
   <div class="btns"><a class="btn" href="../index.html#carrera-${c.id}">Ver la más cercana a tu casa</a></div></div>
+<div class="ad banner" data-ad-slot="carrera-medio"><span>Publicidad</span></div>
 <div class="card"><h2>Si no te llega la nota: plan B</h2>
   <p>Con un Grado Superior de FP entras en la universidad sin hacer la PAU general (tu nota es la del ciclo y puedes subirla hasta 14 con la fase específica), y te pueden convalidar créditos. Para ${esc(c.n)} encajan los ciclos de <a href="../fp/${fk}.html">${esc(f.n)}</a>, como ${f.s.slice(0, 2).map(x => `<b>${esc(x)}</b>`).join(" o ")}.</p>
   <h3>Carreras parecidas</h3><div class="list">${otras.map(x => `<a href="${x.id}.html">${esc(x.n)}<small>≈ ${profOf(x)[1][0]}–${profOf(x)[1][1]} mil €/año · Nota ${fmt(x.nc[0])}–${fmt(x.nc[1])}</small></a>`).join("")}</div></div>
+<div class="ad banner" data-ad-slot="carrera-final"><span>Publicidad</span></div>
 <div class="card"><h2>¿No sabes si es para ti?</h2><p>Haz el test de orientación: 50 preguntas sobre tus gustos, tus notas y cómo estudias.</p>
   <div class="btns"><a class="btn" href="../index.html#test">Hacer el test</a><a class="btn f" href="../index.html#test-fp">Test de FP</a></div></div>`
   });
@@ -157,11 +160,12 @@ for (const fk of FK) {
   ${tile("🏢 Dónde se trabaja", esc(f.w))}
   ${tile("💸 Coste", "Gratis", "en centros públicos")}
   </div><div class="btns"><a class="btn f" href="../index.html#test-fp">Mira si encaja contigo</a></div></div>
+<div class="ad banner" data-ad-slot="fp-arriba"><span>Publicidad</span></div>
 <h2 class="sec">Los ciclos, por nivel</h2>
 ` + LV.map(([l, ln, req]) => `<div class="card"><h2>${ln}</h2><p class="mini">${req} Duración: 2 años, con prácticas en empresa.</p>${f[l].length ? `<div class="list">${f[l].map(x => `<a href="${gmap("Ciclo " + ln + " " + x + " España")}" target="_blank" rel="noopener">${esc(x)}<small>Buscar centros en Google Maps</small></a>`).join("")}</div>` : `<p>Esta familia no tiene ${ln.toLowerCase()}.</p>`}</div>`).join("\n") +
       `<div class="card"><h2>Un día como ${esc(p[0].toLowerCase())}</h2><ol class="dia">${p[2].map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ol></div>` +
       (rel.length ? `<div class="card"><h2>Carreras a las que puedes llegar después</h2><p>Con un Grado Superior entras en la universidad con la nota del ciclo, y te pueden convalidar créditos de estas carreras:</p><div class="list">${rel.map(c => `<a href="../carreras/${c.id}.html">${esc(c.n)}<small>Nota de corte ${fmt(c.nc[0])}–${fmt(c.nc[1])}</small></a>`).join("")}</div></div>` : "") +
-      `<div class="card"><h2>¿Encaja contigo?</h2><p>El test de FP te dice a qué nivel puedes entrar y qué familia encaja contigo, y te enseña los centros cerca de tu casa.</p><div class="btns"><a class="btn f" href="../index.html#test-fp">Hacer el test de FP</a></div></div>`
+      `<div class="ad banner" data-ad-slot="fp-final"><span>Publicidad</span></div><div class="card"><h2>¿Encaja contigo?</h2><p>El test de FP te dice a qué nivel puedes entrar y qué familia encaja contigo, y te enseña los centros cerca de tu casa.</p><div class="btns"><a class="btn f" href="../index.html#test-fp">Hacer el test de FP</a></div></div>`
   });
 }
 out("fp/index.html", {
