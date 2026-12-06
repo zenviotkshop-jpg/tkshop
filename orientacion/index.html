@@ -5,159 +5,209 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tu Ruta Académica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: estudiantes de ESO y Bachillerato, claro y animado sin ser infantil
-   IDEA un plano de metro: cada área de estudios es una línea, cada etapa (ESO, Bachillerato, carrera) una estación
-   PICTURE el plano de líneas que sale de 4º ESO; el resultado del test y cada carrera se dibujan como tu propia línea
-   COLOUR blanco, negro, una línea de color por área: verde salud, azul tecnología, ámbar empresa, rojo humanidades, magenta artes
-   TYPE Figtree 800 para títulos + Figtree
-   LAYOUT título arriba y plano a todo el ancho; luego test (una columna) y buscador (lista + ficha); en móvil todo apilado */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111111,#f1f2f4);--soft:light-dark(#5b6068,#a3a9b3);--line:light-dark(#e4e6ea,#262b33);--panel:light-dark(#f5f6f8,#161a21);
---sal:#00a05a;--tec:#0a5cff;--soc:#e8a200;--hum:#e6261f;--art:#c2187a}
+/* VOICE everyday pero serio: una guía de orientación de confianza para estudiantes y familias
+   IDEA un plano de metro impreso: cada área es una línea, cada etapa una estación, tu resultado es tu línea
+   PICTURE en inicio el plano de líneas desde 4º ESO; en el test el avance es una línea con estaciones; en cada carrera, su ruta y la escala de la nota de corte
+   COLOUR fondo beige claro, papel casi blanco, tinta marrón muy oscura, amarillo como color de marca; colores de línea apagados por área
+   TYPE Archivo 800 para titulares + Archivo
+   LAYOUT pestañas arriba (Inicio, Test, Buscar carrera); cada apartado ocupa su propia pantalla; en móvil todo apilado */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4eee1,#16140f);--paper:light-dark(#fffcf5,#1f1c16);--ink:light-dark(#211d15,#f2ead8);--soft:light-dark(#6d6453,#b3a88f);--line:light-dark(#e3d9c4,#353026);
+--y:#f2c230;--yd:light-dark(#c99a00,#f2c230);--yt:light-dark(#fbefc4,#3a3117);
+--sal:#2f8a5b;--tec:#2d5fae;--soc:#d09a00;--hum:#b5452f;--art:#8a3f78}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
 h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
 h2{font-size:clamp(28px,3.6vw,40px);text-wrap:balance}
-h3{font-size:21px;line-height:1.2}
+h3{font-size:22px;line-height:1.2}
+h4{font-size:16px;letter-spacing:0;margin-bottom:4px}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
-.logo{font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px;margin-right:auto;color:inherit;text-decoration:none}
-.logo i{width:22px;height:22px;border-radius:50%;border:5px solid var(--tec);background:var(--bg)}
-nav.top a.l{color:inherit;text-decoration:none;font-weight:600;padding:8px 0;border-bottom:3px solid transparent}
-nav.top a.l:hover{border-color:var(--ink)}
-.hero{display:grid;gap:22px}
-.hero .lead{font-size:18px;color:var(--soft);max-width:60ch}
-.hrow{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{font:600 16px Figtree,sans-serif;min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:10px max(5vw,16px)}
+.logo{font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px;margin-right:auto;color:inherit;text-decoration:none;padding:6px 0}
+.logo i{width:22px;height:22px;border-radius:50%;border:6px solid var(--y);background:var(--ink)}
+.tab{color:inherit;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center}
+.tab:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.tab[aria-current=page]{background:var(--y);color:#211d15}
+.view{display:none}.view.on{display:block}
+.btn{font:600 16px Archivo,sans-serif;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.y{background:var(--y);border-color:var(--y);color:#211d15}
 .btn.ghost{background:transparent;color:var(--ink)}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--tec);outline-offset:2px}
-.fig{position:relative;min-height:360px}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--yd);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.mini{font-size:14px;color:var(--soft)}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+/* inicio */
+.hero{display:grid;gap:26px}
+.lead{font-size:18px;color:var(--soft);max-width:62ch;margin-top:14px}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.door{display:grid;gap:10px;align-content:start;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px;position:relative;overflow:hidden}
+.door.t{background:var(--y);border-color:var(--y);color:#211d15}
+.door:hover{transform:translateY(-2px)}
+.door h3{font-size:clamp(24px,2.6vw,30px)}
+.door p{max-width:44ch}
+.door .go{font-weight:800;margin-top:6px}
+.door .n{font-size:14px;font-weight:600;opacity:.75}
+.mapbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px}
+.fig{position:relative;min-height:340px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font-family:Figtree,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--soft)}
+svg text{font-family:Archivo,sans-serif;paint-order:stroke;stroke:var(--paper);stroke-width:4px;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft);margin-top:8px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend b{width:22px;height:6px;border-radius:3px;display:inline-block}
-.alt{background:var(--panel);border-block:1px solid var(--line)}
-.sec-head{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:end;margin-bottom:26px}
-.sec-head p{color:var(--soft);max-width:56ch}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.how div{border-top:4px solid var(--yd);padding-top:12px}
 /* test */
-.quiz{max-width:760px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px)}
-.prog{display:flex;gap:6px;margin-bottom:22px}
-.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
-.prog i.on{background:var(--ink)}
-.qn{font-size:14px;color:var(--soft);margin-bottom:6px}
-.opts{display:grid;gap:10px;margin-top:20px}
-.opt{font:16px/1.35 Figtree,sans-serif;text-align:left;min-height:52px;padding:12px 16px 12px 48px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;position:relative}
-.opt::before{content:"";position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:4px solid var(--line);background:var(--bg)}
+.thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 28px;margin-bottom:22px}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:start}
+.metro{position:relative;display:grid;gap:0}
+.stn{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;padding-bottom:22px;position:relative}
+.stn:not(:last-child)::after{content:"";position:absolute;left:11px;top:26px;bottom:-2px;width:8px;background:var(--line)}
+.stn.done:not(:last-child)::after{background:var(--yd)}
+.stn i{width:30px;height:30px;border-radius:50%;border:6px solid var(--line);background:var(--paper);z-index:1}
+.stn.done i,.stn.cur i{border-color:var(--yd)}
+.stn.cur i{background:var(--y)}
+.stn b{display:block;line-height:1.2;margin-top:4px}
+.stn small{color:var(--soft);font-size:13px}
+.bar1{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.bar1 b{display:block;height:100%;background:var(--yd);transition:width .3s}
+.qn{font-size:14px;color:var(--soft);margin-bottom:8px}
+.qtext{font-size:clamp(22px,2.6vw,28px);line-height:1.2;min-height:2.4em}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opt{font:16px/1.35 Archivo,sans-serif;text-align:left;min-height:52px;padding:12px 16px 12px 50px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer;position:relative}
+.opt::before{content:"";position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:4px solid var(--line);background:var(--paper)}
 .opt:hover{border-color:var(--soft)}
-.opt.sel{border-color:var(--ink)}
-.opt.sel::before{border-color:var(--ink);background:var(--ink)}
-.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
-.qnav button[disabled]{opacity:.35;cursor:default;transform:none}
+.opt.sel{border-color:var(--yd);background:var(--yt)}
+.opt.sel::before{border-color:var(--yd);background:var(--y)}
+.lik{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:24px}
+.lik button{font:600 15px Archivo,sans-serif;min-height:64px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer;display:grid;place-items:center;gap:4px;padding:8px 4px}
+.lik button i{width:calc(10px + var(--k)*4px);height:calc(10px + var(--k)*4px);border-radius:50%;background:var(--line)}
+.lik button:hover{border-color:var(--soft)}
+.lik button.sel{border-color:var(--yd);background:var(--yt)}
+.lik button.sel i{background:var(--yd)}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
 /* resultado */
-.res{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
-.res .card,.det{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px)}
+.res{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
 .tag{display:inline-block;font-weight:600;font-size:14px;padding:3px 12px;border-radius:999px;color:#fff;margin-bottom:12px}
 .bars{display:grid;gap:12px}
-.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.bar{display:grid;grid-template-columns:10em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
 .bar .t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
-.bar .t b{display:block;height:100%;border-radius:7px;transition:width .6s ease}
+.bar .t b{display:block;height:100%;border-radius:7px}
 .bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-/* ruta */
-.route{display:flex;align-items:flex-start;margin:22px 0 8px;position:relative}
+.route{display:flex;align-items:flex-start;margin:20px 0 6px;position:relative}
 .route::before{content:"";position:absolute;left:14px;right:14px;top:11px;height:8px;border-radius:4px;background:var(--c)}
 .st{flex:1;position:relative;text-align:center;font-size:14px;line-height:1.3;padding:0 4px}
 .st:first-child{text-align:left}.st:last-child{text-align:right}
-.st i{display:block;width:30px;height:30px;border-radius:50%;border:6px solid var(--c);background:var(--bg);margin:0 auto 8px;position:relative}
+.st i{display:block;width:30px;height:30px;border-radius:50%;border:6px solid var(--c);background:var(--paper);margin:0 auto 8px;position:relative}
 .st:first-child i{margin-left:0}.st:last-child i{margin-right:0}
 .st b{display:block;font-size:15px}
 .st small{color:var(--soft);font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{font:600 15px Figtree,sans-serif;min-height:40px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip{font:600 15px Archivo,sans-serif;min-height:42px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .chip i{width:10px;height:10px;border-radius:50%}
 .chip:hover{border-color:var(--soft)}
-.chip.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-ul.clean{margin:8px 0 0;padding-left:20px}
-ul.clean li{margin:4px 0}
-.mini{font-size:14px;color:var(--soft)}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 /* buscador */
-.finder{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
-.search{width:100%;font:16px Figtree,sans-serif;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-.list{display:grid;gap:6px;margin-top:12px;max-height:620px;overflow:auto;padding-right:4px}
-.item{display:flex;align-items:center;gap:12px;text-align:left;font:600 16px Figtree,sans-serif;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid transparent;background:transparent;color:var(--ink);cursor:pointer}
-.item i{width:14px;height:14px;border-radius:50%;flex:none;border:4px solid currentColor}
-.item:hover{background:var(--panel)}
-.item.on{border-color:var(--ink);background:var(--bg)}
+.finder{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:24px;align-items:start}
+.side{position:sticky;top:84px}
+.search{width:100%;font:16px Archivo,sans-serif;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.list{display:grid;gap:4px;margin-top:10px;max-height:calc(100vh - 290px);min-height:220px;overflow:auto;padding-right:4px}
+.item{display:flex;align-items:center;gap:12px;text-align:left;font:600 16px Archivo,sans-serif;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid transparent;color:var(--ink);text-decoration:none}
+.item i{width:14px;height:14px;border-radius:50%;flex:none;border:4px solid var(--c);background:var(--paper)}
+.item span{flex:1}
+.item small{font-weight:500;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.item:hover{background:var(--paper)}
+.item.on{border-color:var(--yd);background:var(--yt)}
 .empty{color:var(--soft);padding:10px 12px}
-.det .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:22px}
-.det h4{margin:0 0 4px;font-size:16px}
+.det .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 30px;margin-top:24px}
+.nota{margin-top:22px;background:var(--yt);border-radius:14px;padding:18px 20px 14px}
+.nota .big{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.nhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px}
+.scale{position:relative;height:16px;border-radius:8px;background:var(--paper);margin:18px 0 6px}
+.scale b{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--yd)}
+.scale em{position:absolute;top:-6px;width:4px;height:28px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+ul.clean{margin:6px 0 0;padding-left:20px}
+ul.clean li{margin:4px 0}
 .steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
 .steps li{counter-increment:s;padding-left:40px;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
 footer{border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;color:var(--soft);font-size:14px}
-@media(max-width:860px){.res,.finder{grid-template-columns:minmax(0,1fr)}.list{max-height:260px}}
-@media(max-width:600px){.det .grid{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7.5em minmax(0,1fr) 2.8em;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;color:var(--soft);font-size:14px}
+@media(max-width:900px){.res,.finder,.tgrid{grid-template-columns:minmax(0,1fr)}.side{position:static}.list{max-height:280px}.tgrid .metro{display:none}}
+@media(max-width:640px){.doors,.how,.det .grid{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7.5em minmax(0,1fr) 2.8em;font-size:14px}
+.lik button{font-size:13px}
+.logo{width:100%}.tab{padding:6px 12px;font-size:15px;min-height:40px}
 .route{flex-direction:column;gap:14px}.route::before{left:11px;right:auto;top:14px;bottom:14px;width:8px;height:auto}
 .st,.st:first-child,.st:last-child{text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px;align-items:center;padding:0}
 .st i,.st:first-child i,.st:last-child i{margin:0;grid-row:span 2}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar .t b{transition:none}.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.bar1 b{transition:none}.door:hover{transform:none}}
 </style>
 </head>
 <body>
 <nav class="top"><div class="wrap">
   <a class="logo" href="#inicio"><i></i>Tu Ruta Académica</a>
-  <a class="l" href="#test">Test vocacional</a>
-  <a class="l" href="#carreras">Quiero estudiar…</a>
+  <a class="tab" href="#inicio" data-v="inicio">Inicio</a>
+  <a class="tab" href="#test" data-v="test">Test vocacional</a>
+  <a class="tab" href="#carreras" data-v="carreras">Buscar carrera</a>
 </div></nav>
 
-<header class="band" id="inicio"><div class="wrap hero">
-  <div class="hrow">
-    <div style="display:grid;gap:14px">
-      <h1>Elige bien tu bachillerato y tu carrera</h1>
-      <p class="lead">Haz el test para descubrir qué área encaja contigo, o busca directamente la carrera que te interesa y te explicamos qué bachillerato coger y qué hacer desde ya.</p>
-    </div>
-    <div class="btns"><a class="btn" href="#test">Hacer el test</a><a class="btn ghost" href="#carreras">Buscar una carrera</a></div>
+<main>
+<section class="view band" id="v-inicio"><div class="wrap hero">
+  <div>
+    <h1>Decide tu bachillerato y tu carrera con calma</h1>
+    <p class="lead">Dos herramientas para orientarte: un test que te dice qué área encaja contigo y un buscador con lo que necesitas saber de cada carrera, nota de corte incluida.</p>
   </div>
-  <div class="fig" id="map" aria-label="Plano de rutas desde 4º de ESO hasta las carreras"><svg id="mapsvg"></svg></div>
-  <div class="legend" id="legend"></div>
-</div></header>
+  <div class="doors">
+    <a class="door t" href="#test"><span class="n">32 preguntas · unos 8 minutos</span><h3>Hacer el test vocacional</h3><p>Descubre tu área, el bachillerato que te conviene y las carreras que mejor encajan contigo.</p><span class="go">Empezar el test →</span></a>
+    <a class="door" href="#carreras"><span class="n" id="ncar"></span><h3>Ya sé qué quiero estudiar</h3><p>Elige una carrera y mira qué bachillerato coger, qué asignaturas ponderan, la nota de corte y qué hacer desde ya.</p><span class="go">Buscar carrera →</span></a>
+  </div>
+  <div class="mapbox">
+    <div class="fig" aria-label="Plano de rutas desde 4º de ESO hasta las carreras"><svg id="mapsvg"></svg></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="how">
+    <div><h4>1. Haz el test</h4><p class="mini">Responde con sinceridad: no hay respuestas buenas ni malas. Puedes dejarlo a medias y seguir luego.</p></div>
+    <div><h4>2. Mira tu ruta</h4><p class="mini">Te decimos qué bachillerato coger, qué asignaturas te abren más puertas y alternativas por FP.</p></div>
+    <div><h4>3. Compara carreras</h4><p class="mini">Revisa notas de corte, salidas y lo que puedes ir haciendo desde 4º ESO.</p></div>
+  </div>
+</div></section>
 
-<section class="band alt" id="test"><div class="wrap">
-  <div class="sec-head">
-    <h2>Test vocacional</h2>
-    <p>8 preguntas rápidas. No hay respuestas buenas ni malas: elige lo que más se parezca a ti.</p>
+<section class="view band" id="v-test"><div class="wrap">
+  <div class="thead">
+    <div><h2>Test vocacional</h2><p class="mini" style="margin-top:8px">Tu progreso se guarda en este navegador.</p></div>
   </div>
   <div id="quiz"></div>
 </div></section>
 
-<section class="band" id="carreras"><div class="wrap">
-  <div class="sec-head">
-    <h2>Quiero estudiar…</h2>
-    <p>Elige una carrera y verás tu ruta: qué bachillerato coger, qué asignaturas te ayudan en la PAU y qué puedes ir haciendo ya.</p>
+<section class="view band" id="v-carreras"><div class="wrap">
+  <div class="thead">
+    <h2>Buscar carrera</h2>
+    <p class="mini" style="max-width:56ch">Notas de corte orientativas de la admisión 2025 (curso 2025-26), en universidades públicas españolas, sobre 14. Cambian cada año y en cada universidad.</p>
   </div>
   <div class="finder">
-    <div>
-      <label for="q" class="mini">Buscar carrera</label>
+    <div class="side">
+      <label for="q" class="mini">Buscar por nombre o área</label>
       <input id="q" class="search" type="search" placeholder="Marketing, Medicina, Derecho…" autocomplete="off">
+      <div class="chips" id="fa"></div>
       <div class="list" id="list"></div>
     </div>
-    <div class="det" id="det"></div>
+    <div class="paper det" id="det"></div>
   </div>
 </div></section>
+</main>
 
 <footer class="band"><div class="wrap">
   <p>Tu Ruta Académica · boceto</p>
-  <p>Información orientativa del sistema español (LOMLOE, PAU). Las ponderaciones y notas de corte cambian según la universidad y el año: compruébalas siempre en su web.</p>
+  <p>Información orientativa del sistema español (LOMLOE, PAU). Comprueba siempre ponderaciones y notas de corte en la web de cada universidad.</p>
 </div></footer>
 
 <script>
@@ -165,148 +215,202 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 const A={
   sal:{n:"Ciencias de la salud",c:"var(--sal)",bach:"Bachillerato de Ciencias y Tecnología",bc:"Ciencias y Tecnología",mat:"Biología, Química y Matemáticas II",fp:"Grado Superior de Laboratorio Clínico y Biomédico"},
   tec:{n:"Ingeniería y tecnología",c:"var(--tec)",bach:"Bachillerato de Ciencias y Tecnología",bc:"Ciencias y Tecnología",mat:"Matemáticas II, Física y Dibujo Técnico II o Tecnología e Ingeniería II",fp:"Grado Superior de Desarrollo de Aplicaciones (DAM/DAW)"},
-  soc:{n:"Empresa y ciencias sociales",c:"var(--soc)",bach:"Bachillerato de Humanidades y Ciencias Sociales (itinerario Sociales)",bc:"Ciencias Sociales",mat:"Matemáticas Aplicadas a las CC. SS. II y Empresa y Diseño de Modelos de Negocio",fp:"Grado Superior de Marketing y Publicidad"},
-  hum:{n:"Humanidades y comunicación",c:"var(--hum)",bach:"Bachillerato de Humanidades y Ciencias Sociales (itinerario Humanidades)",bc:"Humanidades",mat:"Latín II, Historia del Arte y Literatura Dramática o Griego II",fp:"Grado Superior de Producción de Audiovisuales y Espectáculos"},
-  art:{n:"Artes y diseño",c:"var(--art)",bach:"Bachillerato de Artes (vía Artes Plásticas, Imagen y Diseño o vía Música y Artes Escénicas)",bc:"Artes",mat:"Dibujo Artístico II, Diseño y Técnicas de Expresión Gráfico-Plástica",fp:"Ciclos de Artes Plásticas y Diseño (por ejemplo, Gráfica Publicitaria)"}
+  soc:{n:"Empresa y ciencias sociales",c:"var(--soc)",bach:"Bachillerato de Humanidades y Ciencias Sociales (itinerario de Sociales)",bc:"Ciencias Sociales",mat:"Matemáticas Aplicadas a las CC. SS. II y Empresa y Diseño de Modelos de Negocio",fp:"Grado Superior de Marketing y Publicidad"},
+  hum:{n:"Humanidades y comunicación",c:"var(--hum)",bach:"Bachillerato de Humanidades y Ciencias Sociales (itinerario de Humanidades)",bc:"Humanidades",mat:"Latín II, Historia del Arte y Griego II o Literatura Dramática",fp:"Grado Superior de Producción de Audiovisuales y Espectáculos"},
+  art:{n:"Artes y diseño",c:"var(--art)",bach:"Bachillerato de Artes (vía Artes Plásticas, Imagen y Diseño o vía Música y Artes Escénicas)",bc:"Artes",mat:"Dibujo Artístico II, Diseño y Técnicas de Expresión Gráfico-Plástica",fp:"Ciclos de Artes Plásticas y Diseño, como Gráfica Publicitaria"}
 };
 const K=Object.keys(A);
 
+/* nc: rango aproximado de notas de corte (admisión 2025); r: dato publicado de una universidad concreta */
 const C=[
- {n:"Marketing",a:"soc",b:"Humanidades y Ciencias Sociales (Sociales)",as:["Matemáticas Aplicadas a las CC. SS. I y II","Economía (1º) y Empresa y Diseño de Modelos de Negocio (2º)","Geografía como optativa"],p:"Matemáticas Aplicadas a las CC. SS. II, Empresa y Diseño de Modelos de Negocio, Geografía",y:["Abre una cuenta y prueba a hacer crecer un perfil (TikTok, Instagram) con un tema concreto","Saca buena nota en inglés: casi todas las empresas lo piden","Aprende lo básico de Canva y de hojas de cálculo","Fíjate en anuncios que te gusten y apunta por qué funcionan"],s:"Community manager, analista de marketing digital, publicidad, investigación de mercados, ventas",fp:"Técnico Superior en Marketing y Publicidad"},
- {n:"Administración y Dirección de Empresas (ADE)",a:"soc",b:"Humanidades y Ciencias Sociales (Sociales)",as:["Matemáticas Aplicadas a las CC. SS. I y II","Economía y Empresa y Diseño de Modelos de Negocio"],p:"Matemáticas Aplicadas a las CC. SS. II, Empresa y Diseño de Modelos de Negocio",y:["Cuida las matemáticas: son la asignatura que más pesa","Lee noticias de economía una vez por semana","Prueba un pequeño negocio: vender algo, organizar un evento"],s:"Finanzas, consultoría, recursos humanos, emprender",fp:"Técnico Superior en Administración y Finanzas"},
- {n:"Psicología",a:"sal",b:"Ciencias y Tecnología o Humanidades y Ciencias Sociales",as:["Biología (si vas por Ciencias)","Matemáticas o Matemáticas Aplicadas a las CC. SS."],p:"Biología, Matemáticas Aplicadas a las CC. SS. II (según universidad)",y:["Elige Biología si puedes: suele ponderar alto","Haz voluntariado con personas","Practica estadística básica: hay mucha en la carrera"],s:"Psicología clínica (con máster), educativa, recursos humanos, investigación",fp:"Técnico Superior en Integración Social"},
- {n:"Medicina",a:"sal",b:"Ciencias y Tecnología",as:["Biología y Química en 2º","Matemáticas II o Física"],p:"Biología, Química (y a menudo Física o Matemáticas II)",y:["Apunta a nota muy alta: la nota de corte es de las más altas","Domina Biología y Química desde 1º","Infórmate del MIR: tras la carrera hay que prepararlo"],s:"Médico/a especialista tras el MIR, investigación, salud pública",fp:"Técnico Superior en Laboratorio Clínico y Biomédico (acceso con plazas limitadas)"},
- {n:"Enfermería",a:"sal",b:"Ciencias y Tecnología",as:["Biología","Química"],p:"Biología, Química",y:["Refuerza Biología","Haz algún curso de primeros auxilios","Habla con algún enfermero/a sobre los turnos y el día a día"],s:"Hospitales, centros de salud, residencias, enfermería escolar",fp:"Técnico Superior en Laboratorio Clínico y Biomédico"},
- {n:"Biología",a:"sal",b:"Ciencias y Tecnología",as:["Biología","Química","Matemáticas II"],p:"Biología, Química, Geología y Ciencias Ambientales",y:["Mira documentales y divulgación científica","Busca campamentos o ferias de ciencia","Mejora tu inglés científico"],s:"Investigación, laboratorio, medio ambiente, docencia",fp:"Técnico Superior en Laboratorio Clínico y Biomédico"},
- {n:"Ingeniería Informática",a:"tec",b:"Ciencias y Tecnología",as:["Matemáticas II","Física","Tecnología e Ingeniería"],p:"Matemáticas II, Física",y:["Aprende a programar por tu cuenta (Python es buen comienzo)","Haz un proyecto pequeño: una web o un juego","Cuida Matemáticas II: es la que más pesa"],s:"Desarrollo de software, ciberseguridad, datos, inteligencia artificial",fp:"Técnico Superior en DAM, DAW o ASIR"},
- {n:"Arquitectura",a:"tec",b:"Ciencias y Tecnología",as:["Matemáticas II","Física","Dibujo Técnico II"],p:"Matemáticas II, Dibujo Técnico II, Física",y:["Coge Dibujo Técnico en 1º y 2º","Dibuja a mano: edificios, calles, perspectivas","Prueba programas gratuitos de modelado 3D"],s:"Estudios de arquitectura, urbanismo, rehabilitación, interiorismo",fp:"Técnico Superior en Proyectos de Edificación"},
- {n:"Derecho",a:"hum",b:"Humanidades y Ciencias Sociales",as:["Historia del Arte o Latín","Matemáticas Aplicadas a las CC. SS. (itinerario Sociales)"],p:"Latín II, Historia del Arte, Geografía, Economía (según universidad)",y:["Lee mucho y practica escribir argumentando","Apúntate a debate o a un modelo de Naciones Unidas","Sigue la actualidad política y judicial"],s:"Abogacía, oposiciones (juez, notario), empresas, administración",fp:"Técnico Superior en Asistencia a la Dirección"},
- {n:"Periodismo",a:"hum",b:"Humanidades y Ciencias Sociales",as:["Historia del Arte","Latín o Griego","Literatura Dramática"],p:"Historia del Arte, Latín II, Geografía",y:["Escribe cada semana: un blog, un newsletter, la revista del instituto","Graba vídeos o pódcast contando noticias","Lee prensa de varios medios"],s:"Medios, comunicación corporativa, redes sociales, televisión y radio",fp:"Técnico Superior en Producción de Audiovisuales y Espectáculos"},
- {n:"Magisterio (Educación Primaria)",a:"hum",b:"Cualquier modalidad",as:["Las que más te gusten: puedes entrar desde cualquier bachillerato"],p:"Depende de la universidad; suele ponderar Matemáticas y Biología o Historia",y:["Haz de monitor/a de campamento o de extraescolares","Da clases particulares","Mejora el inglés para la mención bilingüe"],s:"Maestro/a en colegios (oposición en la pública), academias, educación no formal",fp:"Técnico Superior en Educación Infantil (para el grado de Infantil)"},
- {n:"Bellas Artes",a:"art",b:"Artes (vía Artes Plásticas, Imagen y Diseño)",as:["Dibujo Artístico I y II","Técnicas de Expresión Gráfico-Plástica"],p:"Dibujo Artístico II, Diseño, Técnicas de Expresión Gráfico-Plástica",y:["Dibuja todos los días y monta un porfolio","Visita museos y exposiciones","Prueba varias técnicas: pintura, escultura, digital"],s:"Artista, ilustración, conservación y restauración, docencia",fp:"Ciclos de Artes Plásticas y Diseño"},
- {n:"Diseño Gráfico y Multimedia",a:"art",b:"Artes (vía Artes Plásticas, Imagen y Diseño)",as:["Diseño","Dibujo Artístico","Cultura Audiovisual"],p:"Diseño, Dibujo Artístico II",y:["Aprende Canva, luego Figma e Illustrator","Rediseña carteles y logos que veas","Monta un porfolio online"],s:"Agencias, branding, diseño web y de apps, motion graphics",fp:"Técnico Superior en Gráfica Publicitaria (Artes Plásticas y Diseño)"},
- {n:"Comunicación Audiovisual",a:"art",b:"Artes o Humanidades y Ciencias Sociales",as:["Cultura Audiovisual","Historia del Arte"],p:"Cultura Audiovisual, Historia del Arte",y:["Graba y edita vídeos cortos","Aprende un editor (CapCut, DaVinci Resolve)","Analiza películas y series que te gusten"],s:"Cine, televisión, publicidad, creación de contenido",fp:"Técnico Superior en Realización de Proyectos Audiovisuales"}
+ {id:"marketing",n:"Marketing",a:"soc",b:"Humanidades y Ciencias Sociales (Sociales)",as:["Matemáticas Aplicadas a las CC. SS. I y II","Economía (1º) y Empresa y Diseño de Modelos de Negocio (2º)","Geografía como optativa"],p:"Matemáticas Aplicadas a las CC. SS. II, Empresa y Diseño de Modelos de Negocio, Geografía",y:["Crea un perfil en redes sobre un tema concreto e intenta hacerlo crecer","Saca buena nota en inglés: casi todas las empresas lo piden","Aprende lo básico de Canva y de hojas de cálculo","Fíjate en anuncios que te gusten y apunta por qué funcionan"],s:"Community manager, marketing digital, publicidad, investigación de mercados, ventas",fp:"Técnico Superior en Marketing y Publicidad",nc:[5,11.5]},
+ {id:"ade",n:"Administración y Dirección de Empresas (ADE)",a:"soc",b:"Humanidades y Ciencias Sociales (Sociales)",as:["Matemáticas Aplicadas a las CC. SS. I y II","Economía y Empresa y Diseño de Modelos de Negocio"],p:"Matemáticas Aplicadas a las CC. SS. II, Empresa y Diseño de Modelos de Negocio",y:["Cuida las matemáticas: son la asignatura que más pesa","Lee noticias de economía una vez por semana","Prueba un pequeño negocio: vender algo, organizar un evento"],s:"Finanzas, consultoría, recursos humanos, emprender",fp:"Técnico Superior en Administración y Finanzas",nc:[5,11.5]},
+ {id:"economia",n:"Economía",a:"soc",b:"Humanidades y Ciencias Sociales (Sociales) o Ciencias y Tecnología",as:["Matemáticas Aplicadas a las CC. SS. II o Matemáticas II","Economía"],p:"Matemáticas II o Matemáticas Aplicadas a las CC. SS. II, Empresa y Diseño de Modelos de Negocio",y:["Refuerza matemáticas y estadística","Sigue la actualidad económica","Aprende a usar hojas de cálculo con datos reales"],s:"Banca, análisis económico, administración pública, consultoría",fp:"Técnico Superior en Administración y Finanzas",nc:[5,12]},
+ {id:"turismo",n:"Turismo",a:"soc",b:"Humanidades y Ciencias Sociales",as:["Geografía","Segunda lengua extranjera","Economía"],p:"Geografía, Segunda Lengua Extranjera II, Empresa y Diseño de Modelos de Negocio",y:["Estudia un segundo idioma además del inglés","Trabaja en verano en hostelería o eventos","Organiza viajes de grupo o excursiones"],s:"Hoteles, agencias de viajes, eventos, gestión de destinos",fp:"Técnico Superior en Guía, Información y Asistencias Turísticas",nc:[5,9]},
+ {id:"psicologia",n:"Psicología",a:"sal",b:"Ciencias y Tecnología o Humanidades y Ciencias Sociales",as:["Biología (si vas por Ciencias)","Matemáticas o Matemáticas Aplicadas a las CC. SS."],p:"Biología, Matemáticas Aplicadas a las CC. SS. II (según universidad)",y:["Elige Biología si puedes: suele ponderar alto","Haz voluntariado con personas","Practica estadística básica: hay mucha en la carrera"],s:"Psicología clínica (con máster), educativa, recursos humanos, investigación",fp:"Técnico Superior en Integración Social",nc:[7.5,12.5]},
+ {id:"medicina",n:"Medicina",a:"sal",b:"Ciencias y Tecnología",as:["Biología y Química en 2º","Matemáticas II o Física"],p:"Biología, Química (y a menudo Física o Matemáticas II)",y:["Apunta a nota muy alta: es de las carreras más exigentes","Domina Biología y Química desde 1º","Infórmate del MIR: tras la carrera hay que prepararlo"],s:"Médico/a especialista tras el MIR, investigación, salud pública",fp:"Técnico Superior en Laboratorio Clínico y Biomédico (plazas limitadas)",nc:[12.5,13.6],r:["Universidad Complutense de Madrid",13.1]},
+ {id:"enfermeria",n:"Enfermería",a:"sal",b:"Ciencias y Tecnología",as:["Biología","Química"],p:"Biología, Química",y:["Refuerza Biología","Haz algún curso de primeros auxilios","Habla con algún enfermero/a sobre los turnos y el día a día"],s:"Hospitales, centros de salud, residencias, enfermería escolar",fp:"Técnico Superior en Laboratorio Clínico y Biomédico",nc:[10.5,12.7]},
+ {id:"fisioterapia",n:"Fisioterapia",a:"sal",b:"Ciencias y Tecnología",as:["Biología","Química o Física"],p:"Biología, Química, Física",y:["Practica algún deporte y fíjate en las lesiones y su recuperación","Refuerza Biología y anatomía","Pregunta en una clínica si puedes ver cómo trabajan"],s:"Clínicas, hospitales, clubes deportivos, consulta propia",fp:"Técnico Superior en Acondicionamiento Físico",nc:[10,12.5]},
+ {id:"veterinaria",n:"Veterinaria",a:"sal",b:"Ciencias y Tecnología",as:["Biología","Química"],p:"Biología, Química",y:["Haz voluntariado en una protectora","Refuerza Biología y Química","Visita una clínica veterinaria o una granja"],s:"Clínica de animales, seguridad alimentaria, investigación",fp:"Técnico Superior en Laboratorio Clínico y Biomédico",nc:[11,12.8],r:["Universidad Complutense de Madrid",11.814]},
+ {id:"biologia",n:"Biología",a:"sal",b:"Ciencias y Tecnología",as:["Biología","Química","Matemáticas II"],p:"Biología, Química, Geología y Ciencias Ambientales",y:["Mira documentales y divulgación científica","Busca campamentos o ferias de ciencia","Mejora tu inglés científico"],s:"Investigación, laboratorio, medio ambiente, docencia",fp:"Técnico Superior en Laboratorio Clínico y Biomédico",nc:[8,12]},
+ {id:"informatica",n:"Ingeniería Informática",a:"tec",b:"Ciencias y Tecnología",as:["Matemáticas II","Física","Tecnología e Ingeniería"],p:"Matemáticas II, Física",y:["Aprende a programar por tu cuenta (Python es buen comienzo)","Haz un proyecto pequeño: una web o un juego","Cuida Matemáticas II: es la que más pesa"],s:"Desarrollo de software, ciberseguridad, datos, inteligencia artificial",fp:"Técnico Superior en DAM, DAW o ASIR",nc:[5,12.5]},
+ {id:"arquitectura",n:"Arquitectura",a:"tec",b:"Ciencias y Tecnología",as:["Matemáticas II","Física","Dibujo Técnico II"],p:"Matemáticas II, Dibujo Técnico II, Física",y:["Coge Dibujo Técnico en 1º y 2º","Dibuja a mano: edificios, calles, perspectivas","Prueba programas gratuitos de modelado 3D"],s:"Estudios de arquitectura, urbanismo, rehabilitación, interiorismo",fp:"Técnico Superior en Proyectos de Edificación",nc:[5,11.1],r:["Universidad Politécnica de Madrid (Fundamentos de la Arquitectura)",11.091]},
+ {id:"industrial",n:"Ingeniería en Tecnologías Industriales",a:"tec",b:"Ciencias y Tecnología",as:["Matemáticas II","Física","Dibujo Técnico o Tecnología e Ingeniería"],p:"Matemáticas II, Física, Dibujo Técnico II",y:["Domina Física y Matemáticas","Desmonta y arregla cosas: bicis, aparatos","Apúntate a un club de robótica"],s:"Industria, energía, automoción, consultoría técnica",fp:"Técnico Superior en Automatización y Robótica Industrial",nc:[5,13]},
+ {id:"matematicas",n:"Matemáticas",a:"tec",b:"Ciencias y Tecnología",as:["Matemáticas II","Física"],p:"Matemáticas II, Física",y:["Preséntate a la Olimpiada Matemática","Resuelve problemas más allá de clase","Aprende algo de programación"],s:"Análisis de datos, banca, investigación, docencia, tecnología",fp:"Técnico Superior en DAM",nc:[9,13.5]},
+ {id:"derecho",n:"Derecho",a:"hum",b:"Humanidades y Ciencias Sociales",as:["Historia del Arte o Latín","Matemáticas Aplicadas a las CC. SS. (si vas por Sociales)"],p:"Latín II, Historia del Arte, Geografía, Economía (según universidad)",y:["Lee mucho y practica escribir argumentando","Apúntate a debate o a un modelo de Naciones Unidas","Sigue la actualidad política y judicial"],s:"Abogacía, oposiciones (juez, notario), empresas, administración",fp:"Técnico Superior en Asistencia a la Dirección",nc:[5,11]},
+ {id:"periodismo",n:"Periodismo",a:"hum",b:"Humanidades y Ciencias Sociales",as:["Historia del Arte","Latín o Griego","Literatura Dramática"],p:"Historia del Arte, Latín II, Geografía",y:["Escribe cada semana: un blog, una newsletter, la revista del instituto","Graba vídeos o pódcast contando noticias","Lee prensa de varios medios"],s:"Medios, comunicación corporativa, redes sociales, televisión y radio",fp:"Técnico Superior en Producción de Audiovisuales y Espectáculos",nc:[6,12.5]},
+ {id:"traduccion",n:"Traducción e Interpretación",a:"hum",b:"Humanidades y Ciencias Sociales",as:["Segunda lengua extranjera","Latín","Literatura"],p:"Segunda Lengua Extranjera II, Latín II",y:["Saca certificados oficiales de idiomas","Lee y ve series en versión original","Traduce por tu cuenta textos cortos"],s:"Traducción, interpretación, localización de videojuegos y apps",fp:"Técnico Superior en Guía, Información y Asistencias Turísticas",nc:[8,12.5]},
+ {id:"historia",n:"Historia",a:"hum",b:"Humanidades y Ciencias Sociales (Humanidades)",as:["Historia del Arte","Latín","Geografía"],p:"Historia del Arte, Latín II, Geografía",y:["Lee divulgación histórica","Visita museos y yacimientos","Aprende a citar fuentes y a escribir ensayos"],s:"Docencia, archivos, museos, gestión cultural, investigación",fp:"Técnico Superior en Animación Sociocultural y Turística",nc:[5,10]},
+ {id:"primaria",n:"Magisterio (Educación Primaria)",a:"hum",b:"Cualquier modalidad",as:["Las que más te gusten: puedes entrar desde cualquier bachillerato"],p:"Depende de la universidad; suele ponderar Matemáticas y Biología o Historia",y:["Haz de monitor/a de campamento o de extraescolares","Da clases particulares","Mejora el inglés para la mención bilingüe"],s:"Maestro/a en colegios (oposición en la pública), academias, educación no formal",fp:"Técnico Superior en Educación Infantil (para el grado de Infantil)",nc:[5,10.5]},
+ {id:"infantil",n:"Magisterio (Educación Infantil)",a:"hum",b:"Cualquier modalidad",as:["Las que más te gusten: puedes entrar desde cualquier bachillerato"],p:"Depende de la universidad",y:["Cuida a niños: canguro, monitor/a, campamentos","Aprende canciones, cuentos y juegos","Mejora el inglés"],s:"Escuelas infantiles, colegios, ludotecas",fp:"Técnico Superior en Educación Infantil",nc:[5,10]},
+ {id:"bellas-artes",n:"Bellas Artes",a:"art",b:"Artes (vía Artes Plásticas, Imagen y Diseño)",as:["Dibujo Artístico I y II","Técnicas de Expresión Gráfico-Plástica"],p:"Dibujo Artístico II, Diseño, Técnicas de Expresión Gráfico-Plástica",y:["Dibuja todos los días y monta un porfolio","Visita museos y exposiciones","Prueba varias técnicas: pintura, escultura, digital"],s:"Artista, ilustración, conservación y restauración, docencia",fp:"Ciclos de Artes Plásticas y Diseño",nc:[5,11]},
+ {id:"diseno",n:"Diseño",a:"art",b:"Artes (vía Artes Plásticas, Imagen y Diseño)",as:["Diseño","Dibujo Artístico","Cultura Audiovisual"],p:"Diseño, Dibujo Artístico II",y:["Aprende Canva y después Figma o Illustrator","Rediseña carteles y logos que veas","Monta un porfolio online"],s:"Agencias, branding, diseño web y de apps, moda, motion graphics",fp:"Técnico Superior en Gráfica Publicitaria",nc:[5,11]},
+ {id:"audiovisual",n:"Comunicación Audiovisual",a:"art",b:"Artes o Humanidades y Ciencias Sociales",as:["Cultura Audiovisual","Historia del Arte"],p:"Cultura Audiovisual, Historia del Arte",y:["Graba y edita vídeos cortos","Aprende un editor (CapCut, DaVinci Resolve)","Analiza películas y series que te gusten"],s:"Cine, televisión, publicidad, creación de contenido",fp:"Técnico Superior en Realización de Proyectos Audiovisuales",nc:[6,12.5]}
 ];
 
-const Q=[
- {q:"¿Qué asignatura disfrutas más?",o:[["Biología y todo lo del cuerpo humano","sal"],["Matemáticas, Física o Tecnología","tec"],["Economía o lo que tenga que ver con dinero y empresas","soc"],["Lengua, Historia o Filosofía","hum"],["Plástica, Música o Dibujo","art"]]},
- {q:"Tienes un sábado libre. ¿Qué te apetece?",o:[["Ayudar en un voluntariado o cuidar de alguien","sal"],["Montar, arreglar o programar algo","tec"],["Organizar un plan o vender cosas que ya no uso","soc"],["Leer, escribir o ver un documental de historia","hum"],["Dibujar, editar vídeos o tocar un instrumento","art"]]},
- {q:"En un trabajo en grupo, sueles ser quien…",o:[["Se preocupa de que todos estén bien","sal"],["Resuelve la parte técnica o de cálculos","tec"],["Reparte tareas y controla los plazos","soc"],["Redacta y expone delante de la clase","hum"],["Hace la presentación bonita","art"]]},
- {q:"¿Qué problema te gustaría ayudar a resolver?",o:[["Curar enfermedades o mejorar la salud","sal"],["El cambio climático con nueva tecnología","tec"],["Que los negocios del barrio vayan mejor","soc"],["Las injusticias o la desinformación","hum"],["Que las ciudades y las cosas sean más bonitas","art"]]},
- {q:"¿Dónde te ves trabajando?",o:[["En un hospital o un laboratorio","sal"],["En una empresa tecnológica o en una obra","tec"],["En una oficina, una agencia o con tu propia empresa","soc"],["En un juzgado, una redacción o un aula","hum"],["En un estudio creativo o encima de un escenario","art"]]},
- {q:"¿Cómo te llevas con los números?",o:[["Me encantan, cuanto más difícil mejor","tec"],["Bien si sirven para algo práctico, como precios o datos","soc"],["Me defiendo; prefiero la ciencia de laboratorio","sal"],["Prefiero las palabras","hum"],["Prefiero las imágenes y los sonidos","art"]]},
- {q:"¿Qué vídeos ves más?",o:[["Ciencia, medicina o curiosidades del cuerpo","sal"],["Tecnología, gadgets o videojuegos por dentro","tec"],["Negocios, emprendedores o marketing","soc"],["Historia, actualidad o debates","hum"],["Arte, diseño, moda o música","art"]]},
- {q:"¿Qué valoras más en un trabajo?",o:[["Ayudar directamente a las personas","sal"],["Crear cosas que funcionen","tec"],["Ganar bien y poder liderar","soc"],["Entender el mundo y explicarlo","hum"],["Tener libertad creativa","art"]]}
+/* L: afirmación (escala) de un área; Q: pregunta de elegir */
+const B=[
+ {t:"Lo que te gusta",s:"Afirmaciones",q:[
+  ["L","Me interesa cómo funciona el cuerpo humano","sal"],["L","Disfruto resolviendo problemas de matemáticas","tec"],["L","Me interesa cómo ganan dinero las empresas","soc"],["L","Me gusta leer y escribir","hum"],["L","Dibujo, pinto o diseño en mi tiempo libre","art"],
+  ["L","Me gustan los experimentos de laboratorio","sal"],["L","Me gusta saber cómo funcionan las máquinas y los aparatos","tec"],["L","Sigo marcas, emprendedores o tendencias de consumo","soc"],["L","Me interesa la historia, la política o la actualidad","hum"],["L","Me gusta crear vídeos, fotos o música","art"]]},
+ {t:"Situaciones",s:"Elige una opción",q:[
+  ["Q","¿Qué asignatura disfrutas más?",[["Biología y todo lo del cuerpo humano","sal"],["Matemáticas, Física o Tecnología","tec"],["Economía o lo que tenga que ver con empresas","soc"],["Lengua, Historia o Filosofía","hum"],["Plástica, Música o Dibujo","art"]]],
+  ["Q","Tienes un sábado libre. ¿Qué te apetece?",[["Ayudar en un voluntariado o cuidar de alguien","sal"],["Montar, arreglar o programar algo","tec"],["Organizar un plan o vender cosas que ya no uso","soc"],["Leer, escribir o ver un documental de historia","hum"],["Dibujar, editar vídeos o tocar un instrumento","art"]]],
+  ["Q","En un trabajo en grupo, sueles ser quien…",[["Se preocupa de que todos estén bien","sal"],["Resuelve la parte técnica o los cálculos","tec"],["Reparte tareas y controla los plazos","soc"],["Redacta y expone delante de la clase","hum"],["Hace que la presentación quede bonita","art"]]],
+  ["Q","Para el trabajo de fin de curso elegirías…",[["Un estudio sobre cómo se propaga un virus","sal"],["Construir un pequeño robot o una app","tec"],["Un plan de negocio para una tienda","soc"],["Un ensayo sobre un problema social","hum"],["Un cortometraje o una exposición","art"]]],
+  ["Q","¿Qué serie o libro te engancha más?",[["Una de médicos o de ciencia","sal"],["Ciencia ficción y tecnología","tec"],["Sobre empresas, dinero y poder","soc"],["Histórica o de juicios","hum"],["Sobre artistas, música o moda","art"]]],
+  ["Q","¿Qué vídeos ves más?",[["Ciencia, medicina o curiosidades del cuerpo","sal"],["Tecnología, gadgets o cómo se hacen los videojuegos","tec"],["Negocios, emprendedores o marketing","soc"],["Historia, actualidad o debates","hum"],["Arte, diseño, moda o música","art"]]]]},
+ {t:"Cómo eres",s:"Afirmaciones",q:[
+  ["L","Me vería cuidando de personas enfermas o mayores","sal"],["L","Me gustaría aprender a programar, o ya lo hago","tec"],["L","Se me da bien convencer a otras personas","soc"],["L","Disfruto debatiendo y defendiendo mis ideas","hum"],["L","Me fijo mucho en la estética de las cosas","art"],
+  ["L","Me preocupan la salud y la alimentación","sal"],["L","Me atrae diseñar y construir cosas","tec"],["L","Me gusta organizar planes, eventos o equipos","soc"],["L","Me gustan los idiomas","hum"],["L","Prefiero tareas en las que pueda inventar algo nuevo","art"]]},
+ {t:"Tu futuro",s:"Elige una opción",q:[
+  ["Q","¿Qué problema te gustaría ayudar a resolver?",[["Curar enfermedades o mejorar la salud","sal"],["El cambio climático con nueva tecnología","tec"],["Que los negocios del barrio vayan mejor","soc"],["Las injusticias o la desinformación","hum"],["Que las ciudades y los objetos sean más bonitos","art"]]],
+  ["Q","¿Dónde te ves trabajando?",[["En un hospital o un laboratorio","sal"],["En una empresa tecnológica o en una obra","tec"],["En una oficina, una agencia o con tu propia empresa","soc"],["En un juzgado, una redacción o un aula","hum"],["En un estudio creativo o encima de un escenario","art"]]],
+  ["Q","¿Cómo te llevas con los números?",[["Me encantan, cuanto más difícil mejor","tec"],["Bien si sirven para algo práctico, como precios o datos","soc"],["Me defiendo; prefiero la ciencia de laboratorio","sal"],["Prefiero las palabras","hum"],["Prefiero las imágenes y los sonidos","art"]]],
+  ["Q","¿Qué te sale mejor?",[["Escuchar y cuidar a los demás","sal"],["Calcular y razonar paso a paso","tec"],["Negociar y llegar a acuerdos","soc"],["Expresar ideas por escrito o hablando","hum"],["Imaginar y crear","art"]]],
+  ["Q","¿Cómo prefieres pasar el día de trabajo?",[["Con pacientes, cara a cara","sal"],["Con ordenadores, máquinas o datos","tec"],["Con clientes y equipos","soc"],["Con textos, ideas y personas","hum"],["Con materiales, cámaras o instrumentos","art"]]],
+  ["Q","¿Qué valoras más en un trabajo?",[["Ayudar directamente a las personas","sal"],["Crear cosas que funcionen","tec"],["Ganar bien y poder liderar","soc"],["Entender el mundo y explicarlo","hum"],["Tener libertad creativa","art"]]]]}
 ];
+const Q=[];B.forEach((b,bi)=>b.q.forEach(q=>Q.push({k:q[0],t:q[1],x:q[2],b:bi})));
+const LK=["Nada","Poco","Algo","Bastante","Mucho"];
 
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fmt=(n,d=1)=>n.toFixed(d).replace(".",",");
+const short=n=>n.replace(/ \(.*\)/,"");
 
-/* plano de metro */
+/* plano de inicio */
 const svg=document.getElementById("mapsvg");
-const lines=K.map(k=>({k,st:[A[k].bc,...C.filter(c=>c.a===k).slice(0,3).map(c=>c.n.replace(/ \(.*\)/,""))]}));
+const lines=K.map(k=>({k,st:[A[k].bc,...C.filter(c=>c.a===k).slice(0,3).map(c=>short(c.n))]}));
 document.getElementById("legend").innerHTML=K.map(k=>`<span><b style="background:${A[k].c}"></b>${A[k].n}</span>`).join("");
+document.getElementById("ncar").textContent=`${C.length} carreras · con nota de corte`;
 const draw=()=>{
-  const W=svg.clientWidth,H=svg.clientHeight,narrow=W<620;
-  const x0=narrow?20:40,x1=W-(narrow?20:40),top=34,bot=H-26,cy=(top+bot)/2;
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const narrow=W<620,x0=24,x1=W-16,top=34,bot=H-30,cy=(top+bot)/2;
   const fan=narrow?50:Math.min(170,W*.16),gap=(bot-top)/(lines.length-1);
   let out="";
   lines.forEach((L,i)=>{
-    const y=top+i*gap,xs=x0+fan,d=Math.abs(y-cy);
-    const bend=Math.min(d,fan-20);
+    const y=top+i*gap,xs=x0+fan,bend=Math.min(Math.abs(y-cy),fan-20);
     out+=`<path d="M${x0} ${cy} L${x0+20} ${cy} L${x0+20+bend} ${y} L${x1} ${y}" fill="none" stroke="${A[L.k].c}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`;
-    const n=narrow?2:L.st.length,sx=(x1-xs-20)/(n-1||1);
+    const n=narrow?2:L.st.length,sx=(x1-xs-30)/(n-1||1);
     for(let j=0;j<n;j++){
-      const idx=narrow&&j===1?L.st.length-1:j;
-      const x=xs+20+j*sx,anchor=j===n-1?"end":j===0?"start":"middle";
-      out+=`<circle cx="${x}" cy="${y}" r="9" fill="var(--bg)" stroke="${A[L.k].c}" stroke-width="5"/>`;
-      out+=`<text x="${anchor==="end"?x+10:anchor==="start"?x-10:x}" y="${y-17}" text-anchor="${anchor}" font-size="${narrow?13:14}" font-weight="${j===0?800:600}">${esc(L.st[idx])}</text>`;
+      const idx=narrow&&j===1?L.st.length-1:j,x=xs+20+j*sx,an=j===n-1?"end":j===0?"start":"middle";
+      out+=`<circle cx="${x}" cy="${y}" r="9" fill="var(--paper)" stroke="${A[L.k].c}" stroke-width="5"/>`;
+      out+=`<text x="${an==="end"?x+10:an==="start"?x-10:x}" y="${y-17}" text-anchor="${an}" font-size="${narrow?13:14}" font-weight="${j===0?800:500}">${esc(L.st[idx])}</text>`;
     }
   });
-  out+=`<circle cx="${x0}" cy="${cy}" r="15" fill="var(--bg)" stroke="var(--ink)" stroke-width="7"/>`;
-  out+=`<text x="${x0-4}" y="${cy+36}" font-size="15" font-weight="800">4º ESO</text>`;
+  out+=`<circle cx="${x0}" cy="${cy}" r="15" fill="var(--y)" stroke="var(--ink)" stroke-width="6"/><text x="${x0-8}" y="${cy+38}" font-size="15" font-weight="800">4º ESO</text>`;
   svg.innerHTML=out;
 };
 const roMap=new ResizeObserver(draw);roMap.observe(svg);
 
-/* ruta reutilizable */
 const route=(k,steps)=>`<div class="route" style="--c:${A[k].c}">${steps.map(s=>`<div class="st"><i></i><span><b>${esc(s[0])}</b><small>${esc(s[1])}</small></span></div>`).join("")}</div>`;
 
 /* test */
 const quiz=document.getElementById("quiz");
-let qi=0,ans=Array(Q.length).fill(null),showRes=false;
+let st={i:0,a:Array(Q.length).fill(null),done:false};
+try{const s=JSON.parse(localStorage.getItem("ruta-test")||"null");if(s&&s.a&&s.a.length===Q.length)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem("ruta-test",JSON.stringify(st))}catch(e){}};
+const answered=()=>st.a.filter(x=>x!==null).length;
+const metro=()=>`<div class="paper metro">${B.map((b,bi)=>{const qs=Q.map((q,i)=>i).filter(i=>Q[i].b===bi),d=qs.every(i=>st.a[i]!==null),cur=Q[st.i].b===bi&&!st.done;
+  return `<div class="stn ${d?"done":""} ${cur?"cur":""}"><i></i><span><b>${esc(b.t)}</b><small>${qs.length} preguntas · ${esc(b.s)}</small></span></div>`}).join("")}
+  <p class="mini">${answered()} de ${Q.length} respondidas</p></div>`;
 const renderQuiz=()=>{
-  if(showRes)return renderRes();
-  const q=Q[qi];
-  quiz.innerHTML=`<div class="quiz">
-    <div class="prog">${Q.map((_,i)=>`<i class="${ans[i]!==null||i===qi?"on":""}"></i>`).join("")}</div>
-    <p class="qn">Pregunta ${qi+1} de ${Q.length}</p>
-    <h3>${esc(q.q)}</h3>
-    <div class="opts">${q.o.map((o,i)=>`<button class="opt ${ans[qi]===i?"sel":""}" data-i="${i}">${esc(o[0])}</button>`).join("")}</div>
-    <div class="qnav"><button class="btn ghost" id="prev" ${qi===0?"disabled":""}>Anterior</button>
-    <button class="btn" id="next" ${ans[qi]===null?"disabled":""}>${qi===Q.length-1?"Ver mi resultado":"Siguiente"}</button></div></div>`;
+  if(st.done)return renderRes();
+  const q=Q[st.i],v=st.a[st.i];
+  const body=q.k==="L"
+    ?`<div class="lik" role="group" aria-label="¿Cuánto te identificas?">${LK.map((l,i)=>`<button data-i="${i}" class="${v===i?"sel":""}" style="--k:${i}"><i></i>${l}</button>`).join("")}</div>`
+    :`<div class="opts">${q.x.map((o,i)=>`<button class="opt ${v===i?"sel":""}" data-i="${i}">${esc(o[0])}</button>`).join("")}</div>`;
+  quiz.innerHTML=`<div class="tgrid"><div class="paper">
+    <div class="bar1"><b style="width:${Math.round(answered()/Q.length*100)}%"></b></div>
+    <p class="qn">Pregunta ${st.i+1} de ${Q.length} · ${esc(B[q.b].t)}</p>
+    <h3 class="qtext">${q.k==="L"?"¿Cuánto te identificas? ":""}${q.k==="L"?"«"+esc(q.t)+"»":esc(q.t)}</h3>
+    ${body}
+    <div class="qnav"><button class="btn ghost" id="prev" ${st.i===0?"disabled":""}>Anterior</button>
+    <button class="btn y" id="next" ${v===null?"disabled":""}>${st.i===Q.length-1?"Ver mi resultado":"Siguiente"}</button></div></div>
+    ${metro()}</div>`;
 };
-const score=()=>{const s={};K.forEach(k=>s[k]=0);ans.forEach((a,i)=>{if(a!==null)s[Q[i].o[a][1]]++});return s};
+const score=()=>{const s={};K.forEach(k=>s[k]=0);st.a.forEach((a,i)=>{if(a===null)return;const q=Q[i];if(q.k==="L")s[q.x]+=a;else s[q.x[a][1]]+=4});return s};
 const renderRes=()=>{
-  const s=score(),tot=ans.filter(a=>a!==null).length||1;
+  const s=score(),tot=K.reduce((t,k)=>t+s[k],0)||1;
   const ord=K.slice().sort((a,b)=>s[b]-s[a]),k=ord[0],k2=ord[1],a=A[k];
-  const cs=C.filter(c=>c.a===k),cs2=C.filter(c=>c.a===k2).slice(0,2);
+  const cs=C.filter(c=>c.a===k),cs2=C.filter(c=>c.a===k2).slice(0,3);
   quiz.innerHTML=`<div class="res">
-   <div class="card">
+   <div class="paper">
     <span class="tag" style="background:${a.c}">Tu área principal</span>
     <h2>${esc(a.n)}</h2>
-    ${route(k,[["4º ESO","Ahora"],[a.bc,"Bachillerato"],["PAU","Selectividad"],[cs[0].n.replace(/ \(.*\)/,""),"Carrera"]])}
-    <h4 style="margin:18px 0 4px">Bachillerato recomendado</h4>
-    <p>${esc(a.bach)}. Asignaturas que te abren puertas: ${esc(a.mat)}.</p>
-    <h4 style="margin:18px 0 4px">Carreras que encajan contigo</h4>
-    <div class="chips">${cs.concat(cs2).map(c=>`<button class="chip" data-c="${esc(c.n)}"><i style="background:${A[c.a].c}"></i>${esc(c.n)}</button>`).join("")}</div>
-    <p class="mini" style="margin-top:14px">Si prefieres una vía más práctica: ${esc(a.fp)}. Con un Grado Superior también puedes entrar después en la universidad.</p>
+    ${route(k,[["4º ESO","Ahora"],[a.bc,"Bachillerato"],["PAU","Selectividad"],[short(cs[0].n),"Carrera"]])}
+    <h4 style="margin-top:20px">Bachillerato recomendado</h4>
+    <p>${esc(a.bach)}. Asignaturas que te abren más puertas: ${esc(a.mat)}.</p>
+    <h4 style="margin-top:20px">Carreras que encajan contigo</h4>
+    <div class="chips">${cs.concat(cs2).map(c=>`<a class="chip" href="#carrera-${c.id}"><i style="background:${A[c.a].c}"></i>${esc(c.n)}</a>`).join("")}</div>
+    <p class="mini" style="margin-top:16px">Si prefieres una vía más práctica: ${esc(a.fp)}. Con un Grado Superior también puedes entrar después en la universidad.</p>
    </div>
-   <div class="card">
+   <div class="paper">
     <h3>Cómo has puntuado</h3>
-    <p class="mini" style="margin:6px 0 18px">Porcentaje de respuestas de cada área.</p>
+    <p class="mini" style="margin:6px 0 18px">Afinidad con cada área según tus ${Q.length} respuestas.</p>
     <div class="bars">${ord.map(x=>{const p=Math.round(s[x]/tot*100);return `<div class="bar"><span>${esc(A[x].n)}</span><span class="t"><b style="width:${p}%;background:${A[x].c}"></b></span><span class="v">${p}%</span></div>`}).join("")}</div>
     <p class="mini" style="margin-top:18px">Tu segunda área es <b>${esc(A[k2].n)}</b>. Si dudas entre las dos, elige el bachillerato que te deje más carreras abiertas.</p>
-    <div class="btns" style="margin-top:20px"><button class="btn ghost" id="again">Repetir el test</button></div>
+    <div class="btns" style="margin-top:20px"><button class="btn ghost" id="again">Repetir el test</button><a class="btn" href="#carreras">Ver todas las carreras</a></div>
    </div></div>`;
 };
 quiz.addEventListener("click",e=>{
-  const o=e.target.closest(".opt"),c=e.target.closest(".chip");
-  if(o){ans[qi]=+o.dataset.i;renderQuiz();return}
-  if(c){pick(c.dataset.c);document.getElementById("carreras").scrollIntoView();return}
-  if(e.target.id==="prev"&&qi>0){qi--;renderQuiz()}
-  if(e.target.id==="next"&&ans[qi]!==null){if(qi<Q.length-1)qi++;else showRes=true;renderQuiz()}
-  if(e.target.id==="again"){qi=0;ans=Array(Q.length).fill(null);showRes=false;renderQuiz()}
+  const o=e.target.closest(".opt,.lik button");
+  if(o){st.a[st.i]=+o.dataset.i;save();
+    if(st.i<Q.length-1){renderQuiz();setTimeout(()=>{if(st.a[st.i]!==null&&!st.done){st.i++;save();renderQuiz()}},220)}else renderQuiz();return}
+  const id=e.target.closest("button")?.id;
+  if(id==="prev"&&st.i>0){st.i--;save();renderQuiz()}
+  if(id==="next"&&st.a[st.i]!==null){if(st.i<Q.length-1)st.i++;else{st.done=true;scrollTo(0,0)}save();renderQuiz()}
+  if(id==="again"){st={i:0,a:Array(Q.length).fill(null),done:false};save();renderQuiz()}
 });
 
 /* buscador */
-const list=document.getElementById("list"),det=document.getElementById("det"),qIn=document.getElementById("q");
-let cur="Marketing";
+const list=document.getElementById("list"),det=document.getElementById("det"),qIn=document.getElementById("q"),fa=document.getElementById("fa");
+let cur="marketing",area="";
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+fa.innerHTML=`<button class="chip on" data-a="">Todas</button>`+K.map(k=>`<button class="chip" data-a="${k}"><i style="background:${A[k].c}"></i>${esc(A[k].n.split(" ")[0])}</button>`).join("");
 const renderList=()=>{
   const f=norm(qIn.value.trim());
-  const r=C.filter(c=>!f||norm(c.n+" "+A[c.a].n).includes(f));
-  list.innerHTML=r.length?r.map(c=>`<button class="item ${c.n===cur?"on":""}" data-c="${esc(c.n)}" style="color:${A[c.a].c}"><i></i><span style="color:var(--ink)">${esc(c.n)}</span></button>`).join(""):`<p class="empty">No encontramos “${esc(qIn.value)}”. Prueba con otra palabra o haz el test.</p>`;
+  const r=C.filter(c=>(!area||c.a===area)&&(!f||norm(c.n+" "+A[c.a].n).includes(f)));
+  list.innerHTML=r.length?r.map(c=>`<a class="item ${c.id===cur?"on":""}" href="#carrera-${c.id}" style="--c:${A[c.a].c}"><i></i><span>${esc(c.n)}</span><small>${fmt(c.nc[0])}–${fmt(c.nc[1])}</small></a>`).join(""):`<p class="empty">No encontramos esa carrera. Prueba con otra palabra o haz el test.</p>`;
 };
 const renderDet=()=>{
-  const c=C.find(x=>x.n===cur),a=A[c.a];
+  const c=C.find(x=>x.id===cur)||C[0],a=A[c.a],L=5,R=14,pc=v=>((v-L)/(R-L)*100).toFixed(2);
   det.style.setProperty("--c",a.c);
   det.innerHTML=`<span class="tag" style="background:${a.c}">${esc(a.n)}</span>
    <h2>${esc(c.n)}</h2>
-   ${route(c.a,[["4º ESO","Elige optativas afines"],[c.b.split(" (")[0].replace("Humanidades y Ciencias Sociales","Humanidades y CC. SS."),"Bachillerato"],["PAU","Selectividad"],[c.n.replace(/ \(.*\)/,""),"Grado, 4 años"]])}
+   ${route(c.a,[["4º ESO","Elige optativas afines"],[c.b.split(" (")[0].replace("Humanidades y Ciencias Sociales","Humanidades y CC. SS."),"Bachillerato"],["PAU","Selectividad"],[short(c.n),"Grado, 4 años"]])}
+   <div class="nota">
+    <div class="nhead"><div><h4>Nota de corte · admisión 2025</h4><span class="big">${fmt(c.nc[0])} – ${fmt(c.nc[1])}</span></div>
+    <p class="mini" style="max-width:34ch">Rango aproximado entre universidades públicas, sobre 14.${c.nc[0]<=5?" Con un 5 se entra en algunas.":""}</p></div>
+    <div class="scale" aria-hidden="true"><b style="left:${pc(c.nc[0])}%;width:${(pc(c.nc[1])-pc(c.nc[0])).toFixed(2)}%"></b>${c.r?`<em style="left:${pc(c.r[1])}%"></em>`:""}</div>
+    <div class="ticks"><span>5</span><span>8</span><span>11</span><span>14</span></div>
+    ${c.r?`<p style="margin-top:10px;font-size:15px"><b>${fmt(c.r[1],3)}</b> en ${esc(c.r[0])}, curso 2025-26 (raya negra).</p>`:""}
+   </div>
    <div class="grid">
     <div><h4>Qué bachillerato coger</h4><p>${esc(c.b)}</p>
       <h4 style="margin-top:16px">Asignaturas recomendadas</h4><ul class="clean">${c.as.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
     <div><h4>Suelen ponderar en la PAU</h4><p>${esc(c.p)}</p>
       <h4 style="margin-top:16px">Salidas</h4><p>${esc(c.s)}</p></div>
     <div><h4>Qué puedes hacer desde ya</h4><ol class="steps">${c.y.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
-    <div><h4>Otra vía: Formación Profesional</h4><p>${esc(c.fp)}. Al terminar un Grado Superior puedes entrar en la universidad con tu nota del ciclo y subirla con la PAU.</p></div>
+    <div><h4>Otra vía: Formación Profesional</h4><p>${esc(c.fp)}. Al terminar un Grado Superior puedes entrar en la universidad con la nota del ciclo y subirla con la PAU.</p></div>
    </div>`;
 };
-const pick=n=>{cur=n;qIn.value="";renderList();renderDet()};
-list.addEventListener("click",e=>{const b=e.target.closest(".item");if(b){cur=b.dataset.c;renderList();renderDet();if(innerWidth<860)det.scrollIntoView()}});
+fa.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;area=b.dataset.a;fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));renderList()});
 qIn.addEventListener("input",renderList);
 
-renderQuiz();renderList();renderDet();
+/* apartados */
+const go=()=>{
+  let h=location.hash.slice(1)||"inicio",v=h;
+  if(h.startsWith("carrera-")){v="carreras";const id=h.slice(8);if(C.some(c=>c.id===id))cur=id}
+  if(!["inicio","test","carreras"].includes(v))v="inicio";
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  document.querySelectorAll(".tab").forEach(t=>{if(t.dataset.v===v)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")});
+  if(v==="carreras"){renderList();renderDet();if(h.startsWith("carrera-")&&innerWidth<900){det.scrollIntoView();return}}
+  if(v==="test")renderQuiz();
+  scrollTo(0,0);
+};
+addEventListener("hashchange",go);
+go();
 }
 </script>
 </body>
