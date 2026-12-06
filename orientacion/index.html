@@ -454,6 +454,48 @@ details.more2>summary:hover{background:#eef5fd}
 .prow .money{font-weight:800;font-size:18px;color:#0f6b43}
 .prow .money small{font-weight:500}
 .rmoney{display:block;font-weight:700;color:#0f6b43;font-size:14px}
+/* ===== estructura: tests juntos, herramientas aparte ===== */
+.tabs{gap:8px}
+.tgrp{display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(15,42,61,.055);flex:none}
+.tgl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding:0 6px 0 10px}
+.tab::before{display:none}
+.tab .em{font-size:16px;line-height:1}
+.tab{padding:6px 12px;gap:6px}
+@media(max-width:1440px){.tgl{display:none}}
+@media(max-width:1180px){.tab .lg{display:none}.tab .sh{display:inline}}
+@media(min-width:621px) and (max-width:900px){#locname{display:none}.locbtn{padding:6px 10px}.logo span{display:none}}
+@media(max-width:620px){.tabs{gap:6px}.tab{padding:6px 9px;gap:4px}.tab .em{font-size:15px}}
+.qbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.qbtns a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:0 8px 24px -14px rgba(0,0,0,.5)}
+.qbtns a:hover{transform:translateY(-1px)}
+.hsec{margin-bottom:34px}
+.hsh{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.hsh h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0}
+.hsh p{margin:2px 0 0;color:var(--soft)}
+.hnum{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;background:var(--grad)}
+.tests2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tcard{position:relative;display:grid;gap:8px;align-content:start;text-decoration:none;color:var(--ink);padding:24px;border-radius:20px;border:2px solid color-mix(in srgb,var(--c) 35%,#fff);background:linear-gradient(160deg,#fff 35%,color-mix(in srgb,var(--c) 12%,#fff));transition:transform .15s,box-shadow .15s}
+.tcard:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 18px 36px -22px var(--c)}
+.tcard .ico,.tool .ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:36px;background:color-mix(in srgb,var(--c) 14%,#fff);border:2px solid color-mix(in srgb,var(--c) 30%,#fff)}
+.tcard b{font-size:23px;line-height:1.2;margin-top:4px}
+.tcard .d{font-size:16px;color:var(--soft)}.tcard .d strong{color:var(--ink)}
+.tcard ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:4px;font-size:15px}
+.tcard li::before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:800}
+.tcard em,.tool em{justify-self:start;margin-top:8px;font-style:normal;font-weight:700;background:var(--c);color:#fff;padding:10px 20px;border-radius:999px;font-size:16px}
+.which{display:flex;gap:12px;align-items:flex-start;margin:14px 0 0;padding:14px 18px;border-radius:14px;background:#fff;border:1.5px dashed var(--line);font-size:15.5px}
+.which>span:first-child{font-size:24px;line-height:1}
+.tools3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-content:start;text-decoration:none;color:var(--ink);padding:18px;border-radius:18px;background:#fff;border:2px solid color-mix(in srgb,var(--c) 28%,#fff);transition:transform .15s,box-shadow .15s}
+.tool:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 14px 30px -20px var(--c)}
+.tool .ico{grid-row:span 3;width:54px;height:54px;font-size:28px;border-radius:15px}
+.tool b{font-size:18px}.tool span:not(.ico){font-size:14.5px;color:var(--soft)}
+.tool em{grid-column:2;padding:7px 14px;font-size:14px}
+@media(max-width:900px){.tests2,.tools3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.tcard{padding:18px}.tcard b{font-size:20px}.tcard .ico{width:54px;height:54px;font-size:30px}.qbtns a{flex:1 1 auto;justify-content:center;padding:10px 14px}}
+.tswitch{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.18);margin:10px 0 4px}
+.tswitch a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px}
+.tswitch a[aria-current=page]{background:#fff;color:var(--ink)}
+.tswitch a:not([aria-current]):hover{background:rgba(255,255,255,.18)}
 </style>
 </head>
 <body data-raiz="">
@@ -461,11 +503,15 @@ details.more2>summary:hover{background:#eef5fd}
 <nav class="top"><div class="wrap">
   <a class="logo" href="#inicio" aria-label="Tu Ruta Académica, inicio"><i></i><span>Tu Ruta Académica</span></a>
   <div class="tabs">
-  <a class="tab" href="#test" data-v="test"><span class="lg">Test de orientación</span><span class="sh">Test</span></a>
-  <a class="tab" href="#test-fp" data-v="fp"><span class="lg">Test de FP</span><span class="sh">FP</span></a>
-  <a class="tab" href="#carreras" data-v="carreras"><span class="lg">Buscar carrera</span><span class="sh">Carreras</span></a>
-  <a class="tab" href="#nota" data-v="nota"><span class="lg">Calcular nota</span><span class="sh">Nota</span></a>
-  <a class="tab" href="#comparar" data-v="comparar"><span class="lg">Comparar</span><span class="sh">Comparar</span></a>
+  <div class="tgrp" role="group" aria-label="Tests"><span class="tgl">Tests</span>
+   <a class="tab" href="#test" data-v="test"><span class="em" aria-hidden="true">🎓</span><span class="lg">Test universidad</span><span class="sh">Universidad</span></a>
+   <a class="tab" href="#test-fp" data-v="fp"><span class="em" aria-hidden="true">🛠️</span><span class="lg">Test FP</span><span class="sh">FP</span></a>
+  </div>
+  <div class="tgrp" role="group" aria-label="Herramientas"><span class="tgl">Herramientas</span>
+   <a class="tab" href="#nota" data-v="nota"><span class="em" aria-hidden="true">🧮</span><span class="lg">Calcular nota</span><span class="sh">Nota</span></a>
+   <a class="tab" href="#carreras" data-v="carreras"><span class="em" aria-hidden="true">🔎</span><span class="lg">Buscar carrera</span><span class="sh">Carreras</span></a>
+   <a class="tab" href="#comparar" data-v="comparar"><span class="em" aria-hidden="true">⚖️</span><span class="lg">Comparar</span><span class="sh">Comparar</span></a>
+  </div>
   </div>
   <button class="locbtn" id="locbtn" type="button" aria-label="Cambiar dónde vives"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg><span id="locname">¿Dónde vives?</span></button>
 </div></nav>
@@ -473,20 +519,32 @@ details.more2>summary:hover{background:#eef5fd}
 <main>
 <section class="view" id="v-inicio">
  <header class="hero"><div class="wrap">
-    <h1>¿Por dónde quieres empezar?</h1>
-    <p class="lead" style="margin-top:14px">Un solo test te dice qué carrera encaja contigo y qué bachillerato coger para llegar a ella. Si ya lo tienes claro, busca la carrera directamente.</p>
+    <h1>¿Qué hago después de la ESO?</h1>
+    <p class="lead" style="margin-top:14px">Haz un test para descubrir qué estudiar o, si ya tienes una idea, usa las herramientas.</p>
+    <div class="qbtns"><a href="#test">🎓 Test universidad</a><a href="#test-fp">🛠️ Test FP</a><a href="#nota">🧮 Calcular nota</a></div>
  </div><div class="tear" data-tear="3"></div></header>
  <div class="band after-hero"><div class="wrap home">
-  <div class="doors" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
-    <a class="door" href="#test" style="--c:var(--c-uni)"><i class="dot"></i><b>Hacer el test de orientación</b><span>Tus gustos, tus notas y cómo estudias. Al final: tu carrera y tu bachillerato.</span><em id="d-test"></em></a>
-    <a class="door" href="#carreras" style="--c:var(--c-car)"><i class="dot"></i><b>Ya sé qué quiero estudiar</b><span>Bachillerato, asignaturas, nota de corte y universidades de cada carrera.</span><em id="d-bus"></em></a>
-    <a class="door" href="#test-fp" style="--c:var(--c-fp)"><i class="dot"></i><b>Test de Formación Profesional</b><span>Grado Básico, Medio o Superior: a qué nivel puedes entrar, qué familia te encaja y qué ciclos mirar.</span><em id="d-fp"></em></a>
-    <a class="door" href="#nota" style="--c:var(--c-nota)"><i class="dot"></i><b>Calcula tu nota</b><span>Tu nota sobre 14, a qué carreras llegas, cuánto te falta y tu plan B si no llegas.</span><em>Calcular mi nota →</em></a>
-    <a class="door" href="#comparar" style="--c:var(--c-cmp)"><i class="dot"></i><b>Compara opciones</b><span>Pon 2 o 3 carreras o ciclos lado a lado: años, nota, coste, distancia, sueldo y salidas.</span><em>Comparar →</em></a>
-  </div>
+  <section class="hsec" aria-labelledby="h-tests">
+   <div class="hsh"><span class="hnum">1</span><div><h2 id="h-tests">📝 Los tests</h2><p>¿No sabes qué estudiar? Empieza por aquí. Unos 10 minutos cada uno, y se guarda solo.</p></div></div>
+   <div class="tests2">
+    <a class="tcard" href="#test" style="--c:var(--c-uni)"><span class="ico" aria-hidden="true">🎓</span><b>Test de universidad</b><span class="d">Descubre qué <strong>carrera</strong> encaja contigo y qué <strong>Bachillerato</strong> tienes que coger.</span>
+     <ul><li>Tu carrera y tu Bachillerato</li><li>Sueldo y nota de corte de cada carrera</li><li>Universidades cerca de tu casa</li></ul><em id="d-test"></em></a>
+    <a class="tcard" href="#test-fp" style="--c:var(--c-fp)"><span class="ico" aria-hidden="true">🛠️</span><b>Test de Formación Profesional</b><span class="d">Descubre qué <strong>ciclo de FP</strong> encaja contigo: Grado Básico, Medio o Superior.</span>
+     <ul><li>Tu nivel y tu familia profesional</li><li>Sueldo al empezar y dónde se trabaja</li><li>Centros cerca de tu casa</li></ul><em id="d-fp"></em></a>
+   </div>
+   <p class="which"><span aria-hidden="true">🤔</span><span><b>¿Cuál hago?</b> Si quieres ir a la universidad, el de universidad. Si prefieres algo práctico y empezar a trabajar antes, el de FP. ¿No lo tienes claro? Haz los dos.</span></p>
+  </section>
+  <section class="hsec" aria-labelledby="h-tools">
+   <div class="hsh"><span class="hnum">2</span><div><h2 id="h-tools">🧰 Herramientas</h2><p>Para cuando ya tienes una idea de lo que quieres.</p></div></div>
+   <div class="tools3">
+    <a class="tool" href="#nota" style="--c:var(--c-nota)"><span class="ico" aria-hidden="true">🧮</span><b>Calcula tu nota</b><span>Tu nota sobre 14, a qué carreras llegas y cuánto te falta.</span><em>Calcular mi nota →</em></a>
+    <a class="tool" href="#carreras" style="--c:var(--c-car)"><span class="ico" aria-hidden="true">🔎</span><b>Buscar carrera</b><span>Filtra por sueldo, nota, jornada o Bachillerato.</span><em id="d-bus"></em></a>
+    <a class="tool" href="#comparar" style="--c:var(--c-cmp)"><span class="ico" aria-hidden="true">⚖️</span><b>Comparar opciones</b><span>Pon 2 o 3 carreras o ciclos lado a lado.</span><em>Comparar →</em></a>
+   </div>
+  </section>
 <div class="ad banner" data-ad-slot="inicio-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
   <div class="mapbox">
-    <h3 style="margin-bottom:4px">Del instituto a la carrera</h3>
+    <h3 style="margin-bottom:4px">🗺️ Del instituto a la carrera</h3>
     <p class="mini" style="margin-bottom:18px">Cada línea es un área. Toca una carrera para ver su ficha.</p>
     <div class="bhead"><span></span><span><b>Bachillerato</b><span>→ carreras a las que lleva</span></span></div>
     <div class="board" id="board"><div class="bstart"><svg id="bsvg" aria-hidden="true"></svg><div class="node"><i></i><b>4º ESO</b><small>Aquí estás</small></div></div><div class="brows" id="brows"></div></div>
@@ -495,9 +553,10 @@ details.more2>summary:hover{background:#eef5fd}
 
 <section class="view" id="v-test">
  <header class="hero sm"><div class="wrap">
-  <div class="crumb"><a href="#inicio">Inicio</a><span>›</span><span>Test de orientación</span></div>
-  <h1>Test de orientación</h1>
-  <p style="margin-top:10px;max-width:60ch">Tu carrera y tu bachillerato en un solo test.</p>
+  <div class="crumb"><a href="#inicio">Inicio</a><span>›</span><span>Tests</span><span>›</span><span>Universidad</span></div>
+  <div class="tswitch" role="group" aria-label="Elige el test"><a href="#test" aria-current="page">🎓 Test universidad</a><a href="#test-fp">🛠️ Test FP</a></div>
+  <h1>Test de universidad</h1>
+  <p style="margin-top:10px;max-width:60ch">Qué carrera encaja contigo y qué Bachillerato coger para llegar a ella.</p>
  </div><div class="tear" data-tear="7"></div></header>
  <div class="band after-hero"><div class="wrap">
   <div id="quiz"></div>
@@ -505,7 +564,8 @@ details.more2>summary:hover{background:#eef5fd}
 
 <section class="view" id="v-fp">
  <header class="hero sm"><div class="wrap">
-  <div class="crumb"><a href="#inicio">Inicio</a><span>›</span><span>Test de FP</span></div>
+  <div class="crumb"><a href="#inicio">Inicio</a><span>›</span><span>Tests</span><span>›</span><span>FP</span></div>
+  <div class="tswitch" role="group" aria-label="Elige el test"><a href="#test">🎓 Test universidad</a><a href="#test-fp" aria-current="page">🛠️ Test FP</a></div>
   <h1>Test de Formación Profesional</h1>
   <p style="margin-top:10px;max-width:62ch">Grado Básico, Grado Medio o Grado Superior: tu nivel, tu familia profesional y los ciclos que te encajan.</p>
  </div><div class="tear" data-tear="23"></div></header>

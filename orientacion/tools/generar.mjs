@@ -71,8 +71,8 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <body data-raiz="${r}">
 <nav class="top"><div class="wrap">
   <a class="logo" href="${r}index.html"><i></i>${esc(NOMBRE)}</a>
-  <a class="l" href="${r}index.html#test">Test</a><a class="l" href="${r}index.html#test-fp">Test de FP</a>
-  <a class="l" href="${r}carreras/index.html">Carreras</a><a class="l" href="${r}fp/index.html">Ciclos de FP</a><a class="l" href="${r}index.html#nota">Calcular nota</a>
+  <span class="grp"><a class="l" href="${r}index.html#test">🎓 Test universidad</a><a class="l" href="${r}index.html#test-fp">🛠️ Test FP</a></span>
+  <span class="grp"><a class="l" href="${r}index.html#nota">🧮 Calcular nota</a><a class="l" href="${r}carreras/index.html">🔎 Carreras</a><a class="l" href="${r}fp/index.html">Ciclos de FP</a></span>
 </div></nav>
 <header class="hero"><div class="wrap">
   <div class="crumb">${bc.map((b, i) => i < bc.length - 1 && b[1] ? `<a href="${r}${b[1]}">${esc(b[0])}</a> › ` : esc(b[0])).join("")}</div>
