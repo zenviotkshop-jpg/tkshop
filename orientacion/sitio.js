@@ -122,6 +122,14 @@ window.SITE = {
         }
       });
     };
+    /* app instalable (solo en tu dominio, con https) */
+    if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude|anthropic|usercontent/.test(location.hostname)) {
+      navigator.serviceWorker.register((d.body.dataset.raiz || "") + "sw.js").catch(function () {});
+    }
+    var ib = d.getElementById("instalar"), dp = null;
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); dp = e; if (ib) ib.hidden = false; });
+    if (ib) ib.addEventListener("click", function () { if (dp) { dp.prompt(); dp = null; ib.hidden = true; } });
+
     fill();
     if (window.MutationObserver) new MutationObserver(fill).observe(d.body, { childList: true, subtree: true });
   };

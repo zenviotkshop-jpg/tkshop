@@ -74,3 +74,9 @@ Si quieres Google Analytics, pega tu ID (`G-…`) en `analytics`. Aparecerá sol
 | `municipios.json` | Municipios de España (datos de GeoNames, licencia CC BY 4.0) |
 | `fonts/` | La tipografía Archivo, alojada en tu web (licencia OFL, así no se envían datos a Google Fonts) |
 | `tools/generar.mjs` | El programa que crea las páginas sueltas |
+
+## Novedades: guías, app y estadísticas
+
+- **Guías** (`guias/`): becas, calendario, nota de la PAU, qué Bachillerato, FP o universidad, cuánto cuesta, la FP por dentro y familias. Se generan desde `tools/guias.mjs` con `node tools/generar.mjs`. **Revisa las cifras cada curso** (becas, fechas y precios) y cambia `REVISION` en ese archivo.
+- **App instalable**: `manifest.webmanifest`, `sw.js` e `icon-*.png`. Funciona sola cuando la web está en tu dominio con https; en el móvil aparecerá «Instalar» o «Añadir a pantalla de inicio».
+- **Estadísticas**: crea una propiedad en Google Analytics 4 y pega su ID (`G-…`) en `analytics` dentro de `sitio.js`. El aviso de cookies aparecerá solo.

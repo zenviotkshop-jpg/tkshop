@@ -13,7 +13,8 @@
 <meta property="og:url" content="https://www.tu-dominio.es/"><meta property="og:image" content="https://www.tu-dominio.es/og.png">
 <!--/seo-->
 <meta name="theme-color" content="#2a5bd7">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- configuración, aviso de cookies y anuncios: todo se ajusta en sitio.js -->
 <script src="sitio.js"></script>
@@ -455,6 +456,14 @@ details.more2>summary:hover{background:#eef5fd}
 .prow .money small{font-weight:500}
 .rmoney{display:block;font-weight:700;color:#0f6b43;font-size:14px}
 html{overflow-x:clip}
+.guias8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gd{display:grid;gap:4px;align-content:start;padding:16px;border-radius:16px;background:#fff;border:2px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.gd:hover{border-color:var(--blue);transform:translateY(-2px)}
+.gd .ico{font-size:30px;line-height:1.1}.gd b{font-size:16.5px;line-height:1.25}.gd small{font-size:13.5px;color:var(--soft)}
+@media(max-width:900px){.guias8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tab[data-v=guias]{--tc:#b5541c}
+@media print{nav.top,.hero,.tear,.ad,.savebox,.btns,.shban,footer,.band:has(.ad),#locm,#sharem,details.more2>summary{display:none!important}
+ body{background:#fff!important}.card,.more2b{box-shadow:none!important;break-inside:avoid}details.more2{border:0!important}.view:not(.on){display:none!important}}
 /* ===== estructura: tests juntos, herramientas aparte ===== */
 .tabs{gap:8px}
 .tgrp{display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(15,42,61,.055);flex:none}
@@ -463,8 +472,8 @@ html{overflow-x:clip}
 .tab .em{font-size:16px;line-height:1}
 .tab{padding:6px 12px;gap:6px}
 @media(max-width:1440px){.tgl{display:none}}
-@media(max-width:1180px){.tab .lg{display:none}.tab .sh{display:inline}}
-@media(min-width:621px) and (max-width:900px){#locname{display:none}.locbtn{padding:6px 10px}.logo span{display:none}}
+@media(max-width:1600px){.tab .lg{display:none}.tab .sh{display:inline}}
+@media(min-width:621px) and (max-width:1100px){#locname{display:none}.locbtn{padding:6px 10px}}@media(min-width:621px) and (max-width:900px){.logo span{display:none}}@media(min-width:621px) and (max-width:680px){.tab .em{display:none}}@media(min-width:621px) and (max-width:800px){.tab{padding:6px 6px;gap:3px;font-size:13px}.tabs{gap:4px}nav.top .wrap{gap:4px 8px}}
 @media(max-width:620px){.tabs{gap:6px}.tab{padding:6px 9px;gap:4px}.tab .em{font-size:15px}}
 .qbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .qbtns a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:0 8px 24px -14px rgba(0,0,0,.5)}
@@ -512,6 +521,7 @@ html{overflow-x:clip}
    <a class="tab" href="#nota" data-v="nota"><span class="em" aria-hidden="true">🧮</span><span class="lg">Calcular nota</span><span class="sh">Nota</span></a>
    <a class="tab" href="#carreras" data-v="carreras"><span class="em" aria-hidden="true">🔎</span><span class="lg">Buscar carrera</span><span class="sh">Carreras</span></a>
    <a class="tab" href="#comparar" data-v="comparar"><span class="em" aria-hidden="true">⚖️</span><span class="lg">Comparar</span><span class="sh">Comparar</span></a>
+   <a class="tab" href="guias/index.html" data-v="guias"><span class="em" aria-hidden="true">📚</span><span class="lg">Guías</span><span class="sh">Guías</span></a>
   </div>
   </div>
   <button class="locbtn" id="locbtn" type="button" aria-label="Cambiar dónde vives"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg><span id="locname">¿Dónde vives?</span></button>
@@ -544,7 +554,11 @@ html{overflow-x:clip}
     <a class="tool" href="#comparar" style="--c:var(--c-cmp)"><span class="ico" aria-hidden="true">⚖️</span><b>Comparar opciones</b><span>Pon 2 o 3 carreras o ciclos lado a lado.</span><em>Comparar →</em></a>
    </div>
   </section>
-<div class="ad banner" data-ad-slot="inicio-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
+<section class="hsec" aria-labelledby="h-guias">
+   <div class="hsh"><span class="hnum">3</span><div><h2 id="h-guias">📚 Guías y ayudas</h2><p>Becas, fechas, costes y todo lo que nadie te explica fácil.</p></div></div>
+   <div class="guias8"><a class="gd" href="guias/becas.html"><span class="ico" aria-hidden="true">💶</span><b>Becas</b><small>Cuánto te pueden dar y cómo pedirla, con calculadora.</small></a><a class="gd" href="guias/calendario.html"><span class="ico" aria-hidden="true">📅</span><b>Calendario</b><small>Fechas de la PAU, preinscripción y FP.</small></a><a class="gd" href="guias/nota-pau.html"><span class="ico" aria-hidden="true">🧮</span><b>Cómo se calcula la nota</b><small>La fórmula, explicada con un ejemplo.</small></a><a class="gd" href="guias/que-bachillerato.html"><span class="ico" aria-hidden="true">📚</span><b>Qué Bachillerato elegir</b><small>Modalidades y a qué carreras llevan.</small></a><a class="gd" href="guias/fp-o-universidad.html"><span class="ico" aria-hidden="true">⚖️</span><b>¿FP o universidad?</b><small>Diferencias de verdad y pasarelas.</small></a><a class="gd" href="guias/cuanto-cuesta.html"><span class="ico" aria-hidden="true">💸</span><b>Cuánto cuesta estudiar</b><small>Matrícula, vivir fuera y calculadora.</small></a><a class="gd" href="guias/fp-por-dentro.html"><span class="ico" aria-hidden="true">🛠️</span><b>La FP por dentro</b><small>FP dual, a distancia y cómo conseguir plaza.</small></a><a class="gd" href="guias/familias-y-orientadores.html"><span class="ico" aria-hidden="true">👨‍👩‍👧</span><b>Familias y orientadores</b><small>Cómo acompañar la decisión.</small></a></div>
+  </section>
+  <div class="ad banner" data-ad-slot="inicio-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
   <div class="mapbox">
     <h3 style="margin-bottom:4px">🗺️ Del instituto a la carrera</h3>
     <p class="mini" style="margin-bottom:18px">Cada línea es un área. Toca una carrera para ver su ficha.</p>
@@ -620,8 +634,8 @@ html{overflow-x:clip}
 
 <div class="band" style="padding-block:0"><div class="wrap"><div class="ad banner" data-ad-slot="pie-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div></div></div>
 <footer class="band"><div class="wrap">
-  <nav class="flinks"><a href="carreras/index.html">Todas las carreras</a><a href="fp/index.html">Ciclos de FP</a><a href="contacto.html">Contacto</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><button class="linkbtn" type="button" onclick="abrirCookies()">Configurar cookies</button></nav>
-  <p>© 2026 Tu Ruta Académica · Información orientativa del sistema español (LOMLOE, PAU). Comprueba siempre ponderaciones y notas de corte en la web de cada universidad.</p>
+  <nav class="flinks"><a href="carreras/index.html">Todas las carreras</a><a href="fp/index.html">Ciclos de FP</a><a href="guias/index.html">Guías</a><a href="fuentes.html">Fuentes</a><a href="contacto.html">Contacto</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><button class="linkbtn" type="button" onclick="abrirCookies()">Configurar cookies</button><button class="linkbtn" type="button" id="instalar" hidden>📲 Instalar la app</button></nav>
+  <p>© 2026 Tu Ruta Académica · Información orientativa del sistema español (LOMLOE, PAU). Comprueba siempre ponderaciones y notas de corte en la web de cada universidad. Datos revisados en diciembre de 2026 · <a href="fuentes.html">fuentes</a>.</p>
 </div></footer>
 
 <div class="modal" id="locm" role="dialog" aria-modal="true" aria-labelledby="loct"><div class="mbox">
@@ -1101,6 +1115,7 @@ const saveBox=k=>SHV[k]?"":`<div class="savebox" data-k="${k}">
    <button type="button" class="sb nt" data-sv="native" ${navigator.share?"":"hidden"}>📤 Más opciones</button>
    <button type="button" class="sb im" data-share="${k}">📸 Imagen para historias</button>
    <button type="button" class="sb dl" data-sv="file">⬇️ Descargar resumen</button>
+   <button type="button" class="sb dl" data-sv="print">🖨️ Imprimir o PDF</button>
   </div><p class="mini svmsg" role="status"></p></div>`;
 const sharedBanner=k=>SHV[k]?`<div class="shban"><span>👀 Estás viendo el resultado que te ha compartido otra persona.</span><button class="btn" type="button" data-mine="${k}">Hacer el test yo →</button></div>`:"";
 const restoreOwn=k=>{SHV[k]=false;
@@ -1124,6 +1139,7 @@ document.addEventListener("click",e=>{
   else if(sv==="tg")openUrl("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(t));
   else if(sv==="mail")openUrl("mailto:?subject="+encodeURIComponent(SHARE[k].kick+": "+SHARE[k].title)+"&body="+encodeURIComponent(t+"\n"+u));
   else if(sv==="copy")copyTxt(t+"\n"+u).then(()=>say("✅ Copiado. Pégalo donde quieras: Instagram, Classroom, un mensaje…"),()=>{prompt("Copia este enlace:",u)});
+  else if(sv==="print"){document.querySelectorAll(".view.on details.more2").forEach(d=>d.open=true);setTimeout(()=>{try{window.print()}catch(err){say("Tu navegador no deja imprimir desde aquí: usa «Descargar resumen».")}},100)}
   else if(sv==="native")navigator.share({title:SHARE[k].kick,text:t,url:u}).catch(()=>{});
   else if(sv==="file"){const blob=new Blob([summaryHtml(k)],{type:"text/html"}),fn=(k==="u"?"mi-resultado-test-orientacion":"mi-resultado-test-fp")+".html";
     if(DL){DL.save({filename:fn,data:blob}).then(()=>say("✅ Resumen descargado."),()=>{})}

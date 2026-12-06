@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { GUIAS, FUENTES, REVISION } from "./guias.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -62,7 +63,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(DOM)}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2a5bd7">
-<link rel="icon" href="${r}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${r}apple-touch-icon.png">
+<link rel="icon" href="${r}favicon.svg" type="image/svg+xml"><link rel="manifest" href="${r}manifest.webmanifest"><link rel="apple-touch-icon" href="${r}apple-touch-icon.png">
 <link rel="preload" href="${r}fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${r}paginas.css">
 <script src="${r}sitio.js"></script>
@@ -72,7 +73,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <nav class="top"><div class="wrap">
   <a class="logo" href="${r}index.html"><i></i>${esc(NOMBRE)}</a>
   <span class="grp"><a class="l" href="${r}index.html#test">🎓 Test universidad</a><a class="l" href="${r}index.html#test-fp">🛠️ Test FP</a></span>
-  <span class="grp"><a class="l" href="${r}index.html#nota">🧮 Calcular nota</a><a class="l" href="${r}carreras/index.html">🔎 Carreras</a><a class="l" href="${r}fp/index.html">Ciclos de FP</a></span>
+  <span class="grp"><a class="l" href="${r}index.html#nota">🧮 Calcular nota</a><a class="l" href="${r}carreras/index.html">🔎 Carreras</a><a class="l" href="${r}fp/index.html">Ciclos de FP</a><a class="l" href="${r}guias/index.html">📚 Guías</a></span>
 </div></nav>
 <header class="hero"><div class="wrap">
   <div class="crumb">${bc.map((b, i) => i < bc.length - 1 && b[1] ? `<a href="${r}${b[1]}">${esc(b[0])}</a> › ` : esc(b[0])).join("")}</div>
@@ -82,7 +83,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 ${body}
 </div></main>
 <footer><div class="wrap">
-  <nav><a href="${r}index.html">Inicio</a><a href="${r}carreras/index.html">Todas las carreras</a><a href="${r}fp/index.html">Ciclos de FP</a><a href="${r}contacto.html">Contacto</a><a href="${r}aviso-legal.html">Aviso legal</a><a href="${r}privacidad.html">Privacidad</a><a href="${r}cookies.html">Cookies</a><button class="linkbtn" type="button" onclick="abrirCookies()">Configurar cookies</button></nav>
+  <nav><a href="${r}index.html">Inicio</a><a href="${r}carreras/index.html">Todas las carreras</a><a href="${r}fp/index.html">Ciclos de FP</a><a href="${r}guias/index.html">Guías</a><a href="${r}fuentes.html">Fuentes</a><a href="${r}contacto.html">Contacto</a><a href="${r}aviso-legal.html">Aviso legal</a><a href="${r}privacidad.html">Privacidad</a><a href="${r}cookies.html">Cookies</a><button class="linkbtn" type="button" onclick="abrirCookies()">Configurar cookies</button></nav>
   <p>© ${AÑO} ${esc(NOMBRE)}. Información orientativa: comprueba siempre notas de corte, ponderaciones y plazos en la web oficial de cada universidad y comunidad.</p>
 </div></footer>
 </body>
@@ -176,6 +177,20 @@ out("fp/index.html", {
   body: `<div class="card"><div class="list">${FK.map(k => `<a href="${k}.html" style="border-left:5px solid ${FAM[k].c}">${esc(FAM[k].n)}<small>≈ ${DIA["f_" + k][1][0]}–${DIA["f_" + k][1][1]} mil €/año · ${esc(FAM[k].w)}</small></a>`).join("")}</div></div>
 <div class="card"><h2>Los tres niveles</h2>${LV.map(l => `<h3>${l[1]}</h3><p>${l[2]}</p>`).join("")}</div>`
 });
+
+/* ---------- guías ---------- */
+for (const gd of GUIAS) {
+  out(`guias/${gd.id}.html`, { title: `${gd.title} | ${NOMBRE}`, desc: gd.desc, h1: gd.title.split(" (")[0].split(":")[0], lead: gd.lead,
+    crumb: [["Guías", "guias/index.html"], [gd.t]], body: gd.body("../", D), jsonld: gd.faq ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: gd.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : [] });
+}
+out("guias/index.html", { title: `Guías para elegir estudios: becas, nota, FP y universidad | ${NOMBRE}`,
+  desc: "Guías sencillas para después de la ESO: becas, calendario de la PAU, cómo se calcula la nota, qué Bachillerato elegir, FP o universidad y cuánto cuesta estudiar.",
+  h1: "Guías", lead: "Todo lo que necesitas saber para decidir, explicado fácil.", crumb: [["Guías"]],
+  body: `<div class="gcards">${GUIAS.map(gd => `<a class="gcard" href="${gd.id}.html"><span class="ico">${gd.ico}</span><b>${esc(gd.t)}</b><small>${esc(gd.s)}</small></a>`).join("")}</div>
+<div class="ad banner" data-ad-slot="guias-indice"><span>Publicidad</span></div>
+<p class="mini revi">Revisado en ${REVISION}. <a href="../fuentes.html">Fuentes y actualización de los datos</a>.</p>` });
+out("fuentes.html", { title: `Fuentes y actualización de los datos | ${NOMBRE}`, desc: "De dónde salen las notas de corte, los sueldos, las becas y las fechas de la web, cuándo se revisaron y dónde comprobar los datos oficiales.",
+  h1: "Fuentes y actualización de los datos", lead: "De dónde sale la información y dónde puedes comprobarla.", crumb: [["Fuentes"]], body: FUENTES });
 
 /* ---------- páginas legales ---------- */
 const T = k => `<span data-site="${k}"></span>`;
