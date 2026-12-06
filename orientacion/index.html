@@ -16,12 +16,12 @@
    LAYOUT menú pequeño arriba; el inicio es un menú de tres puertas; cada apartado se despliega paso a paso (intro, preguntas, resultado; lista que se abre) */
 :root{color-scheme:light;
 --bg:#ffffff;--beige:rgba(255,255,255,.72);--ink:#0f2a3d;--soft:#4c6577;--line:#d6e5ee;
---blue:#2563c9;--green:#1a9b73;--grad:linear-gradient(100deg,#2563c9 0%,#1f86a8 50%,#1a9b73 100%);
+--blue:#2a5bd7;--green:#22a866;--grad:linear-gradient(100deg,#2a5bd7 0%,#1f6f86 50%,#2fbf71 100%);
 --y:#1a9b73;--yd:#2563c9;--yt:#e5f0fb;
 --sal:#1a9b73;--tec:#2563c9;--soc:#d39b0c;--hum:#c2503a;--art:#8a4a8c;--gen:#5b7083}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px}
-body{margin:0;background:#f9fcfd;color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:linear-gradient(180deg,#eef8fb 0%,#e2f2fd 45%,#dcf6ea 100%);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
 h1{font-size:clamp(32px,4.6vw,48px);text-wrap:balance}
 h2{font-size:clamp(26px,3.4vw,36px);text-wrap:balance}
@@ -29,7 +29,7 @@ h3{font-size:21px;line-height:1.2}
 h4{font-size:16px;letter-spacing:0;margin-bottom:4px}
 p{margin:0}
 a{color:inherit}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 45% at 0% 0%,#cfe1fa 0%,rgba(207,225,250,0) 70%),radial-gradient(50% 50% at 100% 15%,#ccefe2 0%,rgba(204,239,226,0) 70%),radial-gradient(60% 55% at 15% 100%,#d4f0e6 0%,rgba(212,240,230,0) 70%),radial-gradient(55% 50% at 95% 95%,#d6e5fa 0%,rgba(214,229,250,0) 70%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .2  0 0 0 0 .25  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");opacity:.22}
 .wrap{max-width:1180px;margin:0 auto}
 .band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 nav.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.7);backdrop-filter:blur(12px);border-bottom:1px solid rgba(214,229,238,.7)}
@@ -62,10 +62,10 @@ nav.top .wrap{display:flex;align-items:center;gap:4px 18px;padding:8px max(5vw,1
 .door b{font-size:18px;line-height:1.25}
 .door span{font-size:14px;color:var(--soft)}
 .door em{font-style:normal;font-weight:600;font-size:14px;color:var(--blue)}
-.mapbox{background:linear-gradient(120deg,rgba(231,240,252,.9) 0%,rgba(255,255,255,.85) 50%,rgba(228,246,239,.9) 100%);border-radius:16px;padding:18px 18px 14px}
+.mapbox{background:repeating-linear-gradient(177deg,rgba(255,255,255,.22) 0 5px,rgba(255,255,255,0) 5px 19px),linear-gradient(180deg,#f1fbf0 0%,#d9f5e1 55%,#c4efd7 100%);border-radius:16px;padding:18px 18px 14px}
 .fig{position:relative;min-height:330px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font-family:Archivo,sans-serif;paint-order:stroke;stroke:#f4f9fb;stroke-width:4px;fill:var(--ink)}
+svg text{font-family:Archivo,sans-serif;paint-order:stroke;stroke:#e9f8ee;stroke-width:4px;fill:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft);margin-top:8px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend b{width:22px;height:6px;border-radius:3px;display:inline-block}
@@ -164,7 +164,7 @@ ul.clean li{margin:4px 0}
 .ad{display:grid;place-items:center;border:1.5px dashed #b9cfdc;border-radius:12px;background:rgba(255,255,255,.55);color:var(--soft);font-size:13px;margin:18px 0}
 .ad.banner{min-height:100px}.ad.box{min-height:260px;margin:0}.ad.inlist{min-height:90px;margin:10px 0}
 .empty{color:var(--soft);padding:18px 8px}
-footer{border-top:1px solid rgba(214,229,238,.8);background:linear-gradient(180deg,rgba(255,255,255,0),rgba(226,242,248,.7))}
+footer{border-top:0;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#c8e8fb 55%,#b6eccd 100%)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;color:var(--soft);font-size:14px}
 @media(max-width:900px){.res,.intro,.tgrid{grid-template-columns:minmax(0,1fr)}.tgrid .side{display:none}.doors{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.rb .grid{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7.5em minmax(0,1fr) 2.8em;font-size:14px}
@@ -176,13 +176,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-bet
 .st,.st:first-child,.st:last-child{text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px;align-items:center;padding:0}
 .st i,.st:first-child i,.st:last-child i{margin:0;grid-row:span 2}}
 @media(prefers-reduced-motion:reduce){.view.on{animation:none}.bar1 b,.rh .ch{transition:none}}
+/* cabeceras de acuarela */
+.hero{position:relative;color:#fff;overflow:hidden;padding:clamp(40px,6vw,84px) max(5vw,16px) clamp(120px,13vw,190px);
+background:radial-gradient(55% 75% at 0% 15%,#3d80f7 0%,rgba(61,128,247,0) 65%),radial-gradient(60% 70% at 55% 25%,#1d5d74 0%,rgba(29,93,116,0) 70%),radial-gradient(55% 75% at 100% 75%,#55e27f 0%,rgba(85,226,127,0) 65%),linear-gradient(155deg,#2b52c6 0%,#22647a 45%,#2fae69 78%,#a6eeb8 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .2  0 0 0 0 .25  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");opacity:.5;mix-blend-mode:overlay;pointer-events:none}
+.hero.sm{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(100px,10vw,150px)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1,.hero h2{color:#fff;text-shadow:0 1px 18px rgba(10,40,70,.25)}
+.hero .lead,.hero p{color:rgba(255,255,255,.9)}
+.hero .lead{max-width:60ch}
+.hero .crumb,.hero .crumb a{color:rgba(255,255,255,.85)}
+.tear{position:absolute;left:0;right:0;bottom:-1px;height:clamp(110px,13vw,180px);z-index:0}
+.tear svg{display:block;width:100%;height:100%}
+.after-hero{padding-top:clamp(8px,2vw,20px)}
 /* plano de rutas en HTML: las líneas se dibujan, los textos nunca se pisan */
 .board{display:grid;grid-template-columns:132px minmax(0,1fr);position:relative}
 .bstart{position:relative}
 .bstart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .node{position:absolute;left:0;top:50%;transform:translateY(-50%);display:grid;justify-items:center;gap:6px;width:74px;text-align:center;z-index:1}
 .node i{width:40px;height:40px;border-radius:50%;background:#fff;border:8px solid var(--ink)}
-.node b{font-size:15px;line-height:1.1;background:#f6fafc;padding:2px 6px;border-radius:6px}
+.node b{font-size:15px;line-height:1.1;background:#eaf8ee;padding:2px 6px;border-radius:6px}
 .node small{font-size:12px;color:var(--soft);line-height:1.2}
 .brows{display:grid;gap:10px}
 .brow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;padding:6px 0;position:relative}
@@ -220,11 +233,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-bet
 </div></nav>
 
 <main>
-<section class="view band" id="v-inicio"><div class="wrap home">
-  <div>
+<section class="view" id="v-inicio">
+ <header class="hero"><div class="wrap">
     <h1>¿Por dónde quieres empezar?</h1>
-    <p class="lead">Un solo test te dice qué carrera encaja contigo y qué bachillerato coger para llegar a ella. Si ya lo tienes claro, busca la carrera directamente.</p>
-  </div>
+    <p class="lead" style="margin-top:14px">Un solo test te dice qué carrera encaja contigo y qué bachillerato coger para llegar a ella. Si ya lo tienes claro, busca la carrera directamente.</p>
+ </div><div class="tear" data-tear="3"></div></header>
+ <div class="band after-hero"><div class="wrap home">
   <div class="doors" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
     <a class="door" href="#test" style="--c:var(--blue)"><i class="dot"></i><b>Hacer el test de orientación</b><span>Tus gustos, tus notas y cómo estudias. Al final: tu carrera y tu bachillerato.</span><em id="d-test"></em></a>
     <a class="door" href="#carreras" style="--c:var(--green)"><i class="dot"></i><b>Ya sé qué quiero estudiar</b><span>Bachillerato, asignaturas, nota de corte y universidades de cada carrera.</span><em id="d-bus"></em></a>
@@ -236,17 +250,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-bet
     <div class="bhead"><span></span><span><b>Bachillerato</b><span>→ carreras a las que lleva</span></span></div>
     <div class="board" id="board"><div class="bstart"><svg id="bsvg" aria-hidden="true"></svg><div class="node"><i></i><b>4º ESO</b><small>Aquí estás</small></div></div><div class="brows" id="brows"></div></div>
   </div>
-</div></section>
+</div></div></section>
 
-<section class="view band" id="v-test"><div class="wrap">
+<section class="view" id="v-test">
+ <header class="hero sm"><div class="wrap">
   <div class="crumb"><a href="#inicio">Inicio</a><span>›</span><span>Test de orientación</span></div>
+  <h1>Test de orientación</h1>
+  <p style="margin-top:10px;max-width:60ch">Tu carrera y tu bachillerato en un solo test.</p>
+ </div><div class="tear" data-tear="7"></div></header>
+ <div class="band after-hero"><div class="wrap">
   <div id="quiz"></div>
-</div></section>
+</div></div></section>
 
-<section class="view band" id="v-carreras"><div class="wrap">
+<section class="view" id="v-carreras">
+ <header class="hero sm"><div class="wrap">
   <div class="crumb"><a href="#inicio">Inicio</a><span>›</span><span>Buscar carrera</span></div>
-  <h2 style="margin-bottom:8px">Buscar carrera</h2>
-  <p class="mini" style="max-width:70ch;margin-bottom:20px">Toca una carrera para desplegarla. Notas de corte orientativas de la admisión 2025 (curso 2025-26) en universidades públicas españolas, sobre 14.</p>
+  <h1>Buscar carrera</h1>
+  <p style="margin-top:10px;max-width:70ch">Toca una carrera para desplegarla. Notas de corte orientativas de la admisión 2025 (curso 2025-26) en universidades públicas españolas, sobre 14.</p>
+ </div><div class="tear" data-tear="11"></div></header>
+ <div class="band after-hero"><div class="wrap">
   <div class="ftop">
     <div><label for="q" class="mini">Buscar por nombre o área</label><input id="q" class="search" type="search" placeholder="Marketing, Medicina, Derecho…" autocomplete="off"></div>
     <p class="mini" id="count"></p>
@@ -254,7 +276,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-bet
   <div class="chips" id="fa" style="margin-bottom:18px"></div>
   <div class="ad banner" data-ad-slot="carreras-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
   <div class="acc" id="acc"></div>
-</div></section>
+</div></div></section>
 </main>
 
 <div class="band" style="padding-block:0"><div class="wrap"><div class="ad banner" data-ad-slot="pie-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div></div></div>
@@ -472,6 +494,21 @@ const bachOf=c=>c.b.split(" (")[0];
 document.getElementById("d-test").textContent=`${Q.length} preguntas · unos 12 minutos →`;
 document.getElementById("d-bus").textContent=`${C.length} carreras →`;
 
+/* bordes de acuarela rasgada (como papel pintado) */
+const tear=seed=>{let s=seed*7919;const r=()=>(s=s*16807%2147483647)/2147483647,W=1440,H=200;
+  const wave=(b,a)=>{const p1=r()*6,p2=r()*6,p3=r()*6;let pts=[];for(let x=-40;x<=W+40;x+=20)pts.push([x,b+Math.sin(x/280+p1)*a+Math.sin(x/110+p2)*a*.35+Math.sin(x/47+p3)*a*.1]);return pts};
+  const L=[["#2c4fae","#1d6a80",.9,40,22],["#3478c9","#2fae69",.85,72,20],["#6fb5ec","#5ad88d",.75,104,16],["#bfe2fa","#c3f2d2",.95,134,12],["#eef8fb","#eef8fb",1,162,8]];
+  let defs="",out="",veins="";
+  L.forEach(([c1,c2,o,b,a],i)=>{const pts=wave(b,a),flip=r()>.5;
+    defs+=`<linearGradient id="g${seed}_${i}" x1="${flip?1:0}" x2="${flip?0:1}"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
+    const d="M-40 "+(H+40)+" L"+pts.map(p=>p[0]+" "+p[1].toFixed(1)).join(" L")+" L"+(W+40)+" "+(H+40)+" Z";
+    out+=`<path d="${d}" fill="url(#g${seed}_${i})" fill-opacity="${o}" filter="url(#tf${seed})"/>`;
+    if(i<3)veins+=`<path d="M${pts.map(p=>p[0]+" "+(p[1]-1).toFixed(1)).join(" L")}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" filter="url(#tv${seed})"/>`});
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs>${defs}
+   <filter id="tf${seed}" x="-5%" y="-40%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="3" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.8"/></filter>
+   <filter id="tv${seed}" x="-5%" y="-60%" width="110%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.2" numOctaves="2" seed="${seed+1}"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs>${out}${veins}</svg>`};
+document.querySelectorAll("[data-tear]").forEach(el=>el.innerHTML=tear(+el.dataset.tear));
+
 /* plano del inicio */
 const board=document.getElementById("board"),brows=document.getElementById("brows"),bsvg=document.getElementById("bsvg");
 brows.innerHTML=K.map(k=>`<div class="brow" style="--c:${A[k].c}"><span class="bpill"><small>${esc(A[k].n)}</small><b>${esc(A[k].bc)}</b></span><span class="blink"></span>
@@ -504,7 +541,7 @@ const blocksHtml=()=>BL.map((b,bi)=>{const qs=Q.map((q,i)=>i).filter(i=>Q[i].b==
 const renderQuiz=()=>{
   if(st.done)return renderRes();
   if(!st.go){const n=answered();
-    quiz.innerHTML=`<div class="intro"><div class="card beige"><h1>Test de orientación</h1><p class="lead">Un solo test para saber qué carrera encaja contigo y qué bachillerato tienes que coger para llegar a ella. También te diremos qué tipo de estudiante eres.</p>
+    quiz.innerHTML=`<div class="intro"><div class="card beige"><h2>Antes de empezar</h2><p class="lead">Un solo test para saber qué carrera encaja contigo y qué bachillerato tienes que coger para llegar a ella. También te diremos qué tipo de estudiante eres.</p>
       <p style="margin-top:14px;font-weight:600">${Q.length} preguntas · unos 12 minutos · se guarda solo</p>
       <div class="btns" style="margin-top:22px"><button class="btn y" id="start">${n?`Seguir donde lo dejaste (${n}/${Q.length})`:"Empezar el test"}</button>${n?`<button class="btn ghost" id="again">Empezar de nuevo</button>`:""}</div></div>
       <div class="card"><h3 style="margin-bottom:16px">Qué te vamos a preguntar</h3><div class="blocks">${blocksHtml()}</div></div></div><div class="ad banner" data-ad-slot="test-intro"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>`;return}
