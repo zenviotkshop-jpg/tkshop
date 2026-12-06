@@ -7,95 +7,99 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday pero serio: una guía de orientación de confianza para estudiantes y familias
+/* VOICE everyday y serio: una guía de orientación clara para estudiantes y familias
    IDEA un plano de metro impreso: cada área es una línea, cada etapa una estación, tu resultado es tu línea
-   PICTURE en inicio el plano de líneas desde 4º ESO; en el test el avance es una línea con estaciones; en cada carrera, su ruta y la escala de la nota de corte
-   COLOUR fondo beige claro, papel casi blanco, tinta marrón muy oscura, amarillo como color de marca; colores de línea apagados por área
+   PICTURE en inicio el plano desde 4º ESO; en los tests el avance es una línea con estaciones; en cada carrera, su escala de nota de corte
+   COLOUR blanco de fondo, beige claro para paneles, amarillo como marca, tinta marrón muy oscura; colores apagados por área
    TYPE Archivo 800 para titulares + Archivo
-   LAYOUT pestañas arriba (Inicio, Test, Buscar carrera); cada apartado ocupa su propia pantalla; en móvil todo apilado */
+   LAYOUT menú pequeño arriba; el inicio es un menú de tres puertas; cada apartado se despliega paso a paso (intro, preguntas, resultado; lista que se abre) */
 :root{color-scheme:light dark;
---bg:light-dark(#f4eee1,#16140f);--paper:light-dark(#fffcf5,#1f1c16);--ink:light-dark(#211d15,#f2ead8);--soft:light-dark(#6d6453,#b3a88f);--line:light-dark(#e3d9c4,#353026);
---y:#f2c230;--yd:light-dark(#c99a00,#f2c230);--yt:light-dark(#fbefc4,#3a3117);
---sal:#2f8a5b;--tec:#2d5fae;--soc:#d09a00;--hum:#b5452f;--art:#8a3f78}
+--bg:light-dark(#ffffff,#15130e);--beige:light-dark(#f8f3e8,#1f1c15);--ink:light-dark(#221e16,#f2ead8);--soft:light-dark(#6d6453,#b3a88f);--line:light-dark(#ebe2cf,#363026);
+--y:#f2c230;--yd:light-dark(#b98b00,#f2c230);--yt:light-dark(#fdf3cf,#3a3117);
+--sal:#2f8a5b;--tec:#2d5fae;--soc:#d09a00;--hum:#b5452f;--art:#8a3f78;--gen:#6d6453}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
+html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
-h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
-h2{font-size:clamp(28px,3.6vw,40px);text-wrap:balance}
-h3{font-size:22px;line-height:1.2}
+h1{font-size:clamp(32px,4.6vw,48px);text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);text-wrap:balance}
+h3{font-size:21px;line-height:1.2}
 h4{font-size:16px;letter-spacing:0;margin-bottom:4px}
 p{margin:0}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-nav.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
-nav.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:10px max(5vw,16px)}
-.logo{font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px;margin-right:auto;color:inherit;text-decoration:none;padding:6px 0}
-.logo i{width:22px;height:22px;border-radius:50%;border:6px solid var(--y);background:var(--ink)}
-.tab{color:inherit;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center}
-.tab:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
-.tab[aria-current=page]{background:var(--y);color:#211d15}
-.view{display:none}.view.on{display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:4px 18px;padding:8px max(5vw,16px);overflow-x:auto}
+.logo{font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;margin-right:auto;text-decoration:none;flex:none;padding:6px 0}
+.logo i{width:16px;height:16px;border-radius:50%;border:4px solid var(--y);background:var(--bg);box-shadow:0 0 0 2px var(--ink)}
+.tab{text-decoration:none;font-weight:600;font-size:14px;padding:8px 2px;color:var(--soft);border-bottom:3px solid transparent;flex:none;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-current=page]{color:var(--ink);border-color:var(--y)}
+.view{display:none}.view.on{display:block;animation:open .35s ease both}
+@keyframes open{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.crumb{font-size:14px;color:var(--soft);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px}
+.crumb a{color:var(--soft)}
 .btn{font:600 16px Archivo,sans-serif;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.btn.y{background:var(--y);border-color:var(--y);color:#211d15}
+.btn.y{background:var(--y);border-color:var(--y);color:#221e16}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn[disabled]{opacity:.35;cursor:default}
 .btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--yd);outline-offset:2px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .mini{font-size:14px;color:var(--soft)}
-.paper{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,30px)}
+.beige{background:var(--beige);border-color:transparent}
 /* inicio */
-.hero{display:grid;gap:26px}
-.lead{font-size:18px;color:var(--soft);max-width:62ch;margin-top:14px}
-.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.door{display:grid;gap:10px;align-content:start;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px;position:relative;overflow:hidden}
-.door.t{background:var(--y);border-color:var(--y);color:#211d15}
-.door:hover{transform:translateY(-2px)}
-.door h3{font-size:clamp(24px,2.6vw,30px)}
-.door p{max-width:44ch}
-.door .go{font-weight:800;margin-top:6px}
-.door .n{font-size:14px;font-weight:600;opacity:.75}
-.mapbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px}
-.fig{position:relative;min-height:340px}
+.home{display:grid;gap:24px}
+.lead{font-size:18px;color:var(--soft);max-width:58ch;margin-top:12px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.door{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;text-decoration:none;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.door:hover{border-color:var(--yd);background:var(--yt)}
+.door .dot{grid-row:span 3;width:34px;height:34px;border-radius:50%;border:7px solid var(--c);background:var(--bg)}
+.door b{font-size:18px;line-height:1.25}
+.door span{font-size:14px;color:var(--soft)}
+.door em{font-style:normal;font-weight:600;font-size:14px;color:var(--yd)}
+.mapbox{background:var(--beige);border-radius:16px;padding:18px 18px 14px}
+.fig{position:relative;min-height:330px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font-family:Archivo,sans-serif;paint-order:stroke;stroke:var(--paper);stroke-width:4px;fill:var(--ink)}
+svg text{font-family:Archivo,sans-serif;paint-order:stroke;stroke:var(--beige);stroke-width:4px;fill:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft);margin-top:8px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend b{width:22px;height:6px;border-radius:3px;display:inline-block}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.how div{border-top:4px solid var(--yd);padding-top:12px}
-/* test */
-.thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 28px;margin-bottom:22px}
-.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:start}
-.metro{position:relative;display:grid;gap:0}
-.stn{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;padding-bottom:22px;position:relative}
-.stn:not(:last-child)::after{content:"";position:absolute;left:11px;top:26px;bottom:-2px;width:8px;background:var(--line)}
+/* tests */
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.blocks{display:grid;gap:0;margin-top:4px}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:22px;align-items:start}
+.stn{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding-bottom:20px;position:relative}
+.stn:not(:last-child)::after{content:"";position:absolute;left:10px;top:24px;bottom:-2px;width:8px;background:var(--line)}
 .stn.done:not(:last-child)::after{background:var(--yd)}
-.stn i{width:30px;height:30px;border-radius:50%;border:6px solid var(--line);background:var(--paper);z-index:1}
+.stn i{width:28px;height:28px;border-radius:50%;border:6px solid var(--line);background:var(--bg);z-index:1}
 .stn.done i,.stn.cur i{border-color:var(--yd)}
 .stn.cur i{background:var(--y)}
-.stn b{display:block;line-height:1.2;margin-top:4px}
+.stn b{display:block;line-height:1.2;margin-top:3px}
 .stn small{color:var(--soft);font-size:13px}
 .bar1{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:18px}
 .bar1 b{display:block;height:100%;background:var(--yd);transition:width .3s}
 .qn{font-size:14px;color:var(--soft);margin-bottom:8px}
-.qtext{font-size:clamp(22px,2.6vw,28px);line-height:1.2;min-height:2.4em}
+.qtext{font-size:clamp(21px,2.5vw,27px);line-height:1.22;min-height:2.4em}
 .opts{display:grid;gap:10px;margin-top:22px}
-.opt{font:16px/1.35 Archivo,sans-serif;text-align:left;min-height:52px;padding:12px 16px 12px 50px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer;position:relative}
-.opt::before{content:"";position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:4px solid var(--line);background:var(--paper)}
+.opt{font:16px/1.35 Archivo,sans-serif;text-align:left;min-height:52px;padding:12px 16px 12px 50px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;position:relative}
+.opt::before{content:"";position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:4px solid var(--line);background:var(--bg)}
 .opt:hover{border-color:var(--soft)}
 .opt.sel{border-color:var(--yd);background:var(--yt)}
 .opt.sel::before{border-color:var(--yd);background:var(--y)}
 .lik{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:24px}
-.lik button{font:600 15px Archivo,sans-serif;min-height:64px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer;display:grid;place-items:center;gap:4px;padding:8px 4px}
+.lik.g6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lik button{font:600 15px/1.25 Archivo,sans-serif;min-height:64px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;gap:4px;padding:8px 6px;text-align:center}
 .lik button i{width:calc(10px + var(--k)*4px);height:calc(10px + var(--k)*4px);border-radius:50%;background:var(--line)}
+.lik button small{font-weight:500;color:var(--soft);font-size:13px}
 .lik button:hover{border-color:var(--soft)}
 .lik button.sel{border-color:var(--yd);background:var(--yt)}
 .lik button.sel i{background:var(--yd)}
 .qnav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
-/* resultado */
-.res{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.res{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.res>div{display:grid;gap:22px;align-content:start}
 .tag{display:inline-block;font-weight:600;font-size:14px;padding:3px 12px;border-radius:999px;color:#fff;margin-bottom:12px}
 .bars{display:grid;gap:12px}
 .bar{display:grid;grid-template-columns:10em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
@@ -106,102 +110,101 @@ svg text{font-family:Archivo,sans-serif;paint-order:stroke;stroke:var(--paper);s
 .route::before{content:"";position:absolute;left:14px;right:14px;top:11px;height:8px;border-radius:4px;background:var(--c)}
 .st{flex:1;position:relative;text-align:center;font-size:14px;line-height:1.3;padding:0 4px}
 .st:first-child{text-align:left}.st:last-child{text-align:right}
-.st i{display:block;width:30px;height:30px;border-radius:50%;border:6px solid var(--c);background:var(--paper);margin:0 auto 8px;position:relative}
+.st i{display:block;width:30px;height:30px;border-radius:50%;border:6px solid var(--c);background:var(--bg);margin:0 auto 8px;position:relative}
 .st:first-child i{margin-left:0}.st:last-child i{margin-right:0}
 .st b{display:block;font-size:15px}
 .st small{color:var(--soft);font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{font:600 15px Archivo,sans-serif;min-height:42px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.chip{font:600 15px Archivo,sans-serif;min-height:42px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .chip i{width:10px;height:10px;border-radius:50%}
 .chip:hover{border-color:var(--soft)}
-.chip.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.meter b{display:block;height:100%;background:var(--yd);border-radius:6px}
+ul.clean{margin:6px 0 0;padding-left:20px}
+ul.clean li{margin:4px 0}
 /* buscador */
-.finder{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:24px;align-items:start}
-.side{position:sticky;top:84px}
-.search{width:100%;font:16px Archivo,sans-serif;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
-.list{display:grid;gap:4px;margin-top:10px;max-height:calc(100vh - 290px);min-height:220px;overflow:auto;padding-right:4px}
-.item{display:flex;align-items:center;gap:12px;text-align:left;font:600 16px Archivo,sans-serif;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid transparent;color:var(--ink);text-decoration:none}
-.item i{width:14px;height:14px;border-radius:50%;flex:none;border:4px solid var(--c);background:var(--paper)}
-.item span{flex:1}
-.item small{font-weight:500;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
-.item:hover{background:var(--paper)}
-.item.on{border-color:var(--yd);background:var(--yt)}
-.empty{color:var(--soft);padding:10px 12px}
-.det .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 30px;margin-top:24px}
-.nota{margin-top:22px;background:var(--yt);border-radius:14px;padding:18px 20px 14px}
-.nota .big{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.ftop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:end;margin-bottom:12px}
+.search{width:100%;font:16px Archivo,sans-serif;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.acc{border-top:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line)}
+.rh{display:grid;grid-template-columns:18px minmax(0,1fr) minmax(0,180px) 24px;gap:14px;align-items:center;width:100%;text-align:left;font:600 17px Archivo,sans-serif;min-height:60px;padding:10px 8px;border:0;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
+.rh:hover{background:var(--beige)}
+.rh>i{width:16px;height:16px;border-radius:50%;border:4px solid var(--c);background:var(--bg)}
+.rh small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+.rng{display:grid;gap:3px;font-size:13px;color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
+.rng span{position:relative;height:8px;border-radius:4px;background:var(--line)}
+.rng span b{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--yd)}
+.rh .ch{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:16px;line-height:1;transition:transform .2s}
+.row.on .rh{background:var(--beige)}
+.row.on .ch{transform:rotate(45deg);border-color:var(--ink)}
+.rb{padding:6px 8px 28px}
+.rb .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px;margin-top:22px}
+.nota{margin-top:18px;background:var(--yt);border-radius:14px;padding:18px 20px 14px}
+.nota .big{font-size:clamp(28px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .nhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px}
-.scale{position:relative;height:16px;border-radius:8px;background:var(--paper);margin:18px 0 6px}
+.scale{position:relative;height:16px;border-radius:8px;background:var(--bg);margin:18px 0 6px}
 .scale b{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--yd)}
 .scale em{position:absolute;top:-6px;width:4px;height:28px;margin-left:-2px;background:var(--ink);border-radius:2px}
 .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
-ul.clean{margin:6px 0 0;padding-left:20px}
-ul.clean li{margin:4px 0}
 .steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
 .steps li{counter-increment:s;padding-left:40px;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.empty{color:var(--soft);padding:18px 8px}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;color:var(--soft);font-size:14px}
-@media(max-width:900px){.res,.finder,.tgrid{grid-template-columns:minmax(0,1fr)}.side{position:static}.list{max-height:280px}.tgrid .metro{display:none}}
-@media(max-width:640px){.doors,.how,.det .grid{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7.5em minmax(0,1fr) 2.8em;font-size:14px}
-.lik button{font-size:13px}
-.logo{width:100%}.tab{padding:6px 12px;font-size:15px;min-height:40px}
+@media(max-width:900px){.res,.intro,.tgrid{grid-template-columns:minmax(0,1fr)}.tgrid .side{display:none}.doors{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.rb .grid{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7.5em minmax(0,1fr) 2.8em;font-size:14px}
+.lik{grid-template-columns:repeat(5,minmax(0,1fr))}.lik button{font-size:12.5px;padding:6px 2px}.lik.g6{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rh{grid-template-columns:16px minmax(0,1fr) 24px;font-size:16px}.rh .rng{grid-column:2;grid-row:2}.rh .ch{grid-column:3;grid-row:1}
+.ftop{grid-template-columns:minmax(0,1fr)}
+.logo span{display:none}nav.top .wrap{gap:4px 14px}
 .route{flex-direction:column;gap:14px}.route::before{left:11px;right:auto;top:14px;bottom:14px;width:8px;height:auto}
 .st,.st:first-child,.st:last-child{text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px;align-items:center;padding:0}
 .st i,.st:first-child i,.st:last-child i{margin:0;grid-row:span 2}}
-@media(prefers-reduced-motion:reduce){.bar1 b{transition:none}.door:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}.bar1 b,.rh .ch{transition:none}}
 </style>
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <a class="logo" href="#inicio"><i></i>Tu Ruta Académica</a>
-  <a class="tab" href="#inicio" data-v="inicio">Inicio</a>
-  <a class="tab" href="#test" data-v="test">Test vocacional</a>
+  <a class="logo" href="#inicio" aria-label="Tu Ruta Académica, inicio"><i></i><span>Tu Ruta Académica</span></a>
+  <a class="tab" href="#test-bachillerato" data-v="test-bachillerato">Test de bachillerato</a>
+  <a class="tab" href="#test-carrera" data-v="test-carrera">Test de carrera</a>
   <a class="tab" href="#carreras" data-v="carreras">Buscar carrera</a>
 </div></nav>
 
 <main>
-<section class="view band" id="v-inicio"><div class="wrap hero">
+<section class="view band" id="v-inicio"><div class="wrap home">
   <div>
-    <h1>Decide tu bachillerato y tu carrera con calma</h1>
-    <p class="lead">Dos herramientas para orientarte: un test que te dice qué área encaja contigo y un buscador con lo que necesitas saber de cada carrera, nota de corte incluida.</p>
+    <h1>¿Por dónde quieres empezar?</h1>
+    <p class="lead">Elige una opción. Cada test se hace en unos minutos y al final te explicamos tu resultado paso a paso.</p>
   </div>
   <div class="doors">
-    <a class="door t" href="#test"><span class="n">32 preguntas · unos 8 minutos</span><h3>Hacer el test vocacional</h3><p>Descubre tu área, el bachillerato que te conviene y las carreras que mejor encajan contigo.</p><span class="go">Empezar el test →</span></a>
-    <a class="door" href="#carreras"><span class="n" id="ncar"></span><h3>Ya sé qué quiero estudiar</h3><p>Elige una carrera y mira qué bachillerato coger, qué asignaturas ponderan, la nota de corte y qué hacer desde ya.</p><span class="go">Buscar carrera →</span></a>
+    <a class="door" href="#test-bachillerato" style="--c:var(--y)"><i class="dot"></i><b>Qué bachillerato coger</b><span>Tus notas, cómo estudias y lo que te gusta.</span><em id="d-bach"></em></a>
+    <a class="door" href="#test-carrera" style="--c:var(--tec)"><i class="dot"></i><b>Qué carrera me pega</b><span>Tus gustos, tu forma de ser y tus planes.</span><em id="d-car"></em></a>
+    <a class="door" href="#carreras" style="--c:var(--sal)"><i class="dot"></i><b>Ya sé qué quiero estudiar</b><span>Bachillerato, asignaturas y nota de corte de cada carrera.</span><em id="d-bus"></em></a>
   </div>
   <div class="mapbox">
     <div class="fig" aria-label="Plano de rutas desde 4º de ESO hasta las carreras"><svg id="mapsvg"></svg></div>
     <div class="legend" id="legend"></div>
   </div>
-  <div class="how">
-    <div><h4>1. Haz el test</h4><p class="mini">Responde con sinceridad: no hay respuestas buenas ni malas. Puedes dejarlo a medias y seguir luego.</p></div>
-    <div><h4>2. Mira tu ruta</h4><p class="mini">Te decimos qué bachillerato coger, qué asignaturas te abren más puertas y alternativas por FP.</p></div>
-    <div><h4>3. Compara carreras</h4><p class="mini">Revisa notas de corte, salidas y lo que puedes ir haciendo desde 4º ESO.</p></div>
-  </div>
 </div></section>
 
 <section class="view band" id="v-test"><div class="wrap">
-  <div class="thead">
-    <div><h2>Test vocacional</h2><p class="mini" style="margin-top:8px">Tu progreso se guarda en este navegador.</p></div>
-  </div>
+  <div class="crumb"><a href="#inicio">Inicio</a><span>›</span><span id="tcrumb"></span></div>
   <div id="quiz"></div>
 </div></section>
 
 <section class="view band" id="v-carreras"><div class="wrap">
-  <div class="thead">
-    <h2>Buscar carrera</h2>
-    <p class="mini" style="max-width:56ch">Notas de corte orientativas de la admisión 2025 (curso 2025-26), en universidades públicas españolas, sobre 14. Cambian cada año y en cada universidad.</p>
+  <div class="crumb"><a href="#inicio">Inicio</a><span>›</span><span>Buscar carrera</span></div>
+  <h2 style="margin-bottom:8px">Buscar carrera</h2>
+  <p class="mini" style="max-width:70ch;margin-bottom:20px">Toca una carrera para desplegarla. Notas de corte orientativas de la admisión 2025 (curso 2025-26) en universidades públicas españolas, sobre 14.</p>
+  <div class="ftop">
+    <div><label for="q" class="mini">Buscar por nombre o área</label><input id="q" class="search" type="search" placeholder="Marketing, Medicina, Derecho…" autocomplete="off"></div>
+    <p class="mini" id="count"></p>
   </div>
-  <div class="finder">
-    <div class="side">
-      <label for="q" class="mini">Buscar por nombre o área</label>
-      <input id="q" class="search" type="search" placeholder="Marketing, Medicina, Derecho…" autocomplete="off">
-      <div class="chips" id="fa"></div>
-      <div class="list" id="list"></div>
-    </div>
-    <div class="paper det" id="det"></div>
-  </div>
+  <div class="chips" id="fa" style="margin-bottom:18px"></div>
+  <div class="acc" id="acc"></div>
 </div></section>
 </main>
 
@@ -271,18 +274,67 @@ const B=[
   ["Q","¿Cómo prefieres pasar el día de trabajo?",[["Con pacientes, cara a cara","sal"],["Con ordenadores, máquinas o datos","tec"],["Con clientes y equipos","soc"],["Con textos, ideas y personas","hum"],["Con materiales, cámaras o instrumentos","art"]]],
   ["Q","¿Qué valoras más en un trabajo?",[["Ayudar directamente a las personas","sal"],["Crear cosas que funcionen","tec"],["Ganar bien y poder liderar","soc"],["Entender el mundo y explicarlo","hum"],["Tener libertad creativa","art"]]]]}
 ];
-const Q=[];B.forEach((b,bi)=>b.q.forEach(q=>Q.push({k:q[0],t:q[1],x:q[2],b:bi})));
+
+/* modalidades de bachillerato */
+const M={
+ cie:{n:"Ciencias y Tecnología",c:"var(--tec)",it:"",op:"Matemáticas I y II, Física y Química, Biología o Dibujo Técnico, Tecnología e Ingeniería",ar:["sal","tec"],w:"Te abre Medicina, Enfermería, ingenierías, Arquitectura, Biología y también muchas carreras de Sociales."},
+ soc:{n:"Humanidades y Ciencias Sociales",c:"var(--soc)",it:"itinerario de Ciencias Sociales",op:"Matemáticas Aplicadas a las CC. SS. I y II, Economía, Empresa y Diseño de Modelos de Negocio, Geografía",ar:["soc"],w:"Te abre ADE, Economía, Marketing, Derecho, Psicología, Turismo y Magisterio."},
+ hum:{n:"Humanidades y Ciencias Sociales",c:"var(--hum)",it:"itinerario de Humanidades",op:"Latín I y II, Griego, Historia del Arte, Literatura Universal",ar:["hum"],w:"Te abre Derecho, Periodismo, Historia, Filología, Traducción y Magisterio."},
+ art:{n:"Artes",c:"var(--art)",it:"vía Artes Plásticas, Imagen y Diseño o vía Música y Artes Escénicas",op:"Dibujo Artístico, Proyectos Artísticos, Cultura Audiovisual, Diseño o Análisis Musical",ar:["art"],w:"Te abre Bellas Artes, Diseño, Comunicación Audiovisual y las enseñanzas artísticas superiores."},
+ gen:{n:"General",c:"var(--gen)",it:"",op:"Matemáticas Generales, Economía, Emprendimiento y Movimientos Culturales y Artísticos",ar:["soc","hum"],w:"Mezcla de todo: útil si aún no tienes claro qué estudiar. Revisa qué ponderan las carreras que te interesen."}
+};
+const MK=Object.keys(M);
+const GR=["Insuficiente","Suficiente","Bien","Notable","Sobresaliente","No la curso"];
+const GS=["0–4","5","6","7–8","9–10",""];
+
+/* test de bachillerato. L: afirmación (escala); Q: elegir, con puntos; G: nota de una asignatura */
+const BB=[
+ {t:"Tus notas",s:"Lo que sueles sacar en 4º ESO (o en tu último curso)",q:[
+  ["G","Matemáticas",{cie:3,soc:2}],["G","Física y Química",{cie:3}],["G","Biología y Geología",{cie:3}],["G","Tecnología y Digitalización",{cie:2},1],
+  ["G","Lengua Castellana y Literatura",{hum:3,soc:1}],["G","Geografía e Historia",{hum:2,soc:2}],["G","Inglés",{gen:1,hum:1,soc:1}],
+  ["G","Economía y Emprendimiento",{soc:3},1],["G","Latín",{hum:3},1],["G","Expresión Artística o Plástica",{art:3},1],["G","Música",{art:2},1]]},
+ {t:"Cómo estudias",s:"Qué tipo de estudiante eres",q:[
+  ["Q","¿Cuándo empiezas a estudiar para un examen?",[["Una semana antes o más",{h:3}],["Dos o tres días antes",{h:2}],["El día antes",{h:1}],["La misma mañana, o casi no estudio",{h:0}]]],
+  ["Q","En un día normal, ¿cuánto tiempo dedicas a estudiar o hacer tareas?",[["Más de dos horas",{h:3}],["Entre una y dos horas",{h:2}],["Menos de una hora",{h:1}],["Casi nada, salvo antes de los exámenes",{h:0}]]],
+  ["Q","¿Cómo estudias normalmente?",[["Haciendo ejercicios y problemas",{cie:2,h:2}],["Con esquemas y resúmenes",{hum:1,soc:1,h:3}],["Memorizando y repitiendo en voz alta",{hum:2,h:1}],["Leyendo el libro varias veces",{h:1}],["Con dibujos, colores y mapas visuales",{art:2,h:2}]]],
+  ["Q","¿Llevas los deberes al día?",[["Siempre",{h:3}],["Casi siempre",{h:2}],["A veces",{h:1}],["Casi nunca",{h:0}]]],
+  ["Q","¿Qué te cuesta más?",[["Memorizar mucha teoría",{cie:2}],["Los problemas de cálculo",{hum:2,art:1}],["Redactar y explicar por escrito",{cie:1,art:1}],["Ser constante y organizarme",{h:0}],["Nada en especial",{h:1}]]],
+  ["Q","¿Dónde y cómo estudias?",[["En un sitio fijo y sin el móvil",{h:3}],["En un sitio fijo, con el móvil cerca",{h:2}],["Donde pillo, con distracciones",{h:1}],["En la cama o con la tele puesta",{h:0}]]],
+  ["Q","Cuando no entiendes algo en clase…",[["Pregunto al profesor o lo busco hasta entenderlo",{h:3}],["Pregunto a amigos",{h:2}],["Lo dejo para antes del examen",{h:1}],["Lo doy por perdido",{h:0}]]],
+  ["Q","¿Apuntas exámenes y entregas en una agenda o calendario?",[["Sí, siempre",{h:3}],["A veces",{h:2}],["Me entero por el grupo de clase",{h:1}],["No",{h:0}]]],
+  ["Q","Si un examen te sale mal…",[["Reviso los fallos y cambio cómo estudio",{h:3}],["Pido ayuda o voy a clases de refuerzo",{h:2}],["Me agobio pero sigo igual",{h:1}],["Me da igual",{h:0}]]]]},
+ {t:"Lo que te gusta",s:"Afirmaciones",q:[
+  ["L","Me gusta resolver problemas con números y fórmulas","cie"],["L","Me interesa cómo funcionan la naturaleza y el cuerpo humano","cie"],
+  ["L","Me gustaría entender cómo funcionan la economía y las empresas","soc"],["L","Me interesa por qué la gente y la sociedad actúan como actúan","soc"],
+  ["L","Disfruto leyendo, escribiendo o con la historia","hum"],["L","Me gustan los idiomas y las lenguas clásicas","hum"],
+  ["L","Paso tiempo dibujando, diseñando o haciendo fotos y vídeos","art"],["L","Me gustan la música, el teatro o la danza","art"],
+  ["L","Prefiero aprender haciendo cosas prácticas que estudiando teoría","fp"],["L","Me gustan cosas muy distintas y me cuesta elegir","gen"]]},
+ {t:"Tus planes",s:"Elige una opción",q:[
+  ["Q","¿Tienes idea de qué te gustaría estudiar después?",[["Algo de salud o ciencias",{cie:4}],["Ingeniería, informática o arquitectura",{cie:4}],["Empresa, economía, marketing o derecho",{soc:4}],["Letras, idiomas, periodismo o educación",{hum:4}],["Arte, diseño, música o cine",{art:4}],["Todavía no lo sé",{gen:4}]]],
+  ["Q","Después del bachillerato prefieres…",[["Ir a la universidad",{}],["Hacer un ciclo de Grado Superior",{fp:3}],["No lo sé todavía",{gen:2}]]],
+  ["Q","¿Qué te importa más al elegir?",[["Dejarme el mayor número de puertas abiertas",{cie:2,gen:1}],["Ir a por lo que me gusta aunque cierre opciones",{}],["Lo que me resulte más fácil aprobar",{gen:1,fp:1}]]],
+  ["Q","¿Cuánto esfuerzo quieres poner en bachillerato?",[["Mucho, aunque tenga que estudiar a diario",{cie:2,h:3}],["Lo normal, con picos en exámenes",{h:2}],["Lo mínimo para aprobar",{h:0,fp:2}]]]]}
+];
+
+const flat=bl=>{const o=[];bl.forEach((b,bi)=>b.q.forEach(q=>o.push({k:q[0],t:q[1],x:q[2],opt:q[3],b:bi})));return o};
+const T={
+ "test-carrera":{name:"Test de carrera",title:"¿Qué carrera te pega?",desc:"Responde a frases y situaciones sobre tus gustos, tu forma de ser y tus planes. Te diremos qué área encaja contigo, qué bachillerato coger y qué carreras mirar.",min:8,bl:B},
+ "test-bachillerato":{name:"Test de bachillerato",title:"¿Qué bachillerato coger?",desc:"Te preguntamos por tus notas, por cómo estudias y por lo que te gusta. Te recomendaremos una modalidad, sus asignaturas y te diremos qué tipo de estudiante eres.",min:9,bl:BB}
+};
+for(const k in T)T[k].q=flat(T[k].bl);
 const LK=["Nada","Poco","Algo","Bastante","Mucho"];
 
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const fmt=(n,d=1)=>n.toFixed(d).replace(".",",");
 const short=n=>n.replace(/ \(.*\)/,"");
+document.getElementById("d-bach").textContent=`${T["test-bachillerato"].q.length} preguntas · ${T["test-bachillerato"].min} min →`;
+document.getElementById("d-car").textContent=`${T["test-carrera"].q.length} preguntas · ${T["test-carrera"].min} min →`;
+document.getElementById("d-bus").textContent=`${C.length} carreras →`;
 
 /* plano de inicio */
 const svg=document.getElementById("mapsvg");
 const lines=K.map(k=>({k,st:[A[k].bc,...C.filter(c=>c.a===k).slice(0,3).map(c=>short(c.n))]}));
 document.getElementById("legend").innerHTML=K.map(k=>`<span><b style="background:${A[k].c}"></b>${A[k].n}</span>`).join("");
-document.getElementById("ncar").textContent=`${C.length} carreras · con nota de corte`;
 const draw=()=>{
   const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
   const narrow=W<620,x0=24,x1=W-16,top=34,bot=H-30,cy=(top+bot)/2;
@@ -294,7 +346,7 @@ const draw=()=>{
     const n=narrow?2:L.st.length,sx=(x1-xs-30)/(n-1||1);
     for(let j=0;j<n;j++){
       const idx=narrow&&j===1?L.st.length-1:j,x=xs+20+j*sx,an=j===n-1?"end":j===0?"start":"middle";
-      out+=`<circle cx="${x}" cy="${y}" r="9" fill="var(--paper)" stroke="${A[L.k].c}" stroke-width="5"/>`;
+      out+=`<circle cx="${x}" cy="${y}" r="9" fill="var(--beige)" stroke="${A[L.k].c}" stroke-width="5"/>`;
       out+=`<text x="${an==="end"?x+10:an==="start"?x-10:x}" y="${y-17}" text-anchor="${an}" font-size="${narrow?13:14}" font-weight="${j===0?800:500}">${esc(L.st[idx])}</text>`;
     }
   });
@@ -303,110 +355,155 @@ const draw=()=>{
 };
 const roMap=new ResizeObserver(draw);roMap.observe(svg);
 
-const route=(k,steps)=>`<div class="route" style="--c:${A[k].c}">${steps.map(s=>`<div class="st"><i></i><span><b>${esc(s[0])}</b><small>${esc(s[1])}</small></span></div>`).join("")}</div>`;
+const route=(c,steps)=>`<div class="route" style="--c:${c}">${steps.map(s=>`<div class="st"><i></i><span><b>${esc(s[0])}</b><small>${esc(s[1])}</small></span></div>`).join("")}</div>`;
+const bars=(keys,s,names,cols)=>{const tot=keys.reduce((t,k)=>t+s[k],0)||1;return `<div class="bars">${keys.map(x=>{const p=Math.round(s[x]/tot*100);return `<div class="bar"><span>${esc(names[x])}</span><span class="t"><b style="width:${p}%;background:${cols[x]}"></b></span><span class="v">${p}%</span></div>`}).join("")}</div>`};
 
-/* test */
+/* motor de tests */
 const quiz=document.getElementById("quiz");
-let st={i:0,a:Array(Q.length).fill(null),done:false};
-try{const s=JSON.parse(localStorage.getItem("ruta-test")||"null");if(s&&s.a&&s.a.length===Q.length)st=s}catch(e){}
-const save=()=>{try{localStorage.setItem("ruta-test",JSON.stringify(st))}catch(e){}};
-const answered=()=>st.a.filter(x=>x!==null).length;
-const metro=()=>`<div class="paper metro">${B.map((b,bi)=>{const qs=Q.map((q,i)=>i).filter(i=>Q[i].b===bi),d=qs.every(i=>st.a[i]!==null),cur=Q[st.i].b===bi&&!st.done;
-  return `<div class="stn ${d?"done":""} ${cur?"cur":""}"><i></i><span><b>${esc(b.t)}</b><small>${qs.length} preguntas · ${esc(b.s)}</small></span></div>`}).join("")}
-  <p class="mini">${answered()} de ${Q.length} respondidas</p></div>`;
+let tid="test-carrera";
+const S={};
+const blank=t=>({i:0,a:Array(T[t].q.length).fill(null),done:false,go:false});
+for(const t in T){S[t]=blank(t);try{const s=JSON.parse(localStorage.getItem("ruta-"+t)||"null");if(s&&s.a&&s.a.length===T[t].q.length)S[t]=s}catch(e){}}
+const save=()=>{try{localStorage.setItem("ruta-"+tid,JSON.stringify(S[tid]))}catch(e){}};
+const answered=t=>S[t].a.filter(x=>x!==null).length;
+const score=t=>{const s={},g=[];T[t].q.forEach((q,i)=>{const v=S[t].a[i];if(v===null)return;
+  if(q.k==="L")s[q.x]=(s[q.x]||0)+v;
+  else if(q.k==="Q")for(const[k,p]of Object.entries(typeof q.x[v][1]==="string"?{[q.x[v][1]]:4}:q.x[v][1]))s[k]=(s[k]||0)+p;
+  else if(v<5){g.push([q.t,v]);for(const[k,w]of Object.entries(q.x))s[k]=(s[k]||0)+v*w}});
+  return {s,g}};
+const blocksHtml=t=>T[t].bl.map((b,bi)=>{const qs=T[t].q.map((q,i)=>i).filter(i=>T[t].q[i].b===bi),d=qs.every(i=>S[t].a[i]!==null),cur=S[t].go&&!S[t].done&&T[t].q[S[t].i].b===bi;
+  return `<div class="stn ${d?"done":""} ${cur?"cur":""}"><i></i><span><b>${esc(b.t)}</b><small>${qs.length} preguntas · ${esc(b.s)}</small></span></div>`}).join("");
+
 const renderQuiz=()=>{
-  if(st.done)return renderRes();
-  const q=Q[st.i],v=st.a[st.i];
-  const body=q.k==="L"
-    ?`<div class="lik" role="group" aria-label="¿Cuánto te identificas?">${LK.map((l,i)=>`<button data-i="${i}" class="${v===i?"sel":""}" style="--k:${i}"><i></i>${l}</button>`).join("")}</div>`
-    :`<div class="opts">${q.x.map((o,i)=>`<button class="opt ${v===i?"sel":""}" data-i="${i}">${esc(o[0])}</button>`).join("")}</div>`;
-  quiz.innerHTML=`<div class="tgrid"><div class="paper">
-    <div class="bar1"><b style="width:${Math.round(answered()/Q.length*100)}%"></b></div>
-    <p class="qn">Pregunta ${st.i+1} de ${Q.length} · ${esc(B[q.b].t)}</p>
-    <h3 class="qtext">${q.k==="L"?"¿Cuánto te identificas? ":""}${q.k==="L"?"«"+esc(q.t)+"»":esc(q.t)}</h3>
-    ${body}
-    <div class="qnav"><button class="btn ghost" id="prev" ${st.i===0?"disabled":""}>Anterior</button>
-    <button class="btn y" id="next" ${v===null?"disabled":""}>${st.i===Q.length-1?"Ver mi resultado":"Siguiente"}</button></div></div>
-    ${metro()}</div>`;
+  const t=T[tid],st=S[tid];
+  document.getElementById("tcrumb").textContent=t.name;
+  if(st.done)return tid==="test-carrera"?resCarrera():resBach();
+  if(!st.go){
+    const n=answered(tid);
+    quiz.innerHTML=`<div class="intro"><div class="card beige"><h1>${esc(t.title)}</h1><p class="lead">${esc(t.desc)}</p>
+      <p style="margin-top:14px;font-weight:600">${t.q.length} preguntas · unos ${t.min} minutos</p>
+      <div class="btns" style="margin-top:22px"><button class="btn y" id="start">${n?`Seguir donde lo dejaste (${n}/${t.q.length})`:"Empezar el test"}</button>${n?`<button class="btn ghost" id="again">Empezar de nuevo</button>`:""}</div></div>
+      <div class="card"><h3 style="margin-bottom:16px">Qué te vamos a preguntar</h3><div class="blocks">${blocksHtml(tid)}</div></div></div>`;
+    return;
+  }
+  const q=t.q[st.i],v=st.a[st.i];
+  let body;
+  if(q.k==="L")body=`<div class="lik" role="group">${LK.map((l,i)=>`<button data-i="${i}" class="${v===i?"sel":""}" style="--k:${i}"><i></i>${l}</button>`).join("")}</div>`;
+  else if(q.k==="G")body=`<div class="lik g6" role="group">${GR.slice(0,q.opt?6:5).map((l,i)=>`<button data-i="${i}" class="${v===i?"sel":""}" style="--k:${i<5?i:0}">${i<5?"<i></i>":""}${l}${GS[i]?`<small>${GS[i]}</small>`:""}</button>`).join("")}</div>`;
+  else body=`<div class="opts">${q.x.map((o,i)=>`<button class="opt ${v===i?"sel":""}" data-i="${i}">${esc(o[0])}</button>`).join("")}</div>`;
+  const qt=q.k==="L"?`¿Cuánto te identificas con «${esc(q.t)}»?`:q.k==="G"?`¿Qué nota sueles sacar en ${esc(q.t)}?`:esc(q.t);
+  quiz.innerHTML=`<div class="tgrid"><div class="card">
+    <div class="bar1"><b style="width:${Math.round(answered(tid)/t.q.length*100)}%"></b></div>
+    <p class="qn">Pregunta ${st.i+1} de ${t.q.length} · ${esc(t.bl[q.b].t)}</p>
+    <h3 class="qtext">${qt}</h3>${body}
+    <div class="qnav"><button class="btn ghost" id="prev">${st.i===0?"Volver":"Anterior"}</button>
+    <button class="btn y" id="next" ${v===null?"disabled":""}>${st.i===t.q.length-1?"Ver mi resultado":"Siguiente"}</button></div></div>
+    <div class="card beige side"><div class="blocks">${blocksHtml(tid)}</div><p class="mini">${answered(tid)} de ${t.q.length} respondidas</p></div></div>`;
 };
-const score=()=>{const s={};K.forEach(k=>s[k]=0);st.a.forEach((a,i)=>{if(a===null)return;const q=Q[i];if(q.k==="L")s[q.x]+=a;else s[q.x[a][1]]+=4});return s};
-const renderRes=()=>{
-  const s=score(),tot=K.reduce((t,k)=>t+s[k],0)||1;
+const again=`<div class="btns"><button class="btn ghost" id="again">Repetir el test</button><a class="btn" href="#carreras">Ver todas las carreras</a></div>`;
+const resCarrera=()=>{
+  const {s}=score(tid);K.forEach(k=>s[k]=s[k]||0);
   const ord=K.slice().sort((a,b)=>s[b]-s[a]),k=ord[0],k2=ord[1],a=A[k];
   const cs=C.filter(c=>c.a===k),cs2=C.filter(c=>c.a===k2).slice(0,3);
-  quiz.innerHTML=`<div class="res">
-   <div class="paper">
-    <span class="tag" style="background:${a.c}">Tu área principal</span>
-    <h2>${esc(a.n)}</h2>
-    ${route(k,[["4º ESO","Ahora"],[a.bc,"Bachillerato"],["PAU","Selectividad"],[short(cs[0].n),"Carrera"]])}
-    <h4 style="margin-top:20px">Bachillerato recomendado</h4>
-    <p>${esc(a.bach)}. Asignaturas que te abren más puertas: ${esc(a.mat)}.</p>
+  const nm={},cl={};K.forEach(x=>{nm[x]=A[x].n;cl[x]=A[x].c});
+  quiz.innerHTML=`<div class="res"><div><div class="card">
+    <span class="tag" style="background:${a.c}">Tu área principal</span><h2>${esc(a.n)}</h2>
+    ${route(a.c,[["4º ESO","Ahora"],[a.bc,"Bachillerato"],["PAU","Selectividad"],[short(cs[0].n),"Carrera"]])}
+    <h4 style="margin-top:20px">Bachillerato recomendado</h4><p>${esc(a.bach)}. Asignaturas que te abren más puertas: ${esc(a.mat)}.</p>
     <h4 style="margin-top:20px">Carreras que encajan contigo</h4>
     <div class="chips">${cs.concat(cs2).map(c=>`<a class="chip" href="#carrera-${c.id}"><i style="background:${A[c.a].c}"></i>${esc(c.n)}</a>`).join("")}</div>
-    <p class="mini" style="margin-top:16px">Si prefieres una vía más práctica: ${esc(a.fp)}. Con un Grado Superior también puedes entrar después en la universidad.</p>
-   </div>
-   <div class="paper">
-    <h3>Cómo has puntuado</h3>
-    <p class="mini" style="margin:6px 0 18px">Afinidad con cada área según tus ${Q.length} respuestas.</p>
-    <div class="bars">${ord.map(x=>{const p=Math.round(s[x]/tot*100);return `<div class="bar"><span>${esc(A[x].n)}</span><span class="t"><b style="width:${p}%;background:${A[x].c}"></b></span><span class="v">${p}%</span></div>`}).join("")}</div>
-    <p class="mini" style="margin-top:18px">Tu segunda área es <b>${esc(A[k2].n)}</b>. Si dudas entre las dos, elige el bachillerato que te deje más carreras abiertas.</p>
-    <div class="btns" style="margin-top:20px"><button class="btn ghost" id="again">Repetir el test</button><a class="btn" href="#carreras">Ver todas las carreras</a></div>
-   </div></div>`;
+    <p class="mini" style="margin-top:16px">Vía más práctica: ${esc(a.fp)}. Con un Grado Superior también puedes entrar después en la universidad.</p></div></div>
+   <div><div class="card"><h3>Cómo has puntuado</h3><p class="mini" style="margin:6px 0 18px">Afinidad con cada área según tus respuestas.</p>${bars(ord,s,nm,cl)}
+    <p class="mini" style="margin-top:18px">Tu segunda área es <b>${esc(A[k2].n)}</b>. ¿Dudas de bachillerato? <a href="#test-bachillerato">Haz el test de bachillerato</a>.</p></div>${again}</div></div>`;
+};
+const TY=[[80,"Constante y organizado/a","Estudias con tiempo y tienes método. Puedes con cualquier modalidad, incluida Ciencias, que pide trabajo diario.",["Sigue planificando por semanas","Cuida el descanso en época de exámenes","Prueba a explicar los temas en voz alta: fija lo aprendido"]],
+ [55,"Trabajador/a con altibajos","Estudias, pero tu ritmo depende de la época. Con un poco más de rutina subirías bastante la nota.",["Fija una hora diaria de estudio, aunque sea corta","Apunta exámenes y entregas en una agenda","Empieza a repasar tres días antes, no uno"]],
+ [30,"De último momento","Sueles estudiar el día antes. Funciona en ESO, pero en bachillerato el temario es mucho más largo y la nota cuenta para la PAU.",["Empieza con 30 minutos diarios sin móvil","Haz un calendario de exámenes al inicio de cada trimestre","Pregunta las dudas el mismo día que surgen"]],
+ [0,"Necesitas un método","Ahora mismo te cuesta organizarte. No es un problema de capacidad: es de hábitos, y se aprende.",["Pide ayuda al orientador u orientadora de tu instituto","Estudia siempre en el mismo sitio y a la misma hora","Divide cada tema en trozos pequeños y táchalos al acabar"]]];
+const resBach=()=>{
+  const t=T[tid],{s,g}=score(tid);MK.concat(["h","fp"]).forEach(k=>s[k]=s[k]||0);
+  const ord=MK.slice().sort((a,b)=>s[b]-s[a]),k=ord[0],k2=ord[1],m=M[k];
+  const hmax=t.q.reduce((n,q)=>n+(q.k==="Q"?Math.max(0,...q.x.map(o=>o[1].h||0)):0),0)||1;
+  const hp=Math.round(Math.min(1,s.h/hmax)*100),ty=TY.find(x=>hp>=x[0]);
+  const tot=MK.reduce((n,x)=>n+s[x],0)||1,close=(s[k]-s[k2])/tot<.06;
+  const best=g.filter(x=>x[1]>=3).sort((a,b)=>b[1]-a[1]).map(x=>`${x[0]} (${GR[x[1]].toLowerCase()})`);
+  const weak=g.filter(x=>x[1]<=1).map(x=>x[0]);
+  const cs=C.filter(c=>m.ar.includes(c.a)).slice(0,6);
+  const nm={cie:"Ciencias y Tecnología",soc:"Ciencias Sociales",hum:"Humanidades",art:"Artes",gen:"General"},cl={};MK.forEach(x=>cl[x]=M[x].c);
+  const fpHi=s.fp>=6;
+  quiz.innerHTML=`<div class="res"><div><div class="card">
+    <span class="tag" style="background:${m.c}">Te recomendamos</span>
+    <h2>Bachillerato de ${esc(m.n)}</h2>${m.it?`<p style="margin-top:6px;font-weight:600">${esc(m.it[0].toUpperCase()+m.it.slice(1))}</p>`:""}
+    ${route(m.c,[["4º ESO","Ahora"],[k==="soc"?"Ciencias Sociales":k==="hum"?"Humanidades":m.n,"1º y 2º de bachillerato"],["PAU","Selectividad"],["Universidad o FP","Después"]])}
+    <h4 style="margin-top:20px">Asignaturas que tendrás o te conviene elegir</h4><p>${esc(m.op)}.</p>
+    <h4 style="margin-top:20px">Qué te abre</h4><p>${esc(m.w)}</p>
+    <div class="chips">${cs.map(c=>`<a class="chip" href="#carrera-${c.id}"><i style="background:${A[c.a].c}"></i>${esc(c.n)}</a>`).join("")}</div>
+    ${close?`<p class="mini" style="margin-top:16px">Estás entre dos: <b>${esc(nm[k])}</b> y <b>${esc(nm[k2])}</b>. Si dudas, elige la que te deje más carreras abiertas.</p>`:""}
+    ${k==="cie"&&hp<55?`<p style="margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--yt)">Ojo: Ciencias pide estudiar casi a diario. Con tu forma de estudiar actual te va a costar; mira los consejos de la derecha.</p>`:""}
+    ${fpHi?`<p class="mini" style="margin-top:16px">Te atrae lo práctico: un ciclo de Grado Medio o Superior también es buena opción, y desde un Grado Superior puedes entrar después en la universidad.</p>`:""}</div>
+    <div class="card"><h3>Tus asignaturas</h3>
+    <p style="margin-top:10px"><b>Puntos fuertes:</b> ${best.length?esc(best.join(", ")):"todavía ninguna destaca; no pasa nada, lo importante es el hábito"}.</p>
+    ${weak.length?`<p style="margin-top:8px"><b>A reforzar:</b> ${esc(weak.join(", "))}.</p>`:""}</div></div>
+   <div><div class="card beige"><span class="mini">Tu perfil como estudiante</span><h3 style="margin-top:4px">${esc(ty[1])}</h3>
+    <div class="meter"><b style="width:${hp}%"></b></div><p class="mini">Hábitos de estudio: ${hp} de 100</p>
+    <p style="margin-top:12px">${esc(ty[2])}</p><ul class="clean">${ty[3].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="card"><h3>Afinidad con cada modalidad</h3><p class="mini" style="margin:6px 0 18px">Según tus notas, tus gustos y tus planes.</p>${bars(ord,s,nm,cl)}
+    <p class="mini" style="margin-top:16px">¿Quieres afinar la carrera? <a href="#test-carrera">Haz el test de carrera</a>.</p></div>${again}</div></div>`;
 };
 quiz.addEventListener("click",e=>{
+  const st=S[tid],t=T[tid];
   const o=e.target.closest(".opt,.lik button");
-  if(o){st.a[st.i]=+o.dataset.i;save();
-    if(st.i<Q.length-1){renderQuiz();setTimeout(()=>{if(st.a[st.i]!==null&&!st.done){st.i++;save();renderQuiz()}},220)}else renderQuiz();return}
+  if(o){st.a[st.i]=+o.dataset.i;save();renderQuiz();
+    if(st.i<t.q.length-1)setTimeout(()=>{if(S[tid]===st&&st.a[st.i]!==null&&!st.done&&st.go){st.i++;save();renderQuiz()}},230);return}
   const id=e.target.closest("button")?.id;
-  if(id==="prev"&&st.i>0){st.i--;save();renderQuiz()}
-  if(id==="next"&&st.a[st.i]!==null){if(st.i<Q.length-1)st.i++;else{st.done=true;scrollTo(0,0)}save();renderQuiz()}
-  if(id==="again"){st={i:0,a:Array(Q.length).fill(null),done:false};save();renderQuiz()}
+  if(id==="start"){st.go=true;const f=st.a.indexOf(null);st.i=f<0?t.q.length-1:f;save();renderQuiz()}
+  if(id==="prev"){if(st.i>0)st.i--;else st.go=false;save();renderQuiz()}
+  if(id==="next"&&st.a[st.i]!==null){if(st.i<t.q.length-1)st.i++;else{st.done=true;scrollTo(0,0)}save();renderQuiz()}
+  if(id==="again"){S[tid]=blank(tid);S[tid].go=true;save();renderQuiz();scrollTo(0,0)}
 });
 
-/* buscador */
-const list=document.getElementById("list"),det=document.getElementById("det"),qIn=document.getElementById("q"),fa=document.getElementById("fa");
-let cur="marketing",area="";
+/* buscador en acordeón */
+const acc=document.getElementById("acc"),qIn=document.getElementById("q"),fa=document.getElementById("fa"),cnt=document.getElementById("count");
+let cur="",area="";
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-fa.innerHTML=`<button class="chip on" data-a="">Todas</button>`+K.map(k=>`<button class="chip" data-a="${k}"><i style="background:${A[k].c}"></i>${esc(A[k].n.split(" ")[0])}</button>`).join("");
-const renderList=()=>{
-  const f=norm(qIn.value.trim());
-  const r=C.filter(c=>(!area||c.a===area)&&(!f||norm(c.n+" "+A[c.a].n).includes(f)));
-  list.innerHTML=r.length?r.map(c=>`<a class="item ${c.id===cur?"on":""}" href="#carrera-${c.id}" style="--c:${A[c.a].c}"><i></i><span>${esc(c.n)}</span><small>${fmt(c.nc[0])}–${fmt(c.nc[1])}</small></a>`).join(""):`<p class="empty">No encontramos esa carrera. Prueba con otra palabra o haz el test.</p>`;
-};
-const renderDet=()=>{
-  const c=C.find(x=>x.id===cur)||C[0],a=A[c.a],L=5,R=14,pc=v=>((v-L)/(R-L)*100).toFixed(2);
-  det.style.setProperty("--c",a.c);
-  det.innerHTML=`<span class="tag" style="background:${a.c}">${esc(a.n)}</span>
-   <h2>${esc(c.n)}</h2>
-   ${route(c.a,[["4º ESO","Elige optativas afines"],[c.b.split(" (")[0].replace("Humanidades y Ciencias Sociales","Humanidades y CC. SS."),"Bachillerato"],["PAU","Selectividad"],[short(c.n),"Grado, 4 años"]])}
-   <div class="nota">
-    <div class="nhead"><div><h4>Nota de corte · admisión 2025</h4><span class="big">${fmt(c.nc[0])} – ${fmt(c.nc[1])}</span></div>
+fa.innerHTML=`<button class="chip on" data-a="">Todas</button>`+K.map(k=>`<button class="chip" data-a="${k}"><i style="background:${A[k].c}"></i>${esc(A[k].n)}</button>`).join("");
+const pc=v=>((v-5)/9*100).toFixed(2);
+const detail=c=>{const a=A[c.a];return `<div class="rb" style="--c:${a.c}">
+   ${route(a.c,[["4º ESO","Elige optativas afines"],[c.b.split(" (")[0].replace("Humanidades y Ciencias Sociales","Humanidades y CC. SS."),"Bachillerato"],["PAU","Selectividad"],[short(c.n),"Grado, 4 años"]])}
+   <div class="nota"><div class="nhead"><div><h4>Nota de corte · admisión 2025</h4><span class="big">${fmt(c.nc[0])} – ${fmt(c.nc[1])}</span></div>
     <p class="mini" style="max-width:34ch">Rango aproximado entre universidades públicas, sobre 14.${c.nc[0]<=5?" Con un 5 se entra en algunas.":""}</p></div>
     <div class="scale" aria-hidden="true"><b style="left:${pc(c.nc[0])}%;width:${(pc(c.nc[1])-pc(c.nc[0])).toFixed(2)}%"></b>${c.r?`<em style="left:${pc(c.r[1])}%"></em>`:""}</div>
     <div class="ticks"><span>5</span><span>8</span><span>11</span><span>14</span></div>
-    ${c.r?`<p style="margin-top:10px;font-size:15px"><b>${fmt(c.r[1],3)}</b> en ${esc(c.r[0])}, curso 2025-26 (raya negra).</p>`:""}
-   </div>
+    ${c.r?`<p style="margin-top:10px;font-size:15px"><b>${fmt(c.r[1],3)}</b> en ${esc(c.r[0])}, curso 2025-26 (raya negra).</p>`:""}</div>
    <div class="grid">
-    <div><h4>Qué bachillerato coger</h4><p>${esc(c.b)}</p>
-      <h4 style="margin-top:16px">Asignaturas recomendadas</h4><ul class="clean">${c.as.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-    <div><h4>Suelen ponderar en la PAU</h4><p>${esc(c.p)}</p>
-      <h4 style="margin-top:16px">Salidas</h4><p>${esc(c.s)}</p></div>
+    <div><h4>Qué bachillerato coger</h4><p>${esc(c.b)}</p><h4 style="margin-top:16px">Asignaturas recomendadas</h4><ul class="clean">${c.as.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div><h4>Suelen ponderar en la PAU</h4><p>${esc(c.p)}</p><h4 style="margin-top:16px">Salidas</h4><p>${esc(c.s)}</p></div>
     <div><h4>Qué puedes hacer desde ya</h4><ol class="steps">${c.y.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
     <div><h4>Otra vía: Formación Profesional</h4><p>${esc(c.fp)}. Al terminar un Grado Superior puedes entrar en la universidad con la nota del ciclo y subirla con la PAU.</p></div>
-   </div>`;
+   </div></div>`};
+const renderAcc=()=>{
+  const f=norm(qIn.value.trim());
+  const r=C.filter(c=>(!area||c.a===area)&&(!f||norm(c.n+" "+A[c.a].n).includes(f)));
+  cnt.textContent=`${r.length} ${r.length===1?"carrera":"carreras"}`;
+  acc.innerHTML=r.length?r.map(c=>{const on=c.id===cur;return `<div class="row ${on?"on":""}" id="r-${c.id}" style="--c:${A[c.a].c}">
+    <a class="rh" href="${on?"#carreras":"#carrera-"+c.id}" aria-expanded="${on}"><i></i><span>${esc(c.n)}<small>${esc(A[c.a].n)}</small></span>
+    <span class="rng"><span><b style="left:${pc(c.nc[0])}%;width:${(pc(c.nc[1])-pc(c.nc[0])).toFixed(2)}%"></b></span>Nota de corte ${fmt(c.nc[0])}–${fmt(c.nc[1])}</span><span class="ch">+</span></a>
+    ${on?detail(c):""}</div>`}).join(""):`<p class="empty">No encontramos esa carrera. Prueba con otra palabra o <a href="#test-carrera">haz el test de carrera</a>.</p>`;
 };
-fa.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;area=b.dataset.a;fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));renderList()});
-qIn.addEventListener("input",renderList);
+fa.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;area=b.dataset.a;fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));renderAcc()});
+qIn.addEventListener("input",renderAcc);
 
 /* apartados */
+const views={inicio:"v-inicio","test-carrera":"v-test","test-bachillerato":"v-test",carreras:"v-carreras"};
 const go=()=>{
-  let h=location.hash.slice(1)||"inicio",v=h;
-  if(h.startsWith("carrera-")){v="carreras";const id=h.slice(8);if(C.some(c=>c.id===id))cur=id}
-  if(!["inicio","test","carreras"].includes(v))v="inicio";
-  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  const h=location.hash.slice(1)||"inicio";let v=h;
+  if(h.startsWith("carrera-")){v="carreras";const id=h.slice(8);cur=C.some(c=>c.id===id)?id:""}else if(h==="carreras")cur="";
+  if(!views[v])v="inicio";
+  const prev=document.querySelector(".view.on");
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===views[v]));
   document.querySelectorAll(".tab").forEach(t=>{if(t.dataset.v===v)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")});
-  if(v==="carreras"){renderList();renderDet();if(h.startsWith("carrera-")&&innerWidth<900){det.scrollIntoView();return}}
-  if(v==="test")renderQuiz();
+  if(v==="carreras"){renderAcc();if(cur&&prev&&prev.id==="v-carreras"){document.getElementById("r-"+cur)?.scrollIntoView({block:"start"});return}if(cur){document.getElementById("r-"+cur)?.scrollIntoView({block:"start"});return}}
+  if(v.startsWith("test-")){tid=v;renderQuiz()}
   scrollTo(0,0);
 };
 addEventListener("hashchange",go);
