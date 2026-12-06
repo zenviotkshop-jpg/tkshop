@@ -163,6 +163,25 @@ ul.clean li{margin:4px 0}
 .uni em{font-style:normal;font-size:13px;font-weight:600;color:var(--blue);white-space:nowrap}
 .ad{display:grid;place-items:center;border:1.5px dashed #b9cfdc;border-radius:12px;background:rgba(255,255,255,.55);color:var(--soft);font-size:13px;margin:18px 0}
 .ad.banner{min-height:100px}.ad.box{min-height:260px;margin:0}.ad.inlist{min-height:90px;margin:10px 0}
+.locbtn{display:inline-flex;align-items:center;gap:6px;font:600 13px Archivo,sans-serif;color:var(--ink);background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;flex:none;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+.locbtn:hover{border-color:var(--blue)}
+.locbtn svg{width:15px;height:15px;flex:none;color:var(--green)}
+.modal{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px;background:rgba(15,42,61,.45);backdrop-filter:blur(4px)}
+.modal.on{display:grid}
+.mbox{width:min(520px,100%);max-height:calc(100% - 20px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 30px 80px -20px rgba(15,42,61,.5)}
+.hero.mtop{padding:0;height:104px}
+.mtop .tear{height:64px}
+.mbody{padding:8px 24px 24px}
+.sugg{display:grid;gap:2px;margin-top:8px;max-height:250px;overflow:auto}
+.sugg button{text-align:left;font:16px Archivo,sans-serif;padding:10px 12px;border-radius:10px;border:0;background:transparent;cursor:pointer;min-height:44px;color:var(--ink)}
+.sugg button:hover,.sugg button:focus-visible{background:linear-gradient(90deg,#e5f0fb,#e3f5ee)}
+.sugg small{color:var(--soft);font-size:13px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--blue);text-decoration:underline;cursor:pointer}
+.near{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--grad);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.near small{display:block;opacity:.9;font-size:13px}
+.near b{font-size:17px}
+.near a{color:#fff;font-weight:600;white-space:nowrap}
+@media(max-width:520px){.near{grid-template-columns:minmax(0,1fr)}}
 .empty{color:var(--soft);padding:18px 8px}
 footer{border-top:0;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#c8e8fb 55%,#b6eccd 100%)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;color:var(--soft);font-size:14px}
@@ -230,6 +249,7 @@ background:radial-gradient(55% 75% at 0% 15%,#3d80f7 0%,rgba(61,128,247,0) 65%),
   <a class="logo" href="#inicio" aria-label="Tu Ruta Académica, inicio"><i></i><span>Tu Ruta Académica</span></a>
   <a class="tab" href="#test" data-v="test">Test de orientación</a>
   <a class="tab" href="#carreras" data-v="carreras">Buscar carrera</a>
+  <button class="locbtn" id="locbtn" type="button" aria-label="Cambiar dónde vives"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg><span id="locname">¿Dónde vives?</span></button>
 </div></nav>
 
 <main>
@@ -285,6 +305,14 @@ background:radial-gradient(55% 75% at 0% 15%,#3d80f7 0%,rgba(61,128,247,0) 65%),
   <p>Información orientativa del sistema español (LOMLOE, PAU). Comprueba siempre ponderaciones y notas de corte en la web de cada universidad.</p>
 </div></footer>
 
+<div class="modal" id="locm" role="dialog" aria-modal="true" aria-labelledby="loct"><div class="mbox">
+  <div class="hero mtop"><div class="tear" data-tear="19"></div></div>
+  <div class="mbody"><h2 id="loct">¿Dónde vives?</h2>
+   <p class="mini" style="margin:8px 0 14px">Escribe tu pueblo o ciudad y te diremos qué universidades te quedan más cerca para cada carrera. Solo se guarda en este navegador.</p>
+   <label for="locq" class="mini">Pueblo o ciudad</label><input id="locq" class="search" autocomplete="off" placeholder="Por ejemplo, Vilagarcía de Arousa">
+   <div class="sugg" id="sugg"></div><p class="mini" id="locmsg" style="margin-top:8px"></p>
+   <div class="btns" style="margin-top:14px"><button class="btn ghost" id="locskip" type="button">Ahora no</button></div></div>
+</div></div>
 <script>
 {
 const A={
@@ -509,6 +537,45 @@ const tear=seed=>{let s=seed*7919;const r=()=>(s=s*16807%2147483647)/2147483647,
    <filter id="tv${seed}" x="-5%" y="-60%" width="110%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.2" numOctaves="2" seed="${seed+1}"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs>${out}${veins}</svg>`};
 document.querySelectorAll("[data-tear]").forEach(el=>el.innerHTML=tear(+el.dataset.tear));
 
+/* dónde vive la persona: municipios con coordenadas y distancia a cada universidad */
+const REG={"29":"Madrid","58":"Galicia","55":"Castilla y León","51":"Andalucía","52":"Aragón","34":"Asturias","07":"Islas Baleares","53":"Canarias","39":"Cantabria","54":"Castilla-La Mancha","56":"Cataluña","57":"Extremadura","60":"Comunidad Valenciana","27":"La Rioja","31":"Región de Murcia","32":"Navarra","59":"País Vasco","CE":"Ceuta","ML":"Melilla"};
+const UC={ucm:[40.448,-3.727],uam:[40.545,-3.697],uc3m:[40.317,-3.726],urjc:[40.405,-3.610],upm:[40.449,-3.719],ub:[41.387,2.164],uab:[41.502,2.105],upf:[41.379,2.179],upc:[41.390,2.113],uv:[39.478,-0.344],upv:[39.482,-0.343],ua:[38.385,-0.513],us:[37.377,-5.987],ugr:[37.185,-3.606],uma:[36.716,-4.470],uco:[37.877,-4.779],udc:[43.333,-8.410],usc:[42.878,-8.545],uvigo:[42.170,-8.687],usal:[40.962,-5.668],unileon:[42.614,-5.560],unizar:[41.642,-0.900],ehu:[43.331,-2.968],um:[38.020,-1.170],uib:[39.638,2.645],unex:[39.479,-6.342]};
+let LOC=null;try{LOC=JSON.parse(localStorage.getItem("ruta-loc")||"null")}catch(e){}
+const nrm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return Math.round(2*6371*Math.asin(Math.sqrt(x)))};
+let TW=null;
+const loadTowns=()=>TW?Promise.resolve(TW):fetch("municipios.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>(TW=d.map(x=>({n:x[0],lat:x[1],lon:x[2],r:REG[x[3]]||"",k:[x[0]].concat(x[4]).map(nrm)})),TW));
+const bigr=s=>{const o=new Set;for(let i=0;i<s.length-1;i++)o.add(s.slice(i,i+2));return o};
+const dice=(a,b)=>{const x=bigr(a),y=bigr(b);let n=0;x.forEach(v=>{if(y.has(v))n++});return 2*n/((x.size+y.size)||1)};
+const findTowns=q=>{const s=nrm(q);if(s.length<2)return [];const pre=[],sub=[];
+  for(const tw of TW){if(tw.k.some(k=>k.startsWith(s)))pre.push(tw);else if(s.length>=3&&tw.k.some(k=>k.includes(s)))sub.push(tw);if(pre.length>=8)break}
+  let r=pre.concat(sub).slice(0,8);
+  if(r.length<3&&s.length>=5){const f=TW.map(tw=>[tw,Math.max(...tw.k.map(k=>dice(k,s)))]).filter(x=>x[1]>.55).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);r=r.concat(f.filter(tw=>!r.includes(tw))).slice(0,8)}
+  return r};
+const nearList=c=>!c.u||!LOC?[]:c.u.split(" ").map(k=>({k,u:U[k],d:km(LOC.lat,LOC.lon,UC[k][0],UC[k][1])})).sort((a,b)=>a.d-b.d);
+const dirLink=u=>"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(LOC.n+", España")+"&destination="+encodeURIComponent(u[0]+", "+u[1]);
+const locm=document.getElementById("locm"),locq=document.getElementById("locq"),sugg=document.getElementById("sugg"),locmsg=document.getElementById("locmsg"),locname=document.getElementById("locname");
+let SG=[];
+const showLoc=()=>{locname.textContent=LOC?LOC.n:"¿Dónde vives?"};
+const openLoc=()=>{locm.classList.add("on");locq.value="";sugg.innerHTML="";locmsg.textContent="Cargando municipios…";
+  loadTowns().then(()=>{locmsg.textContent=""}).catch(()=>{locmsg.textContent="No se ha podido cargar la lista de municipios."});setTimeout(()=>locq.focus(),60)};
+const closeLoc=()=>{locm.classList.remove("on");try{localStorage.setItem("ruta-loc-asked","1")}catch(e){}};
+const pickTown=tw=>{LOC={n:tw.n,r:tw.r,lat:tw.lat,lon:tw.lon};try{localStorage.setItem("ruta-loc",JSON.stringify(LOC))}catch(e){}showLoc();closeLoc();if(typeof go==="function")go()};
+locq.addEventListener("input",()=>{if(!TW)return;SG=findTowns(locq.value);
+  sugg.innerHTML=SG.map((tw,i)=>`<button type="button" data-i="${i}">${esc(tw.n)} <small>${esc(tw.r)}</small></button>`).join("");
+  locmsg.textContent=locq.value.trim().length>=3&&!SG.length?"No lo encontramos. Prueba con el pueblo o la ciudad grande más cercana.":""});
+locq.addEventListener("keydown",e=>{if(e.key==="Enter"&&SG[0]){e.preventDefault();pickTown(SG[0])}});
+sugg.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pickTown(SG[+b.dataset.i])});
+document.getElementById("locskip").addEventListener("click",closeLoc);
+document.getElementById("locbtn").addEventListener("click",openLoc);
+locm.addEventListener("click",e=>{if(e.target===locm)closeLoc()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&locm.classList.contains("on"))closeLoc()});
+document.addEventListener("click",e=>{if(e.target.closest("[data-loc]")){e.preventDefault();openLoc()}});
+showLoc();
+let asked=false;try{asked=!!localStorage.getItem("ruta-loc-asked")}catch(e){}
+if(!LOC&&!asked)setTimeout(openLoc,500);
+
+
 /* plano del inicio */
 const board=document.getElementById("board"),brows=document.getElementById("brows"),bsvg=document.getElementById("bsvg");
 brows.innerHTML=K.map(k=>`<div class="brow" style="--c:${A[k].c}"><span class="bpill"><small>${esc(A[k].n)}</small><b>${esc(A[k].bc)}</b></span><span class="blink"></span>
@@ -585,7 +652,10 @@ const renderRes=()=>{
    </div>
    <div class="card"><h3>Tus carreras y qué bachillerato coger para cada una</h3>
     <p class="mini" style="margin-top:6px">Toca una para ver nota de corte, asignaturas y universidades.</p>
-    <div class="plan">${recs.map(c=>`<a class="prow" href="#carrera-${c.id}" style="--c:${A[c.a].c}"><b>${esc(c.n)}</b><span>${esc(c.b)}<small>Bachillerato</small></span><em>${fmt(c.nc[0])}–${fmt(c.nc[1])}</em></a>`).join("")}</div>
+    ${(()=>{const top=recs.find(c=>c.u),n=top&&nearList(top)[0];
+      return n?`<div class="near" style="margin-bottom:6px"><span><small>Para estudiar ${esc(short(top.n))}, la universidad más cercana a ${esc(LOC.n)}</small><b>${esc(n.u[0])}</b><small>${esc(n.u[1])} · a unos ${n.d} km</small></span><a href="${dirLink(n.u)}" target="_blank" rel="noopener">Ver en Google Maps ↗</a></div>`
+      :LOC?"":`<p class="warn"><button class="linkbtn" data-loc>Dime dónde vives</button> y te diremos qué universidad te queda más cerca para cada carrera.</p>`})()}
+    <div class="plan">${recs.map(c=>{const nr=nearList(c)[0];return `<a class="prow" href="#carrera-${c.id}" style="--c:${A[c.a].c}"><b>${esc(c.n)}</b><span>${esc(c.b)}<small>Bachillerato${nr?` · más cerca: ${esc(nr.u[1])}, ${nr.d} km`:""}</small></span><em>${fmt(c.nc[0])}–${fmt(c.nc[1])}</em></a>`}).join("")}</div>
    </div></div>
    <div>
    <div class="card beige"><span class="mini">Tu perfil como estudiante</span><h3 style="margin-top:4px">${esc(ty[1])}</h3>
@@ -632,10 +702,15 @@ const detail=c=>{const a=A[c.a];return `<div class="rb" style="--c:${a.c}">
     <div><h4>Qué puedes hacer desde ya</h4><ol class="steps">${c.y.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
     <div><h4>Otra vía: Formación Profesional</h4><p>${esc(c.fp)}. Al terminar un Grado Superior puedes entrar en la universidad con la nota del ciclo y subirla con la PAU.</p></div>
    </div>
-   <div class="unis"><div class="nhead"><h4>Dónde estudiarla</h4><a class="maplink" href="${gmap("Universidades públicas grado "+short(c.n)+" España")}" target="_blank" rel="noopener">Ver todas en Google Maps ↗</a></div>
-    ${c.u?`<p class="mini" style="margin-top:4px">Algunas universidades públicas que la ofrecen. Toca una para abrir su ubicación en Google Maps.</p>
-    <div class="ulist">${c.u.split(" ").map(k=>U[k]).sort((a,b)=>a[1].localeCompare(b[1],"es")).map(x=>`<a class="uni" href="${gmap(x[0]+", "+x[1])}" target="_blank" rel="noopener"><i></i><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span><em>Mapa ↗</em></a>`).join("")}</div>`:`<p class="mini" style="margin-top:4px">Toca «Ver todas en Google Maps» para ver dónde se imparte cerca de ti. La lista oficial está en el buscador QEDU del Ministerio de Universidades.</p>`}</div>
+   <div class="unis">${unisHtml(c)}</div>
    </div>`};
+const unisHtml=c=>{const nl=nearList(c),n=nl[0];
+  let h=`<div class="nhead"><h4>Dónde estudiarla</h4><a class="maplink" href="${LOC?gmap("Universidad grado "+short(c.n)+" cerca de "+LOC.n):gmap("Universidades públicas grado "+short(c.n)+" España")}" target="_blank" rel="noopener">${LOC?"Buscar cerca de "+esc(LOC.n):"Ver todas"} en Google Maps ↗</a></div>`;
+  h+=LOC?`<p class="mini" style="margin-top:4px">Distancias aproximadas en línea recta desde ${esc(LOC.n)}. <button class="linkbtn" data-loc>Cambiar</button></p>`:`<p class="mini" style="margin-top:4px"><button class="linkbtn" data-loc>Dime dónde vives</button> y te ordenamos las universidades por cercanía.</p>`;
+  if(!c.u)return h+`<p class="mini" style="margin-top:8px">Todavía no tenemos la lista de universidades de esta carrera: usa el botón de Google Maps. La lista oficial está en el buscador QEDU del Ministerio de Universidades.</p>`;
+  if(n)h+=`<div class="near"><span><small>La más cercana a ti</small><b>${esc(n.u[0])}</b><small>${esc(n.u[1])} · a unos ${n.d} km</small></span><a href="${dirLink(n.u)}" target="_blank" rel="noopener">Cómo llegar ↗</a></div>`;
+  const items=n?nl:c.u.split(" ").map(k=>({k,u:U[k]})).sort((a,b)=>a.u[1].localeCompare(b.u[1],"es"));
+  return h+`<div class="ulist">${items.map(x=>`<a class="uni" href="${LOC?dirLink(x.u):gmap(x.u[0]+", "+x.u[1])}" target="_blank" rel="noopener"><i></i><span><b>${esc(x.u[0])}</b><small>${esc(x.u[1])}</small></span><em>${x.d!==undefined?x.d+" km":"Mapa ↗"}</em></a>`).join("")}</div>`};
 const renderAcc=()=>{
   const f=norm(qIn.value.trim()),r=C.filter(c=>(!area||c.a===area)&&(!f||norm(c.n+" "+A[c.a].n).includes(f)));
   cnt.textContent=`${r.length} ${r.length===1?"carrera":"carreras"}`;
