@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tu Ruta Académica//Fechas//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tu Ruta Académica: fechas clave
+BEGIN:VEVENT
+UID:beca-cierra-2027@tu-ruta-academica
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:Se acaba el plazo de la beca (fecha aproximada)
+DESCRIPTION:El plazo de la beca suele cerrarse a mediados de mayo. Si no l
+ a has pedido\, hazlo ya. Confirma la fecha oficial en la web de tu comuni
+ dad. Más información: https://www.tu-dominio.es/guias/calendario.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Se acaba el plazo de la beca
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

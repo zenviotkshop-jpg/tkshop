@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tu Ruta Académica//Fechas//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tu Ruta Académica: fechas clave
+BEGIN:VEVENT
+UID:beca-abre-2027@tu-ruta-academica
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Abre la beca del Ministerio (fecha aproximada)
+DESCRIPTION:El plazo de la beca general del Ministerio suele abrirse a fin
+ ales de marzo. Pídela aunque no sepas aún qué vas a estudiar. Confirma
+  la fecha oficial en la web de tu comunidad. Más información: https://w
+ ww.tu-dominio.es/guias/calendario.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre la beca del Ministerio
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

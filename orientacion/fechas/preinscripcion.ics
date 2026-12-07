@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tu Ruta Académica//Fechas//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tu Ruta Académica: fechas clave
+BEGIN:VEVENT
+UID:preinscripcion-2027@tu-ruta-academica
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:Preinscripción en la universidad (fecha aproximada)
+DESCRIPTION:Se abre justo después de las notas y dura unas dos o tres sem
+ anas. Pide varias carreras y universidades por orden de preferencia. Conf
+ irma la fecha oficial en la web de tu comunidad. Más información: https
+ ://www.tu-dominio.es/guias/calendario.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Preinscripción en la universidad
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

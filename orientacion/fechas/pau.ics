@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tu Ruta Académica//Fechas//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tu Ruta Académica: fechas clave
+BEGIN:VEVENT
+UID:pau-2027@tu-ruta-academica
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270605
+SUMMARY:PAU (convocatoria ordinaria) (fecha aproximada)
+DESCRIPTION:Principios de junio en casi todas las comunidades (Cataluña y
+  Castilla-La Mancha suelen ir una semana después). Confirma la fecha ofi
+ cial en la web de tu comunidad. Más información: https://www.tu-dominio
+ .es/guias/calendario.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PAU (convocatoria ordinaria)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

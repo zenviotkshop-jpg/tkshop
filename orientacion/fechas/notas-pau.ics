@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tu Ruta Académica//Fechas//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tu Ruta Académica: fechas clave
+BEGIN:VEVENT
+UID:notas-pau-2027@tu-ruta-academica
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270612
+SUMMARY:Notas de la PAU (fecha aproximada)
+DESCRIPTION:Las notas salen más o menos una semana después del examen. T
+ ienes unos días para pedir revisión. Confirma la fecha oficial en la we
+ b de tu comunidad. Más información: https://www.tu-dominio.es/guias/cal
+ endario.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Notas de la PAU
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

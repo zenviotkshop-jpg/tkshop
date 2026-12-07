@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { GUIAS, FUENTES, REVISION } from "./guias.mjs";
+import { GUIAS, FUENTES, REVISION, FECHAS } from "./guias.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -28,10 +28,10 @@ const code = [
   cut("const FAM={", "const FK="), "const FK=Object.keys(FAM);",
   cut("const DIA={", "const profOf"),
   cut("const FAMOF={", "const famOf"),
-  "return {A,K,C,U,BA,FAM,FK,DIA,PROF,FAMOF};"
+  "return {A,K,C,U,BA,FAM,FK,DIA,PROF,FAMOF,UNV,UNC,DG};"
 ].join("\n");
 const D = new Function(code)();
-const { A, K, C, U, FAM, FK, DIA, PROF, FAMOF } = D;
+const { A, K, C, U, FAM, FK, DIA, PROF, FAMOF, UNV, UNC, DG } = D;
 const COL = { sal: "#1a9b73", tec: "#2563c9", soc: "#d39b0c", hum: "#c2503a", art: "#8a4a8c" };
 const profOf = c => DIA[PROF[c.id] || ({ sal: "sani", tec: "ing", soc: "empresa", hum: "hum", art: "dis" })[c.a]];
 const famKey = c => FAMOF[c.id] || ({ sal: "san", tec: "ifc", soc: "adg", hum: "ssc", art: "arg" })[c.a];
@@ -118,7 +118,11 @@ for (const c of C) {
 <h2 class="sec">Más información</h2>
 <div class="card"><h2>La nota de corte, con detalle</h2>
   <p>La nota de corte media es <b>${fmt(c.nm, 2)}</b>. Va de <b>${fmt(c.nc[0])}</b> en la universidad más fácil a <b>${fmt(c.nc[1])}</b> en la más difícil.</p><p class="mini">Media de las notas de corte de las universidades públicas españolas en la admisión de 2026 (curso 2026-27), sobre 14.${c.r ? ` Dato publicado: ${fmt(c.r[1], 3)} en ${esc(c.r[0])}.` : ""} Comprueba la nota exacta en la web de cada universidad.</p>
+  ${(UNC[c.id] || []).length ? `<h3 style="margin-top:16px">Nota de corte en cada universidad pública (2026)</h3><table><tr><th>Universidad</th><th>Nota</th></tr>${UNC[c.id].map(([u, cp, v]) => `<tr><td>${esc(UNV[u])}${cp ? ` · ${esc(cp)}` : ""}</td><td><b>${fmt(v, 3)}</b></td></tr>`).join("")}</table><p class="mini">Cupo general. No incluye Castilla y León, Castilla-La Mancha, Baleares ni País Vasco.</p>` : ""}
 </div>
+${(() => { const l = DG.filter(d => d[0] === c.id || d[1] === c.id).map(d => [C.find(x => x.id === (d[0] === c.id ? d[1] : d[0])), d[2], d[3]]).filter(x => x[0]);
+  return l.length ? `<div class="card"><h2>Dobles grados con ${esc(c.n.replace(/ \(.*\)/, ""))}</h2><p>Estudias dos carreras a la vez (5 o 6 años) y sales con los dos títulos. Suelen pedir más nota.</p><ul class="clean">${l.map(([o, m, k]) => `<li><b>${esc(c.n.replace(/ \(.*\)/, ""))} + <a href="${o.id}.html">${esc(o.n.replace(/ \(.*\)/, ""))}</a></b> · nota de corte media ${fmt(m, 2)} (${k} ofertas en universidades públicas)</li>`).join("")}</ul></div>` : ""; })()}
+<div class="card"><h2>¿Y en una universidad privada?</h2><p>No tienen nota de corte oficial: normalmente basta con aprobar la PAU (o el Grado Superior) y pasar su prueba de acceso o entrevista. La matrícula cuesta unos <b>${({ medicina: "18.000–22.000", odontologia: "15.000–20.000", veterinaria: "13.000–17.000", arquitectura: "10.000–15.000" })[c.id] || "6.000–12.000"} € al año</b>, frente a ${c.a === "sal" || c.a === "tec" ? "1.000–2.000" : "700–1.500"} € en una pública. Muchas tienen becas propias.</p></div>
 <div class="card grid">
   <div><h2>Qué bachillerato coger</h2><p>${esc(c.b)}</p><h3>Asignaturas recomendadas</h3><ul class="clean">${c.as.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
   <div><h2>Qué pondera en la PAU</h2><p>${esc(c.p)}</p></div>
@@ -265,6 +269,16 @@ legal("contacto.html", "Contacto", "Contacto", `
 
 write("404.html", page({ file: "404.html", abs: true, noindex: true, title: `Página no encontrada | ${NOMBRE}`, desc: "Esta página no existe.", h1: "Esta página no existe", crumb: [["Página no encontrada"]],
   body: `<div class="card"><p>Puede que el enlace esté mal escrito o que la página se haya movido.</p><div class="btns"><a class="btn" href="/">Ir al inicio</a><a class="btn g" href="/carreras/">Ver todas las carreras</a></div></div>` }));
+
+/* ---------- fechas para el calendario (.ics) ---------- */
+const icsEsc = t => t.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n");
+const fold = l => { const o = []; let x = l; while (Buffer.byteLength(x) > 74) { let n = 74; while (Buffer.byteLength(x.slice(0, n)) > 74) n--; o.push(x.slice(0, n)); x = " " + x.slice(n); } o.push(x); return o.join("\r\n"); };
+const vevent = ([id, t, d0, d1, desc]) => ["BEGIN:VEVENT", `UID:${id}-2027@tu-ruta-academica`, "DTSTAMP:20261201T000000Z", `DTSTART;VALUE=DATE:${d0.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${d1.replace(/-/g, "")}`,
+  `SUMMARY:${icsEsc(t + " (fecha aproximada)")}`, `DESCRIPTION:${icsEsc(desc + " Confirma la fecha oficial en la web de tu comunidad. Más información: " + DOM + "/guias/calendario.html")}`, "TRANSP:TRANSPARENT",
+  "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc(t)}`, "TRIGGER:-P2D", "END:VALARM", "END:VEVENT"];
+const ics = evs => ["BEGIN:VCALENDAR", "VERSION:2.0", `PRODID:-//${NOMBRE}//Fechas//ES`, "CALSCALE:GREGORIAN", "METHOD:PUBLISH", `X-WR-CALNAME:${icsEsc(NOMBRE + ": fechas clave")}`, ...evs.flatMap(vevent), "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
+for (const e of FECHAS) write(`fechas/${e[0]}.ics`, ics([e]));
+write("fechas/todas-2027.ics", ics(FECHAS));
 
 /* ---------- sitemap, robots, ads.txt ---------- */
 const urls = ["index.html", ...files];

@@ -3,13 +3,29 @@
 // Las usa tools/generar.mjs. Revisa las cifras cada curso (están marcadas con la fecha de revisión).
 export const REVISION = "diciembre de 2026";
 
-const card = (h, body) => `<div class="card"><h2>${h}</h2>${body}</div>`;
+const card = (h, body, id) => `<div class="card"${id ? ` id="${id}"` : ""}><h2>${h}</h2>${body}</div>`;
 const tip = t => `<p class="tip">💡 ${t}</p>`;
 const ojo = t => `<p class="ojo">⚠️ ${t}</p>`;
 const ad = slot => `<div class="ad banner" data-ad-slot="${slot}"><span>Publicidad</span></div>`;
 const cta = (r, l) => `<div class="btns">${l.map(([t, h, c]) => `<a class="btn ${c || ""}" href="${r}${h}">${t}</a>`).join("")}</div>`;
 const rev = `<p class="mini revi">Revisado en ${REVISION}. Información orientativa: confirma siempre plazos y cifras en la web oficial. <a href="../fuentes.html">Fuentes</a>.</p>`;
 const faq = qs => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+
+/* fechas clave del curso 2026-27 para añadir al calendario (.ics). Son aproximadas: se confirman cuando cada comunidad publica su calendario. */
+export const FECHAS = [
+  ["beca-abre", "Abre la beca del Ministerio", "2027-03-25", "2027-03-26", "El plazo de la beca general del Ministerio suele abrirse a finales de marzo. Pídela aunque no sepas aún qué vas a estudiar."],
+  ["beca-cierra", "Se acaba el plazo de la beca", "2027-05-10", "2027-05-11", "El plazo de la beca suele cerrarse a mediados de mayo. Si no la has pedido, hazlo ya."],
+  ["inscripcion-pau", "Inscripción en la PAU", "2027-05-17", "2027-05-18", "Al terminar 2º de Bachillerato te inscribes en la PAU a través de tu instituto. Pregunta en secretaría el plazo exacto."],
+  ["pau", "PAU (convocatoria ordinaria)", "2027-06-01", "2027-06-05", "Principios de junio en casi todas las comunidades (Cataluña y Castilla-La Mancha suelen ir una semana después)."],
+  ["notas-pau", "Notas de la PAU", "2027-06-11", "2027-06-12", "Las notas salen más o menos una semana después del examen. Tienes unos días para pedir revisión."],
+  ["preinscripcion", "Preinscripción en la universidad", "2027-06-14", "2027-06-15", "Se abre justo después de las notas y dura unas dos o tres semanas. Pide varias carreras y universidades por orden de preferencia."],
+  ["fp", "Solicitud de plaza en FP", "2027-06-15", "2027-06-16", "La solicitud de plaza en Grado Medio y Superior suele ser entre junio y julio. Cada comunidad tiene su plazo."],
+  ["listas", "Primeras listas de admitidos", "2027-07-12", "2027-07-13", "Salen las primeras listas. Si no entras, no te rindas: las notas de corte bajan en las siguientes listas."],
+];
+const fechasCard = () => card("🔔 Que no se te pase ninguna fecha", `<p>Añade las fechas a tu calendario del móvil (Google Calendar, iPhone o Outlook) y te avisará dos días antes. Son fechas aproximadas: cuando tu comunidad publique las oficiales, cámbialas si hace falta.</p>
+<p style="margin-top:12px"><a class="btn o" href="../fechas/todas-2027.ics" download>📅 Añadir todas a mi calendario</a></p>
+<ul class="clean" style="margin-top:12px">${FECHAS.map(([id, t, d0]) => `<li><b>${new Date(d0 + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" })}</b> · ${t} (aprox.) · <a href="../fechas/${id}.ics" download>Añadir</a></li>`).join("")}</ul>`, "avisos");
+
 
 export const GUIAS = [
 /* ------------------------------------------------------------------ becas */
@@ -83,6 +99,7 @@ ${rev}` },
   faq: [["¿Cuándo es la PAU?", "La convocatoria ordinaria es a principios de junio en casi todas las comunidades, y la extraordinaria entre finales de junio y principios de julio (en Cataluña, en septiembre)."],
         ["¿Cuándo se hace la preinscripción en la universidad?", "Justo después de las notas de la PAU, normalmente desde mediados de junio hasta principios de julio. Cada comunidad o distrito universitario tiene su plazo."]],
   body: r => `
+${fechasCard()}
 ${card("⏳ Cuenta atrás", `<div class="ess">
   <div class="et money"><span>📝 PAU 2027 (convocatoria ordinaria)</span><b id="cd-pau">—</b><small>fecha estimada: principios de junio de 2027 · las oficiales se publican en otoño</small></div>
   <div class="et"><span>💶 Beca del Ministerio</span><b id="cd-beca">—</b><small>suele abrirse en marzo-abril</small></div>
