@@ -46,7 +46,7 @@
 </form>
 <div class="bres" id="becar" aria-live="polite"></div>
 <script>
-(function(){var $=function(i){return document.getElementById(i)},f=function(n){return String(n).replace(/B(?=(d{3})+(?!d))/g,".")+" €"};
+(function(){var $=function(i){return document.getElementById(i)},f=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €"};
 function calc(){var e=$("b-est").value,p=$("b-pri").value==="1",n=parseFloat(($("b-nota").value||"0").replace(",",".")),res=$("b-res").value==="1",ren=+$("b-ren").value,out=[],tot=0,uni=e==="uni";
  $("b-notal").style.display=uni&&p?"":"none";
  if(uni&&p&&n<5){$("becar").innerHTML='<p class="no">Con menos de un 5 de nota de acceso no se cumple el requisito académico para primer curso.</p>';return}

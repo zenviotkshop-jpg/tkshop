@@ -38,7 +38,7 @@ ${card("🧮 Calculadora: ¿cuánto me podrían dar?", `<p class="mini">Orientat
 </form>
 <div class="bres" id="becar" aria-live="polite"></div>
 <script>
-(function(){var $=function(i){return document.getElementById(i)},f=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €"};
+(function(){var $=function(i){return document.getElementById(i)},f=function(n){return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,".")+" €"};
 function calc(){var e=$("b-est").value,p=$("b-pri").value==="1",n=parseFloat(($("b-nota").value||"0").replace(",",".")),res=$("b-res").value==="1",ren=+$("b-ren").value,out=[],tot=0,uni=e==="uni";
  $("b-notal").style.display=uni&&p?"":"none";
  if(uni&&p&&n<5){$("becar").innerHTML='<p class="no">Con menos de un 5 de nota de acceso no se cumple el requisito académico para primer curso.</p>';return}
@@ -213,7 +213,7 @@ ${card("🧮 Calculadora: lo que cuesta un curso", `<form class="calcb" id="cost
   <label>Beca o ayudas al año (€)<input id="c-bec" type="number" min="0" step="50" value="0"></label>
 </form>
 <div class="bres" id="costr" aria-live="polite"></div>
-<script>(function(){var $=function(i){return +document.getElementById(i).value||0},f=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €"};
+<script>(function(){var $=function(i){return +document.getElementById(i).value||0},f=function(n){return String(Math.round(n)).replace(/\\B(?=(\\d{3})+(?!\\d))/g,".")+" €"};
 function calc(){var m=10,viv=$("c-viv"),com=viv?$("c-com"):$("c-com")/2,t=$("c-mat")+$("c-mtl")+m*(viv+com+$("c-tra")),neto=Math.max(0,t-$("c-bec"));
 document.getElementById("costr").innerHTML='<p class="big">≈ '+f(neto)+' por curso</p><p>Unos <b>'+f(neto/m)+' al mes</b> durante 10 meses'+($("c-bec")?' (ya restada la beca)':'')+'.</p><p class="mini">Si vives en casa, contamos la mitad de comida y gastos.</p>'}
 ["c-mat","c-viv","c-com","c-tra","c-mtl","c-bec"].forEach(function(i){document.getElementById(i).addEventListener("input",calc)});calc()})();</script>`)}
