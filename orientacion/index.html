@@ -185,6 +185,7 @@ ul.clean li{margin:4px 0}
 .scale{position:relative;height:16px;border-radius:8px;background:var(--bg);margin:18px 0 6px}
 .scale b{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--grad)}
 .scale em{position:absolute;top:-6px;width:4px;height:28px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.scale i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 .steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
 .steps li{counter-increment:s;padding-left:40px;position:relative}
@@ -621,10 +622,10 @@ html{overflow-x:clip}
   <details class="fbox" id="fbox"><summary>Filtrar por sueldo, jornada, nota… <b id="fnum"></b></summary><div class="filt" id="filt">
     <label><span>💶 Sueldo al empezar</span><select id="f-sue"><option value="0">Cualquiera</option><option value="18">Desde 18.000 €</option><option value="20">Desde 20.000 €</option><option value="22">Desde 22.000 €</option><option value="24">Desde 24.000 €</option></select></label>
     <label><span>🕘 Jornada</span><select id="f-jor"><option value="">Cualquiera</option><option value="oficina">Horario de oficina</option><option value="turnos">Turnos, guardias o fines de semana</option><option value="consulta">Consulta o atención al público</option><option value="escolar">Horario escolar, con vacaciones</option><option value="variable">Variable o por proyectos</option></select></label>
-    <label><span>🎯 Nota de corte</span><select id="f-nota"><option value="0">Cualquiera</option><option value="mi">Me llega con mi nota</option><option value="6">Nota menor de 6</option><option value="8">Nota menor de 8</option><option value="10">Nota menor de 10</option><option value="12">Nota menor de 12</option></select></label>
+    <label><span>🎯 Nota de corte media</span><select id="f-nota"><option value="0">Cualquiera</option><option value="mi">Me llega con mi nota</option><option value="6">Media menor de 6</option><option value="8">Media menor de 8</option><option value="10">Media menor de 10</option><option value="12">Media menor de 12</option></select></label>
     <label><span>📚 Bachillerato</span><select id="f-bach"><option value="">Cualquiera</option><option value="Ciencias y Tecnología">Ciencias y Tecnología</option><option value="Humanidades">Humanidades y CC. SS.</option><option value="Artes">Artes</option></select></label>
     <label><span>⏱️ Duración</span><select id="f-dur"><option value="">Cualquiera</option><option value="4">4 años</option><option value="5">5 años o más</option></select></label>
-    <label><span>↕️ Ordenar por</span><select id="f-ord"><option value="">Recomendado</option><option value="sue">Más sueldo primero</option><option value="nota">Nota más baja primero</option><option value="nom">Nombre (A-Z)</option></select></label>
+    <label><span>↕️ Ordenar por</span><select id="f-ord"><option value="">Recomendado</option><option value="sue">Más sueldo primero</option><option value="nota">Nota media más baja primero</option><option value="nom">Nombre (A-Z)</option></select></label>
     <button class="linkbtn" type="button" id="f-reset" hidden>Quitar filtros</button>
   </div></details>
   <div class="ad banner" data-ad-slot="carreras-banner"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>
@@ -799,6 +800,9 @@ const MORE=[
  ["artes-escenicas","Artes Escénicas e Interpretación","art","AH","Artes Escénicas II, Literatura Dramática; a menudo hay prueba específica",5,9,"Teatro, cine, televisión, docencia",""]
 ];
 MORE.forEach(([id,n,a,b,p,mn,mx,s,u])=>C.push({id,n,a,b:BC[b],as:b==="X"?["Las que más te gusten: puedes entrar desde cualquier bachillerato"]:DAS[a],p,y:DY[a],s,fp:A[a].fp,nc:[mn,mx],u}));
+/* nm: nota de corte media (media de las notas de corte de 2026 en universidades públicas; si hay pocos datos, estimada con el rango) */
+const NM={"marketing":7.51,"ade":6.98,"economia":7.76,"turismo":5.33,"psicologia":10.33,"medicina":12.84,"enfermeria":11.26,"fisioterapia":10.36,"veterinaria":11.8,"biologia":10.19,"informatica":8.96,"arquitectura":9.73,"industrial":9.54,"matematicas":11.46,"derecho":8.28,"periodismo":7.97,"traduccion":5.49,"historia":5.54,"primaria":7.98,"infantil":7.42,"bellas-artes":7.71,"diseno":10.24,"audiovisual":8.88,"odontologia":12.84,"farmacia":11.39,"nutricion":9.16,"optica":9.51,"logopedia":9.03,"terapia-ocupacional":8.94,"podologia":9.47,"biomedicina":12.11,"bioquimica":11.66,"biotecnologia":11.66,"genetica":11.47,"microbiologia":10.56,"cafd":9.97,"alimentos":8.26,"quimica":9.06,"ambientales":6.49,"geologia":5.75,"mar":8.36,"aeroespacial":12.25,"civil":7.51,"mecanica":8.72,"electrica":6.97,"electronica":7.67,"ing-quimica":9.51,"biomedica":11.67,"teleco":7.65,"telematica":7.13,"sonido":6.64,"software":9.92,"computadores":8.9,"sistemas-info":7.82,"ciberseguridad":9.42,"datos":10.02,"ia":10.1,"robotica":9.01,"videojuegos":6.9,"multimedia":7.52,"matematica-ing":11.98,"fisica-ing":11.53,"fisica":11.3,"estadistica":8.57,"energia":7.97,"mecatronica":7.29,"organizacion":8.82,"diseno-industrial":9.27,"materiales":9.53,"ambiental":7.56,"naval":6.96,"minas":5.75,"agronomica":6.67,"forestal":5.61,"alimentaria":7.28,"geomatica":5.76,"edificacion":7.86,"paisajismo":6.78,"finanzas":6.19,"negocios-int":7.87,"business-analytics":10.75,"actuarial":7.5,"comercio":6.74,"rrhh":5.98,"gap":5.4,"politicas":7.9,"sociologia":6.59,"rrii":11.39,"criminologia":9.52,"trabajo-social":6.62,"publicidad":9.86,"eventos":7.66,"gastronomia":7.15,"filosofia":6.39,"hispanicas":5.67,"ingleses":5.81,"clasica":6.61,"lenguas-modernas":5.82,"linguistica":5.0,"humanidades":5.03,"historia-arte":5.28,"arqueologia":5.41,"geografia":5.61,"antropologia":5.15,"comunicacion":8.5,"documentacion":5.77,"asia":6.16,"arabes":5.0,"gestion-cultural":5.48,"pedagogia":8.3,"educacion-social":6.92,"restauracion":8.05,"moda":6.25,"diseno-interiores":7.5,"diseno-multimedia":7.5,"animacion":9.25,"cine":5.0,"fotografia":6.0,"musicologia":5.32,"artes-escenicas":6.0};
+C.forEach(c=>{c.nm=NM[c.id]??+((c.nc[0]+c.nc[1])/2).toFixed(2)});
 /* universidades públicas (selección) */
 const U={
  ucm:["Universidad Complutense de Madrid","Madrid"],uam:["Universidad Autónoma de Madrid","Madrid"],uc3m:["Universidad Carlos III de Madrid","Getafe (Madrid)"],urjc:["Universidad Rey Juan Carlos","Madrid"],upm:["Universidad Politécnica de Madrid","Madrid"],
@@ -1037,21 +1041,21 @@ fa.innerHTML=`<button class="chip on" data-a="">Todas</button>`+K.map(k=>`<butto
 const money=p=>`${p[1][0]}.000–${p[1][1]}.000 €`;
 const ess=items=>`<div class="ess">${items.filter(Boolean).map(i=>`<div class="et ${i[3]||""}"><span>${i[0]}</span><b>${i[1]}</b>${i[2]?`<small>${i[2]}</small>`:""}</div>`).join("")}</div>`;
 const more=(label,hint,body)=>`<details class="more2"><summary><span>${label}</span><small>${hint}</small></summary><div class="more2b">${body}</div></details>`;
-const prow2=c=>{const p=profOf(c),nr=nearList(c)[0];return `<a class="prow p2" href="#carrera-${c.id}" style="--c:${A[c.a].c}"><b>${esc(c.n)}<small>Bach. ${esc(bachOf(c))}${nr?` · ${esc(nr.u[1])}, ${nr.d} km`:""}</small></b><span class="money">≈ ${p[1][0]}–${p[1][1]} mil €<small>al año al empezar</small></span><em>Nota ${fmt(c.nc[0])}–${fmt(c.nc[1])}</em></a>`};
+const prow2=c=>{const p=profOf(c),nr=nearList(c)[0];return `<a class="prow p2" href="#carrera-${c.id}" style="--c:${A[c.a].c}"><b>${esc(c.n)}<small>Bach. ${esc(bachOf(c))}${nr?` · ${esc(nr.u[1])}, ${nr.d} km`:""}</small></b><span class="money">≈ ${p[1][0]}–${p[1][1]} mil €<small>al año al empezar</small></span><em>Nota media ${fmt(c.nm,2)}</em></a>`};
 const notaLine=c=>{const n=myNota();if(n===null)return "";
-  return n>=c.nc[1]?`<p class="status ok">Con tu nota (${fmt(n,2)}) entras en casi todas las universidades.</p>`:n>=c.nc[0]?`<p class="status mid">Con tu nota (${fmt(n,2)}) entras en algunas universidades. Mira tu plan B en «Ver más».</p>`:`<p class="status far">Con tu nota (${fmt(n,2)}) te faltan ${fmt(c.nc[0]-n,2)} puntos. Mira tu plan B en «Ver más».</p>`};
+  return n>=c.nc[1]?`<p class="status ok">Con tu nota (${fmt(n,2)}) entras en casi todas las universidades.</p>`:n>=c.nm?`<p class="status mid">Con tu nota (${fmt(n,2)}) superas la nota media de corte (${fmt(c.nm,2)}): entras en bastantes universidades.</p>`:n>=c.nc[0]?`<p class="status mid">Con tu nota (${fmt(n,2)}) entras en algunas universidades, pero estás por debajo de la media (${fmt(c.nm,2)}). Mira tu plan B en «Ver más».</p>`:`<p class="status far">Con tu nota (${fmt(n,2)}) te faltan ${fmt(c.nc[0]-n,2)} puntos. Mira tu plan B en «Ver más».</p>`};
 const detail=c=>{const a=A[c.a],p=profOf(c),n=nearList(c)[0];return `<div class="rb" style="--c:${a.c}">
-   ${ess([["💶 Sueldo al empezar",money(p),"brutos al año · "+esc(p[0]),"money"],["🎯 Nota de corte",`${fmt(c.nc[0])} – ${fmt(c.nc[1])}`,"sobre 14 · orientativa"],["📚 Bachillerato",esc(bachOf(c).replace("Humanidades y Ciencias Sociales","Humanidades y CC. SS.")),""],["⏱️ Duración",esc(durOf(c)),"grado universitario"],["🕘 Jornada",JOR[jorOf(c)],"lo más habitual"],n?["📍 La más cercana",`${n.d} km`,esc(n.u[0])]:null])}
+   ${ess([["💶 Sueldo al empezar",money(p),"brutos al año · "+esc(p[0]),"money"],["🎯 Nota de corte media",fmt(c.nm,2),`de ${fmt(c.nc[0])} a ${fmt(c.nc[1])} · sobre 14`],["📚 Bachillerato",esc(bachOf(c).replace("Humanidades y Ciencias Sociales","Humanidades y CC. SS.")),""],["⏱️ Duración",esc(durOf(c)),"grado universitario"],["🕘 Jornada",JOR[jorOf(c)],"lo más habitual"],n?["📍 La más cercana",`${n.d} km`,esc(n.u[0])]:null])}
    <p class="salidas"><b>De qué trabajarás:</b> ${esc(c.s)}.</p>
    ${notaLine(c)}
    <div class="btns" style="margin-top:14px">${n?`<a class="btn go-uni" href="${dirLink(n.u)}" target="_blank" rel="noopener">Cómo llegar a la más cercana</a>`:`<button class="btn go-uni" data-loc>Dime dónde vives</button>`}<button class="btn go-cmp" data-cmp="c:${c.id}">Comparar con otra</button><a class="btn go-nota" href="#nota">Calcular mi nota</a></div>
    ${more("Ver más información","Nota de corte, asignaturas, un día de trabajo, plan B, tu ruta y todas las universidades",`
    ${route(a.c,[["4º ESO","Elige optativas afines"],[bachOf(c).replace("Humanidades y Ciencias Sociales","Humanidades y CC. SS."),"Bachillerato"],["PAU","Selectividad"],[short(c.n),"Grado, 4 años"]])}
-   <div class="nota"><div class="nhead"><div><h4>Nota de corte · admisión 2026</h4><span class="big">${fmt(c.nc[0])} – ${fmt(c.nc[1])}</span></div>
-    <p class="mini" style="max-width:34ch">Rango aproximado entre universidades públicas, sobre 14.${c.nc[0]<=5?" Con un 5 se entra en algunas.":""}</p></div>
-    <div class="scale" aria-hidden="true"><b style="left:${pc(c.nc[0])}%;width:${(pc(c.nc[1])-pc(c.nc[0])).toFixed(2)}%"></b>${c.r?`<em style="left:${pc(c.r[1])}%"></em>`:""}</div>
+   <div class="nota"><div class="nhead"><div><h4>Nota de corte media · admisión 2026</h4><span class="big">${fmt(c.nm,2)}</span></div>
+    <p class="mini" style="max-width:36ch">Media entre universidades públicas, sobre 14. Va de <b>${fmt(c.nc[0])}</b> en la más fácil a <b>${fmt(c.nc[1])}</b> en la más difícil.${c.nc[0]<=5?" Con un 5 se entra en algunas.":""}</p></div>
+    <div class="scale" aria-hidden="true"><b style="left:${pc(c.nc[0])}%;width:${(pc(c.nc[1])-pc(c.nc[0])).toFixed(2)}%"></b>${c.r?`<em style="left:${pc(c.r[1])}%"></em>`:""}<i style="left:${pc(c.nm)}%" title="Nota media"></i></div>
     <div class="ticks"><span>5</span><span>8</span><span>11</span><span>14</span></div>
-    ${c.r?`<p style="margin-top:10px;font-size:15px"><b>${fmt(c.r[1],3)}</b> en ${esc(c.r[0])}, curso 2026-27 (raya oscura).</p>`:""}</div>
+    ${c.r?`<p style="margin-top:10px;font-size:15px"><b>${fmt(c.r[1],3)}</b> en ${esc(c.r[0])}, curso 2026-27 (raya oscura). El círculo es la nota media.</p>`:`<p class="mini" style="margin-top:8px">El círculo es la nota media.</p>`}</div>
    <div class="grid">
     <div><h4>Qué bachillerato coger</h4><p>${esc(c.b)}</p><h4 style="margin-top:16px">Asignaturas recomendadas</h4><ul class="clean">${c.as.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
     <div><h4>Suelen ponderar en la PAU</h4><p>${esc(c.p)}</p><h4 style="margin-top:16px">Salidas</h4><p>${esc(c.s)}</p></div>
@@ -1080,14 +1084,14 @@ const renderAcc=()=>{
   const f=norm(qIn.value.trim());let r=C.filter(c=>(!area||c.a===area)&&(!f||norm(c.n+" "+A[c.a].n).includes(f))
     &&profOf(c)[1][0]>=+sue&&(!jor||jorOf(c)===jor)&&(!bach||c.b.includes(bach)||c.b.startsWith("Cualquier"))
     &&(!dur||(dur==="4"?durN(c)===4:durN(c)>=5))
-    &&(nota==="0"||(nota==="mi"?(mi!==null&&c.nc[0]<=mi):c.nc[0]<+nota)));
+    &&(nota==="0"||(nota==="mi"?(mi!==null&&c.nm<=mi):c.nm<+nota)));
   if(ord==="sue")r=[...r].sort((a,b)=>profOf(b)[1][0]+profOf(b)[1][1]-profOf(a)[1][0]-profOf(a)[1][1]);
-  else if(ord==="nota")r=[...r].sort((a,b)=>a.nc[0]-b.nc[0]||a.nc[1]-b.nc[1]);
+  else if(ord==="nota")r=[...r].sort((a,b)=>a.nm-b.nm||a.nc[1]-b.nc[1]);
   else if(ord==="nom")r=[...r].sort((a,b)=>a.n.localeCompare(b.n,"es"));
   cnt.textContent=`${r.length} ${r.length===1?"carrera":"carreras"}`;
   acc.innerHTML=r.length?r.map((c,ix)=>{const on=c.id===cur;return (ix&&ix%8===0?`<div class="ad inlist" data-ad-slot="lista-${ix}"><!-- Google AdSense: pega aquí el bloque de anuncio (ins.adsbygoogle) --><span>Publicidad</span></div>`:"")+`<div class="row ${on?"on":""}" id="r-${c.id}" style="--c:${A[c.a].c}">
     <a class="rh" href="${on?"#carreras"+(area?"-"+area:""):"#carrera-"+c.id}" aria-expanded="${on}"><i></i><span>${esc(c.n)}<small>${esc(A[c.a].n)} · Bach. ${esc(bachOf(c))}</small></span>
-    <span class="rng"><strong class="rmoney">≈ ${profOf(c)[1][0]}–${profOf(c)[1][1]} mil €/año</strong>Nota de corte ${fmt(c.nc[0])}–${fmt(c.nc[1])}</span><span class="ch">+</span></a>
+    <span class="rng"><strong class="rmoney">≈ ${profOf(c)[1][0]}–${profOf(c)[1][1]} mil €/año</strong>Nota media ${fmt(c.nm,2)} <small>(${fmt(c.nc[0])}–${fmt(c.nc[1])})</small></span><span class="ch">+</span></a>
     ${on?detail(c):""}</div>`}).join(""):`<p class="empty">No hay carreras con esos filtros. ${nota==="mi"&&mi===null?`Primero <a href="#nota">calcula tu nota</a>. `:""}Prueba a quitar alguno o <a href="#test">haz el test</a>.</p>`;
 };
 fa.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;area=b.dataset.a;try{history.replaceState(null,"","#carreras"+(area?"-"+area:""))}catch(err){}fa.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));renderAcc()});
@@ -1406,19 +1410,20 @@ const famOf=c=>FAM[FAMOF[c.id]||({sal:"san",tec:"ifc",soc:"adg",hum:"ssc",art:"a
 const tok=s=>new Set(norm(s).split(/[^a-z]+/).filter(w=>w.length>4));
 const simil=(a,b)=>{const x=tok(a.n+" "+a.s),y=tok(b.n+" "+b.s);let k=0;x.forEach(w=>{if(y.has(w))k++});return k/((x.size+y.size-k)||1)+(a.a===b.a?.15:0)};
 const planB=c=>{
-  const n=myNota(),f=famOf(c),gap=n===null?null:+(c.nc[0]-n).toFixed(2);
+  const n=myNota(),f=famOf(c),gap=n===null?null:+(c.nm-n).toFixed(2);
   let head;
   if(n===null)head=`<h4>Plan B: ¿y si no te llega la nota?</h4><p class="mini" style="margin-top:4px"><a href="#nota">Calcula tu nota</a> y te diremos exactamente cuánto te falta.</p>`;
   else if(n>=c.nc[1])return `<div class="planb good"><h4>Con tu nota (${fmt(n,2)}) entras en casi todas las universidades</h4><p class="mini">No necesitas plan B para esta carrera. <a href="#nota">Cambiar mi nota</a></p></div>`;
-  else if(n>=c.nc[0])head=`<h4>Con tu nota (${fmt(n,2)}) entras en algunas universidades, pero no en todas</h4><p class="mini" style="margin-top:4px">Por si no entras en la que quieres, aquí tienes tu plan B.</p>`;
-  else head=`<h4>Con tu nota (${fmt(n,2)}) te faltan ${fmt(gap,2)} puntos</h4><p class="mini" style="margin-top:4px">No pasa nada: hay otros caminos para llegar.</p>`;
-  const sims=C.filter(x=>x!==c&&x.nc[0]<c.nc[0]-.3&&(n===null||x.nc[0]<=n+.2)).map(x=>[x,simil(c,x)]).filter(x=>x[1]>.03).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+  else if(n>=c.nm)head=`<h4>Con tu nota (${fmt(n,2)}) superas la nota media de corte (${fmt(c.nm,2)})</h4><p class="mini" style="margin-top:4px">Entras en bastantes universidades, pero no en las más pedidas. Por si acaso, aquí tienes tu plan B.</p>`;
+  else if(n>=c.nc[0])head=`<h4>Con tu nota (${fmt(n,2)}) entras en algunas universidades, pero te faltan ${fmt(gap,2)} puntos para la media</h4><p class="mini" style="margin-top:4px">Por si no entras en la que quieres, aquí tienes tu plan B.</p>`;
+  else head=`<h4>Con tu nota (${fmt(n,2)}) te faltan ${fmt(gap,2)} puntos para la nota media</h4><p class="mini" style="margin-top:4px">No pasa nada: hay otros caminos para llegar.</p>`;
+  const sims=C.filter(x=>x!==c&&x.nm<c.nm-.3&&(n===null||x.nm<=n+.2)).map(x=>[x,simil(c,x)]).filter(x=>x[1]>.03).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
   const opts=[];
-  if(gap!==null&&gap>0){const e=gap/.2;opts.push(["📈","Sube la nota en la PAU",e<=10?`Con ${fmt(e,1)} puntos más en una asignatura específica que pondere 0,2 lo alcanzas. También puedes presentarte de nuevo en la convocatoria extraordinaria o el año que viene para subir nota.`:"Puedes presentarte de nuevo a la PAU (extraordinaria o el año que viene) y sumar más asignaturas específicas que ponderen 0,2."])}
+  if(gap!==null&&gap>0){const e=gap/.2;opts.push(["📈","Sube la nota en la PAU",e<=10?`Con ${fmt(e,1)} puntos más en una asignatura específica que pondere 0,2 llegas a la nota media. También puedes presentarte de nuevo en la convocatoria extraordinaria o el año que viene para subir nota.`:"Puedes presentarte de nuevo a la PAU (extraordinaria o el año que viene) y sumar más asignaturas específicas que ponderen 0,2."])}
   else opts.push(["📈","Asegura la nota con la fase específica","Examínate de dos asignaturas que ponderen 0,2 para esta carrera: pueden sumarte hasta 4 puntos sobre 14."]);
   opts.push(["🛠️","Entra por FP (Grado Superior)",`Haz un Grado Superior como ${f.s.slice(0,2).map(x=>`<b>${esc(x)}</b>`).join(" o ")}. Con el título entras en la universidad sin hacer la PAU general (tu nota es la del ciclo, y puedes subirla a 14 con la específica), y te pueden convalidar créditos de la carrera.`]);
-  if(sims.length)opts.push(["🔀","Carreras parecidas con nota más baja",sims.map(x=>`<a href="#carrera-${x.id}">${esc(x.n)}</a> (${fmt(x.nc[0])}–${fmt(x.nc[1])})`).join(", ")+". Algunas permiten cambiarte después de carrera convalidando asignaturas."]);
-  opts.push(["⏳","Listas de espera y otras universidades",`La nota de corte de esta carrera va de ${fmt(c.nc[0])} a ${fmt(c.nc[1])}: en universidades más pequeñas es más baja, y en las listas de espera de julio a septiembre suele bajar algo más. Pide varias universidades en tu preinscripción.`]);
+  if(sims.length)opts.push(["🔀","Carreras parecidas con nota más baja",sims.map(x=>`<a href="#carrera-${x.id}">${esc(x.n)}</a> (media ${fmt(x.nm,2)})`).join(", ")+". Algunas permiten cambiarte después de carrera convalidando asignaturas."]);
+  opts.push(["⏳","Listas de espera y otras universidades",`La nota de corte media de esta carrera es ${fmt(c.nm,2)}, pero va de ${fmt(c.nc[0])} a ${fmt(c.nc[1])}: en universidades más pequeñas es más baja, y en las listas de espera de julio a septiembre suele bajar algo más. Pide varias universidades en tu preinscripción.`]);
   return `<div class="planb">${head}<div class="pbl">${opts.map(o=>`<div class="pbi"><i>${o[0]}</i><span><b>${o[1]}</b><small>${o[2]}</small></span></div>`).join("")}</div></div>`};
 
 /* ===== 2. Calculadora de nota ===== */
@@ -1454,22 +1459,22 @@ const renderCout=()=>{
   if(!r){o.innerHTML=`<div class="card beige"><h3>Tu nota de admisión</h3><p style="margin-top:8px">Rellena tus notas y aquí verás tu nota sobre 14 y a qué carreras llegas.</p>
    <p class="mini" style="margin-top:12px"><b>Cómo se calcula:</b> 60 % la media de Bachillerato + 40 % la fase general de la PAU (sobre 10). Después se suman hasta dos asignaturas de la fase específica multiplicadas por 0,1 o 0,2 (hasta 14).</p></div>`;return}
   if(!r.ok){o.innerHTML=`<div class="card"><h3>Todavía no llegas al aprobado</h3><p class="warn">${esc(r.why)}</p><p style="margin-top:10px">Mira el <a href="#test-fp">test de FP</a>: un Grado Superior también te lleva a la universidad.</p></div>`;return}
-  const n=r.adm,all=C.filter(c=>n>=c.nc[1]),some=C.filter(c=>n>=c.nc[0]&&n<c.nc[1]),near=C.filter(c=>n<c.nc[0]&&c.nc[0]-n<=1).sort((a,b)=>a.nc[0]-b.nc[0]);
-  const chip1=(l,c)=>`<a href="#carrera-${c.id}" style="--c:${A[c.a].c}">${esc(short(c.n))}${l===near?` <small>−${fmt(c.nc[0]-n,2)}</small>`:""}</a>`;
+  const n=r.adm,all=C.filter(c=>n>=c.nc[1]),some=C.filter(c=>n>=c.nm&&n<c.nc[1]).sort((a,b)=>b.nm-a.nm),near=C.filter(c=>n<c.nm&&c.nm-n<=1).sort((a,b)=>a.nm-b.nm);
+  const chip1=(l,c)=>`<a href="#carrera-${c.id}" style="--c:${A[c.a].c}">${esc(short(c.n))}${l===near?` <small>−${fmt(c.nm-n,2)}</small>`:""}</a>`;
   const chips=l=>l.length?`<div class="cchips">${l.slice(0,16).map(c=>chip1(l,c)).join("")}</div>`+(l.length>16?`<details class="more"><summary>Ver ${l.length-16} más</summary><div class="cchips">${l.slice(16).map(c=>chip1(l,c)).join("")}</div></details>`:""):`<p class="mini">Ninguna.</p>`;
   const g=C.find(c=>c.id===NT.goal);
   let goal="";
-  if(g){const gap=g.nc[0]-n;
+  if(g){const gap=g.nm-n;
     const ways=gap>0?[["una asignatura específica que pondere 0,2",gap/.2],["la fase general de la PAU",NT.src==="bach"?gap/.4:null],["la media de Bachillerato",NT.src==="bach"?gap/.6:null],["la nota del ciclo",NT.src==="fp"?gap:null]].filter(w=>w[1]!==null&&w[1]<=10):[];
-    goal=`<div class="card"><span class="tag" style="background:${A[g.a].c}">Tu objetivo</span><h3>${esc(g.n)}</h3><p class="mini">Nota de corte ${fmt(g.nc[0])}–${fmt(g.nc[1])}</p>
-     ${gap>0?`<p style="margin-top:10px">Te faltan <b>${fmt(gap,2)} puntos</b>. Para llegar a la nota más baja necesitas subir:</p><ul class="clean">${ways.map(w=>`<li><b>${fmt(w[1],2)} puntos</b> en ${w[0]}</li>`).join("")}</ul>`
-       :n<g.nc[1]?`<p style="margin-top:10px">Entras en las universidades con la nota más baja. Para entrar en todas necesitas <b>${fmt(g.nc[1]-n,2)} puntos</b> más.</p>`:`<p style="margin-top:10px">¡Entras en casi todas las universidades!</p>`}
+    goal=`<div class="card"><span class="tag" style="background:${A[g.a].c}">Tu objetivo</span><h3>${esc(g.n)}</h3><p class="mini">Nota de corte media ${fmt(g.nm,2)} (de ${fmt(g.nc[0])} a ${fmt(g.nc[1])})</p>
+     ${gap>0?`<p style="margin-top:10px">Te faltan <b>${fmt(gap,2)} puntos</b> para la nota media. Para llegar necesitas subir:</p><ul class="clean">${ways.map(w=>`<li><b>${fmt(w[1],2)} puntos</b> en ${w[0]}</li>`).join("")}</ul>`
+         :n<g.nc[1]?`<p style="margin-top:10px">Superas la nota media. Para entrar en todas necesitas <b>${fmt(g.nc[1]-n,2)} puntos</b> más.</p>`:`<p style="margin-top:10px">¡Entras en casi todas las universidades!</p>`}
      ${planB(g)}<a class="btn go-car" href="#carrera-${g.id}" style="margin-top:14px">Ver la carrera</a></div>`}
   o.innerHTML=`<div class="card nbig"><span class="mini">Tu nota de admisión</span><div class="big">${fmt(n,2)}<small> / 14</small></div><p class="mini">Nota de acceso: ${fmt(r.acc,2)} / 10</p></div>${goal}
    <div class="card"><h3>A qué carreras llegas</h3><p class="mini" style="margin-top:4px">Comparado con las notas de corte orientativas de 2026.</p>
     <h4 class="cg ok">Entras en casi todas las universidades · ${all.length}</h4>${chips(all)}
-    <h4 class="cg mid">Entras en algunas · ${some.length}</h4>${chips(some)}
-    <h4 class="cg far">Te falta menos de 1 punto · ${near.length}</h4>${chips(near)}</div>`};
+    <h4 class="cg mid">Superas la nota media · ${some.length}</h4>${chips(some)}
+    <h4 class="cg far">Te falta menos de 1 punto para la media · ${near.length}</h4>${chips(near)}</div>`};
 calcEl.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;NT[k]=e.target.value;saveNT();renderCout()});
 calcEl.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;NT[k]=e.target.value;saveNT();renderCout()});
 calcEl.addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(b){NT.src=b.dataset.src;saveNT();renderCalc()}});
@@ -1483,7 +1488,7 @@ const addCmp=k=>{if(!CMP.includes(k)){if(CMP.length>=3)CMP.shift();CMP.push(k);s
 const cmpEl=document.getElementById("cmp");
 const cmpCol=k=>{
   if(k.startsWith("c:")){const c=C.find(x=>x.id===k.slice(2)),p=profOf(c),nr=nearList(c)[0],my=myNota();
-    return {n:c.n,col:A[c.a].c,href:"#carrera-"+c.id,rows:[["Sueldo al empezar",`<b class="okc">${money(p)}</b> al año`],["Tipo","Grado universitario"],["Duración",durOf(c)],["Para entrar",`Nota de corte ${fmt(c.nc[0])}–${fmt(c.nc[1])}${my!==null?` <small class="${my>=c.nc[0]?"okc":"farc"}">(tú: ${fmt(my,2)})</small>`:""}`],["Bachillerato",esc(bachOf(c))],
+    return {n:c.n,col:A[c.a].c,href:"#carrera-"+c.id,rows:[["Sueldo al empezar",`<b class="okc">${money(p)}</b> al año`],["Tipo","Grado universitario"],["Duración",durOf(c)],["Para entrar",`Nota media ${fmt(c.nm,2)} <small>(${fmt(c.nc[0])}–${fmt(c.nc[1])})</small>${my!==null?` <small class="${my>=c.nm?"okc":"farc"}">(tú: ${fmt(my,2)})</small>`:""}`],["Bachillerato",esc(bachOf(c))],
       ["Coste aprox.",(c.a==="sal"||c.a==="tec"?"≈ 1.000–2.000 €":"≈ 700–1.500 €")+" al año en una pública"+(nr&&nr.d>80?" + piso o residencia":"")],
       ["Lo más cerca",nr?`${esc(nr.u[1])} · ${nr.d} km`:LOC?"Busca en la ficha":`<button class="linkbtn" data-loc>Dime dónde vives</button>`],["Salidas",esc(c.s)]]}}
   const [,fk,l,i]=k.split(":"),f=FAM[fk],n=f[l][+i],p=DIA["f_"+fk];

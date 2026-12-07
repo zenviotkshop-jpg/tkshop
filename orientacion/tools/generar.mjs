@@ -100,8 +100,8 @@ const byArea = K.map(k => [k, C.filter(c => c.a === k)]);
 for (const c of C) {
   const a = A[c.a], p = profOf(c), fk = famKey(c), f = FAM[fk];
   const unis = c.u ? c.u.split(" ").map(k => U[k]).filter(Boolean) : [];
-  const otras = C.filter(x => x.a === c.a && x !== c).sort((x, y) => Math.abs(x.nc[0] - c.nc[0]) - Math.abs(y.nc[0] - c.nc[0])).slice(0, 6);
-  const desc = `Nota de corte de ${c.n} (de ${fmt(c.nc[0])} a ${fmt(c.nc[1])} sobre 14 en 2026), qué bachillerato coger, asignaturas que ponderan, salidas y dónde estudiarla en España.`;
+  const otras = C.filter(x => x.a === c.a && x !== c).sort((x, y) => Math.abs(x.nm - c.nm) - Math.abs(y.nm - c.nm)).slice(0, 6);
+  const desc = `Nota de corte de ${c.n}: media de ${fmt(c.nm, 2)} sobre 14 en 2026 (de ${fmt(c.nc[0])} a ${fmt(c.nc[1])}), qué bachillerato coger, asignaturas que ponderan, salidas y dónde estudiarla en España.`;
   out(`carreras/${c.id}.html`, {
     title: `${c.n}: nota de corte, bachillerato y salidas | ${NOMBRE}`, desc,
     h1: `${c.n}: nota de corte, bachillerato y salidas`,
@@ -109,7 +109,7 @@ for (const c of C) {
     crumb: [["Carreras", "carreras/index.html"], [c.n]],
     body: `<div class="card top"><h2>Lo importante</h2><div class="ess">
   ${tile("💶 Sueldo al empezar", `${p[1][0]}.000–${p[1][1]}.000 €`, `brutos al año · ${esc(p[0])}`, "money")}
-  ${tile("🎯 Nota de corte", `${fmt(c.nc[0])} – ${fmt(c.nc[1])}`, "sobre 14 · orientativa")}
+  ${tile("🎯 Nota de corte media", fmt(c.nm, 2), `de ${fmt(c.nc[0])} a ${fmt(c.nc[1])} · sobre 14`)}
   ${tile("📚 Bachillerato", esc(c.b))}
   ${tile("⏱️ Duración", esc(durOf(c)), "grado universitario")}
   </div><p><b>De qué trabajarás:</b> ${esc(c.s)}</p>
@@ -117,7 +117,7 @@ for (const c of C) {
 <div class="ad banner" data-ad-slot="carrera-arriba"><span>Publicidad</span></div>
 <h2 class="sec">Más información</h2>
 <div class="card"><h2>La nota de corte, con detalle</h2>
-  <p class="mini">Rango orientativo entre universidades públicas españolas en la admisión de 2026 (curso 2026-27), sobre 14.${c.r ? ` Dato publicado: ${fmt(c.r[1], 3)} en ${esc(c.r[0])}.` : ""} Comprueba la nota exacta en la web de cada universidad.</p>
+  <p>La nota de corte media es <b>${fmt(c.nm, 2)}</b>. Va de <b>${fmt(c.nc[0])}</b> en la universidad más fácil a <b>${fmt(c.nc[1])}</b> en la más difícil.</p><p class="mini">Media de las notas de corte de las universidades públicas españolas en la admisión de 2026 (curso 2026-27), sobre 14.${c.r ? ` Dato publicado: ${fmt(c.r[1], 3)} en ${esc(c.r[0])}.` : ""} Comprueba la nota exacta en la web de cada universidad.</p>
 </div>
 <div class="card grid">
   <div><h2>Qué bachillerato coger</h2><p>${esc(c.b)}</p><h3>Asignaturas recomendadas</h3><ul class="clean">${c.as.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
@@ -131,7 +131,7 @@ for (const c of C) {
 <div class="ad banner" data-ad-slot="carrera-medio"><span>Publicidad</span></div>
 <div class="card"><h2>Si no te llega la nota: plan B</h2>
   <p>Con un Grado Superior de FP entras en la universidad sin hacer la PAU general (tu nota es la del ciclo y puedes subirla hasta 14 con la fase específica), y te pueden convalidar créditos. Para ${esc(c.n)} encajan los ciclos de <a href="../fp/${fk}.html">${esc(f.n)}</a>, como ${f.s.slice(0, 2).map(x => `<b>${esc(x)}</b>`).join(" o ")}.</p>
-  <h3>Carreras parecidas</h3><div class="list">${otras.map(x => `<a href="${x.id}.html">${esc(x.n)}<small>≈ ${profOf(x)[1][0]}–${profOf(x)[1][1]} mil €/año · Nota ${fmt(x.nc[0])}–${fmt(x.nc[1])}</small></a>`).join("")}</div></div>
+  <h3>Carreras parecidas</h3><div class="list">${otras.map(x => `<a href="${x.id}.html">${esc(x.n)}<small>≈ ${profOf(x)[1][0]}–${profOf(x)[1][1]} mil €/año · Nota media ${fmt(x.nm, 2)}</small></a>`).join("")}</div></div>
 <div class="ad banner" data-ad-slot="carrera-final"><span>Publicidad</span></div>
 <div class="card"><h2>¿No sabes si es para ti?</h2><p>Haz el test de orientación: 50 preguntas sobre tus gustos, tus notas y cómo estudias.</p>
   <div class="btns"><a class="btn" href="../index.html#test">Hacer el test</a><a class="btn f" href="../index.html#test-fp">Test de FP</a></div></div>`
@@ -142,7 +142,7 @@ out("carreras/index.html", {
   desc: `Las ${C.length} carreras universitarias de España con su nota de corte orientativa, el bachillerato que tienes que coger, las salidas y dónde estudiarlas.`,
   h1: "Todas las carreras", lead: `${C.length} grados universitarios con su nota de corte, el bachillerato que necesitas y sus salidas.`,
   crumb: [["Carreras"]],
-  body: byArea.map(([k, l]) => `<div class="card"><h2 style="color:${COL[k]}">${esc(A[k].n)}</h2><p class="mini">Bachillerato: ${esc(A[k].bc)}</p><div class="list">${l.map(c => `<a href="${c.id}.html">${esc(c.n)}<small>≈ ${profOf(c)[1][0]}–${profOf(c)[1][1]} mil €/año · Nota ${fmt(c.nc[0])}–${fmt(c.nc[1])}</small></a>`).join("")}</div></div>`).join("\n")
+  body: byArea.map(([k, l]) => `<div class="card"><h2 style="color:${COL[k]}">${esc(A[k].n)}</h2><p class="mini">Bachillerato: ${esc(A[k].bc)}</p><div class="list">${l.map(c => `<a href="${c.id}.html">${esc(c.n)}<small>≈ ${profOf(c)[1][0]}–${profOf(c)[1][1]} mil €/año · Nota media ${fmt(c.nm, 2)}</small></a>`).join("")}</div></div>`).join("\n")
 });
 
 /* ---------- familias de FP ---------- */
@@ -165,7 +165,7 @@ for (const fk of FK) {
 <h2 class="sec">Los ciclos, por nivel</h2>
 ` + LV.map(([l, ln, req]) => `<div class="card"><h2>${ln}</h2><p class="mini">${req} Duración: 2 años, con prácticas en empresa.</p>${f[l].length ? `<div class="list">${f[l].map(x => `<a href="${gmap("Ciclo " + ln + " " + x + " España")}" target="_blank" rel="noopener">${esc(x)}<small>Buscar centros en Google Maps</small></a>`).join("")}</div>` : `<p>Esta familia no tiene ${ln.toLowerCase()}.</p>`}</div>`).join("\n") +
       `<div class="card"><h2>Un día como ${esc(p[0].toLowerCase())}</h2><ol class="dia">${p[2].map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ol></div>` +
-      (rel.length ? `<div class="card"><h2>Carreras a las que puedes llegar después</h2><p>Con un Grado Superior entras en la universidad con la nota del ciclo, y te pueden convalidar créditos de estas carreras:</p><div class="list">${rel.map(c => `<a href="../carreras/${c.id}.html">${esc(c.n)}<small>Nota de corte ${fmt(c.nc[0])}–${fmt(c.nc[1])}</small></a>`).join("")}</div></div>` : "") +
+      (rel.length ? `<div class="card"><h2>Carreras a las que puedes llegar después</h2><p>Con un Grado Superior entras en la universidad con la nota del ciclo, y te pueden convalidar créditos de estas carreras:</p><div class="list">${rel.map(c => `<a href="../carreras/${c.id}.html">${esc(c.n)}<small>Nota de corte media ${fmt(c.nm, 2)}</small></a>`).join("")}</div></div>` : "") +
       `<div class="ad banner" data-ad-slot="fp-final"><span>Publicidad</span></div><div class="card"><h2>¿Encaja contigo?</h2><p>El test de FP te dice a qué nivel puedes entrar y qué familia encaja contigo, y te enseña los centros cerca de tu casa.</p><div class="btns"><a class="btn f" href="../index.html#test-fp">Hacer el test de FP</a></div></div>`
   });
 }
