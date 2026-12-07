@@ -101,7 +101,7 @@ for (const c of C) {
   const a = A[c.a], p = profOf(c), fk = famKey(c), f = FAM[fk];
   const unis = c.u ? c.u.split(" ").map(k => U[k]).filter(Boolean) : [];
   const otras = C.filter(x => x.a === c.a && x !== c).sort((x, y) => Math.abs(x.nc[0] - c.nc[0]) - Math.abs(y.nc[0] - c.nc[0])).slice(0, 6);
-  const desc = `Nota de corte de ${c.n} (de ${fmt(c.nc[0])} a ${fmt(c.nc[1])} sobre 14 en 2025), qué bachillerato coger, asignaturas que ponderan, salidas y dónde estudiarla en España.`;
+  const desc = `Nota de corte de ${c.n} (de ${fmt(c.nc[0])} a ${fmt(c.nc[1])} sobre 14 en 2026), qué bachillerato coger, asignaturas que ponderan, salidas y dónde estudiarla en España.`;
   out(`carreras/${c.id}.html`, {
     title: `${c.n}: nota de corte, bachillerato y salidas | ${NOMBRE}`, desc,
     h1: `${c.n}: nota de corte, bachillerato y salidas`,
@@ -117,7 +117,7 @@ for (const c of C) {
 <div class="ad banner" data-ad-slot="carrera-arriba"><span>Publicidad</span></div>
 <h2 class="sec">Más información</h2>
 <div class="card"><h2>La nota de corte, con detalle</h2>
-  <p class="mini">Rango orientativo entre universidades públicas españolas en la admisión de 2025 (curso 2025-26), sobre 14.${c.r ? ` Dato publicado: ${fmt(c.r[1], 3)} en ${esc(c.r[0])}.` : ""} Comprueba la nota exacta en la web de cada universidad.</p>
+  <p class="mini">Rango orientativo entre universidades públicas españolas en la admisión de 2026 (curso 2026-27), sobre 14.${c.r ? ` Dato publicado: ${fmt(c.r[1], 3)} en ${esc(c.r[0])}.` : ""} Comprueba la nota exacta en la web de cada universidad.</p>
 </div>
 <div class="card grid">
   <div><h2>Qué bachillerato coger</h2><p>${esc(c.b)}</p><h3>Asignaturas recomendadas</h3><ul class="clean">${c.as.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>

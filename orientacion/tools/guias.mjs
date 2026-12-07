@@ -287,7 +287,7 @@ ${rev}` }
 /* ------------------------------------------------------------------ fuentes */
 export const FUENTES = `
 <div class="card"><h2>Cuándo se revisaron los datos</h2><p>Última revisión general: <b>${REVISION}</b>.</p>
-<ul class="clean"><li><b>Notas de corte:</b> rangos orientativos de la admisión 2025 (curso 2025-26) en universidades públicas, sobre 14. Pueden cambiar de un año a otro y de una universidad a otra.</li>
+<ul class="clean"><li><b>Notas de corte:</b> rangos de las notas de corte de la admisión 2026 (curso 2026-27) en universidades públicas, sobre 14, recopiladas de las listas oficiales publicadas por cada comunidad autónoma. Pueden cambiar de un año a otro y de una universidad a otra.</li>
 <li><b>Sueldos:</b> estimaciones orientativas del sueldo bruto anual al empezar a trabajar en España. Cambian mucho según la comunidad, la empresa y el convenio.</li>
 <li><b>Becas, fechas y precios:</b> convocatorias y calendarios publicados en 2025 y 2026.</li></ul></div>
 <div class="card"><h2>Dónde comprobar los datos oficiales</h2><ul class="clean">
@@ -297,5 +297,6 @@ export const FUENTES = `
 <li><a href="https://www.boe.es/" target="_blank" rel="noopener">BOE</a>: convocatorias de becas y umbrales de renta (Real Decreto 163/2025 para 2025-26).</li>
 <li><a href="https://www.lamoncloa.gob.es/" target="_blank" rel="noopener">La Moncloa</a>: notas de prensa de la convocatoria de becas 2026-27.</li>
 <li><a href="https://www.ine.es/" target="_blank" rel="noopener">INE</a>: Encuesta de inserción laboral de titulados universitarios y estadísticas de salarios.</li>
+<li><a href="https://www.elorienta.com/" target="_blank" rel="noopener">Elorienta</a>: recopilación de las listas oficiales de notas de corte 2026-27 de cada comunidad (de ahí salen los rangos de esta web; no incluye todavía Castilla y León, Castilla-La Mancha, Baleares ni País Vasco).</li>
 <li>Webs de cada universidad y de la consejería de educación de tu comunidad: notas de corte, ponderaciones, precios y plazos.</li></ul></div>
 <div class="card"><h2>¿Has visto un error?</h2><p>Escríbenos desde la página de <a href="contacto.html">contacto</a> con el enlace a la web oficial y lo corregimos.</p></div>`;
