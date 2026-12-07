@@ -101,7 +101,10 @@ for (const c of C) {
   const a = A[c.a], p = profOf(c), fk = famKey(c), f = FAM[fk];
   const unis = c.u ? c.u.split(" ").map(k => U[k]).filter(Boolean) : [];
   const otras = C.filter(x => x.a === c.a && x !== c).sort((x, y) => Math.abs(x.nm - c.nm) - Math.abs(y.nm - c.nm)).slice(0, 6);
-  const desc = `Nota de corte de ${c.n}: media de ${fmt(c.nm, 2)} sobre 14 en 2026 (de ${fmt(c.nc[0])} a ${fmt(c.nc[1])}), qué bachillerato coger, asignaturas que ponderan, salidas y dónde estudiarla en España.`;
+  const nm0 = c.n.replace(/ \(.*\)/, "");
+  const desc = [`Nota de corte de ${nm0} en 2026: media ${fmt(c.nm, 2)} (de ${fmt(c.nc[0])} a ${fmt(c.nc[1])}). Bachillerato, ponderaciones, salidas y universidades.`,
+    `Nota de corte de ${nm0} en 2026: media ${fmt(c.nm, 2)}. Bachillerato, ponderaciones, salidas y universidades.`,
+    `Nota de corte de ${nm0} en 2026: media ${fmt(c.nm, 2)}, bachillerato y salidas.`].find(x => x.length <= 158) || `Nota de corte de ${nm0} en 2026: media ${fmt(c.nm, 2)}.`;
   out(`carreras/${c.id}.html`, {
     title: `${c.n}: nota de corte, bachillerato y salidas | ${NOMBRE}`, desc,
     h1: `${c.n}: nota de corte, bachillerato y salidas`,
