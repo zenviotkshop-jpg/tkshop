@@ -19,7 +19,10 @@ def riser():
   n=int(.62*SR);t=np.arange(n)/SR;f=200*(8**(t/t[-1]))
   return (np.sin(2*np.pi*np.cumsum(f)/SR)*.25+bp(rng.standard_normal(n),1500,8000)*.25)*(t/t[-1])**2
 def kick():n=int(.25*SR);t=np.arange(n)/SR;f=45+90*np.exp(-t*40);return np.sin(2*np.pi*np.cumsum(f)/SR)*env(n,.001,.08)*.35
-G={'whoosh':whoosh,'impact':impact,'click':click,'pop':pop,'tick':tick,'riser':riser,'kick':kick}
+def glitch():
+  n=int(.32*SR);x=rng.standard_normal(n)*.5;g=np.repeat(rng.random(n//600+1)>.45,600)[:n];return bp(x,300,6000)*g*.6+np.sign(np.sin(2*np.pi*90*np.arange(n)/SR))*g*.08
+def typ():n=int(.02*SR);return bp(rng.standard_normal(n),1200,3500)*env(n,.0005,.004)*.35
+G={'glitch':glitch,'type':typ,'whoosh':whoosh,'impact':impact,'click':click,'pop':pop,'tick':tick,'riser':riser,'kick':kick}
 cache={}
 ev=list(d['SFX'])
 for t,k in ev:
