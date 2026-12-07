@@ -10,7 +10,7 @@ const E = {
 };
 const ITEMS = [], SFX = [];
 let DUR = 15;
-const stage = () => document.getElementById("stage");
+const stage = () => document.getElementById("cam") || document.getElementById("stage");
 /* añade un elemento: o = {html, css, t0, t1, in:'pop|up|down|left|right|blur|fade|zoom|none', out:'fade|up|down|zoom|blur|none', din, dout, fn:(el,t,l)=>{}} */
 function add(o) {
   const el = document.createElement("div");
@@ -55,6 +55,7 @@ function render(t) {
     el.style.opacity = op; el.style.transform = (o.base || "") + " " + tr; el.style.filter = fl;
     if (o.fn) o.fn(el, t, t - o.t0);
   }
+  if (window.camFx) camFx(t);
 }
 /* utilidades de escena */
 const phone = (id, shots, css) => `<div class="phone" id="${id}" style="${css || ""}"><div class="scr">${shots.map((s, i) => `<img src="shots/${s}.png" data-i="${i}">`).join("")}</div></div>`;

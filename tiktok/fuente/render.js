@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');const fs=require('fs');const {execSync}=require('child_process');
-const v=process.argv[2],only=process.argv[3];const FPS=30;
+const v=process.argv[2],only=process.argv[3];const FPS=+process.env.FPS||30;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
 p.on('pageerror',e=>console.log('ERR',e.message));
 await p.goto('file://'+__dirname+'/page.html#'+v);await p.waitForTimeout(800);await p.evaluate(()=>document.fonts.ready);
