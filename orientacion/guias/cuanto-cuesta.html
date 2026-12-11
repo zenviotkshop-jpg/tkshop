@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuánto cuesta estudiar una carrera o una FP (con calculadora) | Tu Ruta Académica</title>
+<meta name="description" content="Precio de la matrícula en la universidad pública, comunidades con primera matrícula gratis, coste de vivir fuera de casa y calculadora del gasto de un curso.">
+<link rel="canonical" href="https://www.tu-dominio.es/guias/cuanto-cuesta.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tu Ruta Académica">
+<meta property="og:title" content="Cuánto cuesta estudiar una carrera o una FP (con calculadora) | Tu Ruta Académica"><meta property="og:description" content="Precio de la matrícula en la universidad pública, comunidades con primera matrícula gratis, coste de vivir fuera de casa y calculadora del gasto de un curso.">
+<meta property="og:url" content="https://www.tu-dominio.es/guias/cuanto-cuesta.html"><meta property="og:image" content="https://www.tu-dominio.es/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a5bd7">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../paginas.css">
+<script src="../sitio.js"></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.tu-dominio.es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://www.tu-dominio.es/guias/"},{"@type":"ListItem","position":3,"name":"Cuánto cuesta estudiar"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuánto cuesta un año de carrera en una universidad pública?","acceptedAnswer":{"@type":"Answer","text":"Depende de la comunidad y de la carrera: la matrícula de primer curso va de unos 600 € a más de 2.000 €. Varias comunidades bonifican o hacen gratis la primera matrícula, y con la beca del Ministerio no se paga."}},{"@type":"Question","name":"¿Cuánto cuesta vivir fuera de casa para estudiar?","acceptedAnswer":{"@type":"Answer","text":"Una habitación en piso compartido suele costar entre 250 y 600 € al mes según la ciudad, y una residencia, entre 500 y 1.000 € al mes."}}]}]</script>
+</head>
+<body data-raiz="../">
+<nav class="top"><div class="wrap">
+  <a class="logo" href="../index.html"><i></i>Tu Ruta Académica</a>
+  <span class="grp"><a class="l" href="../index.html#test">🎓 Test universidad</a><a class="l" href="../index.html#test-fp">🛠️ Test FP</a></span>
+  <span class="grp"><a class="l" href="../index.html#nota">🧮 Calcular nota</a><a class="l" href="../carreras/index.html">🔎 Carreras</a><a class="l" href="../fp/index.html">Ciclos de FP</a><a class="l" href="../guias/index.html">📚 Guías</a></span>
+</div></nav>
+<header class="hero"><div class="wrap">
+  <div class="crumb"><a href="../index.html">Inicio</a> › <a href="../guias/index.html">Guías</a> › Cuánto cuesta estudiar</div>
+  <h1>Cuánto cuesta estudiar una carrera o una FP</h1><p>Matrícula, alojamiento, comida y transporte: cuánto cuesta un curso y cómo pagar menos.</p>
+</div></header>
+<main><div class="wrap">
+
+<div class="card"><h2>💡 Lo importante</h2><div class="ess">
+  <div class="et money"><span>🎓 Matrícula de 1º en la pública</span><b>≈ 600 – 2.400 € al año</b><small>según comunidad y carrera · gratis con la beca del Ministerio</small></div>
+  <div class="et"><span>🛠️ FP pública</span><b>Gratis</b><small>en centros públicos</small></div>
+  <div class="et"><span>🏠 Vivir fuera</span><b>≈ 500 – 1.200 € al mes</b><small>alojamiento, comida y transporte</small></div>
+</div></div>
+<div class="card"><h2>🧮 Calculadora: lo que cuesta un curso</h2><form class="calcb" id="costf" onsubmit="return false">
+  <label>Matrícula al año (€)<input id="c-mat" type="number" min="0" step="50" value="1000"></label>
+  <label>¿Dónde vivirás?<select id="c-viv"><option value="0">En casa de mi familia</option><option value="350">Piso compartido (ciudad media)</option><option value="550">Piso compartido (Madrid, Barcelona…)</option><option value="750">Residencia universitaria</option></select></label>
+  <label>Comida y gastos al mes (€)<input id="c-com" type="number" min="0" step="10" value="200"></label>
+  <label>Transporte al mes (€)<input id="c-tra" type="number" min="0" step="5" value="30"></label>
+  <label>Material y libros al año (€)<input id="c-mtl" type="number" min="0" step="10" value="200"></label>
+  <label>Beca o ayudas al año (€)<input id="c-bec" type="number" min="0" step="50" value="0"></label>
+</form>
+<div class="bres" id="costr" aria-live="polite"></div>
+<script>(function(){var $=function(i){return +document.getElementById(i).value||0},f=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €"};
+function calc(){var m=10,viv=$("c-viv"),com=viv?$("c-com"):$("c-com")/2,t=$("c-mat")+$("c-mtl")+m*(viv+com+$("c-tra")),neto=Math.max(0,t-$("c-bec"));
+document.getElementById("costr").innerHTML='<p class="big">≈ '+f(neto)+' por curso</p><p>Unos <b>'+f(neto/m)+' al mes</b> durante 10 meses'+($("c-bec")?' (ya restada la beca)':'')+'.</p><p class="mini">Si vives en casa, contamos la mitad de comida y gastos.</p>'}
+["c-mat","c-viv","c-com","c-tra","c-mtl","c-bec"].forEach(function(i){document.getElementById(i).addEventListener("input",calc)});calc()})();</script></div>
+<div class="ad banner" data-ad-slot="guia-coste-1"><span>Publicidad</span></div>
+<div class="card"><h2>🎁 Primera matrícula gratis o más barata</h2><p>Varias comunidades pagan o bonifican la matrícula. Las condiciones cambian cada año, pero en 2026 había, por ejemplo:</p>
+<ul class="clean"><li><b>Asturias</b>: primera matrícula gratis desde primer curso.</li>
+<li><b>Castilla-La Mancha</b>: primera matrícula gratis en la UCLM y en el campus de Guadalajara de la Universidad de Alcalá.</li>
+<li><b>Comunidad Valenciana</b>: ayuda para que la primera matrícula sea gratis si cumples los requisitos.</li>
+<li><b>Castilla y León</b>: gratuidad de la primera matrícula a partir del curso 2026-27.</li>
+<li><b>Andalucía, Galicia y otras</b>: bonificaciones por los créditos que apruebas.</li></ul>
+<p class="mini">Busca «precios públicos universidad» y el nombre de tu comunidad para ver las condiciones exactas.</p></div>
+<div class="card"><h2>💰 Cómo pagar menos</h2><ol class="steps"><li>Pide la <a href="becas.html">beca del Ministerio</a> y las ayudas de tu comunidad.</li>
+<li>Aprueba a la primera: la segunda matrícula de una asignatura cuesta bastante más.</li>
+<li>Compara ciudades: la misma carrera en una ciudad media puede costarte la mitad al año en alojamiento.</li>
+<li>Pregunta por residencias públicas, colegios mayores con beca y abonos de transporte joven.</li></ol></div>
+<p class="mini revi">Revisado en diciembre de 2026. Información orientativa: confirma siempre plazos y cifras en la web oficial. <a href="../fuentes.html">Fuentes</a>.</p>
+</div></main>
+<footer><div class="wrap">
+  <nav><a href="../index.html">Inicio</a><a href="../carreras/index.html">Todas las carreras</a><a href="../fp/index.html">Ciclos de FP</a><a href="../guias/index.html">Guías</a><a href="../fuentes.html">Fuentes</a><a href="../contacto.html">Contacto</a><a href="../aviso-legal.html">Aviso legal</a><a href="../privacidad.html">Privacidad</a><a href="../cookies.html">Cookies</a><button class="linkbtn" type="button" onclick="abrirCookies()">Configurar cookies</button></nav>
+  <p>© 2026 Tu Ruta Académica. Información orientativa: comprueba siempre notas de corte, ponderaciones y plazos en la web oficial de cada universidad y comunidad.</p>
+</div></footer>
+</body>
+</html>

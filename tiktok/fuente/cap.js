@@ -1,0 +1,26 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:3});const p=await ctx.newPage();
+const B='http://localhost:8765/';
+const hideBan=()=>p.evaluate(()=>{const s=document.querySelector('.shban');if(s)s.style.display='none';document.querySelectorAll('.tag').forEach(t=>t.textContent='Tu resultado')});
+await p.goto(B+'index.html');await p.evaluate(()=>{localStorage.clear();localStorage.setItem('ruta-loc-asked','1');localStorage.setItem('ruta-loc',JSON.stringify({n:'Vigo',r:'Galicia',lat:42.2406,lon:-8.7207}));localStorage.setItem('ruta-nota',JSON.stringify({src:'bach',m1:'8',m2:'8.4',pau:'7.5',e1:'8',w1:'.2',e2:'7',w2:'.2'}))});
+await p.reload();await p.waitForTimeout(500);await p.screenshot({path:'shots/home.png'});
+const go=async(h,wait=400)=>{await p.goto(B+'index.html#'+h);await p.waitForTimeout(wait)};
+await go('test');await p.click('#start');await p.waitForTimeout(300);
+for(let i=0;i<7;i++){const o=await p.$$('.opt,.lik button');await o[Math.min(3,o.length-1)].click();await p.waitForTimeout(320)}
+await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(200);await p.screenshot({path:'shots/test.png'});
+await p.goto(B+'index.html#ver-u-'+'1'.repeat(50));await p.reload();await p.waitForTimeout(500);await hideBan();
+await p.evaluate(()=>{document.querySelector('.card.top').scrollIntoView();scrollBy(0,-70)});await p.screenshot({path:'shots/res.png'});
+await p.evaluate(()=>localStorage.setItem('ruta-test-unico',JSON.stringify({i:49,a:Array(50).fill(1),done:true,go:true})));await go('inicio');await go('test');
+await p.evaluate(()=>document.querySelector('.savebox').scrollIntoView({block:'center'}));await p.waitForTimeout(200);await p.screenshot({path:'shots/save.png'});
+await go('carreras');await p.click('#fbox summary');await p.selectOption('#f-sue','22');await p.selectOption('#f-ord','sue');await p.waitForTimeout(200);
+await p.evaluate(()=>{document.getElementById('fbox').scrollIntoView();scrollBy(0,-130)});await p.screenshot({path:'shots/filtros.png'});
+await p.click('#f-reset');
+await go('carrera-enfermeria',600);await p.evaluate(()=>{document.getElementById('r-enfermeria').scrollIntoView();scrollBy(0,-110)});await p.waitForTimeout(200);await p.screenshot({path:'shots/ficha.png'});
+await go('nota',500);await p.evaluate(()=>{const o=document.getElementById('cout');(o||document.getElementById('calc')).scrollIntoView();scrollBy(0,-120)});await p.screenshot({path:'shots/nota.png'});
+await p.evaluate(()=>{document.getElementById('calc').scrollIntoView();scrollBy(0,-100)});await p.screenshot({path:'shots/nota0.png'});
+await p.evaluate(()=>localStorage.setItem('ruta-cmp',JSON.stringify(['c:enfermeria','f:san:s:0','c:fisioterapia'])));await go('inicio');await go('comparar',500);await p.click('text=Enfermería, Laboratorio Clínico y Fisioterapia');await p.waitForTimeout(400);await p.evaluate(()=>{document.querySelectorAll('#v-comparar .ad').forEach(a=>a.style.display='none');const x=[...document.querySelectorAll('#cmp *')].find(e=>e.children.length===0&&/Sueldo al empezar/.test(e.textContent));(x||document.getElementById('cmp')).scrollIntoView();scrollBy(0,-260)});await p.screenshot({path:'shots/cmp.png'});
+await p.goto(B+'index.html#ver-f-'+'0'.repeat(50));await p.reload();await p.waitForTimeout(500);await hideBan();
+await p.evaluate(()=>{document.querySelector('.card.top').scrollIntoView();scrollBy(0,-70)});await p.screenshot({path:'shots/fp.png'});
+await p.goto(B+'guias/becas.html');await p.selectOption('#b-res','1');await p.selectOption('#b-ren','1');await p.fill('#b-nota','9.2');await p.evaluate(()=>{document.getElementById('becaf').scrollIntoView();scrollBy(0,-90)});await p.waitForTimeout(200);await p.screenshot({path:'shots/becas.png'});
+await p.goto(B+'guias/index.html');await p.waitForTimeout(300);await p.evaluate(()=>scrollTo(0,250));await p.screenshot({path:'shots/guias.png'});
+await b.close()})();

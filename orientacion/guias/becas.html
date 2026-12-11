@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beca del Ministerio (beca MEC): requisitos, cuantías y calculadora | Tu Ruta Académica</title>
+<meta name="description" content="La beca del Ministerio explicada fácil: quién la puede pedir, qué nota necesitas, cuánto dinero dan y cuándo se pide. Con calculadora orientativa.">
+<link rel="canonical" href="https://www.tu-dominio.es/guias/becas.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tu Ruta Académica">
+<meta property="og:title" content="Beca del Ministerio (beca MEC): requisitos, cuantías y calculadora | Tu Ruta Académica"><meta property="og:description" content="La beca del Ministerio explicada fácil: quién la puede pedir, qué nota necesitas, cuánto dinero dan y cuándo se pide. Con calculadora orientativa.">
+<meta property="og:url" content="https://www.tu-dominio.es/guias/becas.html"><meta property="og:image" content="https://www.tu-dominio.es/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a5bd7">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../paginas.css">
+<script src="../sitio.js"></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.tu-dominio.es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://www.tu-dominio.es/guias/"},{"@type":"ListItem","position":3,"name":"Becas para estudiar"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué nota necesito para la beca en primero de carrera?","acceptedAnswer":{"@type":"Answer","text":"Para primer curso de grado se pide una nota de acceso a la universidad de al menos 5 puntos, sin contar la fase voluntaria (o la nota equivalente del Grado Superior de FP)."}},{"@type":"Question","name":"¿Cuándo se pide la beca del Ministerio?","acceptedAnswer":{"@type":"Answer","text":"Suele abrirse en primavera (entre marzo y abril) y cerrarse en mayo. Se pide en la sede electrónica del Ministerio de Educación, antes de saber en qué carrera entras."}},{"@type":"Question","name":"¿Cuánto dinero da la beca?","acceptedAnswer":{"@type":"Answer","text":"Depende de la renta de tu familia y de si vives fuera de casa. En la convocatoria 2025-26 había, entre otras, matrícula gratuita, 1.700 € de cuantía fija ligada a la renta y 2.700 € por residencia."}}]}]</script>
+</head>
+<body data-raiz="../">
+<nav class="top"><div class="wrap">
+  <a class="logo" href="../index.html"><i></i>Tu Ruta Académica</a>
+  <span class="grp"><a class="l" href="../index.html#test">🎓 Test universidad</a><a class="l" href="../index.html#test-fp">🛠️ Test FP</a></span>
+  <span class="grp"><a class="l" href="../index.html#nota">🧮 Calcular nota</a><a class="l" href="../carreras/index.html">🔎 Carreras</a><a class="l" href="../fp/index.html">Ciclos de FP</a><a class="l" href="../guias/index.html">📚 Guías</a></span>
+</div></nav>
+<header class="hero"><div class="wrap">
+  <div class="crumb"><a href="../index.html">Inicio</a> › <a href="../guias/index.html">Guías</a> › Becas para estudiar</div>
+  <h1>Beca del Ministerio</h1><p>La beca general del Ministerio de Educación, explicada fácil y con una calculadora para saber hasta cuánto podrías recibir.</p>
+</div></header>
+<main><div class="wrap">
+
+<div class="card"><h2>💡 Lo importante</h2><div class="ess">
+  <div class="et money"><span>💶 Puedes recibir hasta</span><b>≈ 4.500 € al año</b><small>más la matrícula gratis, si tu familia tiene pocos ingresos y vives fuera de casa</small></div>
+  <div class="et"><span>🎯 Nota en 1º de carrera</span><b>5 o más</b><small>nota de acceso, sin la fase voluntaria</small></div>
+  <div class="et"><span>📅 Cuándo se pide</span><b>Primavera</b><small>de marzo-abril a mayo</small></div>
+  <div class="et"><span>🖥️ Dónde</span><b>Sede del Ministerio</b><small>por internet, con certificado o Cl@ve</small></div>
+</div><p class="tip">💡 Pídela aunque no estés seguro de cumplir: es gratis, y si te pasas de renta solo te la deniegan. Mucha gente que podría tenerla no la pide.</p></div>
+
+<div class="card"><h2>🧮 Calculadora: ¿cuánto me podrían dar?</h2><p class="mini">Orientativa, con las cuantías de la convocatoria 2025-26. No calcula la renta: eso depende de tu familia y lo comprueba Hacienda.</p>
+<form class="calcb" id="becaf" onsubmit="return false">
+  <label>¿Qué vas a estudiar?<select id="b-est"><option value="uni">Universidad (grado)</option><option value="gs">FP Grado Superior</option><option value="gm">FP Grado Medio</option><option value="bach">Bachillerato</option></select></label>
+  <label>¿Es tu primer curso?<select id="b-pri"><option value="1">Sí, empiezo</option><option value="0">No, ya estoy estudiando</option></select></label>
+  <label id="b-notal">Tu nota de acceso (sobre 10)<input id="b-nota" type="number" min="0" max="10" step="0.01" value="7"></label>
+  <label>¿Vivirás fuera de casa por estudiar?<select id="b-res"><option value="0">No</option><option value="1">Sí</option></select></label>
+  <label>Ingresos de tu familia<select id="b-ren"><option value="1">Muy bajos</option><option value="2">Bajos</option><option value="3">Medios</option><option value="4">Altos</option></select></label>
+</form>
+<div class="bres" id="becar" aria-live="polite"></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},f=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €"};
+function calc(){var e=$("b-est").value,p=$("b-pri").value==="1",n=parseFloat(($("b-nota").value||"0").replace(",",".")),res=$("b-res").value==="1",ren=+$("b-ren").value,out=[],tot=0,uni=e==="uni";
+ $("b-notal").style.display=uni&&p?"":"none";
+ if(uni&&p&&n<5){$("becar").innerHTML='<p class="no">Con menos de un 5 de nota de acceso no se cumple el requisito académico para primer curso.</p>';return}
+ if(ren===4){$("becar").innerHTML='<p class="no">Con ingresos altos lo más probable es que superes los umbrales de renta. Aun así, si dudas, pídela.</p>';return}
+ if(uni)out.push(["Matrícula","gratis (no pagas los créditos de primera matrícula)"]);
+ if(ren<=1){out.push(["Cuantía fija por renta",f(1700)]);tot+=1700}
+ if(res&&ren<=2){out.push(["Cuantía por residencia",f(2700)]);tot+=2700}
+ if(!uni&&ren<=3){out.push(["Beca básica",f(300)]);tot+=300}
+ out.push(["Cuantía variable","desde "+f(60)+" (depende de tu nota y tu renta)"]);tot+=60;
+ if(uni&&p&&n>=8){var x=n>=9.5?125:n>=9?100:n>=8.5?75:50;out.push(["Excelencia académica",f(x)]);tot+=x}
+ $("becar").innerHTML='<p class="big">Hasta ≈ '+f(tot)+(uni?' + matrícula gratis':'')+'</p><ul>'+out.map(function(o){return"<li><b>"+o[0]+":</b> "+o[1]+"</li>"}).join("")+'</ul><p class="mini">"Muy bajos" y "bajos" equivalen a los umbrales 1 y 2 de la convocatoria. Las cuantías cambian cada año: compruébalas en la convocatoria oficial.</p>'}
+["b-est","b-pri","b-nota","b-res","b-ren"].forEach(function(i){$(i).addEventListener("input",calc)});calc()})();
+</script></div>
+<div class="ad banner" data-ad-slot="guia-becas-1"><span>Publicidad</span></div>
+<div class="card"><h2>¿Quién la puede pedir?</h2><ul class="clean">
+<li><b>Estudiantes de Bachillerato, FP (Básico, Medio y Superior) y universidad</b> en centros españoles.</li>
+<li>Que la <b>renta y el patrimonio de su familia</b> no pasen de unos límites (umbrales). Cuantas más personas viven en casa, más alto es el límite.</li>
+<li>Que cumplan unos <b>requisitos académicos</b>: en primero de carrera, un 5 de nota de acceso; en los cursos siguientes, aprobar un porcentaje de créditos que depende de la rama (más alto en Humanidades y Ciencias Sociales que en Ingeniería o Ciencias).</li>
+<li>Que se matriculen de un <b>curso completo</b> (60 créditos en la universidad). Con menos créditos se cobra una parte.</li></ul></div>
+<div class="card"><h2>¿Qué cuantías hay?</h2><table><tr><th>Cuantía</th><th>Para quién</th><th>Cuánto (2025-26)</th></tr>
+<tr><td>Matrícula</td><td>Universidad: no pagas la primera matrícula de los créditos</td><td>El precio de tu matrícula</td></tr>
+<tr><td>Fija ligada a la renta</td><td>Familias con ingresos muy bajos (umbral 1)</td><td>1.700 €</td></tr>
+<tr><td>Fija ligada a la residencia</td><td>Si vives fuera de casa por estudiar (umbral 2)</td><td>2.700 €</td></tr>
+<tr><td>Beca básica</td><td>Bachillerato y FP (no universidad)</td><td>300 €</td></tr>
+<tr><td>Excelencia</td><td>Notas medias altas (desde 8)</td><td>50–125 €</td></tr>
+<tr><td>Variable</td><td>Se reparte según nota y renta</td><td>Desde 60 €</td></tr></table>
+<p class="mini">Para el curso 2026-27 el Gobierno ha mantenido la cuantía fija por renta en 1.700 €. Las cifras exactas y los umbrales salen cada año en el BOE.</p></div>
+<div class="card"><h2>Paso a paso para pedirla</h2><ol class="steps"><li>Entra en la sede electrónica del Ministerio de Educación (busca «becas y ayudas al estudio»).</li>
+<li>Identifícate con Cl@ve, certificado digital o usuario y contraseña de la sede.</li>
+<li>Rellena el formulario con los datos de todas las personas que viven en casa.</li>
+<li>Autoriza a que Hacienda compruebe la renta (lo firman también tus padres o tutores).</li>
+<li>Envíala <b>antes de que cierre el plazo</b>, aunque todavía no sepas en qué carrera o ciclo entrarás.</li></ol>
+<p class="ojo">⚠️ Las comunidades autónomas y muchas universidades tienen sus propias becas y ayudas (transporte, comedor, residencia o primera matrícula gratis). Búscalas también en la web de tu comunidad y de tu universidad.</p></div>
+<div class="btns"><a class="btn o" href="../index.html#nota">🧮 Calcula tu nota</a><a class="btn " href="../guias/calendario.html">📅 Calendario del curso</a><a class="btn g" href="../guias/cuanto-cuesta.html">💸 Cuánto cuesta estudiar</a></div>
+<p class="mini revi">Revisado en diciembre de 2026. Información orientativa: confirma siempre plazos y cifras en la web oficial. <a href="../fuentes.html">Fuentes</a>.</p>
+</div></main>
+<footer><div class="wrap">
+  <nav><a href="../index.html">Inicio</a><a href="../carreras/index.html">Todas las carreras</a><a href="../fp/index.html">Ciclos de FP</a><a href="../guias/index.html">Guías</a><a href="../fuentes.html">Fuentes</a><a href="../contacto.html">Contacto</a><a href="../aviso-legal.html">Aviso legal</a><a href="../privacidad.html">Privacidad</a><a href="../cookies.html">Cookies</a><button class="linkbtn" type="button" onclick="abrirCookies()">Configurar cookies</button></nav>
+  <p>© 2026 Tu Ruta Académica. Información orientativa: comprueba siempre notas de corte, ponderaciones y plazos en la web oficial de cada universidad y comunidad.</p>
+</div></footer>
+</body>
+</html>

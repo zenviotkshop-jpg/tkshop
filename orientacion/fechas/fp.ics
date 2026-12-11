@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tu Ruta Académica//Fechas//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tu Ruta Académica: fechas clave
+BEGIN:VEVENT
+UID:fp-2027@tu-ruta-academica
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Solicitud de plaza en FP (fecha aproximada)
+DESCRIPTION:La solicitud de plaza en Grado Medio y Superior suele ser entr
+ e junio y julio. Cada comunidad tiene su plazo. Confirma la fecha oficial
+  en la web de tu comunidad. Más información: https://www.tu-dominio.es/
+ guias/calendario.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solicitud de plaza en FP
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,142 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tu Ruta Académica//Fechas//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tu Ruta Académica: fechas clave
+BEGIN:VEVENT
+UID:beca-abre-2027@tu-ruta-academica
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Abre la beca del Ministerio (fecha aproximada)
+DESCRIPTION:El plazo de la beca general del Ministerio suele abrirse a fin
+ ales de marzo. Pídela aunque no sepas aún qué vas a estudiar. Confirma
+  la fecha oficial en la web de tu comunidad. Más información: https://w
+ ww.tu-dominio.es/guias/calendario.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre la beca del Ministerio
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:beca-cierra-2027@tu-ruta-academica
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:Se acaba el plazo de la beca (fecha aproximada)
+DESCRIPTION:El plazo de la beca suele cerrarse a mediados de mayo. Si no l
+ a has pedido\, hazlo ya. Confirma la fecha oficial en la web de tu comuni
+ dad. Más información: https://www.tu-dominio.es/guias/calendario.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Se acaba el plazo de la beca
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:inscripcion-pau-2027@tu-ruta-academica
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Inscripción en la PAU (fecha aproximada)
+DESCRIPTION:Al terminar 2º de Bachillerato te inscribes en la PAU a trav
+ és de tu instituto. Pregunta en secretaría el plazo exacto. Confirma la
+  fecha oficial en la web de tu comunidad. Más información: https://www.
+ tu-dominio.es/guias/calendario.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Inscripción en la PAU
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pau-2027@tu-ruta-academica
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270605
+SUMMARY:PAU (convocatoria ordinaria) (fecha aproximada)
+DESCRIPTION:Principios de junio en casi todas las comunidades (Cataluña y
+  Castilla-La Mancha suelen ir una semana después). Confirma la fecha ofi
+ cial en la web de tu comunidad. Más información: https://www.tu-dominio
+ .es/guias/calendario.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PAU (convocatoria ordinaria)
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:notas-pau-2027@tu-ruta-academica
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270612
+SUMMARY:Notas de la PAU (fecha aproximada)
+DESCRIPTION:Las notas salen más o menos una semana después del examen. T
+ ienes unos días para pedir revisión. Confirma la fecha oficial en la we
+ b de tu comunidad. Más información: https://www.tu-dominio.es/guias/cal
+ endario.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Notas de la PAU
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:preinscripcion-2027@tu-ruta-academica
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:Preinscripción en la universidad (fecha aproximada)
+DESCRIPTION:Se abre justo después de las notas y dura unas dos o tres sem
+ anas. Pide varias carreras y universidades por orden de preferencia. Conf
+ irma la fecha oficial en la web de tu comunidad. Más información: https
+ ://www.tu-dominio.es/guias/calendario.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Preinscripción en la universidad
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fp-2027@tu-ruta-academica
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Solicitud de plaza en FP (fecha aproximada)
+DESCRIPTION:La solicitud de plaza en Grado Medio y Superior suele ser entr
+ e junio y julio. Cada comunidad tiene su plazo. Confirma la fecha oficial
+  en la web de tu comunidad. Más información: https://www.tu-dominio.es/
+ guias/calendario.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solicitud de plaza en FP
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:listas-2027@tu-ruta-academica
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:Primeras listas de admitidos (fecha aproximada)
+DESCRIPTION:Salen las primeras listas. Si no entras\, no te rindas: las no
+ tas de corte bajan en las siguientes listas. Confirma la fecha oficial en
+  la web de tu comunidad. Más información: https://www.tu-dominio.es/gui
+ as/calendario.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Primeras listas de admitidos
+TRIGGER:-P2D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

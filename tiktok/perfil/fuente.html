@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(archivo-latin.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:A;src:url(archivo-latin-ext.woff2) format("woff2");font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{background:#333;font-family:A,sans-serif;color:#0f2a3d}
+.ab{position:relative;overflow:hidden;margin:20px}
+.g{background:linear-gradient(135deg,#2a5bd7 0%,#1f6f86 52%,#2fbf71 100%)}
+.mark{position:absolute;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 18px 50px rgba(0,30,60,.28)}
+.mark i{display:block;border-radius:50%;background:linear-gradient(135deg,#2a5bd7,#1f6f86 55%,#2fbf71)}
+.mark i::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#fff;transform:scale(.46)}
+.mark b{position:absolute;border-radius:50%;background:#1f6f86}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0) 65%)}
+svg{position:absolute}
+/* perfil */
+#pf{width:1080px;height:1080px}
+/* banner */
+#bn{width:1500px;height:500px}
+.t1{position:absolute;color:#fff;font-weight:850;letter-spacing:-.03em;line-height:.95}
+.t2{position:absolute;color:rgba(255,255,255,.92);font-weight:600}
+.chips{position:absolute;display:flex;gap:14px;flex-wrap:wrap}
+.chip{background:#fff;color:#0f2a3d;font-weight:750;border-radius:999px;padding:12px 22px;font-size:26px;box-shadow:0 8px 20px rgba(0,30,60,.18)}
+.chip em{font-style:normal;color:#1f6f86}
+/* portada vídeo fijado */
+#pv{width:1080px;height:1920px}
+.card{position:absolute;background:#fff;border-radius:40px;box-shadow:0 24px 60px rgba(0,30,60,.25)}
+.row{display:flex;align-items:center;gap:26px;padding:30px 40px;border-bottom:3px solid #e3eef4;font-size:46px;font-weight:750}
+.row:last-child{border:0}.row span{display:grid;place-items:center;width:86px;height:86px;border-radius:24px;color:#fff;font-size:44px;font-weight:900;flex:none}
+</style></head><body>
+
+<div id="pf" class="ab g">
+ <div class="glow" style="width:900px;height:900px;left:-250px;top:-300px"></div>
+ <svg width="1080" height="1080" viewBox="0 0 1080 1080"><path d="M150 960 C 300 920, 330 760, 540 700" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="26" stroke-linecap="round" stroke-dasharray="2 54"/></svg>
+ <div class="mark" style="width:560px;height:560px;left:260px;top:250px"><i style="width:400px;height:400px"></i><b style="width:110px;height:110px"></b></div>
+</div>
+
+<div id="bn" class="ab g">
+ <div class="glow" style="width:900px;height:900px;left:-300px;top:-500px"></div>
+ <svg width="1500" height="500"><path d="M-20 430 C 120 420, 180 330, 260 300" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 26"/></svg>
+ <div class="mark" style="width:230px;height:230px;left:250px;top:135px"><i style="width:166px;height:166px"></i><b style="width:46px;height:46px"></b></div>
+ <div class="t1" style="left:540px;top:88px;font-size:92px">Tu Ruta Académica</div>
+ <div class="t2" style="left:545px;top:198px;font-size:36px">¿No sabes qué estudiar? Te ayudamos a decidir.</div>
+ <div class="chips" style="left:540px;top:290px;width:900px">
+  <div class="chip">Test de carrera <em>gratis</em></div><div class="chip">Test de FP</div><div class="chip">Notas de corte <em>2026</em></div><div class="chip">Calculadora de nota</div><div class="chip">Becas</div></div>
+</div>
+
+<div id="pv" class="ab g">
+ <div class="glow" style="width:1400px;height:1400px;left:-500px;top:-600px"></div>
+ <div class="mark" style="width:230px;height:230px;left:425px;top:170px"><i style="width:166px;height:166px"></i><b style="width:46px;height:46px"></b></div>
+ <div class="t2" style="left:0;right:0;top:450px;text-align:center;font-size:46px;font-weight:750;letter-spacing:.08em">EMPIEZA AQUÍ</div>
+ <div class="t1" style="left:60px;right:60px;top:530px;text-align:center;font-size:118px">¿No sabes qué estudiar?</div>
+ <div class="card" style="left:70px;right:70px;top:880px">
+  <div class="row"><span style="background:#2a5bd7">1</span>Haz el test de carrera</div>
+  <div class="row"><span style="background:#7a4fd1">2</span>O el test de FP</div>
+  <div class="row"><span style="background:#e0761b">3</span>Calcula tu nota sobre 14</div>
+  <div class="row"><span style="background:#17955a">4</span>Mira si te llega la nota</div>
+ </div>
+ <div class="t2" style="left:0;right:0;top:1640px;text-align:center;font-size:50px;font-weight:800">Gratis · Sin registrarte</div>
+ <div class="t2" style="left:0;right:0;top:1720px;text-align:center;font-size:40px">Link en el perfil</div>
+</div>
+</body></html>
