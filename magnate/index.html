@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Magnate</title>
-<meta name="claude:search" content="Magnate es un simulador de vida en español centrado en hacerse rico desde cero: empiezas con 16 años y un personaje aleatorio (ciudad, familia, rasgos y salud) y avanzas año a año. Estudias, trabajas en más de 300 empleos, fundas empresas (autónomo o sociedad limitada, con cuentas de resultados, gerentes, préstamos, rondas de inversión y ventas), inviertes en bolsa, fondos, bonos, oro y criptomonedas, compras casas, coches, arte y reliquias, y enfermas y te curas según el dinero que tengas.">
+<meta name="claude:search" content="Magnate es un juego de negocios en tiempo real en español: empiezas sin nada, tocas para ganar dinero y compras negocios (granjas, cafeterías, supermercados, aerolíneas, bancos) que se abastecen entre sí en cadenas de suministro. Compites con diez magnates rivales en la lista de los más ricos de España, conquistas Madrid barrio a barrio, sacas tu grupo a bolsa, absorbes rivales con OPAs y decides dilemas éticos con riesgo de inspección de Hacienda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,15 +13,11 @@
 <body>
 <header>
   <div class="hin">
-    <div class="who"><b id="h-name"></b><span id="h-age"></span></div>
     <div class="hrow">
-      <div class="money">
-        <div><small>Dinero</small><span id="h-money">0 €</span></div>
-        <div><small>Patrimonio</small><b id="h-nw">0 €</b></div>
-        <div class="hb"><small>Último año</small><b id="h-bal">0 €</b></div>
-      </div>
-      <button id="yearbtn" data-a="year">Pasar al año siguiente</button>
+      <div><small>Dinero</small><span id="h-money">0 €</span><b id="h-ips" class="pos">+0 €/s</b></div>
+      <div class="hr"><span class="brand">Magnate</span><button id="h-rank" data-a="tab" data-v="rivales">#11</button></div>
     </div>
+    <div id="h-jail" hidden></div>
   </div>
 </header>
 
@@ -34,7 +30,7 @@
 </div></div>
 <div id="toast" role="status"></div>
 
-<script src="datos.js"></script>
+<script src="tienda.js"></script>
 <script src="ilustraciones.js"></script>
 <script src="juego.js"></script>
 </body>
