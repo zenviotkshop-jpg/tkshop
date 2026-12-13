@@ -47,7 +47,7 @@ const DED=['Poca','Normal','Mucha'];
 const FAMILIES=[{k:'humilde',n:'humilde',money:150,paga:20,w:.25},{k:'media',n:'de clase media',money:600,paga:40,w:.5},{k:'acomodada',n:'acomodada',money:3000,paga:80,w:.2},{k:'rica',n:'rica',money:25000,paga:200,w:.05}];
 
 // ---------------- estado ----------------
-let S, UI={tab:'vida',q:{},f:{estudios:'bach',trabajo:'para',compras:'Coches',fin:'Fondo'},amt:1000,acc:0,modal:null,queue:[]};
+let S, UI={tab:'vida',q:{},est:{},f:{trabajo:'para',compras:'Coches',fin:'Fondo'},amt:1000,acc:0,modal:null,queue:[]};
 function blankMarket(){const prices={},hist={};for(const a of ACT){let p=a.p;const h=[];for(let i=0;i<24;i++){p*=Math.exp(a.mu/12-a.vol*a.vol/24+a.vol/Math.sqrt(12)*gauss());h.push(p)}prices[a.id]=p;hist[a.id]=h}return {prices,hist}}
 function newLife(h){
   let fam=FAMILIES[1],r=rnd();for(const f of FAMILIES){if(r<f.w){fam=f;break}r-=f.w}
@@ -133,7 +133,7 @@ function advance(){
     st.feli+=[.3,0,-.8][S.dedW];st.salud+=[0,0,-.15][S.dedW]}
   if(S.paro){add('Prestación por desempleo',S.paro.amt);if(--S.paro.left<=0){S.paro=null;log('Se te acaba la prestación por desempleo.')}}
   if(S.pension)add('Pensión de jubilación',netAnnual(S.pension)/12);
-  if(a<18&&S.home==='padres'&&S.paga)add('Paga de tus padres',S.paga);
+  if(S.home==='padres'&&S.paga&&(a<18||(S.study&&a<26)))add('Paga de tus padres',S.paga);
   // --- estudios ---
   if(S.study)studyMonth(add);
   if(S.curso)courseMonth();
@@ -153,7 +153,8 @@ function advance(){
   // --- vivienda y vida ---
   const home=homeItem(),together=S.partner&&(S.partner.married||S.partner.m>=18)&&S.home!=='padres';
   if(!home&&HOMES[S.home])add('Alquiler de tu vivienda',-HOMES[S.home].c*(S.rentMul||1)*(together?.5:1));
-  let lc=LIFE[S.life].c*(S.home==='padres'?.3:1)*(together?.6:1);add('Gastos de vida ('+LIFE[S.life].n.toLowerCase()+')',-lc);
+  const mantenido=S.home==='padres'&&(a<18||(S.study&&a<26));
+  let lc=mantenido?0:LIFE[S.life].c*(S.home==='padres'?.3:1)*(together?.6:1);add('Gastos de vida ('+LIFE[S.life].n.toLowerCase()+')',-lc);
   for(const k in S.hab)if(S.hab[k])add('Hábitos',-HABITS[k].c);
   S.kids.forEach(k=>{const ka=(S.t-k.b)/12;if(ka<18)add('Hijos',-450*[.6,1,1.5,2.5,5][S.life]);else if(ka<24)add('Hijos',-200*[.6,1,1.5,2.5,5][S.life])});
   // --- préstamos ---
@@ -215,7 +216,7 @@ function fameMonth(j){const stv=S.st[j.stat==='inteligencia'?'int':j.stat];
 
 // ---------------- estudios ----------------
 function studyMonth(add){const s=S.study,st=ST[s.id];s.left--;s.done++;
-  if(s.costM)add('Matrícula y estudios',-s.costM);if(s.pay)add(st.kind==='res'?'Sueldo de residente':'Sueldo de formación',s.pay);
+  if(s.costM)add('Matrícula y estudios',-(S.home==='padres'&&age()<18?0:s.costM));if(s.pay)add(st.kind==='res'?'Sueldo de residente':'Sueldo de formación',s.pay);
   if(st.kind==='res'){S.cotiz++;S.cotSum+=2600}
   S.st.int+=[.15,.35,.55][S.dedS]*(st.kind==='res'?.5:1);S.st.feli+=[.5,0,-.8][S.dedS];if(S.dedS===2)S.st.salud-=.1;
   if(st.kind!=='res'&&(s.done%12===0||s.left<=0)){
@@ -230,14 +231,14 @@ function finishStudy(){const s=S.study,st=ST[s.id];S.study=null;
   S.tit[st.id]={nota:+nota.toFixed(2)};log('Terminas '+st.n+' con un '+NF2.format(nota)+'.');
   if(st.kind==='bach'){S.ramas=st.ramas;pau(true);return}
   if(st.kind==='gs'){const n=clamp(nota+clamp((S.st.int-45)/15+gauss()*.5,0,2),5,12);if(S.notaAcceso==null||n>S.notaAcceso){S.notaAcceso=+n.toFixed(2);S.ramas=Object.keys(RAMAS)}}
-  ask('¡Título conseguido!',`Terminas ${st.n} con una nota media de ${NF2.format(nota)}. Mira en Trabajo los empleos que ahora puedes solicitar${st.kind==='gs'?' o entra en la universidad con tu nota del Grado Superior ('+NF2.format(S.notaAcceso)+')':''}.`,[{t:'Ver trabajos',fn:()=>show('trabajo')},{t:'Ver estudios',pri:1,fn:()=>show('estudios')}])}
+  ask('¡Título conseguido!',`Terminas ${st.n} con una nota media de ${NF2.format(nota)}. Mira en Trabajo los empleos que ahora puedes solicitar${st.kind==='gs'?' o entra en la universidad con tu nota del Grado Superior ('+NF2.format(S.notaAcceso)+')':''}.`,[{t:'Ver trabajos',fn:()=>show('trabajo')},{t:'Ver estudios',pri:1,fn:()=>{UI.est={};show('estudios')}}])}
 function pau(first){const bm=S.tit[Object.keys(S.tit).find(t=>t.startsWith('bach_'))].nota;
   const gen=clamp(3.5+S.st.int/16+(S.dedS-1)*.8+gauss()*.9,0,10),esp=clamp((S.st.int-45)/12+(S.dedS-1)*.5+gauss()*.6,0,4);
   const base=.6*bm+.4*gen;S.cool.pau=S.t+6;
   if(gen<4||base<5){log('Suspendes la PAU.');ask('Suspendes la PAU',`Sacas un ${NF2.format(gen)} en la fase general. Puedes volver a presentarte en unos meses desde Estudios.`,[{t:'Vaya',pri:1}]);return}
   const n=+(base+esp).toFixed(3),better=S.notaAcceso==null||n>S.notaAcceso;if(better)S.notaAcceso=n;
   log('Haces la PAU: nota de acceso '+NF2.format(n)+'.');
-  ask(first?'Resultado de la PAU':'Nueva nota de la PAU',`Media de Bachillerato: ${NF2.format(bm)} · fase general: ${NF2.format(gen)} · fase específica: +${NF2.format(esp)}.\nTu nota de acceso es ${NF2.format(n)} sobre 14${better?'':' (te quedas con la anterior, que era mejor)'}. Ya puedes elegir carrera, Grado Superior o ponerte a trabajar.`,[{t:'Elegir carrera',pri:1,fn:()=>{UI.f.estudios='uni';show('estudios')}}])}
+  ask(first?'Resultado de la PAU':'Nueva nota de la PAU',`Media de Bachillerato: ${NF2.format(bm)} · fase general: ${NF2.format(gen)} · fase específica: +${NF2.format(esp)}.\nTu nota de acceso es ${NF2.format(n)} sobre 14${better?'':' (te quedas con la anterior, que era mejor)'}. Ya puedes elegir carrera, Grado Superior o ponerte a trabajar.`,[{t:'Elegir carrera',pri:1,fn:()=>{UI.est={cat:'uni'};show('estudios')}}])}
 function courseMonth(){const c=S.curso,st=ST[c.id];if(--c.left>0)return;
   if(c.id==='carnetB'||c.id==='carnetA2'||c.id==='carnetC'){if(rnd()>.55+S.st.int/250){c.left=1;S.money-=150;log('Suspendes el examen práctico de '+st.n+'. Vuelves a presentarte el mes que viene (150 €).');return}}
   S.curso=null;S.tit[c.id]={nota:7};log('Consigues: '+st.n+'.');toast('Conseguido: '+st.n);
@@ -460,7 +461,7 @@ function vida(){const st=S.st,a=age(),L=S.last?S.last.L:{};const hi=homeItem();
   return `<section class="hero card">${avatar()}<div><h1>${esc(S.name)}</h1><p class="meta">${S.gen>1?'Generación '+S.gen+' · ':''}familia ${esc(S.fam)} · ${fecha()}</p>
     <dl class="facts">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
     <div class="lifebar" aria-label="Edad"><span>16 años</span>${bar((S.ageM/12-16)/(90-16)*100,'o')}<span>90</span></div></section>
-  ${a===16&&!S.study&&!S.job&&S.t<3?`<section class="card hi"><h3>Has terminado la ESO. ¿Qué haces ahora?</h3><div class="btns"><button class="pri" data-a="go" data-v="estudios" data-f="bach">Hacer Bachillerato</button><button data-a="go" data-v="estudios" data-f="gm">Hacer un Grado Medio</button><button data-a="go" data-v="trabajo" data-f="para">Ponerte a trabajar</button><button data-a="go" data-v="negocios">Ver negocios (18+)</button></div></section>`:''}
+  ${a===16&&!S.study&&!S.job&&S.t<3?`<section class="card hi split"><b>Acabas de terminar la ESO. Decide qué hacer ahora.</b><button class="pri" data-a="go" data-v="estudios">Ir a Estudios</button></section>`:''}
   <h2>Tu último mes</h2>
   <section class="card">${led.length?`<ul class="ledger">${led.map(([k,v])=>`<li><span>${esc(k)}</span><b class="${v>=0?'pos':'neg'}">${v>=0?'+':''}${eur(v)}</b></li>`).join('')}<li class="tot"><span>Balance</span><b class="${S.last.tot>=0?'pos':'neg'}">${S.last.tot>=0?'+':''}${eur(S.last.tot)}</b></li></ul>`:'<p class="meta">Aún no ha pasado ningún mes. Pulsa ▶ arriba para que avance el tiempo.</p>'}</section>
   <h2>Cómo vives</h2>
@@ -481,31 +482,73 @@ function vida(){const st=S.st,a=age(),L=S.last?S.last.L:{};const hi=homeItem();
   <button class="ghost" data-a="reset">Empezar otra vida desde cero</button></section>`}
 
 // ---------- ESTUDIOS ----------
-const EST_CATS=[['bach','Bachillerato'],['gm','FP Grado Medio'],['gs','FP Grado Superior'],['uni','Universidad'],['master','Máster y doctorado'],['curso','Cursos y oficios'],['carnet','Carnets'],['idioma','Idiomas']];
-function estudios(){const s=S.study,c=S.curso;
-  return `<h1>Estudios</h1>
-  ${s?`<section class="card hi"><small>Estudiando ${s.mode==='dist'?'a distancia':'presencial'}${s.priv?' · universidad privada':''}</small><h3>${esc(ST[s.id].n)}</h3>
+// Se elige por pasos: 1) tipo de estudios, 2) (universidad) rama, 3) lista de opciones, 4) ficha con la modalidad.
+const EST_CATS=[
+  {id:'bach',n:'Bachillerato',d:'2 años. El camino para ir a la universidad: al acabar haces la PAU.',lock:'Necesitas la ESO',ok:()=>true,kinds:['bach']},
+  {id:'gm',n:'FP de Grado Medio',d:'2 años. Aprendes un oficio y puedes ponerte a trabajar enseguida.',lock:'Necesitas la ESO',ok:()=>true,kinds:['gm']},
+  {id:'gs',n:'FP de Grado Superior',d:'2 años. Técnico superior; con su nota también puedes entrar en la universidad.',lock:'Necesitas Bachillerato o un Grado Medio',ok:()=>hasReq('bach_*|gm_*'),kinds:['gs']},
+  {id:'uni',n:'Universidad',d:'De 4 a 6 años. Eliges carrera según tu nota de acceso.',lock:'Necesitas aprobar la PAU después del Bachillerato, un Grado Superior o la prueba para mayores de 25',ok:()=>S.notaAcceso!=null,kinds:['grado']},
+  {id:'master',n:'Máster y doctorado',d:'1 o 2 años después de la carrera. Algunos son obligatorios para ejercer.',lock:'Necesitas terminar una carrera universitaria',ok:()=>hasReq('grado_*'),kinds:['master']},
+  {id:'curso',n:'Cursos y oficios',d:'De 1 a 24 meses. Puedes hacerlos a la vez que trabajas o estudias.',lock:'',ok:()=>true,kinds:['curso']},
+  {id:'carnet',n:'Carnets',d:'Coche, moto, camión, barco o avioneta.',lock:'Necesitas 17 o 18 años',ok:()=>age()>=17,kinds:['carnet']},
+  {id:'idioma',n:'Idiomas',d:'Inglés, alemán, francés o chino. Abren muchos trabajos.',lock:'',ok:()=>true,kinds:['idioma']},
+];
+const estItems=c=>Object.values(ST).filter(s=>!s.hidden&&c.kinds.includes(s.kind));
+const canDo=s=>!S.tit[s.id]&&hasReq(s.req)&&(s.kind!=='grado'||notaEf(s)>=s.corte||S.notaAcceso>=5);
+function titlesCard(){return `<section class="card"><div class="titles"><span class="lab">Tus títulos</span>${Object.keys(S.tit).filter(t=>!t.startsWith('opo_')).map(t=>`<span class="tag">${esc(t==='eso'?'ESO':t.startsWith('mir_')?atomLabel(t):t.startsWith('esp_')?'Especialidad sanitaria':ST[t]?ST[t].n:t)}${S.tit[t].nota&&t!=='eso'&&!ST[t]?.course?' · '+NF2.format(S.tit[t].nota):''}</span>`).join('')}</div>
+    <p class="meta">Nota de acceso a la universidad: <b>${S.notaAcceso==null?'aún no tienes':NF2.format(S.notaAcceso)+' / 14'}</b></p>
+    ${Object.keys(S.tit).some(t=>t.startsWith('bach_'))?`<button data-a="pau" ${S.cool.pau>S.t?'disabled':''}>Presentarte a la PAU para ${S.notaAcceso==null?'aprobar':'subir nota'} · 120 €${S.cool.pau>S.t?' (en '+(S.cool.pau-S.t)+' meses)':''}</button>`:''}</section>`}
+function estudios(){const s=S.study,c=S.curso,E=UI.est;
+  const cur=`${s?`<section class="card hi"><small>Estudiando ${s.mode==='dist'?'a distancia':'presencial'}${s.priv?' · universidad privada':''}</small><h3>${esc(ST[s.id].n)}</h3>
     ${bar(s.done/(s.done+s.left)*100)}<p class="meta">Te quedan ${s.left} meses${s.notas.length?' · nota media '+NF2.format(s.notas.reduce((a,b)=>a+b,0)/s.notas.length):''}${s.costM?' · '+eur(s.costM)+'/mes':''}${s.pay?' · cobras '+eur(s.pay)+'/mes':''}</p>
     ${ST[s.id].kind!=='res'?`<div class="seg">${DED.map((d,i)=>`<button class="${S.dedS===i?'on':''}" data-a="dedS" data-v="${i}">${d} dedicación</button>`).join('')}</div><button class="ghost" data-a="quitStudy">Abandonar los estudios</button>`:''}</section>`:''}
-  ${c?`<section class="card"><small>Curso en marcha</small><h3>${esc(ST[c.id].n)}</h3><p class="meta">Termina en ${c.left} mes${c.left>1?'es':''}.</p></section>`:''}
-  <section class="card"><div class="titles"><span class="lab">Tus títulos</span>${Object.keys(S.tit).filter(t=>!t.startsWith('opo_')).map(t=>`<span class="tag">${esc(t==='eso'?'ESO':t.startsWith('mir_')?atomLabel(t):t.startsWith('esp_')?'Especialidad sanitaria':ST[t]?ST[t].n:t)}${S.tit[t].nota&&t!=='eso'&&!ST[t]?.course?' · '+NF2.format(S.tit[t].nota):''}</span>`).join('')}</div>
-    <p class="meta">Nota de acceso a la universidad: <b>${S.notaAcceso==null?'aún no tienes':NF2.format(S.notaAcceso)+' / 14'}</b>${S.notaAcceso!=null?' · ramas preferentes: '+S.ramas.map(r=>RAMAS[r]).join(', '):''}</p>
-    ${Object.keys(S.tit).some(t=>t.startsWith('bach_'))?`<button data-a="pau" ${S.cool.pau>S.t?'disabled':''}>Presentarte a la PAU para ${S.notaAcceso==null?'aprobar':'subir nota'} · 120 €${S.cool.pau>S.t?' (en '+(S.cool.pau-S.t)+' meses)':''}</button>`:''}</section>
-  ${chips('estudios',EST_CATS)}${search('Buscar estudios…')}<div id="lst">${LISTS.estudios()}</div>`}
-function estudiosList(){const f=UI.f.estudios;
-  const list=Object.values(ST).filter(s=>!s.hidden&&(f==='uni'?s.kind==='grado':f==='master'?s.kind==='master':s.kind===f)&&match(s.n));
-  const byR=f==='uni';let html='',prev='';
-  for(const s of list.slice(0,LIMIT*2)){if(byR&&s.rama!==prev){prev=s.rama;html+=`<h3 class="grp">${RAMAS[s.rama]}</h3>`}
-    const ok=hasReq(s.req),done=S.tit[s.id],jobs=Object.values(JOBS).filter(j=>j.from===s.id).map(j=>j.n);
-    let meta=[s.months>=12?NF1.format(s.months/12)+' años':s.months+' meses'];
-    if(s.kind==='grado'){meta.push('nota de corte '+NF2.format(s.corte));meta.push('pública 1.300 €/año');if(S.notaAcceso!=null)meta.push('tu nota aquí: '+NF2.format(notaEf(s)))}
-    else if(s.cost)meta.push(eur(s.cost)+(s.course?'':' en total'));else if(s.costY)meta.push(eur(s.costY)+'/año');
-    if(s.pay)meta.push('pagado: '+eur(s.pay)+'/mes');
-    const btn=done?'<span class="tag ok">Conseguido</span>':s.course?`<button class="pri" data-a="enroll" data-v="${s.id}" ${ok?'':'disabled'}>Apuntarte</button>`
-      :s.kind==='grado'?`<button class="pri" data-a="enroll" data-v="${s.id}" data-m="pres" ${ok&&notaEf(s)>=s.corte?'':'disabled'}>Pública</button><button data-a="enroll" data-v="${s.id}" data-m="pres" data-p="1" ${ok&&s.id!=='grado_agm'?'':'disabled'}>Privada</button><button data-a="enroll" data-v="${s.id}" data-m="dist" ${ok&&notaEf(s)>=s.corte&&age()>=18?'':'disabled'}>A distancia</button>`
-      :`<button class="pri" data-a="enroll" data-v="${s.id}" data-m="pres" ${ok?'':'disabled'}>Presencial</button><button data-a="enroll" data-v="${s.id}" data-m="dist" ${ok&&age()>=18?'':'disabled'}>A distancia</button>`;
-    html+=`<div class="row"><div class="info"><b>${esc(s.n)}</b><div class="meta">${meta.join(' · ')}</div>${jobs.length?`<div class="meta">Salidas: ${jobs.map(esc).join(', ')}</div>`:''}${s.kind==='grado'?'':reqHtml(s.req)}${s.kind==='grado'&&S.notaAcceso==null?'<div class="req">Necesitas nota de acceso (Bachillerato + PAU, Grado Superior o prueba de mayores de 25)</div>':''}</div><div class="btns">${btn}</div></div>`}
-  return html||'<p class="meta">No hay resultados.</p>'}
+  ${c?`<section class="card"><small>Curso en marcha</small><h3>${esc(ST[c.id].n)}</h3><p class="meta">Termina en ${c.left} mes${c.left>1?'es':''}.</p></section>`:''}`;
+  // Paso 1: qué tipo de estudios
+  if(!E.cat){const justEso=Object.keys(S.tit).length===1&&!s&&!S.job;
+    const open=EST_CATS.filter(c=>c.ok()),closed=EST_CATS.filter(c=>!c.ok());
+    return `<h1>Estudios</h1>${cur}
+    <h2>${justEso?'Has terminado la ESO. ¿Qué quieres hacer ahora?':s?'También puedes hacer':'¿Qué quieres estudiar?'}</h2>
+    <div class="paths">${open.map(c=>{const n=estItems(c).filter(canDo).length,busy=(c.kinds[0]==='curso'||c.kinds[0]==='carnet'||c.kinds[0]==='idioma')?!!S.curso:!!s;
+      return `<button class="path" data-a="estCat" data-v="${c.id}" ${n&&!busy?'':'disabled'}><b>${c.n}</b><span>${c.d}</span><em>${busy?'Termina antes lo que estás haciendo':n?n+' opciones para ti':'Ya lo tienes todo'}</em></button>`}).join('')}
+    ${justEso?`<button class="path alt" data-a="go" data-v="trabajo" data-f="para"><b>Dejar de estudiar y ponerte a trabajar</b><span>Desde los 16 hay trabajos sin estudios y de media jornada. Siempre puedes volver a estudiar más adelante.</span><em>Ir a Trabajo</em></button>`:''}</div>
+    ${closed.length?`<h3 class="grp">Más adelante</h3><ul class="locked">${closed.map(c=>`<li><b>${c.n}</b><span>${c.lock}</span></li>`).join('')}</ul>`:''}
+    ${titlesCard()}`}
+  const C=EST_CATS.find(c=>c.id===E.cat);
+  // Paso 2 (universidad): rama
+  if(C.id==='uni'&&!E.rama)return `<button class="back" data-a="estBack">‹ Volver</button><h1>Universidad</h1>
+    <p class="lead">Tu nota de acceso es <b>${NF2.format(S.notaAcceso)}</b>. Primero elige el área que te interesa.${S.ramas.length<5?' Fuera de las ramas de tu Bachillerato la nota cuenta 1,5 puntos menos.':''}</p>
+    <div class="paths">${Object.entries(RAMAS).map(([r,n])=>{const g=estItems(C).filter(s=>s.rama===r),ok=g.filter(s=>!S.tit[s.id]&&notaEf(s)>=s.corte).length;
+      return `<button class="path" data-a="estRama" data-v="${r}"><b>${n}</b><span>${g.length} carreras</span><em>${ok?'Te llega la nota para '+ok+' en la pública':'Solo en universidad privada'}</em></button>`}).join('')}</div>`;
+  // Paso 3: lista
+  return `<button class="back" data-a="estBack">‹ Volver</button><h1>${C.id==='uni'?RAMAS[E.rama]:C.n}</h1>
+    <p class="lead">${C.id==='uni'?'Toca una carrera para ver la nota de corte, lo que cuesta y sus salidas.':'Toca una opción para ver lo que dura, lo que cuesta y sus salidas.'}</p>
+    ${estItems(C).length>8?search('Buscar…'):''}<div id="lst">${LISTS.estudios()}</div>`}
+function estudiosList(){const E=UI.est,C=EST_CATS.find(c=>c.id===E.cat);if(!C)return '';
+  let list=estItems(C).filter(s=>(C.id!=='uni'||s.rama===E.rama)&&match(s.n));
+  const yes=list.filter(canDo),no=list.filter(s=>!canDo(s));
+  if(C.id==='uni')yes.sort((a,b)=>(notaEf(b)>=b.corte)-(notaEf(a)>=a.corte)||b.corte-a.corte);
+  const row=s=>{let tag='';
+    if(S.tit[s.id])tag='<span class="tag ok">Ya lo tienes</span>';
+    else if(s.kind==='grado')tag=notaEf(s)>=s.corte?'<span class="tag ok">Te llega la nota</span>':'<span class="tag">Solo privada</span>';
+    const meta=[s.months>=12?NF1.format(s.months/12)+' años':s.months+' meses'];if(s.kind==='grado')meta.push('nota de corte '+NF2.format(s.corte));
+    return `<button class="row pick" data-a="estInfo" data-v="${s.id}"><span class="info"><b>${esc(s.n)}</b><span class="meta">${meta.join(' · ')}</span>${canDo(s)||S.tit[s.id]?'':`<span class="req">Necesitas: ${missing(s.req).map(esc).join(' · ')}</span>`}</span>${tag}<span class="chev">›</span></button>`};
+  return (yes.length?yes.map(row).join(''):'<p class="meta">Ahora mismo no puedes empezar ninguno de estos.</p>')
+    +(no.length?(E.all?`<h3 class="grp">Todavía no puedes</h3>${no.map(row).join('')}`:`<button class="ghost" data-a="estAll">Ver también los ${no.length} que todavía no puedes hacer</button>`):'')}
+function estInfo(id){const s=ST[id],a=age(),jobs=Object.values(JOBS).filter(j=>j.from===id);
+  const lines=[(s.months>=12?NF1.format(s.months/12)+' años':s.months+' meses')+(s.course||a<18?'':' (a distancia, un 50 % más)')];
+  if(s.kind==='grado'){lines.push('Nota de corte: '+NF2.format(s.corte)+' · tu nota para esta carrera: '+NF2.format(notaEf(s)));lines.push('Pública: 1.300 € al año · privada: '+eur(s.rama==='sal'&&s.corte>12?20000:9500)+' al año')}
+  else if(s.course)lines.push('Coste: '+(s.cost?eur(s.cost):'gratis'));else if(s.cost)lines.push('Coste: '+eur(s.cost)+' en total');else if(s.costY)lines.push('Coste: '+eur(s.costY)+' al año');
+  if(s.pay)lines.push('Te pagan '+eur(s.pay)+' al mes mientras estudias.');
+  if(jobs.length)lines.push('Salidas: '+jobs.map(j=>j.n+' ('+eur(netAnnual(j.sal)/12)+' netos/mes)').join(', ')+'.');
+  else if(s.kind==='bach')lines.push('Al terminar haces la PAU para entrar en la universidad.');
+  const m=missing(s.req);if(m.length)lines.push('Necesitas: '+m.join(', ')+'.');
+  if(S.tit[id])lines.push('Ya tienes este título.');
+  const b=[{t:'Cerrar'}],go=(mode,priv)=>()=>{enroll(id,mode,priv);UI.est={};render()};
+  if(!S.tit[id]&&!m.length){
+    if(s.course)b.push({t:'Apuntarte',pri:1,fn:go('pres')});
+    else if(s.kind==='grado'){if(notaEf(s)>=s.corte){b.push({t:'Universidad pública',pri:1,fn:go('pres')});if(a>=18)b.push({t:'A distancia',fn:go('dist')})}if(id!=='grado_agm')b.push({t:'Universidad privada',fn:go('pres',1)})}
+    else{b.push({t:'Presencial',pri:1,fn:go('pres')});if(a>=18)b.push({t:'A distancia',fn:go('dist')})}}
+  ask(s.n,lines.join('\n'),b)}
 
 // ---------- TRABAJO ----------
 const JOB_CATS=[['para','Para ti'],['sin','Sin estudios'],['pt','Media jornada'],['fp','FP y oficios'],['uni','Universidad'],['opo','Oposiciones'],['fama','Fama y talento']];
@@ -584,7 +627,9 @@ $('#m-b').addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(
 // ---------- eventos de la interfaz ----------
 const A={
   filter:d=>{UI.f[d.k]=d.v;UI.q[UI.tab]='';render()},
-  go:d=>{if(d.f)UI.f[d.v]=d.f;show(d.v)},
+  go:d=>{if(d.f)UI.f[d.v]=d.f;if(d.v==='estudios')UI.est={};show(d.v)},
+  estCat:d=>{UI.est={cat:d.v};UI.q.estudios='';render();scrollTo(0,0)},estRama:d=>{UI.est.rama=d.v;UI.q.estudios='';render();scrollTo(0,0)},
+  estBack:()=>{if(UI.est.rama)UI.est={cat:UI.est.cat};else UI.est={};UI.q.estudios='';render();scrollTo(0,0)},estAll:()=>{UI.est.all=1;render()},estInfo:d=>estInfo(d.v),
   act:d=>doAct(d.v),rel:d=>{REL[d.v]();render()},
   hab:d=>{S.hab[d.v]=!S.hab[d.v];render()},
   enroll:d=>enroll(d.v,d.m||'pres',!!d.p),
@@ -605,7 +650,7 @@ const A={
   loan:d=>loan(+d.v),payLoan:d=>payLoan(+d.v),
   buy:d=>buy(d.v,false),buyM:d=>buy(d.v,true),sell:d=>sell(+d.u),mode:d=>setMode(+d.u,d.v),
   speed:d=>{S.speed=+d.v;header()},next:()=>{UI.acc=0;advance()},
-  tab:d=>show(d.v),
+  tab:d=>{if(d.v==='estudios'&&UI.tab==='estudios')UI.est={};show(d.v)},
   reset:()=>ask('¿Empezar de cero?','Perderás esta vida y todo tu dinero.',[{t:'Cancelar'},{t:'Empezar de cero',pri:1,fn:()=>{S=newLife();save();startScreen()}}]),
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled||el.tagName==='SELECT')return;const f=A[el.dataset.a];if(f){f(el.dataset,el);if(!['tap','speed','next','tab'].includes(el.dataset.a))save()}});
@@ -621,7 +666,7 @@ function startScreen(){UI.tab='vida';
   box.innerHTML=`<p class="meta" style="margin:0 0 10px">Tienes 16 años y acabas de terminar la ESO. Naces en una familia ${esc(S.fam)} y tienes ${eur(S.money)} ahorrados. Todo lo demás lo decides tú.</p>
    <label>Tu nombre<input id="nm" value="${esc(S.name)}" maxlength="40"></label><button class="pri" id="go">Empezar a vivir</button>`;
   $('#modal').hidden=false;$('#nm').focus();
-  $('#go').onclick=()=>{const v=$('#nm').value.trim();if(v)S.name=v;S.started=true;$('#modal').hidden=true;UI.modal=null;log('Naces en una familia '+S.fam+'. Acabas de terminar la ESO.');save();show('vida')}}
+  $('#go').onclick=()=>{const v=$('#nm').value.trim();if(v)S.name=v;S.started=true;$('#modal').hidden=true;UI.modal=null;log('Naces en una familia '+S.fam+'. Acabas de terminar la ESO.');save();UI.est={};show('estudios')}}
 $('#nav').innerHTML=TABS.map(([id,n,d])=>`<button data-a="tab" data-v="${id}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</button>`).join('');
 let last=performance.now();
 setInterval(()=>{const now=performance.now(),dt=now-last;last=now;
