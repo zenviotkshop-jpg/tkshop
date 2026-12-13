@@ -299,3 +299,26 @@ button.sm{min-height:36px;padding:5px 12px;font-size:14px}
 .rank li>div{flex:1}.rank .num{width:22px;font-weight:800;color:var(--mut);text-align:center}
 .rank li.me{border:2px solid var(--verde);background:var(--soft2)}
 .rank .w{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* ===== gestión de negocios ===== */
+#h-date{font-size:12px;color:var(--mut);font-weight:600}
+#h-money.neg{color:var(--rojo)}
+.stars{color:#c77700;font-weight:800;white-space:nowrap;font-size:15px}
+.negc .split{align-items:center}
+.negc .inc.neg{color:var(--rojo)}
+.pend{color:var(--naranja-osc);font-weight:600;font-size:13px}
+.warn{background:#fdecea;color:var(--rojo);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600;margin:8px 0}
+.tip{background:var(--naranja-claro);color:var(--naranja-osc);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600;margin:8px 0}
+.probs{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:6px}
+.probs li{background:#fdecea;color:var(--rojo);border-radius:10px;padding:6px 10px;font-weight:600;font-size:14px}
+.probs li small{display:inline;color:inherit;font-weight:500}
+.probs.ok li{background:var(--naranja-claro);color:var(--naranja-osc)}
+.upgs{display:grid;gap:8px;margin-bottom:6px}
+.upg{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border:1px solid var(--linea);border-radius:14px;padding:10px 12px}
+.upg>div{flex:1}.upg small{display:block}
+.upg.done{background:var(--soft2);border-color:var(--verde)}
+.upg button{flex:none;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.ficha h3{margin-top:18px}
+.ficha .split h1{margin-bottom:4px}
+.job .split small{display:block}
+.log li small{display:block;font-size:11.5px}
