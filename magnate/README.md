@@ -1,15 +1,22 @@
-# Magnate
+# Magnate · simulador de vida
 
-Juego de simulación económica incremental (estilo *idle tycoon*) en una sola página HTML, en español.
+Simulador de vida realista en español, inspirado en los juegos de magnates. Empiezas con 16 años, recién terminada la ESO, y decides qué hacer con tu vida hasta que mueres; si tienes hijos, sigues jugando con tu heredero.
 
-Abre `index.html` en el navegador (móvil o escritorio). La partida se guarda sola en el navegador.
+Abre `index.html` en el navegador. La partida se guarda sola en el navegador.
 
-## Cómo se juega
+## Archivos
 
-- **Trabajo**: toca la moneda para ganar dinero. Págate la formación para ascender (de repartidor a consejero delegado) y cobrar más por toque.
-- **Negocios**: 11 negocios, del puesto de zumos a la agencia espacial. Producen dinero cada segundo; compra de x1, x10, x100 o el máximo. En los niveles 10, 25, 50, 100… duplican su producción.
-- **Finanzas**: banco con interés compuesto y bolsa con 8 empresas cuyos precios se mueven en directo; las noticias empujan las cotizaciones durante un rato.
-- **Inmuebles**: pisos, oficinas, rascacielos o una isla privada que pagan alquiler. Su precio sigue un índice inmobiliario.
-- **Lujo**: relojes, coches, yates, jets… cada uno sube tu **estatus**, que multiplica todos tus ingresos.
-- **Perfil**: estadísticas, logros y la **herencia**: te retiras, empiezas de cero y ganas puntos de legado (+10 % a todo por punto, para siempre).
-- Ganancias mientras no juegas (50 %, hasta 4 h) y **oportunidades** que aparecen de vez en cuando en la cabecera.
+- `index.html`: la página.
+- `estilo.css`: estilos. **Los colores están al principio, en variables** (`--verde`, `--naranja`…).
+- `datos.js`: todo el contenido (carreras, FP, trabajos, oposiciones, negocios, inversiones y compras). Para añadir algo, añade una línea a la lista que toque.
+- `juego.js`: la lógica y la interfaz.
+
+## Qué se puede hacer
+
+- **El tiempo pasa solo** (pausa, x1, x2, x5 o mes a mes). Cada mes cobras, pagas gastos, estudias y te pasan cosas.
+- **Estudios del sistema español**: 4 bachilleratos con PAU (nota sobre 14), 29 Grados Medios, 40 Grados Superiores, 99 grados universitarios con nota de corte (pública, privada o a distancia), másteres habilitantes, MBA, doctorado, cursos, carnets e idiomas.
+- **Trabajo**: más de 250 empleos con sueldos brutos realistas y cálculo de IRPF y Seguridad Social, ascensos, rendimiento, despidos, paro, horas extra y jubilación con pensión según lo cotizado. 30 oposiciones (policía, juez, notario, profesor, inspector de Hacienda…) y MIR con elección de especialidad, EIR, FIR y PIR. Carreras de fama: futbolista, streamer, músico, actor, póker…
+- **Negocios**: 37, desde una tienda online o un bar hasta una aerolínea; algunos necesitan título (farmacia, clínica dental, despacho de abogados…).
+- **Finanzas**: cuenta remunerada, fondos indexados, acciones con dividendos, bonos, oro, criptomonedas, crisis económicas, préstamos e hipotecas.
+- **Compras**: coches, motos, viviendas (para vivir o alquilar), barcos, aviones, relojes, joyas, arte, reliquias y antigüedades, coleccionismo, tecnología y mascotas. Cada cosa sube o pierde valor a su manera.
+- **Vida**: vivienda, estilo de vida, hábitos, actividades, pareja, boda, hijos, Lotería de Navidad, Primitiva, eventos aleatorios, quiebra y herencia.

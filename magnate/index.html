@@ -4,377 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Magnate</title>
-<meta name="claude:search" content="Magnate es un juego de simulación económica e incremental (idle tycoon) en español: empiezas repartiendo folletos y tocas una moneda para ganar dinero. Asciendes en tu carrera, compras y mejoras negocios que producen solos, inviertes en una bolsa con precios en movimiento, depositas en el banco, compras inmuebles con alquiler y artículos de lujo que suben tu estatus. Cabecera azul marino con una ciudad que se ilumina y acentos magenta.">
+<meta name="claude:search" content="Magnate es un simulador de vida realista en español: empiezas con 16 años al terminar la ESO y decides si haces Bachillerato, FP o te pones a trabajar. Puedes estudiar cualquier carrera, máster, oposición o MIR, trabajar en cientos de empleos, montar negocios, invertir en bolsa, fondos o criptomonedas y comprar coches, casas, arte, reliquias, barcos y jets. Diseño blanco con verde y naranja, al estilo de BitLife o de un juego de magnates.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--card:light-dark(#fff,#0e1b3d);--soft:light-dark(#f2f4fa,#0b1633);--ink:light-dark(#0b1f4b,#e8ecf7);--mut:light-dark(#56638a,#97a3c6);--line:light-dark(#dde2ef,#1c2b55);--navy:#0b1f4b;--acc:#e0115f;--acc2:light-dark(#b30c4b,#ff5c93);--up:light-dark(#0d7a48,#43d68f);--dn:light-dark(#c4122f,#ff7084)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-h1,h2,h3,.num{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05}
-h2{font-size:26px;margin:0}h3{font-size:19px;margin:22px 0 10px}
-small{font-size:13px;color:var(--mut)}
-button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:6px 12px}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button:disabled{opacity:.42;cursor:not-allowed}
-.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
-header{position:relative;background:var(--navy);color:#fff;overflow:hidden;min-height:200px}
-#sky{position:absolute;inset:auto 0 0 0;width:100%;height:120px}
-.hud{position:relative;max-width:760px;margin:0 auto;padding:18px 16px 92px}
-.brand{font:900 15px "Red Hat Display",sans-serif;letter-spacing:.02em;opacity:.8}
-#money{font:900 clamp(36px,9vw,52px)/1.05 "Red Hat Display",sans-serif;margin:6px 0 4px;font-variant-numeric:tabular-nums}
-.sub{font-size:15px;color:#c9d2ee}.sub b{color:#ff7aa8}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.chip{font-size:13px;background:rgba(255,255,255,.1);border-radius:99px;padding:3px 10px}
-#bonus{position:absolute;right:16px;top:16px;background:#fff;color:var(--navy);border:0;font-weight:700;border-radius:99px;box-shadow:0 0 0 0 rgba(224,17,95,.7);animation:pulse 1.2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(224,17,95,0)}100%{box-shadow:0 0 0 0 rgba(224,17,95,0)}}
-main{max-width:760px;margin:0 auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.meta{font-size:14px;color:var(--mut)}
-.job{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.pay{text-align:end}.pay b{display:block;font:900 24px "Red Hat Display",sans-serif;color:var(--acc2)}
-.stage{position:relative;display:grid;place-items:center;padding:18px 0 6px}
-#coin{width:min(64vw,250px);aspect-ratio:1;height:auto;border:0;background:none;padding:0;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .08s}
-#coin svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 18px rgba(11,31,75,.28))}
-#coin.hit{transform:scale(.93)}
-.float{position:fixed;pointer-events:none;font:900 22px "Red Hat Display",sans-serif;color:var(--acc2);animation:up .9s ease-out forwards;transform:translate(-50%,-50%);white-space:nowrap}
-@keyframes up{to{opacity:0;transform:translate(-50%,-140%)}}
-.hint{text-align:center;color:var(--mut);margin:4px 0 16px}
-.hint.hot{color:var(--acc2);font-weight:700}
-.next{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.next b{display:block;font-size:18px}
-.career{list-style:none;padding:0;margin:0;display:grid;gap:4px}
-.career li{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--mut);font-size:15px}
-.career li.done{color:var(--ink)}.career li.now{background:var(--acc);color:#fff;font-weight:700}
-.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.seg button{border:0;border-radius:0;min-width:52px}.seg button.on{background:var(--navy);color:#fff}
-.lead{color:var(--mut);margin:8px 0 14px}
-.list{display:grid;gap:8px}
-.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
-.badge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:900 16px "Red Hat Display",sans-serif;color:#fff;background:hsl(var(--h) 62% 42%)}
-.t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.lv{font-size:13px;font-weight:700;color:var(--acc2)}
-.bar{height:6px;background:var(--soft);border-radius:9px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
-.buy{display:grid;text-align:center;min-width:112px;line-height:1.2;font-size:13px}.buy b{font-size:15px}
-.buy:not(:disabled){border-color:var(--acc);color:var(--acc2)}
-.own .buy{color:var(--mut)}
-.stk{grid-template-columns:minmax(0,1fr) 110px}
-.stk .acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}.stk .acts button{flex:1;min-width:64px}
-.spark{width:110px;height:40px}.spark polyline{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
-.up{color:var(--up)}.dn{color:var(--dn)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.stat{background:var(--soft);border-radius:12px;padding:10px 12px}.stat b{display:block;font:900 20px "Red Hat Display",sans-serif}
-.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.btns button{flex:1;min-width:90px}
-.news{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
-.ach{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
-.ach li{padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--mut);font-size:14px}.ach li b{display:block;color:var(--ink)}
-.ach li.ok{background:var(--navy);color:#c9d2ee}.ach li.ok b{color:#fff}
-nav{position:fixed;inset:auto 0 0 0;background:var(--navy);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-nav button{border:0;border-radius:0;background:none;color:#aab5d8;display:grid;justify-items:center;gap:2px;font-size:12px;padding:8px 2px;min-height:62px}
-nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav button.on{color:#fff;box-shadow:inset 0 3px 0 var(--acc)}
-#modal{position:fixed;inset:0;background:rgba(4,10,28,.6);display:grid;place-items:center;padding:16px;z-index:9}
-#modal[hidden]{display:none}
-.box{background:var(--card);border-radius:18px;padding:20px;max-width:420px;width:100%}
-.box p{color:var(--mut)}
-.box .btns button{flex:1}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;z-index:8;border-left:4px solid var(--acc)}
-#toast.on{opacity:1}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header>
-  <svg id="sky" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-  <div class="hud">
-    <div class="brand">Magnate</div>
-    <div id="money">$0</div>
-    <div class="sub"><b id="ips">+$0/s</b> · Patrimonio <span id="nw">$0</span></div>
-    <div class="chips"><span class="chip" id="c-st">Estatus +0%</span><span class="chip" id="c-lg">Legado +0%</span></div>
+  <div class="hin">
+    <div class="top">
+      <div class="who"><b id="h-name"></b><span id="h-age"></span></div>
+      <div id="speed" aria-label="Velocidad del tiempo">
+        <button data-a="speed" data-v="0" aria-label="Pausa"><svg viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
+        <button data-a="speed" data-v="1" aria-label="Velocidad normal"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
+        <button data-a="speed" data-v="2">x2</button>
+        <button data-a="speed" data-v="5">x5</button>
+        <button data-a="next" aria-label="Pasar al mes siguiente">Mes ›</button>
+      </div>
+    </div>
+    <div class="money">
+      <div><small>Dinero</small><span id="h-money">0 €</span></div>
+      <div><small>Último mes</small><b id="h-bal">0 €</b></div>
+      <div><small>Patrimonio</small><b id="h-nw">0 €</b></div>
+    </div>
+    <div id="h-stats"></div>
   </div>
-  <button id="bonus" hidden>Oportunidad</button>
+  <div class="prog"><i id="h-prog"></i></div>
 </header>
 
-<main>
-  <section id="p-work"></section>
-  <section id="p-biz" hidden></section>
-  <section id="p-fin" hidden></section>
-  <section id="p-prop" hidden></section>
-  <section id="p-lux" hidden></section>
-  <section id="p-me" hidden></section>
-</main>
+<main id="main"></main>
 
-<nav><div id="nav">
-  <button data-act="tab" data-v="work"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Trabajo</button>
-  <button data-act="tab" data-v="biz"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>Negocios</button>
-  <button data-act="tab" data-v="fin"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Finanzas</button>
-  <button data-act="tab" data-v="prop"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12zM10 21v-5h4v5"/></svg>Inmuebles</button>
-  <button data-act="tab" data-v="lux"><svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9zM3 9h18M9 3l3 18 3-18"/></svg>Lujo</button>
-  <button data-act="tab" data-v="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</button>
-</div></nav>
+<nav><div id="nav"></div></nav>
 
 <div id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="m-t">
-  <h2 id="m-t"></h2><p id="m-x"></p>
-  <div class="btns"><button id="m-no">Cancelar</button><button id="m-ok" class="pri">Aceptar</button></div>
+  <h2 id="m-t" style="margin-top:0"></h2><p id="m-x"></p><div id="m-b"></div>
 </div></div>
 <div id="toast" role="status"></div>
 
-<script>
-{
-const $=s=>document.querySelector(s);
-const KEY='magnate-save-v1';
-const R=1.15, RATE=0.00005, OFFLINE_CAP=4*3600;
-const MILES=[10,25,50,100,150,200,300,400,500];
-
-const JOBS=[['Repartidor de folletos',1,0],['Camarero',4,300],['Dependiente',15,3000],['Administrativo',60,30000],['Programador',250,3e5],['Jefe de equipo',1200,4e6],['Director financiero',7000,6e7],['Consejero delegado',50000,1e9]]
-  .map(([n,pay,cost])=>({n,pay,cost}));
-const BIZ=[['zumo','Puesto de zumos',15,.6],['truck','Food truck',220,5],['cafe','Cafetería',2800,40],['lav','Lavandería',3e4,260],['gym','Gimnasio',3.2e5,1800],['rest','Restaurante',3.5e6,12000],['super','Supermercado',4e7,85000],['hotel','Cadena hotelera',5e8,6.5e5],['tech','Empresa tecnológica',6e9,5e6],['avi','Aerolínea',8e10,4e7],['esp','Agencia espacial',1e12,3.5e8]]
-  .map(([id,n,c,i],k)=>({id,n,c,i,h:(200+k*47)%360}));
-const STOCKS=[['nbx','Nubex','NBX',42,.025],['sol','Solaria Energía','SOL',18,.03],['frr','Ferrovía','FRR',65,.018],['agr','Agromar','AGR',9,.028],['ptx','Petrolux','PTX',120,.022],['mdk','Medikal','MDK',230,.03],['vlr','Velour Moda','VLR',55,.035],['kbt','Kobit (cripto)','KBT',1500,.07]]
-  .map(([id,n,t,p,v])=>({id,n,t,p,v}));
-const PROPS=[['est','Estudio en las afueras',6e4],['piso','Piso céntrico',3.5e5],['chal','Chalet con jardín',1.5e6],['atico','Ático con vistas',6e6],['ofi','Edificio de oficinas',4e7],['cc','Centro comercial',3e8],['rasc','Rascacielos',2.5e9],['isla','Isla privada',2e10],['ciud','Ciudad turística',2e11]]
-  .map(([id,n,c],k)=>({id,n,c,h:(20+k*31)%360}));
-const LUX=[['reloj','Reloj suizo','Accesorio',8000,1],['moto','Moto deportiva','Vehículo',45000,2],['coche','Deportivo italiano','Vehículo',3e5,4],['hiper','Hiperdeportivo','Vehículo',3e6,7],['yate','Yate de 40 metros','Barco',4e7,12],['jet','Jet privado','Avión',3e8,18],['arte','Colección de arte','Arte',3e9,28],['club','Club de fútbol','Deporte',4e10,45],['cohete','Cohete propio','Espacio',5e11,70]]
-  .map(([id,n,cat,c,s],k)=>({id,n,cat,c,s,h:(300+k*41)%360}));
-
-const fresh=()=>({money:0,bank:0,job:0,biz:{},stk:{},props:{},lux:{},taps:0,earned:0,run:0,legacy:0,heirs:0,ach:{},start:Date.now(),last:Date.now(),prices:{},hist:{},mkt:1,mode:1,tab:'work',played:0});
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d)return Object.assign(fresh(),d)}catch(e){}return fresh()}
-let S=load();
-function initMarket(){for(const s of STOCKS){if(!S.prices[s.id])S.prices[s.id]=s.p;if(!S.hist[s.id]||!S.hist[s.id].length){S.hist[s.id]=[];let p=s.p;for(let i=0;i<40;i++){p*=Math.exp(s.v*gauss()+.02*Math.log(s.p/p));S.hist[s.id].push(p)}S.prices[s.id]=p}}}
-function save(){S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-
-/* ---------- utilidades ---------- */
-function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
-const SUF=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];
-function fmt(n){const neg=n<0;n=Math.abs(n);let s;
-  if(n<1000)s=n.toLocaleString('es-ES',{maximumFractionDigits:n<100&&n%1?2:0});
-  else{const e=Math.floor(Math.log10(n)/3);if(e>=SUF.length)s=n.toExponential(2);else{const v=n/1000**e;s=v.toLocaleString('es-ES',{maximumFractionDigits:v<10?2:v<100?1:0})+' '+SUF[e]}}
-  return (neg?'-':'')+s}
-const money=n=>(n<0?'-$':'$')+fmt(Math.abs(n));
-const pct=n=>(n>=0?'+':'')+n.toLocaleString('es-ES',{maximumFractionDigits:1})+'%';
-const ini=n=>n.split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-function set(id,t){const e=document.getElementById(id);if(e&&e.textContent!==t)e.textContent=t}
-function dis(id,b){const e=document.getElementById(id);if(e)e.disabled=b}
-let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)}
-let modalFn=null;
-function ask(t,x,ok,fn,cancel=true){set('m-t',t);set('m-x',x);set('m-ok',ok);$('#m-no').hidden=!cancel;modalFn=fn;$('#modal').hidden=false;$('#m-ok').focus()}
-
-/* ---------- economía ---------- */
-const lvl=id=>S.biz[id]||0;
-const mm=l=>2**MILES.filter(m=>l>=m).length;
-const bizInc=b=>b.i*lvl(b.id)*mm(lvl(b.id));
-const rent=p=>p.c*.0005;
-const status=()=>LUX.reduce((a,x)=>a+(S.lux[x.id]?x.s:0),0);
-const mult=()=>(1+status()/100)*(1+S.legacy*.1);
-let frenzyUntil=0;
-const tapVal=()=>JOBS[S.job].pay*mult()*(Date.now()<frenzyUntil?3:1);
-const ips=()=>(BIZ.reduce((a,b)=>a+bizInc(b),0)+PROPS.reduce((a,p)=>a+(S.props[p.id]?rent(p):0),0))*mult();
-const propVal=p=>p.c*S.mkt;
-const stockVal=()=>STOCKS.reduce((a,s)=>a+(S.stk[s.id]?.q||0)*S.prices[s.id],0);
-const bizVal=()=>BIZ.reduce((a,b)=>a+b.c*(R**lvl(b.id)-1)/(R-1)*.5,0);
-const netWorth=()=>S.money+S.bank+stockVal()+bizVal()+PROPS.reduce((a,p)=>a+(S.props[p.id]?propVal(p):0),0)+LUX.reduce((a,x)=>a+(S.lux[x.id]?x.c*.5:0),0);
-const legacyPts=()=>Math.floor(Math.sqrt(S.run/1e8));
-function quote(b){const base=b.c*R**lvl(b.id);let k=S.mode;
-  if(k==='max'){k=Math.floor(Math.log(S.money*(R-1)/base+1)/Math.log(R));if(k<1)k=1}
-  return [k,base*(R**k-1)/(R-1)]}
-function earn(v){S.money+=v;S.earned+=v;S.run+=v}
-
-/* ---------- logros ---------- */
-const ACH=[
-  ['t100','Manos a la obra','Trabaja 100 veces',()=>S.taps>=100],
-  ['t1k','Incansable','Trabaja 1.000 veces',()=>S.taps>=1000],
-  ['b1','Emprendedor','Compra tu primer negocio',()=>BIZ.some(b=>lvl(b.id)>0)],
-  ['b25','Franquicia','Lleva un negocio al nivel 25',()=>BIZ.some(b=>lvl(b.id)>=25)],
-  ['b100','Cadena nacional','Lleva un negocio al nivel 100',()=>BIZ.some(b=>lvl(b.id)>=100)],
-  ['ball','Conglomerado','Ten los 11 negocios',()=>BIZ.every(b=>lvl(b.id)>0)],
-  ['s1','Inversor','Compra tu primera acción',()=>STOCKS.some(s=>S.stk[s.id]?.q>0)],
-  ['p1','Casero','Compra tu primer inmueble',()=>PROPS.some(p=>S.props[p.id])],
-  ['l1','Capricho','Compra tu primer artículo de lujo',()=>LUX.some(x=>S.lux[x.id])],
-  ['j5','Ejecutivo','Llega a jefe de equipo',()=>S.job>=5],
-  ['j7','La cima','Llega a consejero delegado',()=>S.job>=7],
-  ['m1','Millonario','Patrimonio de $1 M',()=>netWorth()>=1e6],
-  ['m9','Multimillonario','Patrimonio de $1 B',()=>netWorth()>=1e9],
-  ['m12','Leyenda','Patrimonio de $1 T',()=>netWorth()>=1e12],
-  ['h1','Dinastía','Cobra tu primera herencia',()=>S.heirs>=1],
-].map(([id,n,d,f])=>({id,n,d,f}));
-function checkAch(){for(const a of ACH)if(!S.ach[a.id]&&a.f()){S.ach[a.id]=Date.now();toast('Logro: '+a.n);if(tab==='me')rMe()}}
-
-/* ---------- mercado ---------- */
-const trend={};const news=[];
-function tickMarket(){
-  for(const s of STOCKS){let p=S.prices[s.id];const t=trend[s.id];
-    p*=Math.exp(s.v*gauss()+.02*Math.log(s.p/p)+(t?t.d:0));
-    if(t&&--t.n<=0)delete trend[s.id];
-    S.prices[s.id]=p;const h=S.hist[s.id];h.push(p);if(h.length>60)h.shift()}
-  S.mkt=Math.min(1.6,Math.max(.7,S.mkt*Math.exp(.004*gauss()+.01*Math.log(1.05/S.mkt))));
-  if(Math.random()<.07)makeNews();
-}
-const GOOD=['presenta resultados récord','firma un contrato millonario','lanza un producto que arrasa','recibe una inversión enorme'];
-const BAD=['está bajo investigación','pierde a su directora general','retira un producto defectuoso','rebaja sus previsiones'];
-function makeNews(){const s=STOCKS[Math.floor(Math.random()*STOCKS.length)],g=Math.random()<.5;
-  trend[s.id]={d:(g?1:-1)*s.v*.6,n:12};
-  const l=(g?GOOD:BAD)[Math.floor(Math.random()*4)];
-  news.unshift({g,t:s.n+' '+l});if(news.length>4)news.pop();if(tab==='fin')rNews()}
-
-/* ---------- ciudad ---------- */
-function drawSky(){
-  const w=400/BIZ.length;let h='';
-  BIZ.forEach((b,i)=>{const H=34+i*7+(i%3)*9,x=i*w+2,y=120-H,own=lvl(b.id)>0,lit=Math.min(1,lvl(b.id)/50);
-    h+=`<rect x="${x}" y="${y}" width="${w-4}" height="${H}" fill="${own?'#1d3a7e':'#13275a'}"/>`;
-    if(own)h+=`<rect x="${x}" y="${y-3}" width="${w-4}" height="3" fill="#e0115f"/>`;
-    for(let r=y+6;r<116;r+=9)for(let c=x+4;c<x+w-8;c+=8){const on=own&&((r*7+c*3)%10)/10<.25+lit*.7;h+=`<rect x="${c}" y="${r}" width="4" height="4" fill="${on?'#fff':'#20376f'}" opacity="${on?.85:1}"/>`}});
-  $('#sky').innerHTML=h}
-
-/* ---------- paneles ---------- */
-let tab=S.tab||'work';
-const COIN=`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="cf" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f3cfdc"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="#e0115f"/><circle cx="100" cy="100" r="82" fill="url(#cf)"/><circle cx="100" cy="100" r="72" fill="none" stroke="#e0115f" stroke-width="3" stroke-dasharray="2 6"/><text x="100" y="134" text-anchor="middle" font-family="Red Hat Display,sans-serif" font-weight="900" font-size="104" fill="#0b1f4b">$</text><path d="M48 62a62 62 0 0 1 40-26" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/></svg>`;
-
-function rWork(){const j=JOBS[S.job],nx=JOBS[S.job+1];
-  $('#p-work').innerHTML=`
-  <div class="job card"><div><small>Tu puesto</small><h2>${j.n}</h2></div><div class="pay"><small>Por toque</small><b id="w-pay"></b></div></div>
-  <div class="stage"><button id="coin" aria-label="Trabajar">${COIN}</button></div>
-  <p class="hint" id="w-hint">Toca la moneda para trabajar</p>
-  ${nx?`<div class="card next"><div><small>Siguiente ascenso</small><b>${nx.n}</b><span class="meta">${money(nx.pay*mult())} por toque · formación ${money(nx.cost)}</span></div><button class="pri" data-act="promote" id="w-pro">Formarte</button></div>`
-     :`<div class="card next"><b>Has llegado a lo más alto de tu carrera.</b></div>`}
-  <h3>Carrera</h3><ol class="career">${JOBS.map((x,i)=>`<li class="${i<S.job?'done':i==S.job?'now':''}"><span>${x.n}</span><span>${money(x.pay*mult())}</span></li>`).join('')}</ol>`;uWork()}
-function uWork(){set('w-pay',money(tapVal()));const nx=JOBS[S.job+1];if(nx)dis('w-pro',S.money<nx.cost);
-  const f=Date.now()<frenzyUntil,h=$('#w-hint');if(h){h.classList.toggle('hot',f);set('w-hint',f?`Frenesí: toques x3 durante ${Math.ceil((frenzyUntil-Date.now())/1000)} s`:'Toca la moneda para trabajar')}}
-
-function rBiz(){
-  $('#p-biz').innerHTML=`<div class="head"><h2>Negocios</h2><div class="seg">${[1,10,100,'max'].map(m=>`<button data-act="mode" data-v="${m}" class="${S.mode==m?'on':''}">${m=='max'?'Máx':'x'+m}</button>`).join('')}</div></div>
-  <p class="lead">Producen dinero sin parar. Al llegar a los niveles 10, 25, 50, 100… duplican su producción.</p>
-  <div class="list">${BIZ.map(b=>`<div class="item"><span class="badge" style="--h:${b.h}">${ini(b.n)}</span>
-    <div class="info"><div class="t"><b>${b.n}</b><span class="lv" id="bl-${b.id}"></span></div><div class="meta" id="bm-${b.id}"></div><div class="bar"><i id="bb-${b.id}"></i></div></div>
-    <button class="buy" data-act="biz" data-id="${b.id}" id="bt-${b.id}"><span id="bk-${b.id}"></span><b id="bc-${b.id}"></b></button></div>`).join('')}</div>`;uBiz()}
-function uBiz(){const m=mult();
-  for(const b of BIZ){const L=lvl(b.id),[k,c]=quote(b),nm=MILES.find(x=>x>L),pm=[0,...MILES].filter(x=>x<=L).pop();
-    set('bl-'+b.id,L?'Nivel '+L:'Sin abrir');
-    set('bm-'+b.id,(L?money(bizInc(b)*m)+'/s':money(b.i*m)+'/s por nivel')+(nm?` · x2 en nivel ${nm}`:''));
-    const bar=document.getElementById('bb-'+b.id);if(bar)bar.style.width=(nm?(L-pm)/(nm-pm)*100:100)+'%';
-    set('bk-'+b.id,(L?'Ampliar':'Abrir')+' x'+k);set('bc-'+b.id,money(c));dis('bt-'+b.id,c>S.money)}}
-
-function rFin(){
-  $('#p-fin').innerHTML=`<h2>Finanzas</h2>
-  <div class="card" style="margin-top:12px"><div class="head"><div><small>Banco · interés compuesto ${pct((Math.exp(RATE*3600)-1)*100)} por hora</small><div class="num" style="font-size:28px;font-weight:900" id="f-bank"></div></div><div class="meta" id="f-bint"></div></div>
-    <small style="display:block;margin-top:10px">Depositar</small><div class="btns" style="margin-top:4px"><button data-act="dep" data-v=".25">25%</button><button data-act="dep" data-v=".5">50%</button><button data-act="dep" data-v="1">Todo</button></div>
-    <small style="display:block;margin-top:8px">Retirar</small><div class="btns" style="margin-top:4px"><button data-act="wd" data-v=".5">50%</button><button data-act="wd" data-v="1">Todo</button></div></div>
-  <div class="card" style="margin-top:8px"><small>Noticias del mercado</small><ul class="news" id="f-news"></ul></div>
-  <h3>Bolsa</h3><p class="lead" id="f-port"></p>
-  <div class="list">${STOCKS.map(s=>`<div class="item stk"><div class="info"><div class="t"><b>${s.n}</b><small>${s.t}</small></div>
-      <div><span class="num" style="font-size:20px;font-weight:900" id="sp-${s.id}"></span> <span id="sc-${s.id}"></span></div><div class="meta" id="sh-${s.id}"></div></div>
-    <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline id="sg-${s.id}"/></svg>
-    <div class="acts"><button data-act="sb" data-id="${s.id}" data-v="1" id="s1-${s.id}">+1</button><button data-act="sb" data-id="${s.id}" data-v="10" id="s10-${s.id}">+10</button><button data-act="sb" data-id="${s.id}" data-v="max" id="sm-${s.id}">Comprar máx</button><button data-act="ss" data-id="${s.id}" id="ss-${s.id}">Vender todo</button></div></div>`).join('')}</div>`;rNews();uFin()}
-function rNews(){const e=$('#f-news');if(e)e.innerHTML=news.length?news.map(n=>`<li class="${n.g?'up':'dn'}">${n.g?'▲':'▼'} ${n.t}</li>`).join(''):'<li class="meta">Sin novedades por ahora.</li>'}
-function uFin(){set('f-bank',money(S.bank));set('f-bint',S.bank>0?'+'+money(S.bank*RATE)+'/s':'Deposita para ganar intereses');
-  let val=0,cost=0;
-  for(const s of STOCKS){const p=S.prices[s.id],h=S.hist[s.id],ch=(p/h[0]-1)*100,o=S.stk[s.id];
-    set('sp-'+s.id,money(p));const c=document.getElementById('sc-'+s.id);if(c){c.className=ch>=0?'up':'dn';c.textContent=pct(ch)}
-    set('sh-'+s.id,o?.q?`Tienes ${fmt(o.q)} · ${money(o.q*p)} · ${pct((o.q*p/o.c-1)*100)}`:'No tienes acciones');
-    if(o?.q){val+=o.q*p;cost+=o.c}
-    const mn=Math.min(...h),mx=Math.max(...h),g=document.getElementById('sg-'+s.id);
-    if(g){g.setAttribute('points',h.map((v,i)=>`${(i/(h.length-1)*100).toFixed(1)},${(38-(v-mn)/(mx-mn||1)*36).toFixed(1)}`).join(' '));g.style.stroke=ch>=0?'var(--up)':'var(--dn)'}
-    dis('s1-'+s.id,S.money<p);dis('s10-'+s.id,S.money<p*10);dis('sm-'+s.id,S.money<p);dis('ss-'+s.id,!o?.q)}
-  set('f-port',val?`Cartera: ${money(val)} (${pct((val/cost-1)*100)} sobre lo invertido)`:'Compra barato, vende caro. Las noticias mueven los precios durante un rato.')}
-
-function rProp(){
-  $('#p-prop').innerHTML=`<h2>Inmuebles</h2><p class="lead">Cobras alquiler cada segundo. Su precio sigue al mercado inmobiliario: <b id="pm"></b>.</p>
-  <div class="list">${PROPS.map(p=>{const o=S.props[p.id];return `<div class="item ${o?'own':''}"><span class="badge" style="--h:${p.h}">${ini(p.n)}</span>
-    <div class="info"><b>${p.n}</b><div class="meta">Alquiler ${money(rent(p)*mult())}/s${o?' · comprado por '+money(o):''}</div></div>
-    <button class="buy" data-act="${o?'pv':'pb'}" data-id="${p.id}" id="pt-${p.id}"><span>${o?'Vender':'Comprar'}</span><b id="pc-${p.id}"></b></button></div>`}).join('')}</div>`;uProp()}
-function uProp(){set('pm','índice '+Math.round(S.mkt*100)+'%');for(const p of PROPS){const v=propVal(p);set('pc-'+p.id,money(v));if(!S.props[p.id])dis('pt-'+p.id,S.money<v)}}
-
-function rLux(){
-  $('#p-lux').innerHTML=`<h2>Lujo</h2><p class="lead">Cada capricho sube tu estatus, y el estatus multiplica todo lo que ganas. Si vendes, recuperas la mitad.</p>
-  <div class="list">${LUX.map(x=>{const o=S.lux[x.id];return `<div class="item ${o?'own':''}"><span class="badge" style="--h:${x.h}">${ini(x.n)}</span>
-    <div class="info"><b>${x.n}</b><div class="meta">${x.cat} · estatus +${x.s}%${o?' · en tu colección':''}</div></div>
-    <button class="buy" data-act="${o?'lv':'lb'}" data-id="${x.id}" id="lt-${x.id}"><span>${o?'Vender':'Comprar'}</span><b>${money(o?x.c*.5:x.c)}</b></button></div>`}).join('')}</div>`;uLux()}
-function uLux(){for(const x of LUX)if(!S.lux[x.id])dis('lt-'+x.id,S.money<x.c)}
-
-function rMe(){
-  $('#p-me').innerHTML=`<h2>Perfil</h2>
-  <div class="grid2" style="margin-top:12px">${[['Patrimonio','s-nw'],['Ingresos','s-ips'],['Ganado en total','s-earn'],['Veces trabajadas','s-taps'],['Tiempo jugado','s-time'],['Multiplicador','s-mult']].map(([l,id])=>`<div class="stat"><small>${l}</small><b id="${id}"></b></div>`).join('')}</div>
-  <h3>Herencia</h3>
-  <div class="card"><p style="margin-top:0">Retírate y deja tu imperio a tu heredero. Empiezas de cero, pero cada punto de legado suma <b>+10%</b> a todo lo que ganes, para siempre.</p>
-    <div class="head"><div><small>Recibirías</small><div class="num" style="font-size:26px;font-weight:900" id="h-pts"></div><div class="meta" id="h-next"></div></div><button class="pri" data-act="heir" id="h-btn">Retirarse</button></div></div>
-  <h3>Logros</h3><ul class="ach">${ACH.map(a=>`<li class="${S.ach[a.id]?'ok':''}"><b>${a.n}</b>${a.d}</li>`).join('')}</ul>
-  <h3>Partida</h3><p class="meta">Se guarda sola en este navegador cada pocos segundos.</p><button data-act="reset">Borrar partida y empezar de nuevo</button>`;uMe()}
-function uMe(){set('s-nw',money(netWorth()));set('s-ips',money(ips())+'/s');set('s-earn',money(S.earned));set('s-taps',fmt(S.taps));
-  const t=Math.floor(S.played),hh=Math.floor(t/3600),mi=Math.floor(t%3600/60);set('s-time',hh?`${hh} h ${mi} min`:`${mi} min`);
-  set('s-mult','x'+mult().toLocaleString('es-ES',{maximumFractionDigits:2}));
-  const p=legacyPts();set('h-pts',p+' punto'+(p==1?'':'s')+' de legado');set('h-next',`Siguiente punto al ganar ${money((p+1)**2*1e8)} en esta vida (llevas ${money(S.run)})`);dis('h-btn',p<1)}
-
-const PANELS={work:[rWork,uWork],biz:[rBiz,uBiz],fin:[rFin,uFin],prop:[rProp,uProp],lux:[rLux,uLux],me:[rMe,uMe]};
-function show(t){tab=S.tab=t;for(const k in PANELS)$('#p-'+k).hidden=k!==t;
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===t));PANELS[t][0]();scrollTo(0,0)}
-function header(){set('money',money(S.money));set('ips','+'+money(ips())+'/s');set('nw',money(netWorth()));
-  set('c-st','Estatus +'+status()+'%');set('c-lg','Legado +'+S.legacy*10+'%')}
-
-/* ---------- acciones ---------- */
-const ACTS={
-  tab:v=>show(v),
-  mode:v=>{S.mode=v==='max'?'max':+v;rBiz()},
-  promote:()=>{const nx=JOBS[S.job+1];if(nx&&S.money>=nx.cost){S.money-=nx.cost;S.job++;toast('Ascendido a '+nx.n);rWork()}},
-  biz:(v,id)=>{const b=BIZ.find(x=>x.id===id),[k,c]=quote(b);if(c<=S.money){const first=!lvl(id);S.money-=c;S.biz[id]=lvl(id)+k;if(first)toast(b.n+' abierto');drawSky();uBiz()}},
-  dep:v=>{const a=S.money*+v;S.money-=a;S.bank+=a;uFin()},
-  wd:v=>{const a=S.bank*+v;S.bank-=a;S.money+=a;uFin()},
-  sb:(v,id)=>{const p=S.prices[id],n=v==='max'?Math.floor(S.money/p):+v;if(n<1||n*p>S.money)return;S.money-=n*p;const o=S.stk[id]||(S.stk[id]={q:0,c:0});o.q+=n;o.c+=n*p;uFin()},
-  ss:(v,id)=>{const o=S.stk[id];if(!o?.q)return;const g=o.q*S.prices[id];earnSale(g,g-o.c);delete S.stk[id];uFin()},
-  pb:(v,id)=>{const p=PROPS.find(x=>x.id===id),c=propVal(p);if(S.money>=c){S.money-=c;S.props[id]=c;toast(p.n+' comprado');rProp()}},
-  pv:(v,id)=>{const p=PROPS.find(x=>x.id===id),c=propVal(p);ask('Vender '+p.n,`Lo venderías por ${money(c)} y dejarías de cobrar su alquiler.`,'Vender',()=>{earnSale(c,c-S.props[id]);delete S.props[id];rProp()})},
-  lb:(v,id)=>{const x=LUX.find(y=>y.id===id);if(S.money>=x.c){S.money-=x.c;S.lux[id]=1;toast(`${x.n}: estatus +${x.s}%`);rLux()}},
-  lv:(v,id)=>{const x=LUX.find(y=>y.id===id);ask('Vender '+x.n,`Recuperarías ${money(x.c*.5)} y perderías +${x.s}% de estatus.`,'Vender',()=>{S.money+=x.c*.5;delete S.lux[id];rLux()})},
-  heir:()=>{const p=legacyPts();if(p<1)return;ask('Retirarse',`Tu heredero empezará de cero con ${p} punto${p==1?'':'s'} más de legado (+${p*10}% a todo). Conservas logros y estadísticas.`,'Retirarse',()=>{
-    const k={legacy:S.legacy+p,heirs:S.heirs+1,ach:S.ach,taps:S.taps,earned:S.earned,start:S.start,played:S.played,prices:S.prices,hist:S.hist,mkt:S.mkt,mode:S.mode};
-    S=Object.assign(fresh(),k);drawSky();show('work');toast('Nueva generación: legado +'+S.legacy*10+'%')})},
-  reset:()=>ask('Borrar partida','Perderás todo tu progreso, incluido el legado. No se puede deshacer.','Borrar',()=>{S=fresh();initMarket();save();drawSky();show('work')}),
-};
-function earnSale(total,profit){S.money+=total;if(profit>0){S.earned+=profit;S.run+=profit}toast((profit>=0?'Ganancia ':'Pérdida ')+money(Math.abs(profit)))}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&!t.disabled&&ACTS[t.dataset.act]){ACTS[t.dataset.act](t.dataset.v,t.dataset.id);header()}});
-
-function tap(x,y){const v=tapVal();earn(v);S.taps++;
-  const c=$('#coin');c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),80);
-  const f=document.createElement('div');f.className='float';f.textContent='+'+money(v);
-  f.style.left=x+(Math.random()*40-20)+'px';f.style.top=y+'px';document.body.appendChild(f);f.addEventListener('animationend',()=>f.remove());
-  setTimeout(()=>f.remove(),1200);header()}
-document.addEventListener('pointerdown',e=>{if(e.target.closest('#coin')){e.preventDefault();tap(e.clientX,e.clientY)}});
-document.addEventListener('keydown',e=>{if(e.target.id==='coin'&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(e.repeat)return;const r=e.target.getBoundingClientRect();tap(r.left+r.width/2,r.top+r.height/3)}});
-
-$('#m-ok').onclick=()=>{$('#modal').hidden=true;const f=modalFn;modalFn=null;f&&f();header()};
-$('#m-no').onclick=()=>{$('#modal').hidden=true;modalFn=null};
-
-/* ---------- oportunidades ---------- */
-let nextBonus=Date.now()+45000,bonusEnd=0;
-$('#bonus').onclick=()=>{$('#bonus').hidden=true;bonusEnd=0;
-  if(Math.random()<.3){frenzyUntil=Date.now()+20000;toast('Frenesí: tus toques valen x3 durante 20 s');show('work')}
-  else{const g=Math.max(ips()*90,tapVal()*60);earn(g);toast('Un cliente te paga '+money(g))}
-  nextBonus=Date.now()+60000+Math.random()*60000;header()};
-
-/* ---------- bucle ---------- */
-let lastTick=Date.now(),n=0;
-function tick(){const now=Date.now(),dt=Math.min((now-lastTick)/1000,OFFLINE_CAP);lastTick=now;
-  earn(ips()*dt);S.bank*=Math.exp(RATE*dt);S.played+=dt;
-  if(now>nextBonus&&!bonusEnd){$('#bonus').hidden=false;bonusEnd=now+12000}
-  if(bonusEnd&&now>bonusEnd){$('#bonus').hidden=true;bonusEnd=0;nextBonus=now+60000+Math.random()*60000}
-  n++;header();
-  if(n%3==0)PANELS[tab][1]();
-  if(n%30==0){tickMarket();if(tab==='fin')uFin();if(tab==='prop')uProp()}
-  if(n%10==0)checkAch();
-  if(n%50==0)save()}
-
-/* ---------- arranque ---------- */
-initMarket();
-const away=Math.min((Date.now()-S.last)/1000,OFFLINE_CAP);
-if(away>30){const g=ips()*away*.5,b=S.bank*(Math.exp(RATE*away)-1);earn(g);S.bank+=b;
-  if(g+b>0){const h=Math.floor(away/3600),m=Math.floor(away%3600/60);ask('Bienvenido de vuelta',`En ${h?h+' h ':''}${m} min fuera tus negocios ganaron ${money(g)}${b>0?' y el banco '+money(b)+' en intereses':''}.`,'Cobrar',null,false)}}
-drawSky();show(tab);header();
-setInterval(tick,100);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-addEventListener('pagehide',save);
-}
-</script>
+<script src="datos.js"></script>
+<script src="juego.js"></script>
 </body>
 </html>
