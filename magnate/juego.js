@@ -579,16 +579,16 @@ const TABS=[['vida','Vida','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 1
 const STATS=[['salud','Salud'],['int','Inteligencia'],['carisma','Carisma'],['disc','Disciplina'],['olfato','Olfato para los negocios'],['forma','Forma física']];
 function bar(v,cls){return `<span class="mbar ${cls||''}"><i style="width:${clamp(v,0,100)}%"></i></span>`}
 function header(){const st=S.st,T=S.last;
-  $('#h-name').textContent=S.name;$('#h-age').textContent=age()+' años · '+city()[0]+' · '+S.year;
+  $('#h-name').textContent=S.name;$('#h-age').textContent=age()+' años · '+city()[0];
   $('#h-money').textContent=eur(S.money);$('#h-money').classList.toggle('neg',S.money<0);
   const v=T?T.tot:0,b=$('#h-bal');b.textContent=(v>=0?'+':'')+eur(v);b.className=v>=0?'pos':'neg';
   $('#h-nw').textContent=eur(netWorth());
-  $('#h-stats').innerHTML=STATS.map(([k,n],i)=>`<div title="${n}"><span>${n.split(' ')[0]}<b>${Math.round(st[k])}</b></span>${bar(st[k],i%2?'o':'')}</div>`).join('');
   const mid=S.ageM%12!==0;
-  $('#yearbtn').textContent=mid?`Seguir con el año (quedan ${12-S.ageM%12} meses)`:'Pasar al año siguiente';
+  $('#yearbtn').innerHTML=mid?`Seguir el año ›<small>quedan ${12-S.ageM%12} meses</small>`:`Cumplir ${age()+1} años ›<small>pasar al año siguiente</small>`;
   $('#yearbtn').disabled=!!UI.dead}
 function show(t){UI.tab=t;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===t));render();scrollTo(0,0)}
-function render(){header();const a=document.activeElement;
+function render(){header();revisarMetas();const a=document.activeElement;
+  const tg=S.started?(pasos().find(x=>x.go)||{}).go:null;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('dot',b.dataset.v===tg&&UI.tab!==tg));
   if(a&&a.dataset&&a.dataset.q!=null){const l=$('#lst');if(l)l.innerHTML=LISTS[UI.tab]();return}
   $('#main').innerHTML=VIEWS[UI.tab]()}
 const chips=(key,opts)=>`<div class="chips">${opts.map(([v,n])=>`<button class="chip ${UI.f[key]===v?'on':''}" data-a="filter" data-k="${key}" data-v="${esc(v)}">${n}</button>`).join('')}</div>`;
@@ -662,19 +662,49 @@ function ocupacion(){const j=J();if(S.study&&ST[S.study.id].kind==='res')return 
   if(v.length)o=(o?o+' · ':'')+(v.length>1?'dueñ'+sexo('o','a')+' de '+v.length+' empresas':sexo('Dueño','Dueña')+' de '+v[0].nombre);
   if(o)return o;if(S.study)return 'Estudiante';if(S.retired)return sexo('Jubilado','Jubilada');if(S.paro)return 'En paro';return 'Sin trabajo'}
 function estadoSalud(v){return v>=85?'Excelente':v>=70?'Buena':v>=50?'Regular':v>=30?'Mala':'Muy mala'}
+
+// ---------- guía: qué hacer ahora y objetivos ----------
+function pasos(){const P=[],a=age(),v=vivas(),gana=S.job||v.length||S.retired;
+  if(!S.study&&!S.job&&!v.length&&!S.retired&&!S.opo&&a<18)P.push({t:'Elige qué hacer después de la ESO',d:'Lo normal es seguir estudiando: Bachillerato si quieres ir a la universidad, o FP para aprender un oficio. También puedes ponerte a trabajar o montar algo pequeño.',go:'estudios',b:'Ver estudios',go2:'trabajo',b2:'Ponerme a trabajar'});
+  else if(!gana&&!S.study&&!S.opo)P.push({t:'Ahora mismo no ganas dinero',d:'Busca un trabajo o monta un negocio pequeño. Sin ingresos, tus ahorros se gastan cada mes.',go:'trabajo',b:'Buscar trabajo',go2:'negocios',b2:'Montar un negocio'});
+  v.filter(b=>b.forma==='sl'&&b.caja<0).slice(0,1).forEach(b=>P.push({t:b.nombre+' se ha quedado sin caja',d:'Mete dinero en la empresa, pide un préstamo o baja gastos para que no quiebre.',go:'negocios',u:b.u,b:'Ver la empresa'}));
+  if(S.study&&!S.job&&!v.length)P.push({t:'Gana algo mientras estudias',d:'Un trabajo de media jornada te da dinero sin dejar los estudios.',go:'trabajo',f:'pt',b:'Ver trabajos de media jornada'});
+  if(S.money>4000&&!invVal()&&!S.ahorro&&P.length<2)P.push({t:'Tienes '+eur(S.money)+' parados',d:'Mételos en la cuenta remunerada o en un fondo indexado para que crezcan solos.',go:'finanzas',b:'Ir a Finanzas'});
+  if(gana&&!S.emp.length&&S.money>=1500&&P.length<2)P.push({t:'Monta tu primera empresa',d:'Casi todas las grandes fortunas vienen de un negocio propio. Algunos empiezan con muy poco dinero.',go:'negocios',b:'Ver negocios'});
+  P.push({t:'Pasa el año',d:'Cuando lo tengas todo decidido, pulsa el botón naranja de arriba. Cobras, pagas tus gastos y cumples un año más.',year:1,b:'Cumplir '+(a+1)+' años'});
+  return P.slice(0,3)}
+const METAS=[
+  ['Decide tu camino','Empieza unos estudios, un trabajo o un negocio.',()=>S.study||S.job||S.emp.length||S.opo],
+  ['Tu primer ingreso','Consigue un trabajo o un negocio que te dé dinero.',()=>S.job||vivas().length],
+  ['10.000 €','Llega a 10.000 € de patrimonio.',()=>netWorth()>=1e4],
+  ['Tu propia empresa','Monta tu primer negocio en Empresas.',()=>S.emp.length],
+  ['Pon tu dinero a trabajar','Invierte o ahorra en Finanzas.',()=>invVal()>0||S.ahorro>0],
+  ['Tu primera casa','Compra una vivienda en Compras.',()=>S.own.some(o=>SHOP[o.id].model==='house')],
+  ['100.000 €','Llega a 100.000 € de patrimonio.',()=>netWorth()>=1e5],
+  ['Millonario','Llega a 1 millón de patrimonio.',()=>netWorth()>=1e6],
+  ['10 millones','Llega a 10 millones de patrimonio.',()=>netWorth()>=1e7],
+  ['Gran fortuna','Llega a 100 millones de patrimonio.',()=>netWorth()>=1e8]];
+function revisarMetas(){if(!S.started)return;S.metas=S.metas||[];METAS.forEach((m,i)=>{if(!S.metas.includes(i)&&m[2]()){S.metas.push(i);if(S.t>0||i>0)setTimeout(()=>toast('Objetivo cumplido: '+m[0]),50)}})}
+function guiaHtml(){const P=pasos(),M=S.metas||[],nx=METAS.findIndex((m,i)=>!M.includes(i));
+  return `<h2 style="margin-top:4px">Qué hacer ahora</h2><section class="card guia"><ol>${P.map(p=>`<li><b>${esc(p.t)}</b><span>${esc(p.d)}</span><div class="btns">${p.year?`<button class="yr" data-a="year">${p.b} ›</button>`:`<button class="pri" data-a="go" data-v="${p.go}"${p.f?` data-f="${p.f}"`:''}${p.u?` data-u="${p.u}"`:''}>${p.b}</button>`}${p.go2?`<button data-a="go" data-v="${p.go2}">${p.b2}</button>`:''}</div></li>`).join('')}</ol></section>
+  <h2>Tus objetivos <span class="meta">· ${M.length} de ${METAS.length}</span></h2>
+  <section class="card metas">${nx>=0?`<div class="next"><small>Siguiente objetivo</small><b>${METAS[nx][0]}</b><span class="meta">${METAS[nx][1]}</span></div>`:'<div class="next"><b>Has cumplido todos los objetivos</b></div>'}
+  <ul>${METAS.map((m,i)=>`<li class="${M.includes(i)?'ok':i===nx?'cur':''}" title="${esc(m[1])}"><i>${M.includes(i)?'✓':i+1}</i>${esc(m[0])}</li>`).join('')}</ul></section>`}
+function capacidadesHtml(){return `<h2>Tus capacidades</h2><section class="card"><div class="mini">${STATS.map(([k,n],i)=>`<div><span>${n}<b>${Math.round(S.st[k])}</b></span>${bar(S.st[k],i%2?'o':'')}</div>`).join('')}</div>
+  <p class="meta">Suben estudiando, trabajando y con la experiencia. La inteligencia ayuda en los estudios, el carisma y el olfato en los negocios, y la salud te da años de vida.</p></section>`}
 function vida(){const a=age(),T=S.last||{L:{},tot:0},nw=netWorth(),pc=percentil(nw);
   const sig=HITOS.find(h=>h>nw),ant=[0,...HITOS].filter(h=>h<=nw).pop()||0;
   const led=Object.entries(T.L).filter(([,v])=>Math.abs(v)>=1).sort((x,y)=>y[1]-x[1]);
   const evs=S.log.filter(l=>S.last&&l.t>S.last.t0&&l.t<=S.last.t1);
   const homes=Object.entries(HOMES).filter(([k])=>k!=='padres'||S.padres.some(p=>p.vivo)).map(([k,h])=>[k,h.n+(h.c?' · '+eur(h.c*city()[1])+'/mes':'')]).concat(S.own.filter(o=>SHOP[o.id].hab).map(o=>['own:'+o.u,SHOP[o.id].n+' (tuya)']));
-  return `<section class="hero card">${miAvatar()}<div><h1>${esc(S.name)}</h1><p class="meta">${a} años · ${city()[0]} · familia ${CLASES[S.cls][1]}${S.gen>1?' · generación '+S.gen:''}</p>
+  return `${guiaHtml()}<h2>Tu personaje</h2><section class="hero card">${miAvatar()}<div><h1>${esc(S.name)}</h1><p class="meta">${a} años · ${city()[0]} · familia ${CLASES[S.cls][1]}${S.gen>1?' · generación '+S.gen:''}</p>
     <p class="occ">${esc(ocupacion())}</p><div class="traits">${S.ras.map(r=>`<span class="tag" title="${esc(RAS[r].d)}">${esc(G(RAS[r].n))}</span>`).join('')}</div></div>
     <div class="rich"><div><small>Patrimonio</small><b class="${nw<0?'neg':''}">${eur(nw)}</b></div><div><small>Más ${sexo('rico','rica')} que el</small><b>${NF1.format(pc)} %</b><small>de los españoles</small></div>
     ${sig?`<div class="goal"><small>Próxima meta: ${eur(sig)}</small>${bar((nw-ant)/(sig-ant)*100,'o')}</div>`:'<div class="goal"><small>Estás entre las mayores fortunas de España</small></div>'}</div></section>
-  ${!S.last&&!S.study&&!S.job?`<section class="card hi split"><b>Acabas de terminar la ESO. ¿Sigues estudiando, te pones a trabajar o montas algo?</b><div class="btns"><button class="pri" data-a="go" data-v="estudios">Estudios</button><button data-a="go" data-v="trabajo">Trabajo</button><button data-a="go" data-v="negocios">Empresas</button></div></section>`:''}
   ${S.last?`<h2>Tu año a los ${S.last.edad} años${S.last.n<12?' (hasta ahora)':''}</h2>
   <div class="year"><section class="card"><ul class="ledger">${led.map(([k,v])=>`<li><span>${esc(k)}</span><b class="${v>=0?'pos':'neg'}">${v>=0?'+':''}${eur(v)}</b></li>`).join('')||'<li><span>Sin movimientos</span></li>'}<li class="tot"><span>Balance del año</span><b class="${T.tot>=0?'pos':'neg'}">${T.tot>=0?'+':''}${eur(T.tot)}</b></li></ul></section>
   <section class="card"><span class="lab" style="margin-top:0">Lo que ha pasado</span><ul class="log">${evs.slice(0,14).map(l=>`<li class="${l.k}"><small>${MESES[l.m]} de ${l.y}</small>${esc(l.x)}</li>`).join('')||'<li class="meta">Un año tranquilo.</li>'}</ul></section></div>`:''}
+  ${capacidadesHtml()}
   <h2>Salud</h2>
   <section class="card"><div class="split"><div><b>${estadoSalud(S.st.salud)}</b> <span class="meta">· ${Math.round(S.st.salud)} / 100</span></div>
     <label class="sw"><input type="checkbox" data-a="seguro" ${S.seguro?'checked':''}> Seguro médico privado · ${eur(seguroCoste())}/mes</label></div>${bar(S.st.salud)}
@@ -857,7 +887,7 @@ function spark(h){const mn=Math.min(...h),mx=Math.max(...h);return `<svg class="
 const FIN_CATS=['Índices','España','EE. UU. y Europa','Renta fija','Oro y materias primas','Criptomonedas','Otras'];
 function finanzas(){const iv=invVal(),ov=ownVal(),bv=empVal(),d=debt(),nw=netWorth();
   const parts=[['Dinero en cuenta',Math.max(0,S.money)],['Cuenta remunerada',S.ahorro],['Inversiones',iv],['Inmuebles y bienes',ov],['Tus empresas',bv]];const mx=Math.max(1,...parts.map(p=>p[1]),d);
-  return `<h1>Finanzas</h1>
+  return `<h1>Finanzas</h1><p class="lead">Aquí guardas e inviertes tu dinero para que crezca. Lo más sencillo: la cuenta remunerada (sin riesgo) o un fondo indexado (a largo plazo).</p>
   <section class="card"><small>Patrimonio neto</small><div class="big ${nw<0?'neg':''}">${eur(nw)}</div>
    <div class="bars">${parts.map(([n,v])=>`<div><span>${n}</span><b>${eur(v)}</b>${bar(v/mx*100)}</div>`).join('')}<div><span>Deudas</span><b class="${d?'neg':''}">${d?'-':''}${eur(d)}</b>${bar(d/mx*100,'o')}</div></div></section>
   <section class="card eco e${S.eco}"><div class="split"><div><small>La economía</small><b>${ECO[S.eco]}</b></div><div><small>Tipos del BCE</small><b>${NF2.format(S.tipo)} %</b></div><div><small>Vivienda desde 2026</small><b>${pct(S.hpi-1)}</b></div></div></section>
@@ -880,7 +910,7 @@ function finanzasList(){const f=UI.f.fin;let out='';
 
 // ---------- COMPRAS ----------
 const CATS=[...new Set(TIENDA.map(t=>t[1]))];
-function compras(){return `<h1>Compras</h1><div class="cats">${chips('compras',[['mio','Lo que tienes ('+S.own.length+')'],...CATS.map(c=>[c,c])])}</div>${UI.f.compras==='mio'?'':search('Buscar…')}<div id="lst">${LISTS.compras()}</div><p class="meta credit">Fotos: Unsplash.</p>`}
+function compras(){return `<h1>Compras</h1><p class="lead">Coches, casas, arte, reliquias… Las casas puedes vivirlas o alquilarlas, y el arte y las reliquias suelen subir de valor.</p><div class="cats">${chips('compras',[['mio','Lo que tienes ('+S.own.length+')'],...CATS.map(c=>[c,c])])}</div>${UI.f.compras==='mio'?'':search('Buscar…')}<div id="lst">${LISTS.compras()}</div><p class="meta credit">Fotos: Unsplash.</p>`}
 const COMPORTA={car:'Pierde valor cada año',classic:'Suele revalorizarse',house:'Sigue el precio de la vivienda',art:'Su valor sube y baja',relic:'Suele revalorizarse',collect:'Su valor sube y baja',wine:'Mejora con los años',jewel:'Mantiene su valor',watch:'Suele revalorizarse',boat:'Pierde valor',plane:'Pierde valor',tech:'Pierde valor rápido',pet:'Compañía'};
 function comprasList(){const f=UI.f.compras;
   if(f==='mio')return S.own.length?`<div class="shop">${S.own.map(o=>{const it=SHOP[o.id],g=o.val/o.paid-1;return `<div class="item"><div class="pic">${FOTO(it.id)}<span class="badge ${g>=0?'up':'down'}">${pct(g)}</span></div><div class="body"><b class="nm">${esc(it.n)}</b>
@@ -897,7 +927,7 @@ const LISTS={vida:()=>'',estudios:estudiosList,trabajo:trabajoList,negocios:nego
 
 // ---------- ventanas ----------
 function ask(title,text,btns,force){const m={title,text,btns:btns||[{t:'Vale',pri:1}],force};if(UI.modal&&!force){UI.queue.push(m);return}if(UI.modal)UI.queue.unshift(UI.modal);openModal(m)}
-function openModal(m){UI.modal=m;$('#m-t').textContent=m.title;$('#m-x').textContent=m.text;
+function openModal(m){UI.modal=m;$('#m-t').textContent=m.title;const hx=!!(m.text&&m.text.html!=null);$('#m-x').classList.toggle('html',hx);if(hx)$('#m-x').innerHTML=m.text.html;else $('#m-x').textContent=m.text;
   $('#m-b').innerHTML=m.btns.map((b,i)=>`<button class="${b.pri?'pri':''}" data-mb="${i}">${esc(b.t)}</button>`).join('');$('#modal').hidden=false;const f=$('#m-b button:last-child');if(f)f.focus()}
 function closeModal(i){const m=UI.modal;$('#modal').hidden=true;UI.modal=null;const b=m&&m.btns[i];if(b&&b.fn)b.fn();if(UI.queue.length&&!UI.modal)openModal(UI.queue.shift());save();render()}
 $('#m-b').addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(b)closeModal(+b.dataset.mb)});
@@ -906,7 +936,7 @@ $('#m-b').addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(
 const emp=d=>S.emp.find(b=>b.u===+d.u);
 const A={
   filter:d=>{UI.f[d.k]=d.v;UI.q[UI.tab]='';render()},
-  go:d=>{if(d.v==='estudios')UI.est={};if(d.v==='negocios')UI.neg={};show(d.v)},
+  go:d=>{if(d.v==='estudios')UI.est={};if(d.v==='negocios')UI.neg=d.u?{u:+d.u}:{};if(d.f)UI.f[d.v]=d.f;show(d.v)},
   estCat:d=>{UI.est={cat:d.v};UI.q.estudios='';render();scrollTo(0,0)},estRama:d=>{UI.est.rama=d.v;UI.q.estudios='';render();scrollTo(0,0)},
   estBack:()=>{if(UI.est.rama)UI.est={cat:UI.est.cat};else UI.est={};UI.q.estudios='';render();scrollTo(0,0)},estAll:()=>{UI.est.all=1;render()},estInfo:d=>estInfo(d.v),
   dedS:d=>{S.dedS=+d.v;render()},dedW:d=>{S.dedW=+d.v;render()},
@@ -967,12 +997,18 @@ document.addEventListener('input',e=>{if(e.target.dataset.q!=null){UI.q[UI.tab]=
 // Un turno es un año de vida (de cumpleaños a cumpleaños). Si en medio hay que decidir algo, el año se para
 // y el botón pasa a «Seguir con el año» para terminarlo.
 function pasarAno(){if(!S.started||UI.modal||UI.dead)return;
-  if(S.ageM%12===0)S.turn={t0:S.t,L:{},tot:0,edad:age()};
-  if(!S.turn)S.turn={t0:S.t,L:{},tot:0,edad:age()};
+  if(S.ageM%12===0||!S.turn)S.turn={t0:S.t,L:{},tot:0,edad:age(),nw0:netWorth()};
   do{advance();if(UI.dead||(UI.modal&&UI.modal.btns.length>1)||UI.queue.some(q=>q.btns.length>1))break}while(S.ageM%12!==0);
-  const n=S.t-S.turn.t0;S.last={L:S.turn.L,tot:S.turn.tot,n,t0:S.turn.t0,t1:S.t,edad:S.turn.edad};
+  const n=S.t-S.turn.t0;S.last={L:S.turn.L,tot:S.turn.tot,n,t0:S.turn.t0,t1:S.t,edad:S.turn.edad,nw0:S.turn.nw0};
   if(S.ageM%12!==0&&!UI.dead)toast('El año se para: tienes algo que decidir');
-  save();if(S.ageM%12===0&&UI.tab!=='vida'&&!UI.modal)toast('Nuevo año. Mira el resumen en Vida');render();if(UI.tab==='vida')scrollTo(0,0)}
+  if(S.ageM%12===0&&!UI.dead)resumenAno();
+  save();render();if(UI.tab==='vida')scrollTo(0,0)}
+function resumenAno(){const T=S.last,evs=S.log.filter(l=>l.t>T.t0&&l.t<=T.t1&&l.k!=='x').slice(0,5),led=Object.entries(T.L).filter(([,v])=>Math.abs(v)>=1);
+  const nw=netWorth(),ing=led.filter(([,v])=>v>0).reduce((a,[,v])=>a+v,0),gas=led.filter(([,v])=>v<0).reduce((a,[,v])=>a+v,0),p=pasos()[0];
+  ask('Cumples '+age()+' años',{html:`<div class="resumen"><div class="kp"><div><small>Ingresos</small><b class="pos">+${eur(ing)}</b></div><div><small>Gastos</small><b class="neg">${eur(gas)}</b></div><div><small>Tu patrimonio</small><b>${eur(nw)}</b>${T.nw0!=null?`<small class="${nw>=T.nw0?'pos':'neg'}">${nw>=T.nw0?'+':''}${eur(nw-T.nw0)} este año</small>`:''}</div></div>
+    ${evs.length?`<small class="lab">Lo más importante del año</small><ul>${evs.map(l=>`<li>${esc(l.x)}</li>`).join('')}</ul>`:'<p class="meta">Un año tranquilo.</p>'}
+    ${p&&!p.year?`<div class="tip"><small>Te recomendamos</small><b>${esc(p.t)}</b></div>`:''}</div>`},
+    [...(p&&!p.year?[{t:p.b,fn:()=>A.go({v:p.go,f:p.f,u:p.u})}]:[]),{t:'Seguir',pri:1}])}
 
 // ---------- inicio ----------
 function startScreen(){UI.tab='vida';UI.dead=0;show('vida');
@@ -988,7 +1024,11 @@ function startScreen(){UI.tab='vida';UI.dead=0;show('vida');
   $('#modal').hidden=false;
   $('#otra').onclick=()=>{S=newLife();startScreen()};
   $('#go').onclick=()=>{const v=$('#nm').value.trim();if(v)S.name=v;S.started=true;$('#modal').hidden=true;UI.modal=null;
-    log(`Naces en ${city()[0]}, en una familia ${C[1]}. Terminas la ESO con un ${NF1.format(S.tit.eso.nota)}.`);save();UI.est={};show('vida')}}
+    log(`Naces en ${city()[0]}, en una familia ${C[1]}. Terminas la ESO con un ${NF1.format(S.tit.eso.nota)}.`);save();UI.est={};show('vida');
+    ask('Cómo se juega',{html:`<ol class="howto"><li><b>Tu objetivo: hacerte rico.</b> Empiezas con 16 años y casi sin dinero.</li>
+      <li><b>Decide qué hacer</b> en las pestañas de abajo: <b>Estudios</b>, <b>Trabajo</b>, <b>Empresas</b>, <b>Finanzas</b> (ahorrar e invertir) y <b>Compras</b>.</li>
+      <li><b>Pulsa el botón naranja</b> de arriba para pasar un año. Cobras, pagas tus gastos y te pasan cosas.</li>
+      <li>¿No sabes qué hacer? En <b>Vida</b> tienes siempre <b>«Qué hacer ahora»</b>, y un <b>punto naranja</b> en la pestaña a la que te conviene ir.</li></ol>`},[{t:'Empezar',pri:1}])}}
 $('#nav').innerHTML=TABS.map(([id,n,d])=>`<button data-a="tab" data-v="${id}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</button>`).join('');
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);
 window.__magnate={advance,pasarAno,get S(){return S},set S(v){S=v},UI,valorEmpresa,nuevaEmpresa,netWorth};

@@ -13,16 +13,15 @@
 <body>
 <header>
   <div class="hin">
-    <div class="top">
-      <div class="who"><b id="h-name"></b><span id="h-age"></span></div>
+    <div class="who"><b id="h-name"></b><span id="h-age"></span></div>
+    <div class="hrow">
+      <div class="money">
+        <div><small>Dinero</small><span id="h-money">0 €</span></div>
+        <div><small>Patrimonio</small><b id="h-nw">0 €</b></div>
+        <div class="hb"><small>Último año</small><b id="h-bal">0 €</b></div>
+      </div>
       <button id="yearbtn" data-a="year">Pasar al año siguiente</button>
     </div>
-    <div class="money">
-      <div><small>Dinero</small><span id="h-money">0 €</span></div>
-      <div><small>Último año</small><b id="h-bal">0 €</b></div>
-      <div><small>Patrimonio</small><b id="h-nw">0 €</b></div>
-    </div>
-    <div id="h-stats"></div>
   </div>
 </header>
 
@@ -31,7 +30,7 @@
 <nav><div id="nav"></div></nav>
 
 <div id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="m-t">
-  <h2 id="m-t" style="margin-top:0"></h2><p id="m-x"></p><div id="m-b"></div>
+  <h2 id="m-t" style="margin-top:0"></h2><div id="m-x"></div><div id="m-b"></div>
 </div></div>
 <div id="toast" role="status"></div>
 

@@ -43,16 +43,9 @@ label{font-size:13px;font-weight:600;color:var(--mut)}
 /* ---------- cabecera ---------- */
 header{position:sticky;top:0;z-index:6;background:var(--blanco);border-bottom:1px solid var(--linea)}
 .hin{max-width:900px;margin:0 auto;padding:10px 16px 8px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .who b{font-weight:800;margin-right:8px}.who span{color:var(--mut);font-size:14px}
-#yearbtn{min-height:46px;padding:8px 20px;border-radius:14px;font-weight:800;background:var(--naranja);border-color:var(--naranja);color:#fff;box-shadow:0 4px 12px rgba(244,124,32,.25)}
 #yearbtn:hover:not(:disabled){background:var(--naranja-osc)}
-.money{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin:6px 0 8px}
-#h-money{font-size:clamp(30px,8vw,42px);font-weight:800;color:var(--verde-osc);line-height:1;font-variant-numeric:tabular-nums}
 #h-money.neg{color:var(--rojo)}
-.money div{font-size:14px}.money div b{display:block;font-size:16px}
-#h-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-#h-stats span{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}#h-stats b{color:var(--tinta)}
 @media(max-width:520px){#h-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mbar{display:block;height:7px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:3px}
 .mbar i{display:block;height:100%;background:var(--verde);border-radius:9px;transition:width .4s}
@@ -104,7 +97,8 @@ nav{position:fixed;inset:auto 0 0 0;background:var(--blanco);border-top:1px soli
 #modal{position:fixed;inset:0;background:rgba(18,30,22,.45);display:grid;place-items:center;padding:16px;z-index:10}
 #modal[hidden]{display:none}
 .box{background:var(--blanco);border-radius:20px;padding:22px;max-width:460px;width:100%;max-height:90vh;overflow:auto;border-top:6px solid var(--verde)}
-.box p{white-space:pre-line;color:var(--mut)}
+.box p,#m-x{white-space:pre-line;color:var(--mut)}
+#m-x{margin:12px 0 16px}
 #m-b{display:flex;flex-wrap:wrap;gap:8px}#m-b button{flex:1 1 120px}#m-b label{flex:1 1 100%}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;z-index:11;border-left:5px solid var(--naranja)}
 #toast.on{opacity:1}
@@ -196,3 +190,49 @@ nav{position:fixed;inset:auto 0 0 0;background:var(--blanco);border-top:1px soli
 .cats .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
 .cats .chips::-webkit-scrollbar{display:none}
 .cats .chip{flex:none}
+
+/* ---------- cabecera compacta ---------- */
+.hin{padding:8px 16px 10px}
+.who{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.money{display:flex;gap:16px;align-items:flex-end;margin:0}
+.money div{font-size:13px;line-height:1.2}.money small{font-size:12px}
+.money div b{display:block;font-size:15px}
+#h-money{display:block;font-size:clamp(24px,7vw,34px);font-weight:800;color:var(--verde-osc);line-height:1.05;font-variant-numeric:tabular-nums}
+#yearbtn{flex:none;min-height:52px;padding:6px 16px;border-radius:14px;font-weight:800;font-size:16px;line-height:1.15;background:var(--naranja);border-color:var(--naranja);color:#fff;box-shadow:0 4px 12px rgba(244,124,32,.25);display:flex;flex-direction:column;align-items:center}
+#yearbtn small{font-size:11px;font-weight:600;opacity:.9;color:#fff}
+@media(max-width:430px){.money .hb{display:none}}
+/* punto en la pestaña recomendada */
+#nav button{position:relative}
+#nav button.dot::after{content:"";position:absolute;top:6px;right:calc(50% - 16px);width:10px;height:10px;border-radius:50%;background:var(--naranja);box-shadow:0 0 0 2px #fff;animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){#nav button.dot::after{animation:none}}
+/* qué hacer ahora */
+.guia ol{list-style:none;margin:0;padding:0;counter-reset:p}
+.guia li{counter-increment:p;position:relative;padding:12px 0 12px 42px;border-top:1px solid var(--linea)}
+.guia li:first-child{border-top:0;padding-top:2px}
+.guia li::before{content:counter(p);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--soft2);color:var(--verde-osc);font-weight:800;display:grid;place-items:center}
+.guia li:first-child::before{top:0;background:var(--verde);color:#fff}
+.guia li b{display:block;font-size:17px}
+.guia li span{display:block;color:var(--mut);font-size:14px;margin:2px 0 8px}
+.guia .yr{background:var(--naranja);border-color:var(--naranja);color:#fff;font-weight:700}
+/* objetivos */
+.metas .next{display:flex;flex-direction:column;background:var(--naranja-claro);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.metas .next b{font-size:18px}
+.metas ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.metas li{display:flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px 4px 4px;border-radius:99px;background:var(--soft);color:var(--mut)}
+.metas li i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:11px;font-weight:700}
+.metas li.ok{background:var(--soft2);color:var(--verde-osc);font-weight:600}.metas li.ok i{background:var(--verde);color:#fff}
+.metas li.cur{background:var(--naranja-claro);color:var(--naranja-osc);font-weight:700}.metas li.cur i{background:var(--naranja);color:#fff}
+/* resumen del año y tutorial */
+.resumen .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.resumen .kp div{background:var(--soft);border-radius:12px;padding:8px 10px}
+.resumen .kp b{display:block;font-size:17px}
+.resumen ul{margin:4px 0 10px;padding-left:18px}.resumen li{margin:4px 0;font-size:15px}
+.resumen .tip{display:flex;flex-direction:column;background:var(--naranja-claro);border-radius:12px;padding:8px 12px}
+.howto{padding-left:20px;margin:0}.howto li{margin:0 0 10px}
+#m-x.html{white-space:normal;color:var(--tinta)}
+#h-money,.money b{white-space:nowrap}
+#h-money{font-size:clamp(22px,6.2vw,34px)}
+.resumen .kp small.pos,.resumen .kp small.neg{font-weight:700}
+body:has(#modal:not([hidden])) #toast{bottom:auto;top:14px}
