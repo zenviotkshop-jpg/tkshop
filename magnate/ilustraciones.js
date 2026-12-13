@@ -178,3 +178,7 @@ const MAP={
 const cache={};
 return id=>cache[id]||(cache[id]=(MAP[id]||(()=>obj('<circle cx="160" cy="100" r="40" fill="#ccc"/>')))());
 })();
+
+// Fotos reales (Unsplash, licencia libre) en img/. Si un objeto no tiene foto, se usa su dibujo.
+const FOTOS=new Set('a_jet a_jetxl ar_emergente ar_goya ar_impres ar_lamina ar_miro ar_picasso ar_renac ar_sigloro ar_sorolla b_barca b_lancha b_motoagua b_superyate b_velero b_yate c_4x4 c_clasico c_compacto c_deportivo c_electrico c_hiper c_limusina c_premium c_super c_suv c_usado c_util co_camiseta co_carta co_comic co_guitarra co_juguetes co_vinilo co_vino co_whisky co_zapas j_alta j_anillo j_collar j_diamante j_reloj j_suizo m_custom m_naked m_racing m_trail p_caballo p_gato p_loro p_perro r_bolsillo r_manuscrito r_mapa r_oro r_quijote t_bici t_cine t_consola t_movil t_pc t_piscina t_tv v_adosado v_alpes v_atico v_bcn v_castillo v_cortijo v_edificio v_estudio v_garaje v_isla v_local v_mansion v_nave v_ny v_oficinas v_paris v_piso v_pueblo v_solar v_villa v_vinedo'.split(' '));
+const FOTO=id=>FOTOS.has(id)?`<img src="img/${id}.jpg" alt="" loading="lazy" decoding="async">`:ILUS(id);

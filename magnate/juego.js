@@ -880,16 +880,16 @@ function finanzasList(){const f=UI.f.fin;let out='';
 
 // ---------- COMPRAS ----------
 const CATS=[...new Set(TIENDA.map(t=>t[1]))];
-function compras(){return `<h1>Compras</h1><div class="cats">${chips('compras',[['mio','Lo que tienes ('+S.own.length+')'],...CATS.map(c=>[c,c])])}</div>${UI.f.compras==='mio'?'':search('Buscar…')}<div id="lst">${LISTS.compras()}</div>`}
+function compras(){return `<h1>Compras</h1><div class="cats">${chips('compras',[['mio','Lo que tienes ('+S.own.length+')'],...CATS.map(c=>[c,c])])}</div>${UI.f.compras==='mio'?'':search('Buscar…')}<div id="lst">${LISTS.compras()}</div><p class="meta credit">Fotos: Unsplash.</p>`}
 const COMPORTA={car:'Pierde valor cada año',classic:'Suele revalorizarse',house:'Sigue el precio de la vivienda',art:'Su valor sube y baja',relic:'Suele revalorizarse',collect:'Su valor sube y baja',wine:'Mejora con los años',jewel:'Mantiene su valor',watch:'Suele revalorizarse',boat:'Pierde valor',plane:'Pierde valor',tech:'Pierde valor rápido',pet:'Compañía'};
 function comprasList(){const f=UI.f.compras;
-  if(f==='mio')return S.own.length?`<div class="shop">${S.own.map(o=>{const it=SHOP[o.id],g=o.val/o.paid-1;return `<div class="item"><div class="pic">${ILUS(it.id)}<span class="badge ${g>=0?'up':'down'}">${pct(g)}</span></div><div class="body"><b class="nm">${esc(it.n)}</b>
+  if(f==='mio')return S.own.length?`<div class="shop">${S.own.map(o=>{const it=SHOP[o.id],g=o.val/o.paid-1;return `<div class="item"><div class="pic">${FOTO(it.id)}<span class="badge ${g>=0?'up':'down'}">${pct(g)}</span></div><div class="body"><b class="nm">${esc(it.n)}</b>
     <div class="price">${eur(o.val)}</div><div class="meta">Pagaste ${eur(o.paid)}${it.up?' · '+eur(it.up)+' al mes':''}${o.mode==='alquiler'&&it.yld?' · alquiler '+eur(o.val*it.yld/12)+' al mes':''}</div>
     ${it.model==='house'?`<div class="chips">${it.hab?`<button class="chip ${o.mode==='vivir'?'on':''}" data-a="mode" data-u="${o.u}" data-v="vivir">Vivir aquí</button>`:''}${it.yld?`<button class="chip ${o.mode==='alquiler'?'on':''}" data-a="mode" data-u="${o.u}" data-v="alquiler">Alquilar</button>`:''}<button class="chip ${o.mode==='vacia'?'on':''}" data-a="mode" data-u="${o.u}" data-v="vacia">Sin uso</button></div>`:''}
     ${it.model==='pet'?'':`<div class="btns"><button data-a="sell" data-u="${o.u}">Vender</button></div>`}</div></div>`}).join('')}</div>`:'<p class="meta">Todavía no tienes nada. Elige una categoría arriba para ver lo que puedes comprar.</p>';
   const L=Object.values(SHOP).filter(i=>i.cat===f&&match(i.n));
   return L.length?`<div class="shop">${L.map(i=>{const p=shopPrice(i),ok=hasReq(i.req),n=S.own.filter(o=>o.id===i.id).length,can=ok&&S.money>=p*(i.model==='house'?1.1:1);
-    return `<div class="item${can?'':' lock'}"><div class="pic">${ILUS(i.id)}${n?`<span class="badge own">Tienes ${n}</span>`:''}</div><div class="body"><b class="nm">${esc(i.n)}</b>
+    return `<div class="item${can?'':' lock'}"><div class="pic">${FOTO(i.id)}${n?`<span class="badge own">Tienes ${n}</span>`:''}</div><div class="body"><b class="nm">${esc(i.n)}</b>
     <div class="price">${eur(p)}</div><div class="meta">${COMPORTA[i.model]}${i.up?' · '+eur(i.up)+' al mes':''}${i.yld?' · alquilado rinde un '+NF1.format(i.yld*100)+' % al año':''}</div>${reqHtml(i.req)}
     <div class="btns"><button class="pri" data-a="buy" data-v="${i.id}" ${can?'':'disabled'}>Comprar</button>${i.model==='house'&&p>=50000?`<button data-a="buyM" data-v="${i.id}" ${ok&&age()>=18&&S.money>=p*.3?'':'disabled'}>Con hipoteca</button>`:''}</div></div></div>`}).join('')}</div>`:'<p class="meta">No hay nada con ese nombre.</p>'}
 const VIEWS={vida,estudios,trabajo,negocios,finanzas,compras};
