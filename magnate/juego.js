@@ -4,7 +4,7 @@
 //  MAGNATE · simulador de vida
 // ================================================================
 const $=s=>document.querySelector(s);
-const KEY='magnate-vida-v1', BASE_MS=8000;
+const KEY='magnate-vida-v1';
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const rnd=Math.random, clamp=(v,a,b)=>v<a?a:v>b?b:v, pick=a=>a[Math.floor(rnd()*a.length)], rint=(a,b)=>Math.floor(a+rnd()*(b-a+1));
 function gauss(){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
@@ -59,7 +59,7 @@ function newLife(h){
     study:null,curso:null,dedS:1,job:null,dedW:1,opo:null,mirPct:null,paro:null,cotiz:0,cotSum:0,cotRun:0,pension:0,retired:false,expM:0,
     biz:h?h.biz:[],own:h?h.own:[],inv:h?h.inv:{},loans:h?h.loans:[],prices:h?h.prices:m.prices,hist:h?h.hist:m.hist,hpi:h?h.hpi:1,crisis:0,
     home:'padres',life:1,hab:{},partner:null,kids:[],pend:[],cool:{},extra:0,
-    log:[],last:null,speed:1,look:{skin:pick(['#f3d2b8','#e8b991','#c98e63','#8d5a3b','#f7dcc6']),hair:pick(['#2b1d14','#5a3a1e','#8b5a2b','#c9a24b','#111'])},uid:h?h.uid:1,deaths:h?h.deaths:0}}
+    log:[],last:null,look:{skin:pick(['#f3d2b8','#e8b991','#c98e63','#8d5a3b','#f7dcc6']),hair:pick(['#2b1d14','#5a3a1e','#8b5a2b','#c9a24b','#111'])},uid:h?h.uid:1,deaths:h?h.deaths:0}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===1)return d}catch(e){}return newLife()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=load();
@@ -114,7 +114,7 @@ const homeItem=()=>S.home.startsWith('own:')?S.own.find(o=>'own:'+o.u===S.home):
 function hourly(){const j=J();if(!j||j.kind==='fame')return 7;return Math.max(7,netAnnual(jobGross())/1760*1.25)}
 
 // ---------------- el mes ----------------
-function advance(){
+function advance(quiet){
   const L={};const add=(k,v)=>{if(v)L[k]=(L[k]||0)+v};
   S.t++;S.ageM++;S.month=(S.month+1)%12;if(!S.month)S.year++;
   const a=age(),st=S.st,j=J();
@@ -182,7 +182,7 @@ function advance(){
   if(rnd()<.006&&!S.crisis){S.crisis=rint(10,20);log('Estalla una crisis económica: las bolsas y la vivienda caen.');toast('Crisis económica')}
   if(S.money<-30000&&netWorth()<0)bankrupt();
   deathCheck();
-  save();render();
+  if(!quiet){save();render()}
 }
 function marketMonth(){const m=gauss()+(S.crisis>0?-1:0);if(S.crisis>0)S.crisis--;
   for(const x of ACT){const z=x.rho*m+Math.sqrt(1-x.rho*x.rho)*gauss();let p=S.prices[x.id]*Math.exp(x.mu/12-x.vol*x.vol/24+x.vol/Math.sqrt(12)*z);
@@ -435,7 +435,7 @@ function header(){const st=S.st,last=S.last?S.last.tot:0;
   const b=$('#h-bal');b.textContent=(last>=0?'+':'')+eur(last);b.className=last>=0?'pos':'neg';
   $('#h-nw').textContent=eur(netWorth());
   $('#h-stats').innerHTML=[['Salud',st.salud],['Felicidad',st.feli,'o'],['Inteligencia',st.int],['Forma',st.forma,'o'],['Carisma',st.carisma]].map(([n,v,c])=>`<div><span>${n}<b>${Math.round(v)}</b></span>${bar(v,c)}</div>`).join('');
-  document.querySelectorAll('#speed button').forEach(x=>x.classList.toggle('on',+x.dataset.v===S.speed))}
+  $('#h-ballab').textContent=S.last&&S.last.n>1?'Último año':'Último mes'}
 function show(t){UI.tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===t));render();scrollTo(0,0)}
 function render(){header();const a=document.activeElement;
   if(a&&a.dataset&&a.dataset.q!=null){const l=$('#lst');if(l)l.innerHTML=LISTS[UI.tab]();return}
@@ -462,8 +462,8 @@ function vida(){const st=S.st,a=age(),L=S.last?S.last.L:{};const hi=homeItem();
     <dl class="facts">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
     <div class="lifebar" aria-label="Edad"><span>16 años</span>${bar((S.ageM/12-16)/(90-16)*100,'o')}<span>90</span></div></section>
   ${a===16&&!S.study&&!S.job&&S.t<3?`<section class="card hi split"><b>Acabas de terminar la ESO. Decide qué hacer ahora.</b><button class="pri" data-a="go" data-v="estudios">Ir a Estudios</button></section>`:''}
-  <h2>Tu último mes</h2>
-  <section class="card">${led.length?`<ul class="ledger">${led.map(([k,v])=>`<li><span>${esc(k)}</span><b class="${v>=0?'pos':'neg'}">${v>=0?'+':''}${eur(v)}</b></li>`).join('')}<li class="tot"><span>Balance</span><b class="${S.last.tot>=0?'pos':'neg'}">${S.last.tot>=0?'+':''}${eur(S.last.tot)}</b></li></ul>`:'<p class="meta">Aún no ha pasado ningún mes. Pulsa ▶ arriba para que avance el tiempo.</p>'}</section>
+  <h2>${S.last&&S.last.n>1?'Tu último año ('+S.last.n+' meses)':'Tu último mes'}</h2>
+  <section class="card">${led.length?`<ul class="ledger">${led.map(([k,v])=>`<li><span>${esc(k)}</span><b class="${v>=0?'pos':'neg'}">${v>=0?'+':''}${eur(v)}</b></li>`).join('')}<li class="tot"><span>Balance</span><b class="${S.last.tot>=0?'pos':'neg'}">${S.last.tot>=0?'+':''}${eur(S.last.tot)}</b></li></ul>`:'<p class="meta">Aún no ha pasado ningún mes. Cuando lo decidas, pulsa «+1 mes» o «+1 año» arriba.</p>'}</section>
   <h2>Cómo vives</h2>
   <section class="card grid2">
     <label>Dónde vives<select data-a="home">${homes.map(([k,n])=>`<option value="${k}" ${S.home===k?'selected':''} ${a<18&&k!=='padres'?'disabled':''}>${esc(n)}</option>`).join('')}</select></label>
@@ -649,11 +649,11 @@ const A={
   invBuy:d=>invBuy(d.v),invSell:d=>invSell(d.v,false),invSellAll:d=>invSell(d.v,true),
   loan:d=>loan(+d.v),payLoan:d=>payLoan(+d.v),
   buy:d=>buy(d.v,false),buyM:d=>buy(d.v,true),sell:d=>sell(+d.u),mode:d=>setMode(+d.u,d.v),
-  speed:d=>{S.speed=+d.v;header()},next:()=>{UI.acc=0;advance()},
+  next:()=>advanceN(1),year:()=>advanceN(12),
   tab:d=>{if(d.v==='estudios'&&UI.tab==='estudios')UI.est={};show(d.v)},
   reset:()=>ask('¿Empezar de cero?','Perderás esta vida y todo tu dinero.',[{t:'Cancelar'},{t:'Empezar de cero',pri:1,fn:()=>{S=newLife();save();startScreen()}}]),
 };
-document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled||el.tagName==='SELECT')return;const f=A[el.dataset.a];if(f){f(el.dataset,el);if(!['tap','speed','next','tab'].includes(el.dataset.a))save()}});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled||el.tagName==='SELECT')return;const f=A[el.dataset.a];if(f){f(el.dataset,el);if(!['tap','next','year','tab'].includes(el.dataset.a))save()}});
 document.addEventListener('change',e=>{const el=e.target;if(el.dataset.a==='home'){if(el.value!=='padres'&&age()<18){toast('Necesitas 18 años');return render()}S.home=el.value;S.own.forEach(o=>{if(o.mode==='vivir'&&'own:'+o.u!==S.home)o.mode='vacia'});const h=homeItem();if(h)h.mode='vivir';S.rentMul=1;log('Te mudas: '+(h?SHOP[h.id].n.toLowerCase():HOMES[S.home].n.toLowerCase())+'.');save();render()}
   if(el.dataset.a==='life'){S.life=+el.value;save();render()}});
 document.addEventListener('input',e=>{if(e.target.dataset.q!=null){UI.q[UI.tab]=e.target.value;const l=$('#lst');if(l)l.innerHTML=LISTS[UI.tab]()}});
@@ -668,11 +668,12 @@ function startScreen(){UI.tab='vida';
   $('#modal').hidden=false;$('#nm').focus();
   $('#go').onclick=()=>{const v=$('#nm').value.trim();if(v)S.name=v;S.started=true;$('#modal').hidden=true;UI.modal=null;log('Naces en una familia '+S.fam+'. Acabas de terminar la ESO.');save();UI.est={};show('estudios')}}
 $('#nav').innerHTML=TABS.map(([id,n,d])=>`<button data-a="tab" data-v="${id}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</button>`).join('');
-let last=performance.now();
-setInterval(()=>{const now=performance.now(),dt=now-last;last=now;
-  if(S.started&&S.speed>0&&!UI.modal&&!UI.dead&&!document.hidden){UI.acc+=dt*S.speed;if(UI.acc>=BASE_MS){UI.acc=0;advance()}}
-  $('#h-prog').style.width=(UI.acc/BASE_MS*100)+'%'},200);
+// El tiempo solo avanza cuando el jugador pulsa «+1 mes» o «+1 año».
+// Un año se para antes si hay algo que decidir o el personaje muere; los avisos se enseñan al final.
+function advanceN(n){if(!S.started||UI.modal||UI.dead)return;const agg={};let tot=0,m=0;
+  for(let i=0;i<n;i++){advance(true);m++;for(const k in S.last.L)agg[k]=(agg[k]||0)+S.last.L[k];tot+=S.last.tot;if(UI.dead||(UI.modal&&UI.modal.btns.length>1)||UI.queue.some(q=>q.btns.length>1))break}
+  S.last={L:agg,tot,n:m};if(m<n&&!UI.dead)toast('Se para el tiempo: tienes algo que decidir');save();render()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);
-window.__magnate={advance,get S(){return S}};
+window.__magnate={advance,advanceN,get S(){return S}};
 show(UI.tab);if(!S.started)startScreen();
 }

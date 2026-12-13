@@ -15,22 +15,18 @@
   <div class="hin">
     <div class="top">
       <div class="who"><b id="h-name"></b><span id="h-age"></span></div>
-      <div id="speed" aria-label="Velocidad del tiempo">
-        <button data-a="speed" data-v="0" aria-label="Pausa"><svg viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
-        <button data-a="speed" data-v="1" aria-label="Velocidad normal"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
-        <button data-a="speed" data-v="2">x2</button>
-        <button data-a="speed" data-v="5">x5</button>
-        <button data-a="next" aria-label="Pasar al mes siguiente">Mes ›</button>
+      <div id="time" aria-label="Avanzar el tiempo">
+        <button class="pri" data-a="next">+1 mes</button>
+        <button class="yr" data-a="year">+1 año</button>
       </div>
     </div>
     <div class="money">
       <div><small>Dinero</small><span id="h-money">0 €</span></div>
-      <div><small>Último mes</small><b id="h-bal">0 €</b></div>
+      <div><small id="h-ballab">Último mes</small><b id="h-bal">0 €</b></div>
       <div><small>Patrimonio</small><b id="h-nw">0 €</b></div>
     </div>
     <div id="h-stats"></div>
   </div>
-  <div class="prog"><i id="h-prog"></i></div>
 </header>
 
 <main id="main"></main>

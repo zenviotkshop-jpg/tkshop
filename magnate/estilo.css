@@ -45,10 +45,10 @@ header{position:sticky;top:0;z-index:6;background:var(--blanco);border-bottom:1p
 .hin{max-width:900px;margin:0 auto;padding:10px 16px 8px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .who b{font-weight:800;margin-right:8px}.who span{color:var(--mut);font-size:14px}
-#speed{display:flex;gap:4px}
-#speed button{min-height:38px;min-width:42px;padding:4px 8px;border-radius:10px;font-size:13px;display:grid;place-items:center}
-#speed button svg{width:16px;height:16px;fill:currentColor}
-#speed button.on{background:var(--naranja);border-color:var(--naranja);color:#fff}
+#time{display:flex;gap:6px}
+#time button{min-height:42px;padding:6px 16px;border-radius:12px;font-weight:800}
+#time .yr{background:var(--naranja);border-color:var(--naranja);color:#fff}
+#time .yr:hover:not(:disabled){background:var(--naranja-osc)}
 .money{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin:6px 0 8px}
 #h-money{font-size:clamp(30px,8vw,42px);font-weight:800;color:var(--verde-osc);line-height:1;font-variant-numeric:tabular-nums}
 #h-money.neg{color:var(--rojo)}
@@ -59,7 +59,6 @@ header{position:sticky;top:0;z-index:6;background:var(--blanco);border-bottom:1p
 .mbar{display:block;height:7px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:3px}
 .mbar i{display:block;height:100%;background:var(--verde);border-radius:9px;transition:width .4s}
 .mbar.o i{background:var(--naranja)}
-.prog{height:3px;background:var(--soft)}.prog i{display:block;height:100%;width:0;background:var(--naranja)}
 
 /* ---------- contenido ---------- */
 main{max-width:900px;margin:0 auto;padding:16px}
