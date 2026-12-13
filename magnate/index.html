@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Magnate</title>
-<meta name="claude:search" content="Magnate es un simulador de vida realista en español: empiezas con 16 años al terminar la ESO y decides si haces Bachillerato, FP o te pones a trabajar. Puedes estudiar cualquier carrera, máster, oposición o MIR, trabajar en cientos de empleos, montar negocios, invertir en bolsa, fondos o criptomonedas y comprar coches, casas, arte, reliquias, barcos y jets. Diseño blanco con verde y naranja, al estilo de BitLife o de un juego de magnates.">
+<meta name="claude:search" content="Magnate es un simulador de vida en español centrado en hacerse rico desde cero: empiezas con 16 años y un personaje aleatorio (ciudad, familia, rasgos y salud) y avanzas año a año. Estudias, trabajas en más de 300 empleos, fundas empresas (autónomo o sociedad limitada, con cuentas de resultados, gerentes, préstamos, rondas de inversión y ventas), inviertes en bolsa, fondos, bonos, oro y criptomonedas, compras casas, coches, arte y reliquias, y enfermas y te curas según el dinero que tengas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,14 +15,11 @@
   <div class="hin">
     <div class="top">
       <div class="who"><b id="h-name"></b><span id="h-age"></span></div>
-      <div id="time" aria-label="Avanzar el tiempo">
-        <button class="pri" data-a="next">+1 mes</button>
-        <button class="yr" data-a="year">+1 año</button>
-      </div>
+      <button id="yearbtn" data-a="year">Pasar al año siguiente</button>
     </div>
     <div class="money">
       <div><small>Dinero</small><span id="h-money">0 €</span></div>
-      <div><small id="h-ballab">Último mes</small><b id="h-bal">0 €</b></div>
+      <div><small>Último año</small><b id="h-bal">0 €</b></div>
       <div><small>Patrimonio</small><b id="h-nw">0 €</b></div>
     </div>
     <div id="h-stats"></div>

@@ -2,7 +2,7 @@
 //  MAGNATE · datos del juego
 //  Salarios: brutos anuales aproximados en España (€).
 //  Requisitos: "a,b" = a Y b · "a|b" = a O b · "x_*" = cualquier título que empiece por x_
-//  Requisitos especiales: ageN (edad mínima), int/forma/carisma N (estadística mínima)
+//  Requisitos especiales: ageN (edad mínima), expN (años trabajados), int/forma/carisma N (estadística mínima)
 // ================================================================
 
 const RAMAS={cie:'Ciencias',sal:'Ciencias de la Salud',ing:'Ingeniería y Arquitectura',soc:'Ciencias Sociales y Jurídicas',art:'Artes y Humanidades'};
@@ -374,74 +374,6 @@ const MIR=[
   ['dermato','Dermatología',.95,4,90000],
 ];
 
-// ---------- Negocios: [id, nombre, requisito, inversión, beneficio mensual medio, volatilidad] ----------
-const NEGOCIOS=[
-  ['online','Tienda online','age18',1500,450,.7],
-  ['mercadillo','Puesto en un mercadillo','age18',3000,750,.4],
-  ['reformas','Empresa de reformas','age18',30000,3200,.45],
-  ['lavadero','Lavadero de coches','age18',25000,1600,.3],
-  ['fruteria','Frutería de barrio','age18',30000,1500,.25],
-  ['peluqueria','Peluquería y barbería','age18',40000,2000,.25],
-  ['foodtruck','Food truck','age18,manipulador',45000,2200,.35],
-  ['bar','Bar de tapas','age18,manipulador',70000,2800,.35],
-  ['ropa','Tienda de ropa','age18',80000,3000,.35],
-  ['pizzeria','Pizzería a domicilio','age18,manipulador',90000,3500,.3],
-  ['inmo','Agencia inmobiliaria','age18',25000,2500,.6],
-  ['academia','Academia de repaso','age18,grado_*|gs_*',35000,2200,.25],
-  ['marketing','Agencia de marketing digital','age18',15000,3000,.5],
-  ['consultora','Consultora','age18,grado_*',20000,4000,.5],
-  ['taxi','Taxi con licencia propia','age18,carnetB',160000,2600,.15],
-  ['taller','Taller mecánico','age18,gm_auto|gs_automocion',150000,6500,.25],
-  ['fisio','Clínica de fisioterapia','age18,grado_fisio',60000,4500,.25],
-  ['vete','Clínica veterinaria','age18,grado_vete',180000,8000,.25],
-  ['abogados','Despacho de abogados','age18,m_abog',30000,5000,.4],
-  ['estudioarq','Estudio de arquitectura','age18,m_arq',25000,4500,.45],
-  ['dental','Clínica dental','age18,grado_odonto',350000,16000,.25],
-  ['farmacia','Farmacia','age18,grado_farmacia',900000,15000,.12],
-  ['estetica','Clínica de medicina estética','age18,mir_plastica|mir_dermato',600000,30000,.3],
-  ['gimnasio','Gimnasio','age18',300000,9000,.3],
-  ['restaurante','Restaurante','age18,manipulador',250000,7000,.35],
-  ['transporte','Empresa de transporte por carretera','age21,carnetC',400000,12000,.3],
-  ['franquicia','Franquicia de comida rápida','age18,manipulador',450000,14000,.25],
-  ['startup','Startup tecnológica','age18',150000,6000,1.3],
-  ['discoteca','Discoteca','age18',600000,20000,.5],
-  ['hotelrural','Hotel rural','age18',700000,12000,.35],
-  ['bodega','Viñedo y bodega','age18',2500000,45000,.35],
-  ['constructora','Constructora','age18',2000000,60000,.5],
-  ['super','Cadena de supermercados','age18',8000000,180000,.2],
-  ['promotora','Promotora inmobiliaria','age18',15000000,350000,.6],
-  ['hoteles','Cadena hotelera','age18',60000000,1200000,.35],
-  ['club','Club de fútbol profesional','age18',120000000,900000,.8],
-  ['aerolinea','Aerolínea regional','age18',250000000,4500000,.5],
-];
-
-// ---------- Inversiones: [id, nombre, tipo, precio, rentab. anual esperada, volatilidad, correlación con el mercado, dividendo] ----------
-const ACTIVOS=[
-  ['f_mundial','Fondo indexado mundial','Fondo',100,.07,.15,.95,0],
-  ['f_sp','Fondo indexado S&P 500','Fondo',100,.08,.17,.9,0],
-  ['f_ibex','Fondo indexado IBEX 35','Fondo',100,.05,.2,.85,0],
-  ['f_emerg','Fondo de mercados emergentes','Fondo',100,.06,.23,.8,0],
-  ['f_reit','Fondo inmobiliario (SOCIMI)','Fondo',100,.05,.16,.6,.04],
-  ['bonos','Bonos del Estado a 10 años','Renta fija',100,.03,.05,-.2,0],
-  ['letras','Letras del Tesoro','Renta fija',100,.025,.006,0,0],
-  ['oro','Oro (onza)','Materia prima',3500,.05,.15,-.1,0],
-  ['plata','Plata (onza)','Materia prima',38,.04,.26,.1,0],
-  ['btc','Bitcoin','Cripto',85000,.25,.7,.35,0],
-  ['eth','Ethereum','Cripto',3000,.22,.85,.35,0],
-  ['meme','Memecoin','Cripto',.01,0,1.6,.2,0],
-  ['s_energia','Ibérica Energía','Acción',22,.06,.2,.6,.045],
-  ['s_banco','Banco Meseta','Acción',9,.06,.27,.7,.05],
-  ['s_tel','Telefonía Atlántica','Acción',4.5,.03,.2,.6,.06],
-  ['s_moda','Moda Galaica','Acción',48,.09,.24,.65,.025],
-  ['s_constr','Constructora Duero','Acción',37,.06,.25,.65,.03],
-  ['s_farma','Farmacéutica Levante','Acción',110,.08,.22,.5,.015],
-  ['s_aero','Aerolíneas del Sur','Acción',15,.04,.38,.7,0],
-  ['s_hotel','Hispania Hoteles','Acción',12,.06,.28,.65,.03],
-  ['s_petro','Petróleos del Cantábrico','Acción',16,.04,.27,.55,.055],
-  ['s_tech','TecnoNova','Acción',180,.12,.38,.7,0],
-  ['s_ia','Neuronia IA (EE. UU.)','Acción',420,.16,.5,.7,0],
-];
-
 // ---------- Compras: [id, categoría, nombre, precio, gasto mensual, felicidad, modelo, requisito, rentab. alquiler, habitable] ----------
 // modelos: car (se deprecia), classic (se revaloriza), house (sigue al mercado de vivienda), art, relic, collect, wine, jewel, watch, boat, plane, tech, pet
 const TIENDA=[
@@ -563,5 +495,240 @@ const TIENDA=[
 // Modelos de valor: [rentab. anual, volatilidad anual]
 const MODELOS={car:[-.13,.02],classic:[.04,.08],house:[0,0],art:[.05,.18],relic:[.04,.1],collect:[.05,.2],wine:[.06,.1],jewel:[.02,.05],watch:[.03,.08],boat:[-.08,.02],plane:[-.06,.02],tech:[-.35,.02],pet:[-1,0]};
 
-const NOMBRES=['Lucía','Hugo','Martina','Mateo','Sofía','Leo','Julia','Daniel','Paula','Pablo','Valeria','Álvaro','Alba','Manuel','Carla','Adrián','Noa','Mario','Emma','Diego','Sara','Marcos','Irene','Javier','Carmen','Alejandro','Lola','Bruno','Vega','Iker','Aitana','Nerea','Óscar','Elena','Rubén','Claudia','Sergio','Ainhoa','Nicolás','Marta'];
+const NOMBRES_F=['Lucía','Martina','Sofía','Julia','Paula','Valeria','Alba','Carla','Noa','Emma','Sara','Irene','Carmen','Lola','Vega','Aitana','Nerea','Elena','Claudia','Ainhoa','Marta','Laura','Cristina','Andrea','Nuria','Rocío','Ana','Inés','Olivia','Daniela','María','Blanca','Leire','Uxía','Candela','Triana','Marina','Eva','Patricia','Raquel'];
+const NOMBRES_M=['Hugo','Mateo','Leo','Daniel','Pablo','Álvaro','Manuel','Adrián','Mario','Diego','Marcos','Javier','Alejandro','Bruno','Iker','Óscar','Rubén','Sergio','Nicolás','Jorge','David','Carlos','Gonzalo','Raúl','Iván','Antonio','Unai','Pol','Xabier','Rodrigo','Lucas','Martín','Izan','Aitor','Ángel','Fernando','Miguel','Héctor','Andrés','Joel'];
+const NOMBRES=NOMBRES_F.concat(NOMBRES_M);
 const APELLIDOS=['García','Rodríguez','González','Fernández','López','Martínez','Sánchez','Pérez','Gómez','Martín','Jiménez','Ruiz','Hernández','Díaz','Moreno','Muñoz','Álvarez','Romero','Navarro','Torres','Domínguez','Gil','Vázquez','Serrano','Ramos','Blanco','Molina','Castro','Ortega','Delgado'];
+
+// ---------------- Empresas que puedes montar ----------------
+// [id, nombre, grupo, requisitos, inversión por unidad, ventas anuales por unidad ya rodada, margen bruto,
+//  empleados por unidad, sueldo bruto medio, alquiler y gastos fijos anuales por unidad, volatilidad,
+//  sensibilidad a la economía, múltiplo de venta (veces el beneficio bruto), unidad, plural, máximo de unidades, lo hace el dueño]
+// Las cifras son aproximadas a negocios reales en España. El coste de personal se multiplica por 1,32 (Seguridad Social de la empresa).
+const SECTORES=[
+  ['reventa','Reventa de ropa y zapatillas por internet','cero','age16',300,9000,.35,0,0,300,.5,.3,1,'canal de venta','canales de venta',3,1],
+  ['clases','Clases particulares por tu cuenta','cero','age16,int55',150,7000,.95,0,0,200,.25,.2,1,'grupo de alumnos','grupos de alumnos',2,1],
+  ['perros','Paseo y cuidado de perros','cero','age16',100,6000,.95,0,0,150,.25,.2,1,'zona','zonas',2,1],
+  ['lavado','Lavado de coches a domicilio','cero','age18,carnetB',1800,22000,.8,0,0,2500,.3,.5,1.5,'furgoneta','furgonetas',4,1],
+  ['dropship','Tienda online con proveedores externos','cero','age18',1500,40000,.3,0,0,6000,.8,.6,1.5,'tienda','tiendas',3,1],
+  ['chapuzas','Chapuzas y pequeñas reparaciones a domicilio','cero','age18',900,26000,.75,0,0,3000,.3,.5,1,'furgoneta','furgonetas',3,1],
+  ['eventos','Fotografía y vídeo de bodas','cero','age18,fotografia',4000,30000,.85,0,0,3500,.35,.6,1.5,'equipo','equipos',3,1],
+  ['marca','Marca de ropa propia online','tienda','age18',15000,120000,.55,1,22000,30000,.6,.6,4,'colección','colecciones',8,0],
+  ['peluqueria','Peluquería y barbería','tienda','age18',25000,110000,.88,2,18000,22000,.25,.4,3,'local','locales',40,0],
+  ['tiendaropa','Tienda de ropa','tienda','age18',60000,280000,.5,2,18000,55000,.35,.8,3,'tienda','tiendas',60,0],
+  ['bar','Bar de tapas','tienda','age18',70000,260000,.68,3.5,19000,36000,.35,.8,3,'bar','bares',30,0],
+  ['cafeteria','Cafetería de especialidad','tienda','age18',85000,230000,.72,3,19000,40000,.3,.7,3.5,'cafetería','cafeterías',60,0],
+  ['foodtruck','Food truck','tienda','age18,manipulador',45000,120000,.66,1,19000,12000,.4,.7,2,'camión','camiones',10,0],
+  ['restaurante','Restaurante','tienda','age18',180000,650000,.68,9,20000,90000,.4,.9,3.5,'restaurante','restaurantes',25,0],
+  ['panaderia','Panadería y obrador','tienda','age18',90000,300000,.62,4,19000,35000,.2,.3,3.5,'tienda','tiendas',40,0],
+  ['super','Supermercado de barrio en franquicia','tienda','age18',300000,2200000,.22,10,19000,120000,.15,.2,4,'supermercado','supermercados',80,0],
+  ['comida','Franquicia de comida rápida','tienda','age18',450000,1300000,.62,18,17500,240000,.2,.5,5,'restaurante','restaurantes',120,0],
+  ['gimnasio','Gimnasio','tienda','age18',250000,520000,.95,6,21000,180000,.35,.7,5,'gimnasio','gimnasios',80,0],
+  ['reformas','Empresa de reformas','servicios','age18',12000,220000,.45,2,24000,12000,.4,1.2,3,'cuadrilla','cuadrillas',40,0],
+  ['instal','Instalaciones eléctricas y fontanería','servicios','age18,gm_elec|gm_fonta|gm_frio|electricistacurso',15000,200000,.5,2,25000,14000,.3,.9,3.5,'cuadrilla','cuadrillas',40,0],
+  ['solar','Instaladora de placas solares','servicios','age18',40000,600000,.35,4,26000,30000,.45,.8,4,'equipo','equipos',40,0],
+  ['limpieza','Empresa de limpieza','servicios','age18',8000,160000,.95,5,17500,12000,.2,.4,3.5,'equipo','equipos',100,0],
+  ['taller','Taller mecánico','servicios','age18',90000,380000,.5,3,22000,40000,.25,.5,3.5,'taller','talleres',30,0],
+  ['transporte','Empresa de transporte por carretera','servicios','age18',140000,190000,.55,1.2,30000,18000,.3,1,3.5,'camión','camiones',300,0],
+  ['agencia','Agencia de marketing digital','servicios','age18',8000,120000,.92,2,28000,18000,.4,.8,4,'equipo','equipos',40,0],
+  ['inmobiliaria','Agencia inmobiliaria','servicios','age18',25000,220000,.55,2,20000,30000,.45,1.6,3,'oficina','oficinas',60,0],
+  ['academia','Academia de idiomas y repaso','servicios','age18,grado_*|ingC1',30000,160000,.95,3,21000,30000,.2,.3,3.5,'academia','academias',50,0],
+  ['guarderia','Escuela infantil','servicios','age18,gs_infantil|grado_infantil',120000,380000,.9,8,19500,60000,.15,.3,5,'escuela','escuelas',40,0],
+  ['gestoria','Gestoría y asesoría fiscal','profesional','grado_ade|grado_derecho|grado_eco|grado_finanzas|grado_dade|gs_afin',15000,180000,.95,3,24000,30000,.1,.2,4,'oficina','oficinas',30,0],
+  ['abogados','Despacho de abogados','profesional','m_abog',20000,300000,.95,3,35000,45000,.3,.4,4,'equipo de abogados','equipos de abogados',30,0],
+  ['arquitectura','Estudio de arquitectura','profesional','m_arq',15000,260000,.9,3,30000,35000,.45,1.4,3.5,'estudio','estudios',10,0],
+  ['consultora','Consultora de negocio','profesional','grado_*',10000,350000,.95,4,38000,50000,.4,.9,5,'equipo','equipos',60,0],
+  ['software','Empresa de desarrollo de software','profesional','gs_dam|gs_daw|grado_inf|grado_datos|bootcamp',20000,400000,.9,5,36000,40000,.35,.6,7,'equipo','equipos',80,0],
+  ['fisio','Clínica de fisioterapia','salud','grado_fisio',40000,170000,.95,2,25000,30000,.15,.3,4,'clínica','clínicas',30,0],
+  ['dental','Clínica dental','salud','grado_odonto',280000,750000,.78,7,32000,120000,.2,.5,5,'clínica','clínicas',60,0],
+  ['vete','Clínica veterinaria','salud','grado_vete',90000,330000,.7,4,24000,45000,.15,.4,5,'clínica','clínicas',40,0],
+  ['farmacia','Farmacia','salud','grado_farmacia',1100000,1400000,.28,4,26000,70000,.08,.1,7,'farmacia','farmacias',1,0],
+  ['estetica','Clínica de medicina estética','salud','grado_medicina',150000,600000,.8,5,30000,90000,.35,.9,5,'clínica','clínicas',30,0],
+  ['residencia','Residencia de mayores','salud','age21',2500000,3400000,.85,55,21000,600000,.1,.1,9,'residencia','residencias',30,0],
+  ['saas','Startup de software para empresas','startup','age18',25000,0,.8,0,48000,30000,0,.6,0,'','',1,0],
+  ['app','Startup de app para el gran público','startup','age18',15000,0,.7,0,42000,25000,0,.7,0,'','',1,0],
+  ['fintech','Startup fintech','startup','age18,grado_*|gs_afin|gs_dam|gs_daw|bootcamp',40000,0,.75,0,55000,40000,0,.8,0,'','',1,0],
+  ['biotech','Startup de biotecnología','startup','m_doctorado|m_invest',80000,0,.85,0,52000,90000,0,.4,0,'','',1,0],
+  ['pisos','Pisos turísticos','inmo','age18',250000,30000,.75,.1,20000,4000,.25,.9,12,'piso','pisos',200,0],
+  ['promotora','Promotora inmobiliaria','inmo','age21',2000000,1400000,.25,3,40000,60000,.7,2,4,'promoción','promociones',30,0],
+  ['constructora','Constructora','inmo','age21',300000,2500000,.28,15,26000,80000,.4,1.6,4,'equipo de obra','equipos de obra',40,0],
+  ['hotel','Hotel boutique','inmo','age21',3500000,1800000,.8,22,22000,250000,.3,1.2,10,'hotel','hoteles',60,0],
+  ['parque','Parque solar','inmo','age21',5000000,600000,.95,.5,35000,80000,.15,.1,11,'parque solar','parques solares',100,0],
+  ['olivar','Explotación de olivar','industria','age18',600000,220000,.6,1.5,18000,30000,.45,.2,8,'finca','fincas',30,0],
+  ['bodega','Bodega y viñedos','industria','age21',1200000,900000,.55,8,24000,120000,.25,.5,6,'bodega','bodegas',10,0],
+  ['muebles','Fábrica de muebles','industria','age21',1500000,4000000,.4,35,24000,300000,.3,1,6,'fábrica','fábricas',15,0],
+  ['alimentaria','Fábrica de alimentación','industria','age21',3000000,9000000,.3,45,24000,600000,.2,.4,7,'fábrica','fábricas',20,0],
+  ['concesionario','Concesionario de coches','industria','age21',1500000,12000000,.12,20,28000,400000,.3,1.3,5,'concesionario','concesionarios',40,0],
+  ['fibra','Operadora de fibra óptica rural','industria','age21',2000000,1200000,.75,8,32000,250000,.15,.2,8,'comarca','comarcas',60,0],
+  ['gestora','Gestora de fondos de inversión','industria','m_fin|m_invest|grado_finanzas',500000,1500000,.95,8,70000,250000,.5,1.5,10,'fondo','fondos',20,0],
+  ['aerolinea','Aerolínea regional','industria','age25',30000000,25000000,.4,60,45000,4000000,.4,1.5,6,'avión','aviones',80,0],
+];
+const GRUPOS_NEG={
+  cero:['Empezar casi sin dinero','Con menos de 5.000 € y tu tiempo. Lo haces tú.'],
+  tienda:['Comercio y hostelería','Locales a pie de calle: bares, tiendas, gimnasios…'],
+  servicios:['Servicios','Reformas, transporte, limpieza, agencias…'],
+  profesional:['Despachos profesionales','Necesitas el título que corresponde.'],
+  salud:['Salud','Clínicas, farmacias y residencias.'],
+  startup:['Startups','Mucho riesgo: la mayoría cierran, unas pocas valen millones.'],
+  inmo:['Inmobiliario, hoteles y energía','Mucho capital, ingresos estables.'],
+  industria:['Industria y grandes empresas','Fábricas, bodegas, fondos y aerolíneas.'],
+};
+const NOMBRES_EMPRESA=['Atlas','Brisa','Cénit','Delta','Faro','Íbero','Lince','Norte','Olmo','Prisma','Roble','Sierra','Tajo','Vértice','Zafiro','Alba','Ancla','Arce','Cobalto','Eje','Halcón','Mistral','Nácar','Órbita','Puente','Quercus','Sextante','Tándem','Umbral','Vega'];
+
+// ---------------- Mercado ----------------
+// [id, nombre, tipo, precio inicial en euros (aproximado al de finales de 2025), rentabilidad anual esperada,
+//  volatilidad anual, correlación con la economía, dividendo anual]
+// A partir del primer año los precios los genera el juego: no son cotizaciones en directo.
+const ACTIVOS=[
+  ['msci','Fondo indexado MSCI World','Índices',105,.07,.15,.95,0],
+  ['sp500','Fondo indexado S&P 500','Índices',600,.08,.17,.9,0],
+  ['nasdaq','Fondo indexado Nasdaq 100','Índices',1100,.1,.22,.9,0],
+  ['ibex','Fondo indexado IBEX 35','Índices',16,.05,.19,.85,0],
+  ['stoxx','Fondo indexado Euro Stoxx 50','Índices',55,.055,.18,.85,0],
+  ['emerg','Fondo de mercados emergentes','Índices',35,.06,.22,.8,0],
+  ['itx','Inditex','España',48,.08,.24,.65,.03],
+  ['san','Banco Santander','España',8.5,.06,.28,.75,.04],
+  ['bbva','BBVA','España',16,.06,.27,.75,.05],
+  ['ibe','Iberdrola','España',18,.06,.17,.5,.04],
+  ['tef','Telefónica','España',4.4,.03,.22,.6,.07],
+  ['rep','Repsol','España',14,.04,.27,.55,.065],
+  ['fer','Ferrovial','España',48,.08,.22,.65,.015],
+  ['ama','Amadeus','España',68,.07,.25,.7,.02],
+  ['aena','Aena','España',24,.06,.22,.7,.04],
+  ['mer','Merlin Properties (SOCIMI)','España',12,.05,.22,.7,.045],
+  ['aapl','Apple','EE. UU. y Europa',220,.1,.27,.75,.005],
+  ['msft','Microsoft','EE. UU. y Europa',420,.1,.25,.75,.007],
+  ['nvda','Nvidia','EE. UU. y Europa',160,.15,.5,.75,0],
+  ['amzn','Amazon','EE. UU. y Europa',200,.1,.32,.75,0],
+  ['goog','Alphabet (Google)','EE. UU. y Europa',240,.1,.3,.75,.004],
+  ['meta','Meta','EE. UU. y Europa',560,.1,.38,.75,.003],
+  ['tsla','Tesla','EE. UU. y Europa',380,.08,.6,.7,0],
+  ['brk','Berkshire Hathaway','EE. UU. y Europa',420,.08,.17,.7,0],
+  ['ko','Coca-Cola','EE. UU. y Europa',60,.06,.15,.45,.03],
+  ['asml','ASML','EE. UU. y Europa',800,.1,.35,.75,.01],
+  ['lvmh','LVMH','EE. UU. y Europa',560,.07,.27,.7,.02],
+  ['letras','Letras del Tesoro a 12 meses','Renta fija',100,.02,.005,0,0],
+  ['bono10','Bonos del Estado a 10 años','Renta fija',100,.031,.06,-.2,0],
+  ['bund','Bonos alemanes a 10 años','Renta fija',100,.026,.06,-.3,0],
+  ['oro','Oro (una onza)','Oro y materias primas',3600,.05,.15,-.1,0],
+  ['plata','Plata (una onza)','Oro y materias primas',44,.04,.28,.1,0],
+  ['brent','Petróleo Brent (barril)','Oro y materias primas',60,.02,.33,.5,0],
+  ['btc','Bitcoin','Criptomonedas',85000,.15,.65,.4,0],
+  ['eth','Ethereum','Criptomonedas',2800,.13,.8,.4,0],
+  ['sol','Solana','Criptomonedas',120,.1,1,.4,0],
+  ['doge','Dogecoin','Criptomonedas',.13,0,1.3,.35,0],
+];
+
+// ---------------- Personajes ----------------
+// Ciudad: [nombre, precio de la vivienda y el alquiler, sueldos, clientes para tus negocios, peso]
+const CIUDADES=[
+  ['Madrid',1.45,1.15,1.25,14],['Barcelona',1.45,1.12,1.2,10],['Valencia',1.05,.98,1,6],['Sevilla',1,.93,.95,5],['Zaragoza',.95,1,.95,4],
+  ['Málaga',1.2,.95,1.05,4],['Bilbao',1.2,1.1,1.05,3],['Murcia',.8,.9,.9,4],['Palma',1.4,1,1.1,3],['Las Palmas de Gran Canaria',1,.9,.95,3],
+  ['Valladolid',.9,.97,.9,2],['Vigo',.85,.97,.9,2],['A Coruña',.9,.98,.9,2],['Granada',.9,.9,.9,2],['Alicante',1,.92,1,3],
+  ['Córdoba',.8,.9,.85,2],['Oviedo',.85,.98,.88,2],['San Sebastián',1.5,1.12,1.05,1],['Pamplona',1,1.08,.95,1],['Santander',1,.97,.92,1],
+  ['Badajoz',.7,.88,.8,1],['Cáceres',.7,.88,.8,1],['Jaén',.65,.85,.75,1],['Albacete',.75,.9,.82,1],['Lugo',.7,.9,.78,1],
+  ['Logroño',.85,.98,.88,1],['Salamanca',.85,.92,.85,1],['un pueblo de Teruel',.5,.85,.55,1],['un pueblo de Cuenca',.5,.85,.55,1],['un pueblo de Lugo',.5,.85,.55,1],
+];
+// Familia: [clave, nombre, peso, ahorros del hijo/a, paga mensual, herencia de los padres (mín, máx), ayuda que pueden darte (mín, máx), trabajos de los padres]
+const CLASES=[
+  ['humilde','humilde',20,[0,250],[0,10],[0,40000],[0,600],['Camarero/a','Limpiador/a','Peón de obra','Cajero/a','Temporero/a','Repartidor/a','En paro','Cuidador/a de mayores','Mozo/a de almacén','Kelly de hotel','Vendedor/a ambulante']],
+  ['trabajadora','trabajadora',38,[150,900],[15,30],[60000,180000],[1500,6000],['Administrativo/a','Conductor/a de autobús','Mecánico/a','Auxiliar de enfermería','Dependiente/a','Electricista','Operario/a de fábrica','Funcionario/a de Correos','Peluquero/a','Cocinero/a','Policía local']],
+  ['media','de clase media',27,[600,3000],[30,50],[180000,420000],[8000,25000],['Profesor/a de instituto','Enfermero/a','Ingeniero/a técnico/a','Funcionario/a de Hacienda','Comercial','Dueño/a de una tienda','Fisioterapeuta','Bancario/a','Informático/a','Guardia civil','Maestro/a']],
+  ['acomodada','acomodada',12,[3000,15000],[60,120],[600000,2000000],[40000,150000],['Médico/a','Abogado/a','Arquitecto/a','Dentista','Farmacéutico/a','Director/a de banco','Piloto','Dueño/a de tres ferreterías','Ingeniero/a de caminos','Juez/a']],
+  ['rica','rica',3,[20000,80000],[200,400],[5000000,40000000],[300000,2000000],['Empresario/a de la construcción','Notario/a','Consejero/a delegado/a','Dueño/a de una cadena de hoteles','Registrador/a de la propiedad','Heredero/a de una bodega','Cirujano/a con clínica propia','Inversor/a inmobiliario/a']],
+];
+// Rasgos: [id, nombre, explicación, efectos en estadísticas, riesgos de salud, grupo (no se repite)]
+const RASGOS=[
+  ['memoria','Buena memoria','Estudia con facilidad.',{int:10},{},'int'],
+  ['lento','Le cuesta estudiar','Los exámenes se le atragantan.',{int:-9},{},'int'],
+  ['labia','Pico de oro','Convence a cualquiera.',{carisma:12},{},'car'],
+  ['timido','Tímido/a','Le cuesta vender y negociar.',{carisma:-10},{},'car'],
+  ['constante','Constante','No abandona lo que empieza.',{disc:15},{},'disc'],
+  ['disperso','Disperso/a','Empieza mil cosas y termina pocas.',{disc:-12},{},'disc'],
+  ['comercial','Vena comercial','Ve negocio donde otros no ven nada.',{olfato:15},{},'olf'],
+  ['riesgo','Amante del riesgo','Apuesta fuerte: gana o pierde mucho.',{olfato:8,disc:-4},{},'olf'],
+  ['creativo','Creativo/a','Ideas nuevas para todo.',{olfato:6,carisma:4},{},'olf2'],
+  ['lider','Líder nato/a','La gente le sigue.',{carisma:8,disc:5},{},'car2'],
+  ['atleta','Genética de atleta','Fuerte y resistente.',{forma:18},{},'fis'],
+  ['asma','Asma desde pequeño/a','Pulmones delicados.',{forma:-8},{resp:2.2},'fis'],
+  ['corazon','Infartos en la familia','Su padre y su abuelo tuvieron problemas de corazón.',{},{cardio:2.3},'gen'],
+  ['cancer','Cáncer en la familia','Varios familiares lo han tenido.',{},{cancer:1.9},'gen'],
+  ['longevo','Abuelos centenarios','Una familia que vive muchos años.',{},{muerte:.65},'gen'],
+  ['ansiedad','Tendencia a la ansiedad','Lo pasa mal con la presión.',{},{mental:2.3},'men'],
+  ['temple','Nervios de acero','La presión no le afecta.',{disc:4},{mental:.4},'men'],
+  ['dislexia','Dislexia','Leer le cuesta más que a los demás.',{int:-5},{},'int2'],
+  ['miopia','Miopía','Lleva gafas desde los ocho años.',{},{},'vis'],
+  ['espalda','Espalda delicada','Lesiones de espalda frecuentes.',{forma:-3},{trauma:1.8},'fis2'],
+];
+// Enfermedades: [id, nombre, grupo, edad mínima, probabilidad anual (a los 50 si sube con la edad), sube con la edad,
+//  salud que quita, urgente, pública [meses de espera, probabilidad de curarse], privada [coste, meses, probabilidad] o null,
+//  extranjero [coste, probabilidad, dónde] o null, meses de baja, si no se cura: 'muerte' | 'cronica' | 'secuela', salud que deja de forma permanente, sexo]
+const ENFERMEDADES=[
+  ['neumonia','Neumonía','resp',16,.003,0,18,1,[0,.97],null,null,1,'muerte',0,''],
+  ['apendicitis','Apendicitis','dig',16,.0012,0,12,1,[0,.995],null,null,1,'muerte',0,''],
+  ['ligamento','Rotura del ligamento cruzado de la rodilla','trauma',16,.0025,0,10,0,[9,.9],[7500,1,.94],null,6,'secuela',6,''],
+  ['hernia','Hernia discal','trauma',25,.003,1,14,0,[10,.82],[9500,1,.88],null,4,'secuela',8,''],
+  ['colico','Cólico nefrítico','dig',20,.003,0,8,1,[0,.97],null,null,1,'secuela',2,''],
+  ['depresion','Depresión','mental',16,.006,0,18,0,[5,.55],[3600,0,.75],null,5,'cronica',8,''],
+  ['burnout','Ansiedad y estrés laboral','mental',20,.006,0,12,0,[4,.6],[2400,0,.8],null,3,'cronica',5,''],
+  ['diabetes','Diabetes tipo 2','metab',35,.006,1,8,0,[0,0],null,null,0,'cronica',6,''],
+  ['hiper','Hipertensión','cardio',30,.009,1,5,0,[0,0],null,null,0,'cronica',4,''],
+  ['infarto','Infarto de miocardio','cardio',35,.0022,1,35,1,[0,.88],[6000,0,.92],null,4,'muerte',10,''],
+  ['ictus','Ictus','cardio',45,.0016,1,40,1,[0,.82],[15000,0,.86],null,8,'muerte',15,''],
+  ['mama','Cáncer de mama','cancer',30,.0028,1,25,0,[1,.86],[35000,0,.89],[120000,.93,'Alemania (protonterapia)'],8,'muerte',8,'f'],
+  ['prostata','Cáncer de próstata','cancer',45,.003,1,20,0,[2,.9],[30000,0,.93],[90000,.95,'Estados Unidos'],6,'muerte',6,'m'],
+  ['colon','Cáncer de colon','cancer',40,.0016,1,28,0,[1,.68],[45000,0,.72],[150000,.8,'Estados Unidos'],9,'muerte',10,''],
+  ['pulmon','Cáncer de pulmón','cancer',45,.0011,1,35,0,[1,.25],[60000,0,.3],[250000,.42,'Estados Unidos (inmunoterapia)'],10,'muerte',15,''],
+  ['leucemia','Leucemia','cancer',16,.00025,0,35,1,[3,.65],[90000,1,.68],[400000,.76,'Estados Unidos (terapia CAR-T)'],12,'muerte',12,''],
+  ['rara','Enfermedad autoinmune rara','otro',16,.0003,0,30,0,[2,.35],[30000,0,.5],[1800000,.9,'Estados Unidos (terapia génica)'],10,'cronica',25,''],
+  ['cataratas','Cataratas','vista',60,.02,1,6,0,[8,.97],[2800,1,.98],null,0,'secuela',3,''],
+  ['cadera','Artrosis de cadera (prótesis)','trauma',60,.008,1,15,0,[11,.92],[14000,1,.95],null,3,'secuela',8,''],
+  ['alzheimer','Alzheimer','neuro',68,.004,1,20,0,[0,0],null,null,0,'cronica',25,''],
+  ['accidente','Accidente de tráfico','trauma',18,.0018,0,25,1,[0,.93],[12000,0,.96],null,5,'muerte',8,''],
+];
+// Seguro médico privado al mes según la edad
+const SEGURO=[[30,45],[45,65],[55,95],[65,140],[200,230]];
+
+// ---------------- Más trabajos ----------------
+// [nombre, sueldo bruto anual, requisitos, facilidad para que te cojan, sector, parte variable (comisiones)]
+// 'expN' = N años de experiencia trabajando
+const OFICIOS=[
+  ['Vendimiador/a',15800,'age16',.95,'sin',0],['Recolector/a de fresa en Huelva',15500,'age16',.95,'sin',0],
+  ['Teleoperador/a de ventas a comisión',17000,'age18',.9,'sin',.6],['Agente de seguros a comisión',22000,'age18,exp1',.7,'sin',.8],
+  ['Comercial de placas solares a comisión',24000,'age18,carnetB',.7,'sin',.9],['Comercial de alarmas a comisión',21000,'age18',.8,'sin',.7],
+  ['Comercial inmobiliario/a a comisión',22000,'age18,inmobiliario',.7,'sin',1],['Vendedor/a de coches de lujo',30000,'age21,carnetB,exp2,carisma55',.4,'sin',.8],
+  ['Encargado/a de tienda',23000,'age18,exp3',.5,'sin',0],['Encargado/a de restaurante',25000,'age18,exp4',.45,'sin',0],
+  ['Jefe/a de almacén',27000,'age18,exp5',.45,'sin',0],['Jefe/a de obra (por experiencia)',33000,'age25,exp10',.35,'sin',0],
+  ['Taxista con licencia alquilada',21000,'age21,carnetB',.6,'sin',.3],['Conductor/a de grúa',22000,'age21,carnetC',.6,'sin',0],
+  ['Operario/a de planta de reciclaje',19000,'age18',.85,'sin',0],['Operario/a de cadena de montaje de coches',27000,'age18',.45,'sin',0],
+  ['Mozo/a de mudanzas',18000,'age18,forma45',.85,'sin',0],['Montador/a de muebles',19000,'age18',.8,'sin',0],
+  ['Limpiacristales en altura',22000,'age18,forma50',.7,'sin',0],['Pintor/a industrial',21000,'age18',.75,'sin',0],
+  ['Encofrador/a',23000,'age18,forma50',.75,'sin',0],['Ferrallista',23500,'age18,forma50',.7,'sin',0],
+  ['Operario/a de matadero',20000,'age18',.85,'sin',0],['Pastor/a',16500,'age18',.85,'sin',0],
+  ['Recepcionista de noche en hotel',18000,'age18,ingB2',.7,'sin',0],['Camarero/a de piso en hotel',17000,'age18',.85,'sin',0],
+  ['Croupier en crucero',24000,'age21,crupier,ingB2',.4,'sin',0],['Camarero/a en crucero',22000,'age21,ingB2',.5,'sin',0],
+  ['Temporero/a en Noruega',32000,'age18',.4,'ext',0],['Trabajador/a en plataforma petrolífera del mar del Norte',65000,'age21,forma55,exp2',.2,'ext',0],
+  ['Camarero/a en Suiza',42000,'age18,alB2|frB2',.35,'ext',0],['Cuidador/a de personas mayores en Alemania',34000,'age18,alB2',.5,'ext',0],
+  ['Au pair en Londres',9000,'age18',.8,'pt',0],['Monitor/a de esquí',14000,'age18,forma50',.6,'pt',0],
+  ['Repartidor/a en bici para apps',8500,'age18',.95,'pt',.3],['Vendedor/a en mercadillo (media jornada)',7000,'age16',.85,'pt',.4],
+  ['Azafato/a de congresos',7500,'age18,ingB2',.6,'pt',0],['Encuestador/a telefónico/a',6500,'age18',.9,'pt',0],
+  ['Profesor/a de autoescuela',23000,'age21,carnetB,bach_*|gm_*',.5,'fp',0],['Técnico/a de ascensores',29000,'gm_elec',.55,'fp',0],
+  ['Instalador/a de placas solares',24000,'gm_elec|electricistacurso',.7,'fp',0],['Electricista en Alemania',45000,'gm_elec,alB2',.4,'ext',0],
+  ['Fontanero/a autónomo/a por horas',25000,'gm_fonta',.7,'fp',.4],['Soldador/a subacuático/a',55000,'soldacurso|gm_sold,buceo',.3,'fp',0],
+  ['Técnico/a de aerogeneradores en el extranjero',48000,'gs_renov|gs_electro,ingB2',.35,'ext',0],['Mecánico/a de Fórmula 1',52000,'gs_automocion,ingC1,exp5',.05,'fp',0],
+  ['Cocinero/a en restaurante con estrella Michelin',24000,'gm_cocina|gs_dircocina|cocinacurso',.3,'fp',0],['Chef privado/a para familias ricas',60000,'gs_dircocina,exp6,ingB2',.15,'fp',0],
+  ['Enfermero/a en Suiza',72000,'grado_enfermeria,frB2|alB2',.35,'ext',0],['Médico/a de familia en Noruega',95000,'mir_familia',.3,'ext',0],
+  ['Desarrollador/a de software en remoto para EE. UU.',70000,'gs_dam|gs_daw|grado_inf|bootcamp,ingC1,exp3',.2,'ext',0],['Ingeniero/a en Múnich',62000,'grado_indus|grado_meca|grado_electrica|grado_electronica|m_indus,alB2',.35,'ext',0],
+  ['Analista en un banco de la City de Londres',85000,'grado_eco|grado_ade|grado_finanzas|grado_mates|m_fin,ingC1',.08,'ext',.5],['Consultor/a en Dubái (sin impuestos)',90000,'grado_*,ingC1,exp4',.12,'ext',.3],
+  ['Jefe/a de ventas',45000,'exp6,carisma50',.3,'uni',.4],['Director/a comercial',75000,'grado_*,exp10,carisma55',.15,'uni',.5],
+  ['Director/a financiero/a',95000,'grado_ade|grado_eco|grado_finanzas|grado_dade|m_fin|m_audit,exp12',.12,'uni',.3],['Director/a de recursos humanos',70000,'grado_rrhh|grado_psico|grado_derecho|grado_ade,exp10',.15,'uni',.2],
+  ['Director/a de operaciones',85000,'grado_*,exp12',.12,'uni',.3],['Director/a de tecnología (CTO)',120000,'grado_inf|grado_datos|grado_teleco|m_ia,exp12',.1,'uni',.3],
+  ['Consejero/a delegado/a de una empresa mediana',180000,'grado_*,exp18,carisma55',.06,'uni',.6],['Consejero/a delegado/a de una empresa del IBEX',1800000,'m_mba|grado_dade|grado_ade|grado_eco|m_indus|m_caminos,exp25,carisma65',.02,'uni',.8],
+  ['Socio/a de una consultora estratégica',300000,'m_mba|grado_dade|grado_ade|grado_eco,exp12',.08,'uni',.5],['Socio/a de un gran despacho de abogados',420000,'m_abog,exp14',.06,'uni',.5],
+  ['Gestor/a de un fondo de inversión',160000,'m_fin|grado_finanzas|grado_eco|grado_mates,exp8',.08,'uni',1],['Banquero/a de inversión (vicepresidente/a)',190000,'m_fin|m_mba|grado_dade|grado_ade|grado_eco,exp6',.08,'uni',.8],
+  ['Notario/a en una ciudad grande',350000,'opo_notario,exp10',.3,'uni',.4],['Cirujano/a plástico/a en clínica privada',240000,'mir_plastica,exp5',.4,'uni',.5],
+  ['Jefe/a de servicio en un hospital privado',150000,'mir_*,exp15',.2,'uni',.2],['Piloto comandante de aerolínea',150000,'atpl,exp8',.4,'uni',0],
+  ['Product manager en una tecnológica',58000,'grado_*,exp3',.25,'uni',.2],['Ingeniero/a de software sénior en una gran tecnológica',95000,'grado_inf|grado_datos|grado_mates|grado_fisica|m_ia,exp6,ingC1',.08,'uni',.4],
+  ['Asesor/a financiero/a de banca privada',55000,'grado_eco|grado_ade|grado_finanzas|m_fin,exp4',.25,'uni',.6],['Tasador/a inmobiliario/a',32000,'grado_edif|grado_arq|m_arq',.5,'uni',.2],
+  ['Perito/a de seguros',34000,'grado_*|gs_*',.5,'uni',0],
+];
