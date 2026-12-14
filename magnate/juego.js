@@ -1,7 +1,7 @@
 // ================================================================
 //  MAGNATE
 //  Juego de negocios en tiempo real, al estilo de Business Empire.
-//  · Tocas la moneda para ganar dinero.
+//  · Trabajas (tocas el botón) para ganar tus primeros euros y asciendes.
 //  · Compras hasta 20 negocios y los mejoras por dentro (4 mejoras de 10 niveles cada uno).
 //  · Inviertes en criptomonedas, acciones e índices con precios que se mueven en directo.
 //  · Te compras coches, casas, yates… y compites con 10 magnates rivales.
@@ -87,7 +87,7 @@ function nuevo(){const S={v:3,money:0,earned:0,t:0,last:Date.now(),tap:0,taps:0,
   MERC.forEach(m=>{S.p[m.id]=m.p;S.h[m.id]=[m.p];S.q[m.id]=0;S.cost[m.id]=0});return S}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===3)return d}catch(e){}return nuevo()}
 let S=load();
-const UI={tab:'inicio',neg:null,cat:'Coches',mt:'Cripto',amt:.25,todasM:false,todos:false,modalOn:null,sim:false};
+const UI={tab:'trabajo',det:null,cat:'Coches',mt:'Cripto',amt:.25,todasM:false,todos:false,modalOn:null,sim:false};
 function save(){if(UI.sim)return;S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 // ---------------- cálculos ----------------
@@ -140,13 +140,13 @@ function step(dt){S.t+=dt;const inc=ips()*dt;S.money+=inc;S.earned+=inc;
 
 // ---------------- objetivos ----------------
 const METAS=[
-  ['Tu primer negocio','Toca la moneda hasta tener 200 € y compra un food truck.',()=>tengo().length>0],
+  ['Tu primer negocio','Trabaja hasta tener 200 € y compra un food truck en Negocios.',()=>tengo().length>0],
   ['Primera mejora','Entra en tu negocio y mejora algo.',()=>tengo().some(b=>nivel(b.id)>0)],
   ['Tres negocios','Ten 3 negocios distintos.',()=>tengo().length>=3],
   ['Primera inversión','Compra criptomonedas o acciones en Invertir.',()=>MERC.some(m=>S.q[m.id]>0)],
   ['Mejora a tope','Lleva una mejora al nivel 10.',()=>tengo().some(b=>S.b[b.id].l.some(x=>x>=MAXL))],
   ['Millonario','Llega a 1 M € de patrimonio.',()=>netWorth()>=1e6],
-  ['Tu primer capricho','Compra algo en Lujo.',()=>S.own.length>0],
+  ['Tu primer capricho','Compra algo en la Tienda.',()=>S.own.length>0],
   ['Diez negocios','Ten 10 negocios distintos.',()=>tengo().length>=10],
   ['Mil millones','Llega a 1.000 M € de patrimonio.',()=>netWorth()>=1e9],
   ['Top 3 de España','Entra entre los 3 más ricos.',()=>miPuesto()<=3],
@@ -157,7 +157,7 @@ function revisarMetas(){METAS.forEach((m,i)=>{if(!S.metas.includes(i)&&m[2]()){S
 // ---------------- acciones ----------------
 const falta=c=>toast('Te faltan '+eur(c-S.money));
 function comprarNeg(id){const b=NG[id];if(S.b[id])return;if(S.money<b.c)return falta(b.c);S.money-=b.c;S.b[id]={l:[0,0,0,0],inv:b.c};
-  news(`Compras ${b.n.toLowerCase()}.`,'bien');UI.neg=id;UI.tab='negocios';render();if(!UI.sim)scrollTo(0,0)}
+  news(`Compras ${b.n.toLowerCase()}.`,'bien');UI.tab='negocios';UI.det={t:'neg',id};toast('¡Ya es tuyo! Mejóralo para que gane más.');render(1);if(!UI.sim)scrollTo(0,0)}
 function mejorar(id,k){const c=upCost(id,k);if(lv(id,k)>=MAXL)return;if(S.money<c)return falta(c);const n0=nivel(id);S.money-=c;S.b[id].l[k]++;S.b[id].inv+=c;
   if(Math.floor(nivel(id)/10)>Math.floor(n0/10)){toast(`¡${NG[id].n} sube de categoría: gana un 50 % más!`);news(`${NG[id].n} sube de categoría.`,'bien')}render()}
 function comprarMerc(id,e){e=Math.min(e,S.money);if(e<1)return;S.money-=e;S.q[id]+=e/S.p[id];S.cost[id]+=e;toast(`Compras ${eur(e)} de ${MG[id].n}`);render()}
@@ -168,108 +168,131 @@ function venderLujo(u){const o=S.own.find(x=>x.u===u);if(!o)return;S.money+=o.va
 
 // ================================================================
 //  INTERFAZ
+//  Cinco pestañas abajo (Trabajo, Negocios, Invertir, Tienda, Perfil).
+//  Al tocar un negocio, un valor o una categoría se abre su pantalla
+//  de detalle, con flecha para volver.
 // ================================================================
-const TABS=[['inicio','Inicio','M3 11l9-7 9 7v9H3zM9 20v-6h6v6'],['negocios','Negocios','M3 21h18M5 21V9l7-5 7 5v12M9 21v-5h6v5'],['mejoras','Mejoras','M12 19V5M5 12l7-7 7 7'],['inversiones','Invertir','M3 17l6-6 4 4 8-8M15 7h6v6'],['lujo','Lujo','M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0'],['ranking','Ranking','M8 21V11M12 21V5M16 21v-7M4 21h16']];
-const bar=(v,cls)=>`<span class="mbar ${cls||''}"><i style="width:${clamp(v,0,100)}%"></i></span>`;
+const TABS=[
+  ['trabajo','Trabajo','M4 8h16v11H4zM9 8V5h6v3'],
+  ['negocios','Negocios','M3 21h18M5 21V9l7-5 7 5v12M9 21v-5h6v5'],
+  ['invertir','Invertir','M3 17l6-6 4 4 8-8M15 7h6v6'],
+  ['tienda','Tienda','M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0'],
+  ['perfil','Perfil','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0']];
+// el toque es tu trabajo: cada mejora es un ascenso
+const JOBS=['Repartidor de folletos','Camarero','Dependiente','Mozo de almacén','Administrativo','Comercial','Programador','Jefe de equipo','Abogado','Director comercial','Director general','Consejero delegado'];
+const puesto=n=>n<JOBS.length?JOBS[n]:JOBS[JOBS.length-1]+' · nivel '+(n-JOBS.length+2);
+const CAT_FOTO={'Coches':'c_deportivo','Motos':'m_racing','Inmuebles':'v_villa','Barcos':'b_yate','Aviones':'a_jet','Relojes y joyas':'j_reloj','Arte':'ar_impres','Reliquias y antigüedades':'r_mapa','Coleccionismo':'co_zapas','Tecnología y ocio':'t_consola','Mascotas':'p_perro'};
+const SIMB={btc:'BTC',eth:'ETH',sol:'SOL',doge:'DOGE',itx:'ITX',san:'SAN',ibe:'IBE',aapl:'AAPL',nvda:'NVDA',tsla:'TSLA',ibex:'IBEX',sp:'SPX',oro:'XAU'};
+const LOGO={btc:'#f7931a',eth:'#627eea',sol:'#14b8a6',doge:'#c2a633',itx:'#111827',san:'#ec0000',ibe:'#4caf50',aapl:'#6b7280',nvda:'#76b900',tsla:'#cc0000',ibex:'#1d4ed8',sp:'#0f766e',oro:'#d4a017'};
+const ICO={back:'M15 18l-6-6 6-6',chev:'M9 6l6 6-6 6',lock:'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3'};
+const svg=(d,c)=>`<svg class="${c||'ic'}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
-function spark(h,w=110,hh=36){if(h.length<2)return '';const mn=Math.min(...h),mx=Math.max(...h),r=mx-mn||1;const pts=h.map((v,i)=>`${(i/(h.length-1)*w).toFixed(1)},${(hh-2-(v-mn)/r*(hh-4)).toFixed(1)}`).join(' ');
-  return `<svg class="spark" viewBox="0 0 ${w} ${hh}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" stroke="${h[h.length-1]>=h[0]?'var(--verde)':'var(--rojo)'}"/></svg>`}
-const FOTO_N=id=>`<img src="img/n_${id}.jpg" alt="" loading="lazy">`;
+const FOTO_N=id=>`<img src="img/n_${id}.jpg" alt="" loading="lazy" decoding="async">`;
 const pips=n=>`<span class="pips">${Array.from({length:MAXL},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
-const cuando=c=>S.money>=c?'':` · en ${tiempo((c-S.money)/Math.max(.5,ips()))}`;
+const barra=(v,c)=>`<span class="barra ${c||''}"><i style="width:${clamp(v,0,100)}%"></i></span>`;
+const pill=ch=>`<span class="pill ${cls(ch)}">${pct(ch)}</span>`;
+const porHora=v=>eur(v*3600)+'/h';
+function linea(h,w,hh,fill){if(h.length<2)return '';const mn=Math.min(...h),mx=Math.max(...h),r=mx-mn||1,col=h[h.length-1]>=h[0]?'var(--verde)':'var(--rojo)';
+  const pts=h.map((v,i)=>`${(i/(h.length-1)*w).toFixed(1)},${(hh-3-(v-mn)/r*(hh-6)).toFixed(1)}`).join(' ');
+  return `<svg class="linea" viewBox="0 0 ${w} ${hh}" preserveAspectRatio="none" aria-hidden="true">${fill?`<polygon points="0,${hh} ${pts} ${w},${hh}" fill="${col}" opacity=".1"/>`:''}<polyline points="${pts}" stroke="${col}"/></svg>`}
+const cambio=id=>{const h=S.h[id];return h[h.length-1]/h[0]-1};
+const top=(t,back)=>`<div class="topbar"><button class="atras" data-a="back" aria-label="Volver">${svg(ICO.back)}<span>${back}</span></button><b>${t}</b></div>`;
 
-function header(){$('#h-money').textContent=eur(S.money);$('#h-ips').textContent='+'+eur(ips())+' por segundo';$('#h-rank').textContent='#'+miPuesto()+' de España'}
+function header(){$('#h-money').textContent=eur(S.money);$('#h-ips').textContent='+'+eur(ips())+'/s';$('#h-rank').textContent='#'+miPuesto()}
 
 // la mejora que más rinde por cada euro
 function mejorMejora(){let best=null;for(const b of tengo())for(let k=0;k<4;k++){const g=upGain(b.id,k),c=upCost(b.id,k);if(g>0&&(!best||g/c>best.r))best={b,k,c,r:g/c}}return best}
-function pasos(){const P=[],L=tengo();
-  if(!L.length){P.push(S.money<NEGS[0].c?['Toca la moneda',`Cada toque te da ${eur(tapVal())}. Necesitas ${eur(NEGS[0].c)} para tu primer negocio.`,null]:['Compra tu primer negocio','Un food truck gana dinero solo, aunque no toques nada.','negocios']);return P}
+// lo siguiente que conviene hacer, en una sola frase
+function consejo(){const L=tengo();
+  if(!L.length)return S.money<NEGS[0].c?['Trabaja para ahorrar',`Toca el botón. Con ${eur(NEGS[0].c)} compras tu primer negocio.`,null]:['¡Ya puedes comprar tu primer negocio!','Un food truck gana dinero solo, aunque no hagas nada.','negocios'];
   const best=mejorMejora(),nx=NEGS.find(b=>!S.b[b.id]);
-  if(best)P.push([`Mejora ${best.b.n}: ${best.b.ups[best.k][0].toLowerCase()}`,`Cuesta ${eur(best.c)}${cuando(best.c)}. Es la mejora que más rinde ahora mismo.`,'mejoras']);
-  if(nx)P.push([`Compra ${nx.n.toLowerCase()}`,`Cuesta ${eur(nx.c)}${cuando(nx.c)}. Cada negocio nuevo gana mucho más que el anterior.`,'negocios']);
-  if(!MERC.some(m=>S.q[m.id]>0)&&S.money>500)P.push(['Prueba a invertir','Compra bitcoin o acciones. Los precios se mueven cada 2 segundos: puedes ganar… o perder.','inversiones']);
-  const rk=ranking(),i=rk.findIndex(x=>x.id==='yo');if(i>0&&P.length<3)P.push([`Adelanta a ${rk[i-1].n}`,`Te faltan ${eur(rk[i-1].w-rk[i].w)} de patrimonio.`,'ranking']);
-  return P.slice(0,3)}
-const goTab=g=>g.startsWith('neg:')?'negocios':g;
+  if(nx&&S.money>=nx.c&&(!best||nx.base/nx.c>best.r*.7))return[`Compra ${nx.n.toLowerCase()}`,`Ya tienes ${eur(nx.c)}.`,'neg:'+nx.id];
+  if(best)return[`Mejora ${best.b.n}`,`${best.b.ups[best.k][0]} · ${eur(best.c)}`,'neg:'+best.b.id];
+  return null}
 
-function inicio(){const nx=METAS.findIndex((m,i)=>!S.metas.includes(i)),fx=S.fx.filter(f=>f.until>S.t);
-  return `<section class="tapcard"><button id="tap" data-a="tap" aria-label="Tocar para ganar dinero"><span class="coin">€</span></button>
-    <div class="tapinfo"><small>Cada toque</small><b data-b="tap">+${eur(tapVal())}</b><button class="sm" data-a="tapup" data-cost="${tapCost()}">Mejorar el toque · ${eur(tapCost())}</button></div></section>
-  <h2 style="margin-top:14px">Qué hacer ahora</h2><section class="card guia"><ol>${pasos().map(([t,d,go])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span>${go?`<button class="pri sm" data-a="tab" data-v="${go}">${go.startsWith('neg:')?'Ir al negocio':'Ir a '+TABS.find(x=>x[0]===go)[1]}</button>`:''}</li>`).join('')}</ol></section>
-  <div class="kpis"><div><small>Patrimonio</small><b data-b="nw">${eur(netWorth())}</b></div><div><small>Puesto en España</small><b>${miPuesto()}.º de ${RIV.length+1}</b></div><div><small>Negocios</small><b>${tengo().length} de ${NEGS.length}</b></div><div><small>Inversiones</small><b data-b="cart">${eur(carteraVal())}</b></div></div>
-  ${fx.length?`<div class="buffs">${fx.map(f=>`<span class="tag ${f.m>=1?'ok':'bad'}">${NG[f.id].n}: ${f.t} ${f.m>=1?'×2':'−50 %'} · ${tiempo(f.until-S.t)}</span>`).join('')}</div>`:''}
-  <h2>Objetivos <span class="meta">· ${S.metas.length} de ${METAS.length}</span></h2>
-  <section class="card metas">${nx>=0?`<div class="next"><small>Siguiente objetivo</small><b>${METAS[nx][0]}</b><span class="meta">${METAS[nx][1]}</span></div>`:'<div class="next"><b>¡Lo has conseguido todo!</b></div>'}
-  <ul>${METAS.map((m,k)=>`<li class="${S.metas.includes(k)?'ok':k===nx?'cur':''}"><i>${S.metas.includes(k)?'✓':k+1}</i>${m[0]}</li>`).join('')}</ul></section>
-  <h2>Noticias</h2><section class="card"><ul class="log">${S.news.slice(0,10).map(n=>`<li class="${n.k}">${esc(n.x)}</li>`).join('')||'<li class="meta">Todavía no ha pasado nada.</li>'}</ul>
-  <button class="ghost" data-a="reset">Empezar de cero</button></section>`}
+// ---------------- Trabajo ----------------
+function trabajo(){const c=consejo();
+  return `<section class="hero trab"><img src="img/trabajo.jpg" alt=""><div class="velo"></div><div class="htx"><small>Tu trabajo</small><b>${puesto(S.tap)}</b><span>Cada toque <b data-b="tap">+${eur(tapVal())}</b></span></div></section>
+  <div class="tapzona"><button id="tap" data-a="tap" aria-label="Trabajar: ganar dinero"><span>€</span></button><small>Toca para trabajar</small></div>
+  <section class="card fila2"><div><small>Siguiente ascenso</small><b>${puesto(S.tap+1)}</b><small>Cada toque daría +${eur(Math.max(3*Math.pow(1.5,S.tap+1),ips()*.03))}</small></div><button class="pri" data-a="tapup" data-cost="${tapCost()}">${eur(tapCost())}</button></section>
+  ${c?`<section class="card consejo"><span class="bombilla">💡</span><div><b>${esc(c[0])}</b><small>${esc(c[1])}</small></div>${c[2]?`<button class="pri sm" data-a="go" data-v="${c[2]}">Ir</button>`:''}</section>`:''}
+  <div class="stats"><div><small>Patrimonio</small><b data-b="nw">${eur(netWorth())}</b></div><div><small>Negocios</small><b>${tengo().length}/${NEGS.length}</b></div><div><small>Puesto</small><b>#${miPuesto()}</b></div></div>`}
 
-// ---- negocios: filas compactas ----
-function negocios(){if(UI.neg&&S.b[UI.neg])return negFicha(UI.neg);UI.neg=null;
-  const mine=tengo(),otros=NEGS.filter(b=>!S.b[b.id]),vis=UI.todos?otros:otros.slice(0,3);
-  return `<h1>Negocios</h1><p class="lead">Ganan dinero solos cada segundo. Para mejorarlos, ve a <button class="link" data-a="tab" data-v="mejoras">Mejoras</button>.</p>
-  ${mine.length?`<div class="list">${mine.map(b=>miFila(b.id)).join('')}</div>`:''}
-  ${otros.length?`<h2>${mine.length?'Comprar otro':'Tu primer negocio'}</h2><div class="list">${vis.map(nuevaFila).join('')}</div>
-  ${otros.length>3?`<button class="ghost" data-a="todos">${UI.todos?'Ver menos':'Ver los '+otros.length+' que te faltan'}</button>`:''}`:'<p class="meta center">¡Tienes los 20 negocios!</p>'}`}
-function miFila(id){const b=NG[id],n=nivel(id),f=S.fx.find(f=>f.id===id&&f.until>S.t);
-  return `<button class="fila" data-a="negOpen" data-v="${id}"><span class="th">${FOTO_N(id)}</span><span class="tx"><b>${b.n}</b><small>Nivel ${n} de 40${f?` · <span class="${f.m>=1?'pos':'neg'}">${f.t}</span>`:''}</small></span><span class="rt"><b class="pos" data-b="ni:${id}">+${eur(negInc(id))}/s</b><small>Ver ›</small></span></button>`}
-function nuevaFila(b){return `<div class="fila"><span class="th">${FOTO_N(b.id)}</span><span class="tx"><b>${b.n}</b><small>Empieza ganando +${eur(b.base)}/s</small></span><button class="pri sm" data-a="buyN" data-v="${b.id}" data-cost="${b.c}">${eur(b.c)}</button></div>`}
-// una mejora en una sola línea, se compra con un toque
-function upFila(id,k,conNombre){const b=NG[id],l=lv(id,k),c=upCost(id,k),g=upGain(id,k);
-  return `<div class="fila up ${l>=MAXL?'done':''}">${conNombre?`<span class="th">${FOTO_N(id)}</span>`:''}<span class="tx"><b>${conNombre?b.n+' · ':''}${b.ups[k][0]}</b>${pips(l)}<small>${l>=MAXL?'Al máximo':`Nivel ${l}/${MAXL} · +${eur(g)}/s`}</small></span>
-  ${l>=MAXL?'<span class="tag ok">✓</span>':`<button class="pri sm" data-a="upg" data-v="${id}|${k}" data-cost="${c}">${eur(c)}</button>`}</div>`}
-function negFicha(id){const b=NG[id],n=nivel(id),f=S.fx.find(f=>f.id===id&&f.until>S.t);
-  return `<button class="ghost back" data-a="negBack">‹ Negocios</button>
-  <div class="fhead"><span class="th">${FOTO_N(id)}</span><div><h1>${b.n}</h1><small class="meta">${b.d}</small></div></div>
-  <div class="mini"><span>Gana <b class="pos" data-b="ni:${id}">+${eur(negInc(id))}/s</b></span><span>Nivel <b>${n}/40</b></span><span>Categoría <b>×${NF2.format(hitoM(id))}</b></span></div>
-  ${f?`<p class="${f.m>=1?'tip':'warn'}">${f.t}: ${f.m>=1?'gana el doble':'gana la mitad'} durante ${tiempo(f.until-S.t)}.</p>`:''}
-  <div class="list">${b.ups.map((u,k)=>upFila(id,k,false)).join('')}</div>
-  <p class="meta">Cada 10 niveles (sumando las cuatro mejoras) el negocio sube de categoría y gana un 50 % más.</p>`}
-// ---- apartado de mejoras: todas las de tus negocios, la más rentable primero ----
-function mejoras(){const L=[];tengo().forEach(b=>{for(let k=0;k<4;k++)if(lv(b.id,k)<MAXL)L.push({id:b.id,k,r:upGain(b.id,k)/upCost(b.id,k)})});L.sort((a,b)=>b.r-a.r);
-  const vis=UI.todasM?L:L.slice(0,12);
-  return `<h1>Mejoras</h1><p class="lead">Todas las mejoras de tus negocios. Arriba, las que más rinden por cada euro. Toca el precio para comprarla.</p>
-  ${L.length?`<div class="list">${vis.map((x,i)=>(i===0?'<small class="best">La que más rinde ahora</small>':'')+upFila(x.id,x.k,true)).join('')}</div>${L.length>12?`<button class="ghost" data-a="todasM">${UI.todasM?'Ver menos':'Ver las '+L.length+' mejoras'}</button>`:''}`
-    :tengo().length?'<p class="meta center">¡Todo al máximo!</p>':'<p class="meta center">Primero compra un negocio.</p>'}
-  <h2>Tu toque</h2><div class="list"><div class="fila up"><span class="tx"><b>Mejorar el toque</b><small>Ahora cada toque da +${eur(tapVal())}</small></span><button class="pri sm" data-a="tapup" data-cost="${tapCost()}">${eur(tapCost())}</button></div></div>`}
-// ---- invertir: filas fijas con comprar y vender a la vista ----
-function inversiones(){const tipos=[...new Set(MERC.map(m=>m.t))],cv=carteraVal(),inv=carteraCoste();
-  return `<h1>Invertir</h1><p class="lead"><span class="live" aria-hidden="true"></span>Precios en directo: cambian cada 2 segundos.</p>
-  ${cv>0?`<div class="mini"><span>Tu cartera <b data-b="cart">${eur(cv)}</b></span><span data-b="cartg" class="${cls(cv-inv)}">${cv-inv>=0?'Ganas':'Pierdes'} ${eur(Math.abs(cv-inv))} (${pct(inv?cv/inv-1:0)})</span></div>`:''}
+// ---------------- Negocios ----------------
+function negocios(){const mine=tengo(),best=mejorMejora();
+  return `<div class="resumen"><div><small>Tus negocios</small><b>${mine.length} de ${NEGS.length}</b></div><div><small>Ganan</small><b class="pos" data-b="ips">+${eur(ips())}/s</b></div></div>
+  ${best?`<section class="card consejo"><span class="bombilla">⭐</span><div><small>Mejora recomendada</small><b>${best.b.n} · ${best.b.ups[best.k][0]}</b></div><button class="pri sm" data-a="upg" data-v="${best.b.id}|${best.k}" data-cost="${best.c}">${eur(best.c)}</button></section>`:''}
+  <div class="negs">${NEGS.map(b=>S.b[b.id]?negCard(b.id):negLock(b)).join('')}</div>`}
+function negCard(id){const b=NG[id],n=nivel(id),f=S.fx.find(f=>f.id===id&&f.until>S.t);
+  return `<button class="negc" data-a="neg" data-v="${id}"><span class="foto">${FOTO_N(id)}<span class="nv">Nv. ${n}</span></span>
+    <span class="info"><b>${b.n}</b><span class="gana" data-b="ni:${id}">+${eur(negInc(id))}/s</span>${barra(n%10*10+(n>=40?100:0))}<small>${n>=40?'Al máximo':'Categoría '+(Math.floor(n/10)+1)+' · '+(10-n%10)+' niveles para la siguiente'}</small>
+    ${f?`<span class="evento ${f.m>=1?'bien':'mal'}">${f.t} ${f.m>=1?'×2':'−50 %'}</span>`:''}</span>${svg(ICO.chev,'chev')}</button>`}
+function negLock(b){return `<div class="negc lock"><span class="foto">${FOTO_N(b.id)}${svg(ICO.lock,'candado')}</span>
+  <span class="info"><b>${b.n}</b><small>${b.d}</small><span class="gana gris">+${eur(b.base)}/s al empezar</span></span><button class="pri sm" data-a="buyN" data-v="${b.id}" data-cost="${b.c}">${eur(b.c)}</button></div>`}
+function negDet(id){const b=NG[id],n=nivel(id),f=S.fx.find(f=>f.id===id&&f.until>S.t);
+  return `${top(b.n,'Negocios')}<section class="hero"><img src="img/n_${id}.jpg" alt=""><div class="velo"></div><div class="htx"><small>${b.d}</small><b>${b.n}</b><span>Nivel ${n} de 40 · categoría ${Math.floor(n/10)+1} (×${NF2.format(hitoM(id))})</span></div></section>
+  <div class="stats"><div><small>Por segundo</small><b class="pos" data-b="ni:${id}">+${eur(negInc(id))}/s</b></div><div><small>Por hora</small><b>${porHora(negInc(id))}</b></div><div><small>Vale</small><b>${eur(negVal(id))}</b></div></div>
+  ${f?`<p class="aviso ${f.m>=1?'bien':'mal'}">${f.t}: ${f.m>=1?'gana el doble':'gana la mitad'} durante ${tiempo(f.until-S.t)}.</p>`:''}
+  ${n<40?`<div class="progreso"><small>Siguiente categoría (+50 %)</small>${barra(n%10*10,'o')}<small>${n%10} de 10 niveles</small></div>`:''}
+  <h3 class="sec">Mejoras</h3><div class="ups">${b.ups.map(([t,d],k)=>{const l=lv(id,k),c=upCost(id,k),g=upGain(id,k);
+    return `<div class="up ${l>=MAXL?'max':''}"><span class="lvl">${l}</span><div class="utx"><b>${t}</b><small>${d}</small>${pips(l)}${l<MAXL?`<small class="pos">+${eur(g)}/s</small>`:''}</div>
+    ${l>=MAXL?'<span class="hecho">MÁX.</span>':`<button class="pri" data-a="upg" data-v="${id}|${k}" data-cost="${c}">${eur(c)}</button>`}</div>`}).join('')}</div>`}
+
+// ---------------- Invertir ----------------
+function invertir(){const tipos=[...new Set(MERC.map(m=>m.t))],cv=carteraVal(),inv=carteraCoste();
+  return `<section class="cartera"><small>Tu cartera</small><b data-b="cart">${eur(cv)}</b><span data-b="cartg">${cartG()}</span><small class="vivo"><i></i>Precios en directo</small></section>
   <div class="seg">${tipos.map(t=>`<button class="${UI.mt===t?'on':''}" data-a="mt" data-v="${t}">${t}</button>`).join('')}</div>
-  <div class="cant"><small>Cada compra usa</small><div class="seg sm">${[[.1,'10 %'],[.25,'25 %'],[.5,'50 %'],[1,'Todo']].map(([v,n])=>`<button class="${UI.amt===v?'on':''}" data-a="amt" data-v="${v}">${n}</button>`).join('')}</div></div>
-  <div class="list">${MERC.filter(m=>m.t===UI.mt).map(mktRow).join('')}</div>`}
-const mpTxt=id=>{const h=S.h[id],ch=h[h.length-1]/h[0]-1;return `${precio(S.p[id])} · <span class="${cls(ch)}">${pct(ch)}</span>`};
-const mhTxt=id=>{const v=S.q[id]*S.p[id],g=v-S.cost[id];return `Tienes ${eur(v)} <span class="${cls(g)}">(${g>=0?'+':'−'}${eur(Math.abs(g))})</span>`};
-function mktRow(m){const q=S.q[m.id];
-  return `<div class="fila mk"><span class="tx"><b>${m.n}</b><small data-b="mp:${m.id}">${mpTxt(m.id)}</small>${q>0?`<small data-b="mh:${m.id}">${mhTxt(m.id)}</small>`:''}</span><span class="sp" data-b="ms:${m.id}">${spark(S.h[m.id],70,28)}</span>
-  <span class="bb"><button class="pri sm" data-a="mbuy" data-v="${m.id}" data-cost="1">Comprar</button>${q>0?`<button class="sm" data-a="msell" data-v="${m.id}">Vender</button>`:''}</span></div>`}
+  <div class="mercs">${MERC.filter(m=>m.t===UI.mt).map(m=>`<button class="merc" data-a="merc" data-v="${m.id}"><span class="logo" style="background:${LOGO[m.id]}">${SIMB[m.id].slice(0,4)}</span>
+    <span class="mn"><b>${m.n}</b><small>${S.q[m.id]>0?`Tienes ${eur(S.q[m.id]*S.p[m.id])}`:SIMB[m.id]}</small></span><span class="ms" data-b="ms:${m.id}">${linea(S.h[m.id],64,26)}</span>
+    <span class="mp"><b data-b="mp:${m.id}">${precio(S.p[m.id])}</b><span data-b="mc:${m.id}">${pill(cambio(m.id))}</span></span></button>`).join('')}</div>
+  <p class="nota">Los precios son simulados: empiezan en valores reales y se mueven cada 2 segundos.</p>`}
+function cartG(){const cv=carteraVal(),inv=carteraCoste();if(!inv)return '<small>Todavía no has invertido</small>';const g=cv-inv;return `<span class="pill ${cls(g)}">${g>=0?'+':'−'}${eur(Math.abs(g))} (${pct(cv/inv-1)})</span>`}
+function mercDet(id){const m=MG[id],q=S.q[id],v=q*S.p[id],g=v-S.cost[id];
+  return `${top(m.n,'Invertir')}<section class="card precio"><div class="fila2"><span class="logo grande" style="background:${LOGO[id]}">${SIMB[id].slice(0,4)}</span><div><small>${m.n} · ${SIMB[id]}</small><b data-b="mp:${id}">${precio(S.p[id])}</b><span data-b="mc:${id}">${pill(cambio(id))}</span> <small>últimos 3 min</small></div></div>
+  <div class="grafico" data-b="mg:${id}">${linea(S.h[id],320,150,1)}</div></section>
+  <section class="card"><div class="fila2"><div><small>Tienes</small><b data-b="mv:${id}">${eur(v)}</b></div>${q>0?`<span data-b="mgp:${id}" class="pill ${cls(g)}">${g>=0?'+':'−'}${eur(Math.abs(g))}</span>`:''}</div></section>
+  <h3 class="sec">¿Cuánto inviertes?</h3><div class="seg">${[[.1,'10 %'],[.25,'25 %'],[.5,'50 %'],[1,'Todo']].map(([x,n])=>`<button class="${UI.amt===x?'on':''}" data-a="amt" data-v="${x}">${n}</button>`).join('')}</div>
+  <p class="nota">De tu dinero: <b data-b="amtv">${eur(S.money*UI.amt)}</b></p>
+  <div class="dos"><button class="pri grande" data-a="mbuy" data-v="${id}" data-cost="1">Comprar</button><button class="rojo grande" data-a="msell" data-v="${id}" ${q>0?'':'disabled'}>Vender todo</button></div>`}
 
-function ranking_(){const rk=ranking();
-  return `<h1>Los más ricos de España</h1><p class="lead">Tus rivales también crecen. Tu patrimonio suma tu dinero, lo que valen tus negocios, tus inversiones y tus compras de lujo.</p>
-  <ol class="rank">${rk.map((x,k)=>`<li class="${x.id==='yo'?'me':''}"><span class="num">${k+1}</span><span class="av" style="background:${x.col}">${x.id==='yo'?'TÚ':ini(x.n)}</span><div><b>${x.id==='yo'?'Tú':esc(x.n)}</b><small>${esc(x.g)}</small></div><b class="w" data-b="${x.id==='yo'?'nw':'rw:'+x.id}">${eur(x.w)}</b></li>`).join('')}</ol>`}
+// ---------------- Tienda ----------------
+function tienda(){
+  return `<p class="intro">Date caprichos. Unos se revalorizan con el tiempo y otros pierden valor.</p>
+  <div class="cats">${S.own.length?`<button class="cat" data-a="cat" data-v="mio"><img src="img/${S.own[0].id}.jpg" alt="" onerror="this.remove()"><span class="velo"></span><b>Lo tuyo</b><small>${S.own.length} cosas · ${eur(ownVal())}</small></button>`:''}
+  ${CATS.map(c=>`<button class="cat" data-a="cat" data-v="${esc(c)}"><img src="img/${CAT_FOTO[c]}.jpg" alt="" loading="lazy"><span class="velo"></span><b>${c}</b><small>${TIENDA.filter(t=>t[1]===c).length} artículos</small></button>`).join('')}</div>`}
+function catDet(c){const mio=c==='mio';
+  const items=mio?S.own.map(o=>{const it=SHOP[o.id],g=o.val/o.paid-1;return `<div class="item"><div class="pic">${FOTO(it.id)}<span class="pill ${cls(g)}">${pct(g)}</span></div><b>${esc(it.n)}</b><span class="pr">${eur(o.val)}</span><button data-a="lsellx" data-v="${o.u}">Vender</button></div>`})
+    :TIENDA.filter(t=>t[1]===c).map(([id])=>{const it=SHOP[id],n=S.own.filter(o=>o.id===id).length;return `<div class="item"><div class="pic">${FOTO(id)}${n?`<span class="pill pos">Tienes ${n}</span>`:''}</div><b>${esc(it.n)}</b><small>${COMPORTA[it.model]}</small><span class="pr">${eur(it.price)}</span><button class="pri" data-a="lbuyx" data-v="${id}" data-cost="${it.price}">Comprar</button></div>`});
+  return `${top(mio?'Lo tuyo':c,'Tienda')}<div class="items">${items.join('')||'<p class="nota">Todavía no tienes nada.</p>'}</div><p class="nota">Fotos: Unsplash.</p>`}
 
-function lujo(){const f=UI.cat;
-  const lista=f==='mio'?(S.own.map(o=>{const it=SHOP[o.id],g=o.val/o.paid-1;return `<div class="item"><div class="pic">${FOTO(it.id)}<span class="badge ${g>=0?'up':'down'}">${pct(g)}</span></div><div class="body"><b class="nm">${esc(it.n)}</b><div class="price">${eur(o.val)}</div><small class="meta">Pagaste ${eur(o.paid)}</small><div class="btns"><button data-a="lsellx" data-v="${o.u}">Vender</button></div></div></div>`}).join('')||'<p class="meta">Todavía no tienes nada.</p>')
-    :TIENDA.filter(t=>t[1]===f).map(([id])=>{const it=SHOP[id],n=S.own.filter(o=>o.id===id).length;return `<div class="item"><div class="pic">${FOTO(id)}${n?`<span class="badge own">Tienes ${n}</span>`:''}</div><div class="body"><b class="nm">${esc(it.n)}</b><div class="price">${eur(it.price)}</div><small class="meta">${COMPORTA[it.model]}</small><div class="btns"><button class="pri" data-a="lbuyx" data-v="${id}" data-cost="${it.price}">Comprar</button></div></div></div>`}).join('');
-  return `<h1>Lujo</h1><p class="lead">Coches, casas, yates, arte y reliquias. Cuentan en tu patrimonio: unos se revalorizan y otros pierden valor.</p>
-  <div class="cats"><div class="chips">${[['mio','Lo tuyo ('+S.own.length+')'],...CATS.map(c=>[c,c])].map(([v,n])=>`<button class="chip ${f===v?'on':''}" data-a="cat" data-v="${esc(v)}">${n}</button>`).join('')}</div></div>
-  <div class="shop">${lista}</div><p class="meta credit">Fotos: Unsplash.</p>`}
+// ---------------- Perfil ----------------
+function perfil(){const nw=netWorth(),rk=ranking(),nx=METAS.findIndex((m,i)=>!S.metas.includes(i));
+  const partes=[['Dinero',S.money,'#1f9d55'],['Negocios',negsVal(),'#f47c20'],['Inversiones',carteraVal(),'#2563eb'],['Bienes',ownVal(),'#9333ea']];
+  return `<section class="card yo"><span class="av grande">TÚ</span><div><small>Patrimonio</small><b data-b="nw">${eur(nw)}</b><small>Puesto ${miPuesto()} de ${rk.length} en España</small></div></section>
+  <div class="reparto">${partes.map(([n,v,c])=>`<i style="flex:${Math.max(v,0)/Math.max(nw,1)};background:${c}"></i>`).join('')}</div>
+  <div class="leyenda">${partes.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} <b>${eur(v)}</b></span>`).join('')}</div>
+  <h3 class="sec">Los más ricos de España</h3><ol class="rank">${rk.map((x,k)=>`<li class="${x.id==='yo'?'me':''}"><span class="num">${k+1}</span><span class="av" style="background:${x.col}">${x.id==='yo'?'TÚ':ini(x.n)}</span><div><b>${x.id==='yo'?'Tú':esc(x.n)}</b><small>${esc(x.g)}</small></div><b class="w">${eur(x.w)}</b></li>`).join('')}</ol>
+  <h3 class="sec">Objetivos · ${S.metas.length} de ${METAS.length}</h3><ul class="metas">${METAS.map((m,k)=>`<li class="${S.metas.includes(k)?'ok':k===nx?'cur':''}"><i>${S.metas.includes(k)?'✓':k+1}</i><div><b>${m[0]}</b>${k===nx?`<small>${m[1]}</small>`:''}</div></li>`).join('')}</ul>
+  <h3 class="sec">Noticias</h3><ul class="news">${S.news.slice(0,10).map(n=>`<li class="${n.k}">${esc(n.x)}</li>`).join('')||'<li>Todavía no ha pasado nada.</li>'}</ul>
+  <button class="ghost" data-a="reset">Empezar de cero</button>`}
 
-const VIEWS={inicio,negocios,mejoras,inversiones,lujo,ranking:ranking_};
-function render(){if(UI.sim)return;header();$('#main').innerHTML=VIEWS[UI.tab]();bind();nav()}
-function nav(){const p=pasos().find(p=>p[2]),tg=p?goTab(p[2]):null;$$('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.v===UI.tab);b.classList.toggle('dot',b.dataset.v===tg&&UI.tab!==tg)})}
-// actualiza números y botones sin repintar la pantalla
+// ---------------- pintar ----------------
+const VIEWS={trabajo,negocios,invertir,tienda,perfil};
+function vista(){const d=UI.det;if(d){if(d.t==='neg'&&S.b[d.id])return negDet(d.id);if(d.t==='merc')return mercDet(d.id);if(d.t==='cat')return catDet(d.id);UI.det=null}return VIEWS[UI.tab]()}
+function render(anim){if(UI.sim)return;header();const m=$('#main');m.innerHTML=vista();m.classList.toggle('det',!!UI.det);if(anim){m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')}bind();nav()}
+function nav(){const c=consejo(),tg=c&&c[2]?(c[2].startsWith('neg:')?'negocios':c[2]):null;$$('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.v===UI.tab);b.classList.toggle('dot',b.dataset.v===tg&&UI.tab!==tg)})}
+// actualiza números, gráficos y botones sin repintar la pantalla
 function bind(){$$('[data-cost]').forEach(b=>b.disabled=S.money<+b.dataset.cost);
-  $$('[data-b]').forEach(e=>{const k=e.dataset.b,id=k.slice(3);
-    if(k==='nw')e.textContent=eur(netWorth());else if(k==='tap')e.textContent='+'+eur(tapVal());else if(k==='cart')e.textContent=eur(carteraVal());
-    else if(k==='cartg'){const cv=carteraVal(),inv=carteraCoste();e.className=cls(cv-inv);e.textContent=`${cv-inv>=0?'Ganas':'Pierdes'} ${eur(Math.abs(cv-inv))} (${pct(inv?cv/inv-1:0)})`}
-    else if(k.startsWith('rw:')){const r=RIV.find(r=>r.id===id);e.textContent=eur(rivW(r,S.t))}
-    else if(k.startsWith('ni:'))e.textContent='+'+eur(negInc(id))+'/s';
-    else if(k.startsWith('mp:'))e.innerHTML=mpTxt(id);
-    else if(k.startsWith('ms:'))e.innerHTML=spark(S.h[id],70,28);
-    else if(k.startsWith('mh:'))e.innerHTML=mhTxt(id)})}
-function show(t){UI.tab=t;UI.neg=null;render();scrollTo(0,0)}
+  $$('[data-b]').forEach(e=>{const k=e.dataset.b,i=k.indexOf(':'),id=i>0?k.slice(i+1):'',t=i>0?k.slice(0,i):k;
+    if(t==='nw')e.textContent=eur(netWorth());else if(t==='tap')e.textContent='+'+eur(tapVal());else if(t==='ips')e.textContent='+'+eur(ips())+'/s';
+    else if(t==='cart')e.textContent=eur(carteraVal());else if(t==='cartg')e.innerHTML=cartG();else if(t==='amtv')e.textContent=eur(S.money*UI.amt);
+    else if(t==='ni')e.textContent='+'+eur(negInc(id))+'/s';
+    else if(t==='mp')e.textContent=precio(S.p[id]);else if(t==='mc')e.innerHTML=pill(cambio(id));
+    else if(t==='ms')e.innerHTML=linea(S.h[id],64,26);else if(t==='mg')e.innerHTML=linea(S.h[id],320,150,1);
+    else if(t==='mv')e.textContent=eur(S.q[id]*S.p[id]);
+    else if(t==='mgp'){const g=S.q[id]*S.p[id]-S.cost[id];e.className='pill '+cls(g);e.textContent=(g>=0?'+':'−')+eur(Math.abs(g))}})}
+function abrir_(t,id){UI.det={t,id};render(1);scrollTo(0,0)}
+function show(t){UI.tab=t;UI.det=null;render(1);scrollTo(0,0)}
 
 // ---------------- ventanas ----------------
 const Q=[];
@@ -277,20 +300,22 @@ function aviso(t,x,btns){btns=btns||[{t:'Vale',pri:1}];if(UI.sim){const b=btns.f
 function abrir(){const m=Q.shift();if(!m)return;UI.modalOn=m;$('#m-t').textContent=m.t;$('#m-x').textContent=m.x;$('#m-b').innerHTML=m.btns.map((b,i)=>`<button class="${b.pri?'pri':''}" data-mb="${i}">${esc(b.t)}</button>`).join('');$('#modal').hidden=false;const f=$('#m-b .pri')||$('#m-b button');if(f)f.focus()}
 $('#m-b').addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(!b)return;const m=UI.modalOn;$('#modal').hidden=true;UI.modalOn=null;const f=m.btns[+b.dataset.mb].fn;if(f)f();save();render();if(Q.length)abrir()});
 
-// ---------------- clics ----------------
+// ---------------- toques ----------------
 const two=v=>v.split('|');
+let ultimoToque=0;
 const A={
-  tab:d=>{if(d.v.startsWith('neg:')){UI.tab='negocios';UI.neg=d.v.slice(4);render();scrollTo(0,0)}else show(d.v)},
-  tap:(d,el)=>{const v=tapVal();S.money+=v;S.earned+=v;S.taps++;header();bind();if(S.taps<=2||S.money>=NEGS[0].c&&S.money-v<NEGS[0].c)$('#main').innerHTML=inicio(),bind(),nav();
-    const f=document.createElement('span');f.className='float';f.textContent='+'+eur(v);const c=$('.tapcard');if(c){c.appendChild(f);setTimeout(()=>f.remove(),700)}},
-  tapup:()=>{const c=tapCost();if(S.money<c)return falta(c);S.money-=c;S.tap++;render()},
-  buyN:d=>comprarNeg(d.v),todos:()=>{UI.todos=!UI.todos;render()},
-  negOpen:d=>{UI.neg=d.v;render();scrollTo(0,0)},negBack:()=>{UI.neg=null;render()},
+  tab:d=>show(d.v),back:()=>{UI.det=null;render(1);scrollTo(0,0)},
+  go:d=>{if(d.v.startsWith('neg:')){UI.tab='negocios';abrir_('neg',d.v.slice(4))}else show(d.v)},
+  tap:(d,el)=>{const v=tapVal();S.money+=v;S.earned+=v;S.taps++;ultimoToque=Date.now();header();bind();
+    if(S.money>=NEGS[0].c&&S.money-v<NEGS[0].c&&!tengo().length){render();toast('¡Ya puedes comprar tu primer negocio!')}
+    const f=document.createElement('span');f.className='mas';f.textContent='+'+eur(v);f.style.left=(40+Math.random()*20)+'%';const z=$('.tapzona');if(z){z.appendChild(f);setTimeout(()=>f.remove(),800)}},
+  tapup:()=>{const c=tapCost();if(S.money<c)return falta(c);S.money-=c;S.tap++;toast('¡Ascenso! Ahora eres '+puesto(S.tap).toLowerCase());render()},
+  neg:d=>abrir_('neg',d.v),buyN:d=>comprarNeg(d.v),
   upg:d=>{const [id,k]=two(d.v);mejorar(id,+k)},
-  mt:d=>{UI.mt=d.v;render()},amt:d=>{UI.amt=+d.v;render()},todasM:()=>{UI.todasM=!UI.todasM;render()},
+  mt:d=>{UI.mt=d.v;render()},merc:d=>abrir_('merc',d.v),amt:d=>{UI.amt=+d.v;render()},
   mbuy:d=>comprarMerc(d.v,S.money*UI.amt),msell:d=>venderMerc(d.v,1),
-  cat:d=>{UI.cat=d.v;render()},lbuyx:d=>comprarLujo(d.v),lsellx:d=>venderLujo(+d.v),
-  reset:()=>aviso('¿Empezar de cero?','Perderás todo tu dinero, tus negocios, tus inversiones y tus compras.',[{t:'Cancelar'},{t:'Empezar de cero',pri:1,fn:()=>{S=nuevo();UI.tab='inicio';UI.neg=null;bienvenida()}}]),
+  cat:d=>abrir_('cat',d.v),lbuyx:d=>comprarLujo(d.v),lsellx:d=>venderLujo(+d.v),
+  reset:()=>aviso('¿Empezar de cero?','Perderás todo tu dinero, tus negocios, tus inversiones y tus compras.',[{t:'Cancelar'},{t:'Empezar de cero',pri:1,fn:()=>{S=nuevo();UI.tab='trabajo';UI.det=null;bienvenida()}}]),
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const f=A[el.dataset.a];if(f){f(el.dataset,el);save()}});
 let pdown=false;addEventListener('pointerdown',()=>pdown=true,true);addEventListener('pointerup',()=>setTimeout(()=>pdown=false,50),true);
@@ -299,11 +324,12 @@ let pdown=false;addEventListener('pointerdown',()=>pdown=true,true);addEventList
 let lastR=0,prevT=Date.now();
 function tick(){const now=Date.now(),dt=Math.min(5,(now-prevT)/1000);prevT=now;if(UI.sim)return;if(dt>0)step(dt);
   header();bind();
-  // repinta cada pocos segundos (no en Lujo ni en Invertir, que se actualizan solos, ni mientras tocas)
-  if(now-lastR>3000&&!pdown&&!UI.modalOn&&UI.tab!=='lujo'&&UI.tab!=='inversiones'&&UI.tab!=='mejoras'){lastR=now;const y=scrollY;$('#main').innerHTML=VIEWS[UI.tab]();bind();nav();scrollTo(0,y)}}
-function bienvenida(){save();render();aviso('Bienvenido a Magnate','Empiezas sin nada.\n\n1. Toca la moneda para ganar tus primeros euros.\n2. Compra un food truck: gana dinero solo cada segundo.\n3. Entra en el negocio y mejóralo: más furgonetas, mejor carta, festivales…\n4. Compra más negocios, invierte en bolsa y criptomonedas, y date caprichos.\n\nObjetivo: ser la mayor fortuna de España.')}
+  // repinta de vez en cuando las pantallas cuyo contenido cambia solo (consejo, ranking, sorpresas)
+  const rep=!UI.det&&(UI.tab==='perfil'||UI.tab==='negocios'||UI.tab==='trabajo')||UI.det&&UI.det.t==='neg';
+  if(rep&&now-lastR>4000&&now-ultimoToque>1500&&!pdown&&!UI.modalOn){lastR=now;const y=scrollY;$('#main').innerHTML=vista();bind();nav();scrollTo(0,y)}}
+function bienvenida(){save();render();aviso('Bienvenido a Magnate','Empiezas sin nada.\n\n1. En Trabajo, toca el botón para ganar tus primeros euros.\n2. En Negocios, compra un food truck: gana dinero solo cada segundo.\n3. Toca tu negocio y mejóralo.\n4. Compra más negocios, invierte en bolsa y criptomonedas, y date caprichos en la Tienda.\n\nObjetivo: ser la mayor fortuna de España.')}
 
-$('#nav').innerHTML=TABS.map(([id,n,d])=>`<button data-a="tab" data-v="${id}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</button>`).join('');
+$('#nav').innerHTML=TABS.map(([id,n,d])=>`<button data-a="tab" data-v="${id}">${svg(d)}<span>${n}</span></button>`).join('');
 // mientras no jugabas: tus negocios ganan la mitad (como mucho 8 horas) y los mercados siguen moviéndose
 if(S.earned>0){const off=Math.min(8*3600,(Date.now()-S.last)/1000);if(off>60){const g=ips()*off*.5,v0=carteraVal();S.money+=g;S.earned+=g;S.t+=off;
   const n=Math.min(600,Math.floor(off/TICK)),k=Math.sqrt(off/TICK/Math.max(1,n));for(let i=0;i<n;i++)MERC.forEach(m=>{const z=(rnd()+rnd()+rnd()-1.5)*2;S.p[m.id]*=Math.exp(m.v*m.v*.6*k*k+m.v*k*z)});

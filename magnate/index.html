@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Magnate</title>
-<meta name="claude:search" content="Magnate es un juego de negocios en tiempo real en español, al estilo de Business Empire: tocas la moneda para ganar dinero, compras 20 negocios (food truck, taxis, cafetería, gimnasio, supermercados, hoteles, aerolínea, fábrica de chips, banco…) y los mejoras por dentro, inviertes en criptomonedas y acciones con precios en directo, compras coches, casas y yates, y compites por ser la mayor fortuna de España.">
+<meta name="claude:search" content="Magnate es un juego de negocios en tiempo real en español, al estilo de Business Empire: trabajas para ganar tus primeros euros, compras 20 negocios (food truck, taxis, cafetería, gimnasio, supermercados, hoteles, aerolínea, fábrica de chips, banco…) y los mejoras por dentro, inviertes en criptomonedas y acciones con precios en directo, compras coches, casas y yates, y compites por ser la mayor fortuna de España.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,11 +13,9 @@
 <body>
 <header>
   <div class="hin">
-    <div class="hrow">
-      <div><small>Dinero</small><span id="h-money">0 €</span><b id="h-ips" class="pos">+0 € por segundo</b></div>
-      <div class="hr"><span class="brand">Magnate</span><button id="h-rank" data-a="tab" data-v="rivales">#11</button></div>
-    </div>
-    <div id="h-jail" hidden></div>
+    <button class="av" data-a="tab" data-v="perfil" aria-label="Tu perfil">TÚ</button>
+    <div class="hm"><span id="h-money">0 €</span><b id="h-ips">+0 €/s</b></div>
+    <button id="h-rank" class="rk" data-a="tab" data-v="perfil" aria-label="Tu puesto en el ranking">#11</button>
   </div>
 </header>
 
@@ -26,7 +24,7 @@
 <nav><div id="nav"></div></nav>
 
 <div id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="m-t">
-  <h2 id="m-t" style="margin-top:0"></h2><div id="m-x"></div><div id="m-b"></div>
+  <h2 id="m-t"></h2><div id="m-x"></div><div id="m-b"></div>
 </div></div>
 <div id="toast" role="status"></div>
 
