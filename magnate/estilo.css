@@ -322,3 +322,48 @@ button.sm{min-height:36px;padding:5px 12px;font-size:14px}
 .ficha .split h1{margin-bottom:4px}
 .job .split small{display:block}
 .log li small{display:block;font-size:11.5px}
+/* ===== v3: mejoras por niveles e inversiones ===== */
+.pips{display:flex;gap:3px;margin:6px 0 2px}
+.pips i{flex:1;height:8px;border-radius:4px;background:var(--linea)}
+.pips i.on{background:var(--verde)}
+.upg.done .pips i.on{background:var(--naranja)}
+.upg button{min-width:96px}
+.tag.bad{background:#fdecea;color:var(--rojo)}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rojo);margin-right:6px;vertical-align:1px;animation:latido 1.4s infinite}
+@keyframes latido{50%{opacity:.25}}
+.mkts{display:grid;gap:8px;margin-top:10px}
+.mkt{padding:0}
+.mkt .mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:18px;padding:12px 16px;text-align:left;min-height:64px}
+.mkt .mrow small{display:block;color:var(--mut)}
+.mkt>p,.mkt>.btns{padding:0 16px}.mkt>.btns:last-of-type{margin-bottom:6px}.mkt>p:last-child{padding-bottom:12px}
+.mkt.open{border-color:var(--verde)}
+.negc button.buy:not(.pri){background:var(--soft);border-color:var(--linea)}
+/* ===== listas compactas ===== */
+.list{display:grid;gap:6px}
+.fila{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:8px 10px;border:1px solid var(--linea);border-radius:14px;background:#fff;text-align:left;font:inherit;color:inherit}
+button.fila{cursor:pointer}
+.fila .th{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;background:var(--soft)}
+.fila .th img{width:100%;height:100%;object-fit:cover;display:block}
+.fila .tx{flex:1;display:flex;flex-direction:column;min-width:0}
+.fila .tx b{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.fila .tx small{font-size:12.5px;color:var(--mut)}
+.fila .rt{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
+.fila .rt small{font-size:12px;color:var(--mut)}
+.fila>button.sm{flex:none;min-width:84px}
+.fila.done{background:var(--soft2)}
+.fila .pips{margin:3px 0 1px;max-width:150px}.fila .pips i{height:5px}
+.fila.mk .sp{flex:none}.fila.mk .spark{width:70px;height:28px}
+.fila .bb{display:flex;flex-direction:column;gap:4px;flex:none}.fila .bb button{min-width:84px;min-height:34px}
+.fhead{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.fhead .th{flex:none;width:64px;height:64px;border-radius:14px;overflow:hidden}.fhead .th img{width:100%;height:100%;object-fit:cover}
+.fhead h1{margin:0;font-size:24px}
+.mini{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--soft);border-radius:12px;padding:8px 12px;margin:6px 0 10px;font-size:14px;color:var(--mut)}
+.mini b{color:var(--tinta)}
+.cant{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.cant small{display:inline}
+.seg.sm button{min-height:34px;padding:4px 10px;font-size:14px}
+button.link{background:none;border:0;padding:0;min-height:0;color:var(--verde-osc);text-decoration:underline;font:inherit;font-weight:700}
+#nav button{font-size:11.5px}
+.seg button{white-space:nowrap}
+.cant .seg{flex:1}
+small.best{color:var(--naranja-osc);font-weight:700;margin-bottom:-2px}
