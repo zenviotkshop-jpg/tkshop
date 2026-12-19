@@ -217,16 +217,17 @@ a.wa svg{width:20px;height:20px}
 .fuentes button{flex:none}
 .fuentes button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 70%,#000)}
 .historias{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
-.hist{flex:0 0 124px;scroll-snap-align:start;aspect-ratio:3/4.3;border-radius:20px;border:0;padding:0;position:relative;overflow:hidden;color:#fff;text-align:left;background:var(--hc,#334155);box-shadow:var(--sombra)}
+.hist{flex:0 0 124px;scroll-snap-align:start;aspect-ratio:3/4.3;border-radius:20px;border:3px solid #fff;padding:0;position:relative;overflow:hidden;color:#2a1f3d;text-align:left;background:var(--hc,#e5dcff);box-shadow:var(--sombra)}
 .hist.grande{flex-basis:164px}
-.hist img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
-.hist .t{position:absolute;left:12px;right:12px;bottom:12px}
+.hist img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hist .t{position:absolute;left:6px;right:6px;bottom:6px;background:var(--hc);border-radius:14px;padding:7px 9px}
 .hist .t b{display:block;font:800 19px/1.05 "Baloo 2",sans-serif}
-.hist .t span{font-size:12px;font-weight:800;opacity:.92}
-.hist .ic{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--hc,#334155);display:grid;place-items:center}
+.hist .t span{font-size:12px;font-weight:800;opacity:.8}
+.hist .ic{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;background:#fff;color:#2a1f3d;box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center}
 .hist .ic svg{width:20px;height:20px}
-.hist.cerrada{background:repeating-linear-gradient(135deg,var(--hc) 0 14px,color-mix(in srgb,var(--hc) 82%,#000) 14px 28px);opacity:.78}
-.hist.cerrada .ic{background:rgba(0,0,0,.35);color:#fff}
+.hist.cerrada{background:repeating-linear-gradient(135deg,var(--hc) 0 14px,color-mix(in srgb,var(--hc) 70%,#fff) 14px 28px)}
+.hist.cerrada .t{background:transparent}
+.hist.cerrada .ic{background:rgba(255,255,255,.7);color:#6c6080;box-shadow:none}
 .hist.nueva::after{content:"Nueva";position:absolute;top:12px;left:12px;background:var(--sol);color:#2a1f3d;font-weight:900;font-size:12px;padding:2px 10px;border-radius:99px}
 .hist:not(.cerrada){animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px}
@@ -1052,18 +1053,34 @@ function pasoConf(){
 /* ---------- recuerdos ---------- */
 const visto = id => { try { return localStorage.getItem('visto:'+id) === '1'; } catch { return false; } };
 const marcarVisto = id => { try { localStorage.setItem('visto:'+id, '1'); } catch {} };
+function trimestres(){
+  const nac = fiestasNacionales(), un = (k, n) => key(masDias(parse(k), n));
+  const nav = nac.find(f => f.n === 'Vacaciones de Navidad' && f.ini > cfg.ini && f.ini < cfg.fin);
+  const ss = nac.find(f => f.n === 'Semana Santa' && f.ini > (nav ? nav.fin : cfg.ini) && f.ini < cfg.fin);
+  if (!nav || !ss) { const a = +parse(cfg.ini), d = (+parse(cfg.fin) - a)/3, c1 = key(new Date(a+d)), c2 = key(new Date(a+2*d));
+    return [{n:'1.er trimestre', ini:cfg.ini, fin:un(c1,-1), abre:c1}, {n:'2.º trimestre', ini:c1, fin:un(c2,-1), abre:c2}, {n:'3.er trimestre', ini:c2, fin:cfg.fin, abre:cfg.fin}]; }
+  return [{n:'1.er trimestre', ini:cfg.ini, fin:un(nav.ini,-1), abre:nav.ini},
+          {n:'2.º trimestre', ini:un(nav.fin,1), fin:un(ss.ini,-1), abre:ss.ini},
+          {n:'3.er trimestre', ini:un(ss.fin,1), fin:cfg.fin, abre:cfg.fin}];
+}
+const SIGUE = ['¡A por el segundo!', '¡A por el último!', '¡Curso completado!'];
 function mitadK(){ const a = parse(cfg.ini), b = parse(cfg.fin); return key(new Date((+a + +b)/2)); }
 function portada(lista){ const f = lista.filter(x => x.fav); return (f.at(-1) || lista[Math.floor(lista.length/2)])?.url || ''; }
 
 function historiasDe(f){
   const fotos = fotosDe(f), hk = hoyK(), out = [];
   const fin = parse(cfg.fin);
-  out.push({id:'final', tipo:'final', tit:'El gran final', grande:true, hc:'#d6457f', ok: abierto() && fotos.length > 0,
+  out.push({id:'final', tipo:'final', tit:'El gran final', grande:true, hc:'#ffd6e5', ok: abierto() && fotos.length > 0,
     sub: abierto() ? (fotos.length ? '¡Ya está aquí!' : 'Sin fotos') : 'Se abre el '+fin.getDate()+' de '+MESES[fin.getMonth()]+' · faltan '+faltan()+' días', img: abierto() ? portada(fotos) : ''});
+  trimestres().map((tr, i) => [tr, i]).reverse().forEach(([tr, i]) => {
+    const lt = fotos.filter(x => x.date >= tr.ini && x.date <= tr.fin), ab = hk >= tr.abre;
+    out.push({id:'tri-'+i, tipo:'tri', mes:String(i), tit:tr.n, hc:['#dcebfb','#fff0c4','#d3f3e3'][i], ok: ab && lt.length > 0,
+      sub: ab ? (lt.length ? lt.length+(lt.length===1?' foto':' fotos') : 'Sin fotos') : 'Se abre el '+corta(tr.abre), img: ab ? portada(lt) : ''});
+  });
   const mk = mitadK();
-  out.push({id:'mitad', tipo:'mitad', tit:'Mitad de curso', hc:'#6d4fc9', ok: hk >= mk && fotos.some(x => x.date <= mk),
+  out.push({id:'mitad', tipo:'mitad', tit:'Mitad de curso', hc:'#e5dcff', ok: hk >= mk && fotos.some(x => x.date <= mk),
     sub: hk >= mk ? 'Hasta el '+corta(mk) : 'Se abre el '+corta(mk), img: hk >= mk ? portada(fotos.filter(x => x.date <= mk)) : ''});
-  const cols = ['#1f8a64','#e0663a','#6d4fc9','#d6457f'];
+  const cols = ['#d3f3e3','#ffdcc8','#e5dcff','#ffd6e5'];
   mesesCurso().slice().reverse().forEach(([y,m], i) => {
     const ms = y+'-'+pad(m+1); if (ms > hk.slice(0,7)) return;
     const finMes = key(new Date(y,m+1,0)), lm = fotos.filter(x => x.date.startsWith(ms)), cerrado = finMes >= hk;
@@ -1089,12 +1106,12 @@ $('historias').onclick = e => {
 
 function pintarBanner(){
   const hs = historiasDe('yo').filter(h => h.ok && !visto('yo:'+h.id));
-  const h = hs.find(x => x.tipo === 'final') || hs.find(x => x.tipo === 'mitad') || hs.find(x => x.tipo === 'mes');
+  const h = hs.find(x => x.tipo === 'final') || hs.find(x => x.tipo === 'tri') || hs.find(x => x.tipo === 'mitad') || hs.find(x => x.tipo === 'mes');
   const b = $('banner'); b.hidden = !h;
   if (!h) return;
   b.dataset.tipo = h.tipo; b.dataset.mes = h.mes || '';
   b.innerHTML = (h.img ? '<img alt="" src="'+esc(h.img)+'">' : '<span class="ph"></span>')+
-    '<span><b>'+esc(h.tipo === 'mes' ? 'Tu historia de '+MESES[+h.mes.slice(5)-1]+' está lista' : h.tipo === 'mitad' ? '¡Ya vas por la mitad del curso!' : '¡Tu gran final está listo!')+'</b>'+
+    '<span><b>'+esc(h.tipo === 'mes' ? 'Tu historia de '+MESES[+h.mes.slice(5)-1]+' está lista' : h.tipo === 'tri' ? '¡Tu '+h.tit+' ya tiene historia!' : h.tipo === 'mitad' ? '¡Ya vas por la mitad del curso!' : '¡Tu gran final está listo!')+'</b>'+
     '<span>Mírala con música, dura menos de un minuto</span></span><svg aria-hidden="true"><use href="#i-play"/></svg>';
 }
 $('banner').onclick = () => abrirHistoria($('banner').dataset.tipo, 'yo', $('banner').dataset.mes || undefined);
@@ -1193,7 +1210,7 @@ function texto(x, s, X, Y, tam, color, o = {}){
   const {fuente:f = '"Baloo 2"', peso = 800, alin = 'center', max = 960, alfa = 1, sombra = 0} = o;
   x.save(); x.globalAlpha *= alfa; x.fillStyle = color; x.textAlign = alin; x.textBaseline = 'middle';
   let t = tam; x.font = peso+' '+t+'px '+f; while (x.measureText(s).width > max && t > 20) { t -= 4; x.font = peso+' '+t+'px '+f; }
-  if (sombra) { x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = sombra; x.shadowOffsetY = sombra/3; }
+  if (sombra) { x.shadowColor = color === '#2a1f3d' ? 'rgba(255,255,255,.85)' : 'rgba(0,0,0,.35)'; x.shadowBlur = sombra; x.shadowOffsetY = sombra/3; }
   x.fillText(s, X, Y); x.restore();
 }
 function polaroid(x, im, cx, cy, w, rot, pie, o = {}){
@@ -1251,17 +1268,17 @@ const COLLAGE = {
   async mosaico(fotos){
     const n = fotos.length, cols = Math.max(3, Math.ceil(Math.sqrt(n*.75))), W = 2000, P = 70, G = 12;
     const t = (W - 2*P - G*(cols-1))/cols, filas = Math.ceil(n/cols), cab = 380, H = cab + filas*(t+G) + 170;
-    const [c, x] = lienzo(W, H), col = fuente === 'yo' ? '#6d4fc9' : '#1f8a64';
+    const [c, x] = lienzo(W, H), col = fuente === 'yo' ? '#e5dcff' : '#d3f3e3';
     x.fillStyle = col; x.fillRect(0,0,W,H);
-    const r = rnd(n*7+3); for (let i = 0; i < 14; i++) estrellita(x, r()*W, r()*cab*.9, 10+r()*16, ['#fbbf24','#ffffff55','#fb7185'][i%3]);
-    texto(x, tituloDe(fuente), P, 160, 140, '#fff', {alin:'start', max:W-2*P});
-    texto(x, cursoTxt()+' · '+pieTxt(fotos), P, 270, 46, '#fde68a', {alin:'start', peso:800, fuente:'Nunito', max:W-2*P});
+    const r = rnd(n*7+3); for (let i = 0; i < 14; i++) estrellita(x, r()*W, r()*cab*.9, 10+r()*16, ['#ffb84d','#ffffff','#ff8fb1'][i%3]);
+    texto(x, tituloDe(fuente), P, 160, 140, '#2a1f3d', {alin:'start', max:W-2*P});
+    texto(x, cursoTxt()+' · '+pieTxt(fotos), P, 270, 46, '#c4532c', {alin:'start', peso:800, fuente:'Nunito', max:W-2*P});
     const ims = await Promise.all(fotos.map(f => cargaImg(f.url)));
     ims.forEach((im, i) => { const X = P + (i%cols)*(t+G), Y = cab + Math.floor(i/cols)*(t+G);
-      x.save(); redondo(x, X, Y, t, t, t*.08); x.clip(); x.fillStyle = 'rgba(255,255,255,.15)'; x.fillRect(X,Y,t,t); if (im) cubrir(x, im, X, Y, t, t); x.restore();
+      x.save(); redondo(x, X, Y, t, t, t*.08); x.clip(); x.fillStyle = 'rgba(255,255,255,.6)'; x.fillRect(X,Y,t,t); if (im) cubrir(x, im, X, Y, t, t); x.restore();
       if (fotos[i].fav) { x.fillStyle = '#d6457f'; x.beginPath(); x.arc(X+t-t*.12, Y+t*.12, t*.07, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 4; x.stroke(); } });
-    texto(x, '¡Hasta el curso que viene!', P, H-85, 70, '#fde68a', {alin:'start', fuente:'"Gochi Hand"', peso:400});
-    texto(x, 'Mi curso, día a día', W-P, H-85, 34, 'rgba(255,255,255,.7)', {alin:'end', fuente:'Nunito'});
+    texto(x, '¡Hasta el curso que viene!', P, H-85, 70, '#c4532c', {alin:'start', fuente:'"Gochi Hand"', peso:400});
+    texto(x, 'Mi curso, día a día', W-P, H-85, 34, 'rgba(42,31,61,.6)', {alin:'end', fuente:'Nunito'});
     return c;
   },
   async polaroid(fotos){
@@ -1306,24 +1323,24 @@ const COLLAGE = {
   },
   async fotomaton(fotos){
     const W = 1080, H = 1920, [c, x] = lienzo(W, H), r = rnd(fotos.length*5+9), lista = elegirFotos(fotos, 12);
-    x.fillStyle = '#10142a'; x.fillRect(0,0,W,H);
-    for (let i = 0; i < 40; i++) estrellita(x, r()*W, r()*H, 4+r()*10, ['#fbbf24','#ffffff66','#fb7185'][i%3]);
-    texto(x, tituloDe(fuente), W/2, 150, 110, '#fff', {max:W-120});
-    texto(x, cursoTxt(), W/2, 250, 46, '#fbbf24', {fuente:'Nunito'});
+    { const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#ffd6e5'); g.addColorStop(.5,'#fff1e3'); g.addColorStop(1,'#e5dcff'); x.fillStyle = g; x.fillRect(0,0,W,H); }
+    for (let i = 0; i < 40; i++) estrellita(x, r()*W, r()*H, 4+r()*10, ['#ffb84d','#ffffff','#9b87f5'][i%3]);
+    texto(x, tituloDe(fuente), W/2, 150, 110, '#2a1f3d', {max:W-120});
+    texto(x, cursoTxt(), W/2, 250, 46, '#c4532c', {fuente:'Nunito'});
     const ims = await Promise.all(lista.map(f => cargaImg(f.url)));
     const sw = 300, fh = 330, sh = 4*fh + 5*18 + 70, rots = [-.05, .03, -.02];
     for (let s = 0; s < 3; s++){
       const cx = 190 + s*350, cy = 1080;
       x.save(); x.translate(cx, cy); x.rotate(rots[s]);
-      x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 30; x.fillStyle = '#fff'; x.fillRect(-sw/2, -sh/2, sw, sh); x.shadowColor = 'transparent';
+      x.shadowColor = 'rgba(120,70,40,.25)'; x.shadowBlur = 30; x.fillStyle = '#fff'; x.fillRect(-sw/2, -sh/2, sw, sh); x.shadowColor = 'transparent';
       for (let k = 0; k < 4; k++){ const i = s*4 + k, Y = -sh/2 + 18 + k*(fh+18);
         x.fillStyle = '#ddd'; x.fillRect(-sw/2+18, Y, sw-36, fh);
         if (ims[i]) cubrir(x, ims[i], -sw/2+18, Y, sw-36, fh); }
       const d = lista[s*4]; if (d) texto(x, cap(MESES[parse(d.date).getMonth()]), 0, sh/2 - 36, 36, '#10142a', {fuente:'"Gochi Hand"', peso:400, max:sw-30});
       x.restore();
     }
-    texto(x, pieTxt(fotos), W/2, H-170, 44, '#fff', {fuente:'Nunito'});
-    texto(x, '¡Hasta el curso que viene!', W/2, H-95, 62, '#fbbf24', {fuente:'"Gochi Hand"', peso:400});
+    texto(x, pieTxt(fotos), W/2, H-170, 44, '#2a1f3d', {fuente:'Nunito'});
+    texto(x, '¡Hasta el curso que viene!', W/2, H-95, 62, '#c4532c', {fuente:'"Gochi Hand"', peso:400});
     return c;
   }
 };
@@ -1338,11 +1355,11 @@ $('bDescargar').onclick = async () => {
 };
 
 /* ---------- historias animadas ---------- */
-const AZUL = '#6d4fc9', NARANJA = '#e0663a', VERDE = '#1f8a64', ROSA = '#d6457f', NOCHE = '#0b1024';
+const AZUL = '#e5dcff', NARANJA = '#ffdcc8', VERDE = '#d3f3e3', ROSA = '#ffd6e5', NOCHE = '#fff1e3', CIELO = '#dcebfb', INK = '#2a1f3d', ACC = '#c4532c';
 const W9 = 1080, H9 = 1920;
 function fondo(x, color){ x.fillStyle = color; x.fillRect(0,0,W9,H9); }
 function brillos(x, t, semilla, n = 18){ const r = rnd(semilla); for (let i = 0; i < n; i++){ const X = r()*W9, Y = r()*H9, f = r()*6;
-  estrellita(x, X, Y, (8 + r()*14)*(0.6 + .4*Math.sin(t*2.2 + f)), ['#fbbf24','rgba(255,255,255,.7)','#fb7185'][i%3]); } }
+  estrellita(x, X, Y, (8 + r()*14)*(0.6 + .4*Math.sin(t*2.2 + f)), ['#ffb84d','#9b87f5','#ff8fb1'][i%3]); } }
 
 const ESC = {
   intro(titulo, sub, fotos, color = NOCHE){
@@ -1350,12 +1367,12 @@ const ESC = {
       fondo(x, color);
       fotos.forEach((f, i) => { const r = rnd(i*31+7); const X = 160 + (i%3)*380 + (r()-.5)*80, vel = 210 + r()*90;
         const Y = -380 + ((t*vel + i*360) % 2700); polaroid(x, I(f.url), X, Y, 330, (r()-.5)*.5 + Math.sin(t+i)*.05, '', {alfa:.85}); });
-      x.fillStyle = 'rgba(11,16,36,.45)'; x.fillRect(0,0,W9,H9);
+      x.fillStyle = 'rgba(255,246,236,.5)'; x.fillRect(0,0,W9,H9);
       brillos(x, t, 3);
       const s = E.back(seg(t,.3,1.1)); x.save(); x.translate(W9/2, 880); x.scale(s, s);
-      texto(x, titulo, 0, 0, 170, '#fff', {max:960, sombra:30}); x.restore();
-      texto(x, sub, W9/2, 1040, 62, '#fbbf24', {alfa:seg(t,1,1.6), fuente:'Nunito', max:940});
-      texto(x, 'Mi curso, día a día', W9/2, 1760, 40, 'rgba(255,255,255,.7)', {alfa:seg(t,1.4,2), fuente:'Nunito'});
+      texto(x, titulo, 0, 0, 170, INK, {max:960, sombra:30}); x.restore();
+      texto(x, sub, W9/2, 1040, 62, ACC, {alfa:seg(t,1,1.6), fuente:'Nunito', max:940});
+      texto(x, 'Mi curso, día a día', W9/2, 1760, 40, 'rgba(42,31,61,.6)', {alfa:seg(t,1.4,2), fuente:'Nunito'});
     }};
   },
   contador(n, etiqueta, fotos, color = AZUL){
@@ -1366,29 +1383,29 @@ const ESC = {
       x.save(); x.globalAlpha = .32;
       for (let i = 0; i < cuantas; i++) cubrir(x, I(mini[i].url), (i%cols)*tw, Math.floor(i/cols)*tw, tw-4, tw-4);
       x.restore();
-      x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(0,0,W9,H9);
+      x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(0,0,W9,H9);
       const v = Math.round(E.out(seg(t,.2,2.2))*n);
-      texto(x, String(v), W9/2, 860, 360, '#fff', {sombra:40});
-      texto(x, etiqueta, W9/2, 1100, 76, '#fde68a', {alfa:seg(t,.8,1.4)});
+      texto(x, String(v), W9/2, 860, 360, INK, {sombra:40});
+      texto(x, etiqueta, W9/2, 1100, 76, ACC, {alfa:seg(t,.8,1.4)});
     }};
   },
   destacada(titulo, f, color, sub){
     return {dur: 4, urls: [f.url], draw(x, t, I){
       fondo(x, color); brillos(x, t, 11, 10);
-      texto(x, titulo, W9/2, 300 - 40*(1-E.out(seg(t,0,.7))), 110, '#fff', {alfa:seg(t,0,.6)});
+      texto(x, titulo, W9/2, 300 - 40*(1-E.out(seg(t,0,.7))), 110, INK, {alfa:seg(t,0,.6)});
       const s = E.back(seg(t,.25,1.1));
       polaroid(x, I(f.url), W9/2, 1000 + (1-s)*500, 760, -.04 + (1-s)*.3, cap(bonita(f.date)), {zoom: 1 + t*.025});
       const nota = (f.quien ? f.quien+': ' : '') + (f.note || sub || '');
       if (nota){ x.font = '64px "Gochi Hand"'; const ls = lineas(x, nota, 900).slice(0,3);
-        ls.forEach((l, i) => texto(x, l, W9/2, 1600 + i*76, 64, '#fff', {fuente:'"Gochi Hand"', peso:400, alfa:seg(t,1.2,1.8)})); }
+        ls.forEach((l, i) => texto(x, l, W9/2, 1600 + i*76, 64, INK, {fuente:'"Gochi Hand"', peso:400, alfa:seg(t,1.2,1.8)})); }
     }};
   },
   mes(nombre, fotos, total, color){
     const tres = elegirFotos(fotos, 3), pos = [[330,860,-.12,-1],[770,1060,.1,1],[520,1460,-.04,0]];
     return {dur: 3.6, urls: tres.map(f => f.url), draw(x, t, I){
       fondo(x, color); brillos(x, t, nombre.length*17, 12);
-      texto(x, nombre, W9/2 - 300*(1-E.out(seg(t,0,.8))), 300, 190, '#fff', {alfa:seg(t,0,.5), max:980});
-      texto(x, total+(total===1?' foto':' fotos'), W9/2, 450, 56, '#fde68a', {fuente:'Nunito', alfa:seg(t,.5,1)});
+      texto(x, nombre, W9/2 - 300*(1-E.out(seg(t,0,.8))), 300, 190, INK, {alfa:seg(t,0,.5), max:980});
+      texto(x, total+(total===1?' foto':' fotos'), W9/2, 450, 56, ACC, {fuente:'Nunito', alfa:seg(t,.5,1)});
       tres.forEach((f, i) => { const [X,Y,rot,lado] = pos[i], s = E.back(seg(t,.4+i*.35,1.2+i*.35));
         if (s <= 0) return;
         polaroid(x, I(f.url), X + (1-s)*lado*900, Y + (lado===0?(1-s)*900:0), 500, rot*s + (1-s)*lado*.5, f.note || cap(bonita(f.date)), {zoom: 1 + t*.03}); });
@@ -1398,16 +1415,16 @@ const ESC = {
     return {dur: 3.4, urls: [], draw(x, t){
       fondo(x, NOCHE); brillos(x, t, 5, 24);
       llama(x, W9/2, 760, 2.6*E.back(seg(t,0,.9)), t);
-      texto(x, 'Tu mejor racha', W9/2, 1120, 80, '#fff', {alfa:seg(t,.5,1)});
-      texto(x, Math.round(E.out(seg(t,.6,1.8))*n)+' días seguidos', W9/2, 1260, 110, '#fbbf24', {alfa:seg(t,.6,1)});
-      texto(x, 'sin faltar ni un día de cole', W9/2, 1380, 50, 'rgba(255,255,255,.75)', {fuente:'Nunito', alfa:seg(t,1.2,1.8)});
+      texto(x, 'Tu mejor racha', W9/2, 1120, 80, INK, {alfa:seg(t,.5,1)});
+      texto(x, Math.round(E.out(seg(t,.6,1.8))*n)+' días seguidos', W9/2, 1260, 110, ACC, {alfa:seg(t,.6,1)});
+      texto(x, 'sin faltar ni un día de cole', W9/2, 1380, 50, 'rgba(42,31,61,.6)', {fuente:'Nunito', alfa:seg(t,1.2,1.8)});
     }};
   },
   favoritas(fotos){
     const l = fotos.slice(-5), k = l.length;
     return {dur: 4.2, urls: l.map(f => f.url), draw(x, t, I){
       fondo(x, ROSA); brillos(x, t, 21, 14);
-      texto(x, 'Tus favoritas', W9/2, 330, 130, '#fff', {alfa:seg(t,0,.6)});
+      texto(x, 'Tus favoritas', W9/2, 330, 130, INK, {alfa:seg(t,0,.6)});
       l.forEach((f, i) => { const s = E.out(seg(t,.4+i*.18,1.4+i*.18)), a = (i-(k-1)/2)*.2*s;
         const X = W9/2 + Math.sin(a)*900, Y = 1900 - Math.cos(a)*900 - 120*s;
         polaroid(x, I(f.url), X, Y, 440, a, f.note || '', {alfa: clamp(s*2)}); });
@@ -1417,20 +1434,20 @@ const ESC = {
     const top = lista.slice(0, 6), max = top[0]?.[1] || 1;
     return {dur: 4, urls: [], draw(x, t){
       fondo(x, VERDE); brillos(x, t, 8, 12);
-      texto(x, 'Los fotógrafos', W9/2, 340, 120, '#fff', {alfa:seg(t,0,.6)});
-      texto(x, 'de la clase', W9/2, 460, 70, '#fde68a', {alfa:seg(t,.2,.8)});
+      texto(x, 'Los fotógrafos', W9/2, 340, 120, INK, {alfa:seg(t,0,.6)});
+      texto(x, 'de la clase', W9/2, 460, 70, ACC, {alfa:seg(t,.2,.8)});
       top.forEach(([q, n], i) => { const Y = 640 + i*190, s = E.out(seg(t,.5+i*.15,1.6+i*.15)), w = 160 + 640*(n/max)*s;
-        x.save(); x.globalAlpha = clamp(s*2); x.fillStyle = i ? 'rgba(255,255,255,.2)' : '#fbbf24'; redondo(x, 120, Y, w, 130, 65); x.fill(); x.restore();
-        texto(x, q, 170, Y+65, 54, i ? '#fff' : '#10142a', {alin:'start', max:w-60, alfa:clamp(s*2)});
-        texto(x, String(Math.round(n*s)), 140 + w + 30, Y+65, 60, '#fff', {alin:'start', alfa:clamp(s*2)}); });
+        x.save(); x.globalAlpha = clamp(s*2); x.fillStyle = i ? 'rgba(42,31,61,.6)' : '#ffc94d'; redondo(x, 120, Y, w, 130, 65); x.fill(); x.restore();
+        texto(x, q, 170, Y+65, 54, INK, {alin:'start', max:w-60, alfa:clamp(s*2)});
+        texto(x, String(Math.round(n*s)), 140 + w + 30, Y+65, 60, INK, {alin:'start', alfa:clamp(s*2)}); });
     }};
   },
   carta(txt, fecha){
     const dur = clamp(4 + txt.length/38, 7, 16);
     return {dur, urls: [], draw(x, t){
       fondo(x, '#fff7e6');
-      x.strokeStyle = 'rgba(37,99,235,.15)'; x.lineWidth = 3; for (let y = 560; y < 1820; y += 84) { x.beginPath(); x.moveTo(70,y+32); x.lineTo(W9-70,y+32); x.stroke(); }
-      texto(x, 'Una carta de ti', W9/2, 250, 110, ROSA, {alfa:seg(t,0,.6)});
+      x.strokeStyle = 'rgba(109,79,201,.15)'; x.lineWidth = 3; for (let y = 560; y < 1820; y += 84) { x.beginPath(); x.moveTo(70,y+32); x.lineTo(W9-70,y+32); x.stroke(); }
+      texto(x, 'Una carta de ti', W9/2, 250, 110, '#c0306b', {alfa:seg(t,0,.6)});
       texto(x, 'escrita el '+corta(fecha), W9/2, 370, 50, '#566079', {fuente:'Nunito', alfa:seg(t,.3,.9)});
       x.font = '60px "Gochi Hand"'; const ls = lineas(x, txt, 900);
       let quedan = Math.floor(seg(t, 1, dur - 1.5)*txt.length);
@@ -1442,11 +1459,11 @@ const ESC = {
     return {dur: 2.4, urls: [f.url], draw(x, t, I){
       fondo(x, color);
       cubrir(x, I(f.url), 0, 0, W9, H9, 1.02 + t*.05, .5, .45);
-      const g = x.createLinearGradient(0, H9*.55, 0, H9); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.75)'); x.fillStyle = g; x.fillRect(0,0,W9,H9);
+      const g = x.createLinearGradient(0, H9*.55, 0, H9); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(255,246,236,.95)'); x.fillStyle = g; x.fillRect(0,0,W9,H9);
       x.save(); x.globalAlpha = 1 - seg(t,0,.35); fondo(x, '#fff'); x.restore();
-      texto(x, cap(bonita(f.date)), 80, 1580, 48, '#fbbf24', {alin:'start', fuente:'Nunito', alfa:seg(t,.3,.8)});
+      texto(x, cap(bonita(f.date)), 80, 1580, 48, ACC, {alin:'start', fuente:'Nunito', alfa:seg(t,.3,.8)});
       if (f.note || f.quien){ x.font = '70px "Gochi Hand"'; lineas(x, (f.quien ? f.quien+': ' : '')+(f.note||''), 920).slice(0,3).forEach((l, i) =>
-        texto(x, l, 80, 1680 + i*80, 70, '#fff', {alin:'start', fuente:'"Gochi Hand"', peso:400, alfa:seg(t,.4,.9)})); }
+        texto(x, l, 80, 1680 + i*80, 70, INK, {alin:'start', fuente:'"Gochi Hand"', peso:400, alfa:seg(t,.4,.9)})); }
     }};
   },
   final(fotos, frase, sub){
@@ -1461,11 +1478,11 @@ const ESC = {
       l.forEach((f, i) => cubrir(x, I(f.url), (i%cols)*tw + 2, oy + Math.floor(i/cols)*tw + 2, tw-4, tw-4));
       x.restore();
       const a = seg(t, 2.4, 3.2);
-      x.fillStyle = 'rgba(11,16,36,'+(.68*a)+')'; x.fillRect(0,0,W9,H9);
+      x.fillStyle = 'rgba(255,246,236,'+(.82*a)+')'; x.fillRect(0,0,W9,H9);
       const s = E.back(seg(t,2.6,3.4)); x.save(); x.translate(W9/2, 900); x.scale(s, s);
       x.font = '800 130px "Baloo 2"'; const ls = lineas(x, frase, 940);
-      ls.forEach((ln, i) => texto(x, ln, 0, (i-(ls.length-1)/2)*140, 130, '#fff', {sombra:30})); x.restore();
-      texto(x, sub, W9/2, 1180, 60, '#fbbf24', {fuente:'Nunito', peso:900, sombra:24, alfa:seg(t,3.2,3.8)});
+      ls.forEach((ln, i) => texto(x, ln, 0, (i-(ls.length-1)/2)*140, 130, INK, {sombra:30})); x.restore();
+      texto(x, sub, W9/2, 1180, 60, ACC, {fuente:'Nunito', peso:900, sombra:24, alfa:seg(t,3.2,3.8)});
       if (t > 2.8) { const tt = t - 2.8; for (const [X, Y, vx, vy, c, r] of piezasF){ const px = X + vx*tt, py = Y + vy*tt + 380*tt*tt;
         x.save(); x.translate(px, py); x.rotate(r + tt*4); x.fillStyle = c; x.fillRect(-9,-14,18,28); x.restore(); } }
     }};
@@ -1482,6 +1499,20 @@ function guion(tipo, f, mes){
     S.push(ESC.contador(lm.length, lm.length === 1 ? 'foto este mes' : 'fotos este mes', lm, NOCHE));
     elegirFotos(lm, 8).forEach((x, i) => S.push(ESC.diapositiva(x, colores[i%4])));
     S.push(ESC.final(lm, 'Así fue '+nombre.toLowerCase(), esYo ? '¡A por el siguiente mes!' : tituloDe(f)));
+    return S;
+  }
+  if (tipo === 'tri'){
+    const tr = trimestres()[+mes], lt = todas.filter(x => x.date >= tr.ini && x.date <= tr.fin);
+    if (!lt.length) return S;
+    S.push(ESC.intro(cap(tr.n), tituloDe(f), elegirFotos(lt, 6), CIELO));
+    S.push(ESC.contador(lt.length, lt.length === 1 ? 'foto este trimestre' : 'fotos este trimestre', lt, NARANJA));
+    S.push(ESC.destacada('Así empezó', lt[0], VERDE));
+    const pm = {}; for (const x of lt) (pm[x.date.slice(0,7)] ??= []).push(x);
+    Object.entries(pm).forEach(([k, l], i) => S.push(ESC.mes(cap(MESES[+k.slice(5)-1]), l, l.length, colores[(i+1)%4])));
+    if (esYo){ const fav = lt.filter(x => x.fav); if (fav.length) S.push(ESC.favoritas(fav)); }
+    else { const cuenta = {}; for (const x of lt) cuenta[x.quien] = (cuenta[x.quien]||0) + 1;
+      S.push(ESC.ranking(Object.entries(cuenta).sort((a,b) => b[1]-a[1]))); }
+    S.push(ESC.final(lt, '¡Trimestre superado!', SIGUE[+mes]));
     return S;
   }
   const lista = tipo === 'mitad' ? todas.filter(x => x.date <= mitadK()) : todas;
@@ -1548,9 +1579,9 @@ const icono = (b, i) => { b.querySelector('use').setAttribute('href', '#i-'+i); 
 async function abrirHistoria(tipo, f, mes){
   const S = guion(tipo, f, mes);
   if (!S.length) { toast('Todavía no hay fotos para esta historia.', 'candado'); return; }
-  marcarVisto(f+':'+(tipo === 'mes' ? 'mes-'+mes : tipo));
+  marcarVisto(f+':'+(tipo === 'mes' ? 'mes-'+mes : tipo === 'tri' ? 'tri-'+mes : tipo));
   P.S = S; P.i = 0; P.t = 0; P.fin = false; P.pausa = false;
-  P.titulo = tipo === 'mes' ? cap(MESES[+mes.slice(5)-1]) : tipo === 'mitad' ? 'Mitad de curso' : 'El gran final';
+  P.titulo = tipo === 'mes' ? cap(MESES[+mes.slice(5)-1]) : tipo === 'tri' ? trimestres()[+mes].n : tipo === 'mitad' ? 'Mitad de curso' : 'El gran final';
   $('stTit').textContent = P.titulo + (f === 'yo' ? '' : ' · '+nombreClase(f));
   $('story').hidden = false; document.body.style.overflow = 'hidden';
   $('stBarras').innerHTML = S.map(() => '<span><i></i></span>').join('');
