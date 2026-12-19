@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi curso, día a día</title>
-<meta name="claude:search" content="Diario de fotos del curso escolar: cada día subes una foto de lo que has hecho en el colegio con una nota corta, y se van colocando en un calendario por meses. Al final de curso, el 21 de junio, la página monta un collage, unas polaroids y un álbum de recuerdos mes a mes. Parecido a un anuario o a una app de una foto al día.">
+<meta name="claude:search" content="Diario de fotos del curso escolar: cada día subes una foto de lo que has hecho en el colegio con una nota corta, y se van colocando en un calendario por meses. Puedes crear una clase con un código, invitar a tus compañeros por WhatsApp y compartir las fotos de todos. Al final de curso, el 21 de junio, monta un collage, polaroids y un álbum de recuerdos, tuyo y de la clase. Parecido a un anuario o a una app de una foto al día.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
@@ -119,6 +119,30 @@ textarea{resize:vertical;min-height:84px}
 .carril figcaption small{display:block;font:700 14px Nunito,sans-serif;color:var(--sun)}
 .pase .bot{display:flex;justify-content:center;gap:12px;padding:12px}
 
+/* clases */
+#clases{padding:32px 0 42px;background:var(--pink);color:#1b1f3b}
+#clases h2{font-size:clamp(40px,6vw,56px)}
+#clases .sub{margin:4px 0 18px;max-width:64ch}
+#clases button{border-color:#1b1f3b;background:#fff;color:#1b1f3b}
+#clases button.main{background:var(--blue);color:#fff;border-color:var(--blue)}
+#clases input{border-color:#1b1f3b;background:#fff;color:#1b1f3b}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.caja{background:#fff;color:#1b1f3b;border-radius:20px;padding:18px;box-shadow:0 6px 0 #1b1f3b}
+.caja h3{font-size:30px;margin-bottom:8px}
+.caja p{margin:0 0 8px}
+.codigo{font:400 40px/1 "Gochi Hand",cursive;color:var(--blue);letter-spacing:.08em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chips span{background:var(--sun);border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}
+a.wa{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:14px;background:#25d366;color:#0b2e17;font-weight:900;text-decoration:none;border:2px solid #1b1f3b}
+.clase{margin-top:20px}
+.clase h4{margin:16px 0 4px;font:400 24px "Gochi Hand",cursive}
+.invit{background:#1b1f3b;color:var(--sun);border-radius:12px;padding:10px 14px;font-weight:700;margin-bottom:14px}
+.comp{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-weight:700;min-height:44px}
+.comp[hidden]{display:none}
+.comp input{width:24px;height:24px;accent-color:var(--blue)}
+.fuentes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.fuentes button[aria-pressed=true]{background:#1b1f3b;color:var(--sun)}
+
 /* ajustes */
 #ajustes{padding:26px 0 40px}
 #ajustes summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
@@ -165,6 +189,7 @@ textarea{resize:vertical;min-height:84px}
         <label for="nota">Una frase para acordarte</label>
         <textarea id="nota" maxlength="200" placeholder="Hoy en plástica hicimos un volcán que echaba espuma"></textarea>
       </div>
+      <label class="comp" id="compFila" hidden><input type="checkbox" id="comp" checked> Compartir esta foto con mis clases</label>
       <div class="row">
         <button class="main" id="bGuardar">Guardar el día</button>
         <button class="ghost" id="bCambiar">Elegir foto</button>
@@ -187,10 +212,29 @@ textarea{resize:vertical;min-height:84px}
   </div>
 </section>
 
+<section id="clases">
+  <div class="wrap">
+    <h2>Clases</h2>
+    <p class="sub">Crea una clase, pasa el código a tus compañeros por WhatsApp y cada uno sube sus fotos. El último día se abre el álbum con las fotos de todos.</p>
+    <div id="cNo" class="caja" hidden><p>Las clases funcionan cuando abres la app dentro de Claude con tu cuenta. Aquí solo se guardan tus fotos en este navegador.</p></div>
+    <div id="cSi">
+      <div class="invit" id="cInvit" hidden></div>
+      <div class="dos">
+        <div class="caja"><h3>Tu nombre en la clase</h3><div class="campo"><label for="apodo">Así te verán tus compañeros</label><input id="apodo" maxlength="30" placeholder="Lucía G."></div><button id="bApodo">Guardar nombre</button></div>
+        <div class="caja"><h3>Crear una clase</h3><div class="campo"><label for="nuevaClase">Nombre de la clase</label><input id="nuevaClase" maxlength="40" placeholder="6º B"></div><button class="main" id="bCrear">Crear y sacar código</button></div>
+        <div class="caja"><h3>Unirme con un código</h3><div class="campo"><label for="codigoUnir">Código de 6 letras</label><input id="codigoUnir" maxlength="8" placeholder="K7P2QX" autocapitalize="characters" autocomplete="off" spellcheck="false"></div><button class="main" id="bUnir">Entrar en la clase</button></div>
+      </div>
+      <p class="msg" id="cMsg" role="status" style="color:#1b1f3b;font-weight:700"></p>
+      <div id="cLista"></div>
+      <p class="nota" id="cOwner" hidden style="color:#1b1f3b">Para que tus compañeros puedan abrir la app, compártela con ellos desde el botón Compartir de Claude. Cada uno necesita su cuenta de Claude.</p>
+    </div>
+  </div>
+</section>
+
 <section id="recuerdos">
   <div class="wrap">
     <h2>Tus recuerdos del curso</h2>
-    <p class="sub" id="rSub">El último día de clase se abre tu álbum: un collage con todas tus fotos, polaroids de tus favoritas y un repaso mes a mes.</p>
+    <p class="sub" id="rSub">El último día de clase se abre el álbum: un collage con todas las fotos, polaroids y un repaso mes a mes. Lo tienes con tus fotos y con las de cada clase.</p>
     <div id="rCuerpo"></div>
   </div>
 </section>
@@ -244,6 +288,14 @@ let nuevaUrl = null;
 let backend = null;        // 'nube' | 'local'
 let adelanto = false;
 let estilo = 'mosaico';
+const APP_URL = 'https://claude.ai/artifact/5wMnUb7uUSE4GQwwVDPoXG';
+let uid = null, esOwner = false;
+let diasListos = false, miembroListo = false, miembroExiste = false;
+let misClases = [], apodo = '';
+const infoClase = {}, miembrosDe = {}, subs = {};
+let fuente = 'yo';
+let compSel = true;
+let accionModal = null;
 
 /* ---------- almacenamiento ---------- */
 const Local = {
@@ -263,7 +315,7 @@ const Local = {
     for (const x of todos) dias[x.date] = {date:x.date, note:x.note||'', fav:!!x.fav, blob:x.blob, url: x.blob ? URL.createObjectURL(x.blob) : ''};
     pintarTodo();
   },
-  async guardar(date, blob, note, fav){
+  async guardar(date, blob, note, fav, comp){
     const prev = dias[date];
     const b = blob || prev?.blob;
     await new Promise((ok,ko)=>{ const r=this.tx('readwrite').put({date, blob:b, note, fav}); r.onsuccess=ok; r.onerror=()=>ko(r.error); });
@@ -277,35 +329,169 @@ const Local = {
 };
 
 const Nube = {
-  db:null, assets:null,
+  db:null, assets:null, col:'dias', cfgDoc:'config/curso',
   arrancar(db, assets){
     this.db = db; this.assets = assets;
+    if (!esOwner){ this.col = 'data/users/'+uid; this.cfgDoc = 'data/users/'+uid+'/config'; }
     const t = setTimeout(()=> aviso('Tus fotos tardan en llegar… puede que no haya conexión.'), 10000);
-    db.doc('config/curso').get().then(s => { if (s.exists) { cfg = {...cfg, ...s.data()}; pintarTodo(); } }).catch(()=>{});
-    db.collection('dias').onSnapshot(snap => {
-      if (!snap.metadata.fromCache) clearTimeout(t);
+    db.doc(this.cfgDoc).get().then(s => { if (s.exists) { cfg = {...cfg, ...s.data()}; pintarTodo(); } }).catch(()=>{});
+    db.collection(this.col).onSnapshot(snap => {
+      if (!snap.metadata.fromCache) { clearTimeout(t); diasListos = true; }
       const n = {};
-      for (const d of snap.docs){ const x = d.data(); if (!x || !x.assetId) continue;
-        n[d.id] = {date:d.id, assetId:x.assetId, url:'/_blob/'+encodeURIComponent(x.assetId), note:String(x.note||''), fav:!!x.fav}; }
-      dias = n; pintarTodo();
+      for (const d of snap.docs){ const x = d.data(); if (!x || !x.assetId || !/^\d{4}-\d\d-\d\d$/.test(d.id)) continue;
+        n[d.id] = {date:d.id, assetId:String(x.assetId), url:'/_blob/'+encodeURIComponent(x.assetId), note:String(x.note||''), fav:!!x.fav, comp:x.comp!==false}; }
+      dias = n; pintarTodo(); syncMiembro();
     }, e => { clearTimeout(t); aviso('No se pueden leer las fotos ahora mismo ('+e.code+').'); });
+    if (uid) db.doc('miembros/'+uid).onSnapshot(s => {
+      if (!s.metadata.fromCache || s.exists) miembroListo = true;
+      miembroExiste = s.exists;
+      if (s.exists){ const d = s.data();
+        misClases = Array.isArray(d.clases) ? d.clases.map(String) : [];
+        apodo = String(d.apodo||'');
+        if (document.activeElement !== $('apodo')) $('apodo').value = apodo;
+        ultimoSync = firma(apodo, misClases, d.fotos||{});
+      }
+      actualizarSubs(); pintarClases(); pintarPanel(); syncMiembro();
+    }, () => avisoClase('No se pueden leer tus clases ahora mismo.'));
   },
-  async guardar(date, blob, note, fav){
+  async guardar(date, blob, note, fav, comp){
     let assetId = dias[date]?.assetId, url = dias[date]?.url;
     const viejo = blob ? assetId : null;
     if (blob){ const a = await this.assets.upload(blob); assetId = a.id; url = a.url || '/_blob/'+encodeURIComponent(a.id); }
-    await this.db.doc('dias/'+date).set({assetId, note, fav, ts: Date.now()});
-    dias[date] = {date, assetId, url, note, fav};
+    await this.db.doc(this.col+'/'+date).set({assetId, note, fav, comp, ts: Date.now()});
+    dias[date] = {date, assetId, url, note, fav, comp};
     if (viejo && viejo !== assetId) this.assets.delete(viejo).catch(()=>{});
   },
   async borrar(date){
     const id = dias[date]?.assetId;
-    await this.db.doc('dias/'+date).delete();
+    await this.db.doc(this.col+'/'+date).delete();
     delete dias[date];
     if (id) this.assets.delete(id).catch(()=>{});
   },
-  async guardarCfg(){ await this.db.doc('config/curso').set({...cfg}); }
+  async guardarCfg(){ await this.db.doc(this.cfgDoc).set({...cfg}); }
 };
+
+/* ---------- clases ---------- */
+let ultimoSync = null, cadena = Promise.resolve();
+const firma = (a, c, f) => JSON.stringify([a, c, Object.keys(f).filter(k=>f[k]).sort().map(k=>[k, f[k].a, f[k].n])]);
+function fotosCompartidas(){
+  const f = {};
+  for (const x of Object.values(dias)) if (x.assetId && x.comp !== false) f[x.date] = {a:x.assetId, n:x.note||''};
+  return f;
+}
+const clasesListas = () => backend==='nube' && uid && diasListos && miembroListo;
+function syncMiembro(){
+  if (!clasesListas() || (!misClases.length && !miembroExiste)) return;
+  const fotos = misClases.length ? fotosCompartidas() : {};
+  const f = firma(apodo, misClases, fotos);
+  if (f === ultimoSync) return;
+  ultimoSync = f;
+  const cuerpo = {apodo, clases:[...misClases], fotos, ts:Date.now()};
+  cadena = cadena.then(() => Nube.db.doc('miembros/'+uid).set(cuerpo))
+    .catch(() => { ultimoSync = null; avisoClase('No se han podido compartir tus fotos con la clase. Lo intentaré otra vez.'); });
+}
+function actualizarSubs(){
+  const db = Nube.db;
+  for (const c of misClases) if (!subs[c]) subs[c] = [
+    db.doc('clases/'+c).onSnapshot(s => { infoClase[c] = s.exists ? s.data() : null; pintarClases(); if (fuente===c) pintarRecuerdos(); }, ()=>{}),
+    db.collection('miembros').where('clases','array-contains',c).onSnapshot(q => {
+      miembrosDe[c] = q.docs.map(d => ({id:d.id, ...d.data()})); pintarClases(); if (fuente===c || !abierto()) pintarRecuerdos();
+    }, ()=>{})
+  ];
+  for (const c of Object.keys(subs)) if (!misClases.includes(c)) { subs[c].forEach(u=>u()); delete subs[c]; delete miembrosDe[c]; }
+  if (fuente !== 'yo' && !misClases.includes(fuente)) { fuente = 'yo'; pintarRecuerdos(); }
+}
+const avisoClase = t => { $('cMsg').textContent = t; };
+const nombreClase = c => String(infoClase[c]?.nombre || 'Clase '+c);
+function invitacion(c){
+  return '¡Únete a mi clase «'+nombreClase(c)+'» en Mi curso, día a día! Subimos una foto cada día y el 21 de junio vemos el álbum de todos. Entra en '+APP_URL+'#clase-'+c+' y pon el código '+c;
+}
+function necesitaNombre(){
+  const v = $('apodo').value.trim();
+  if (!v) { avisoClase('Primero escribe tu nombre, para que tus compañeros sepan quién eres.'); $('apodo').focus(); return true; }
+  apodo = v; return false;
+}
+function noListo(){
+  if (backend !== 'nube') { avisoClase('Las clases solo funcionan dentro de Claude.'); return true; }
+  if (!uid) { avisoClase('Tienes que entrar con tu cuenta de Claude para usar las clases.'); return true; }
+  if (!clasesListas()) { avisoClase('Un momento, todavía estoy cargando tus clases…'); return true; }
+  return false;
+}
+async function crearClase(){
+  if (noListo() || necesitaNombre()) return;
+  const nombre = $('nuevaClase').value.trim();
+  if (!nombre) { avisoClase('Ponle un nombre a la clase, por ejemplo «6º B».'); $('nuevaClase').focus(); return; }
+  const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  $('bCrear').disabled = true; avisoClase('Creando la clase…');
+  try {
+    let c = '';
+    for (let i = 0; i < 6; i++){
+      c = Array.from(crypto.getRandomValues(new Uint32Array(6)), n => L[n % L.length]).join('');
+      if (!(await Nube.db.doc('clases/'+c).get()).exists) break;
+    }
+    await Nube.db.doc('clases/'+c).set({nombre, creador:uid, ts:Date.now()});
+    infoClase[c] = {nombre};
+    misClases = [...misClases, c]; syncMiembro(); actualizarSubs(); pintarClases(); pintarPanel();
+    $('nuevaClase').value = '';
+    avisoClase('¡Clase creada! Su código es '+c+'. Envíalo a tus compañeros.');
+  } catch { avisoClase('No se ha podido crear la clase. Inténtalo otra vez.'); }
+  finally { $('bCrear').disabled = false; }
+}
+async function unirse(){
+  if (noListo() || necesitaNombre()) return;
+  const c = $('codigoUnir').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if (c.length !== 6) { avisoClase('El código tiene 6 letras y números, por ejemplo K7P2QX.'); return; }
+  if (misClases.includes(c)) { avisoClase('Ya estás en esa clase.'); return; }
+  $('bUnir').disabled = true; avisoClase('Buscando la clase…');
+  try {
+    const s = await Nube.db.doc('clases/'+c).get();
+    if (!s.exists) { avisoClase('No hay ninguna clase con el código '+c+'. Revisa que esté bien escrito.'); return; }
+    infoClase[c] = s.data();
+    misClases = [...misClases, c]; syncMiembro(); actualizarSubs(); pintarClases(); pintarPanel();
+    $('codigoUnir').value = ''; $('cInvit').hidden = true;
+    avisoClase('¡Ya estás en «'+nombreClase(c)+'»! Tus fotos se comparten con la clase.');
+  } catch { avisoClase('No se ha podido entrar. Inténtalo otra vez.'); }
+  finally { $('bUnir').disabled = false; }
+}
+function pintarClases(){
+  const nube = backend === 'nube' && !!uid;
+  $('cNo').hidden = nube || !backend; $('cSi').hidden = backend && !nube;
+  $('cOwner').hidden = !esOwner;
+  $('cLista').innerHTML = misClases.map(c => {
+    const ms = miembrosDe[c] || [];
+    const todas = [];
+    for (const m of ms) for (const [d,v] of Object.entries(m.fotos||{})) if (v && v.a) todas.push({d, v, q:String(m.apodo||'Alguien')});
+    todas.sort((a,b) => a.d < b.d ? 1 : -1);
+    return '<div class="caja clase"><div class="row" style="justify-content:space-between"><h3>'+esc(nombreClase(c))+'</h3><span class="codigo" aria-label="Código">'+esc(c)+'</span></div>'+
+      '<p>'+ms.length+(ms.length===1?' persona':' personas')+' · '+todas.length+(todas.length===1?' foto':' fotos')+'</p>'+
+      '<div class="chips">'+ms.map(m => '<span>'+esc(m.apodo||'Alguien')+' · '+Object.values(m.fotos||{}).filter(v=>v&&v.a).length+'</span>').join('')+'</div>'+
+      '<div class="row"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(invitacion(c))+'">Enviar por WhatsApp</a>'+
+      '<button data-copiar="'+esc(c)+'">Copiar invitación</button><button data-salir="'+esc(c)+'">Salir de la clase</button></div>'+
+      (todas.length ? '<h4>Últimas fotos de la clase</h4><div class="tira">'+todas.slice(0,14).map(x =>
+        '<figure class="pola" style="margin:0"><img loading="lazy" alt="" src="/_blob/'+encodeURIComponent(x.v.a)+'"><p>'+esc(x.v.n||'Sin nota')+'</p><small>'+esc(x.q)+' · '+esc(bonita(x.d))+'</small></figure>').join('')+'</div>'
+        : '<p>Todavía nadie ha compartido fotos. ¡Sé el primero!</p>')+'</div>';
+  }).join('');
+}
+$('cLista').onclick = async e => {
+  const cp = e.target.closest('[data-copiar]'), sl = e.target.closest('[data-salir]');
+  if (cp){ const t = invitacion(cp.dataset.copiar);
+    try { await navigator.clipboard.writeText(t); avisoClase('Invitación copiada. Pégala en WhatsApp o donde quieras.'); }
+    catch { avisoClase(t); } }
+  if (sl){ const c = sl.dataset.salir;
+    preguntar('¿Salir de «'+nombreClase(c)+'»? Tus fotos dejarán de verse en esa clase.', 'Sí, salir', () => {
+      misClases = misClases.filter(x => x !== c); syncMiembro(); actualizarSubs(); pintarClases(); pintarPanel();
+      avisoClase('Has salido de la clase.'); }); }
+};
+$('bCrear').onclick = crearClase;
+$('bUnir').onclick = unirse;
+$('bApodo').onclick = () => { if (noListo() || necesitaNombre()) return; syncMiembro(); avisoClase(misClases.length ? 'Nombre guardado.' : 'Nombre guardado. Ahora crea una clase o entra con un código.'); };
+{
+  const m = location.hash.match(/^#clase-([A-Za-z0-9]{6})$/);
+  if (m){ $('codigoUnir').value = m[1].toUpperCase(); $('cInvit').hidden = false;
+    $('cInvit').textContent = 'Te han invitado a una clase con el código '+m[1].toUpperCase()+'. Escribe tu nombre y pulsa «Entrar en la clase».';
+    setTimeout(() => $('clases').scrollIntoView(), 400); }
+}
+
 const store = () => backend === 'nube' ? Nube : Local;
 
 /* ---------- foto: reducir antes de guardar ---------- */
@@ -349,6 +535,14 @@ function racha(){
 const faltan = () => Math.ceil((parse(cfg.fin) - parse(hoyK())) / 864e5);
 const abierto = () => hoyK() >= cfg.fin;
 const ordenadas = () => Object.values(dias).filter(x=>x.url).sort((a,b)=>a.date<b.date?-1:1);
+function fotosDe(f){
+  if (f === 'yo') return ordenadas().map(x => ({...x, quien:''}));
+  const out = [];
+  for (const m of miembrosDe[f] || []) for (const [d,v] of Object.entries(m.fotos || {}))
+    if (v && v.a && /^\d{4}-\d\d-\d\d$/.test(d)) out.push({date:d, url:'/_blob/'+encodeURIComponent(v.a), note:String(v.n||''), fav:false, quien:String(m.apodo||'Alguien')});
+  return out.sort((a,b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.quien.localeCompare(b.quien));
+}
+const tituloDe = f => f === 'yo' ? (cfg.nombre ? 'El curso de '+cfg.nombre : 'Mi curso') : nombreClase(f);
 
 /* ---------- pintar ---------- */
 function aviso(t){ $('msg').textContent = t; }
@@ -379,6 +573,8 @@ function pintarPanel(){
   $('bFav').textContent = x?.fav ? 'Favorita ✓' : 'Marcar favorita';
   $('bCambiar').textContent = url ? 'Cambiar foto' : 'Elegir foto';
   $('bGuardar').disabled = !url;
+  $('compFila').hidden = !misClases.length;
+  $('comp').checked = compSel;
 }
 
 function mesesCurso(){
@@ -410,49 +606,62 @@ function irMes(k){
 }
 
 function pintarRecuerdos(){
-  const fotos = ordenadas();
+  if (fuente !== 'yo' && !misClases.includes(fuente)) fuente = 'yo';
+  const fotos = fotosDe(fuente);
   if (!abierto() && !adelanto){
     const f = faltan(), fin = parse(cfg.fin);
+    const deClases = misClases.map(c => nombreClase(c)+' lleva '+fotosDe(c).length).join(', ');
     $('rCuerpo').innerHTML = '<div class="candado"><div class="num">'+Math.max(f,0)+'</div><div>'+
-      '<h3 style="font-size:32px;margin-bottom:6px">días para abrir tu álbum</h3>'+
-      '<p>Se abre solo el '+fin.getDate()+' de '+MESES[fin.getMonth()]+'. Llevas '+fotos.length+' fotos guardadas.</p>'+
+      '<h3 style="font-size:32px;margin-bottom:6px">días para abrir el álbum</h3>'+
+      '<p>Se abre solo el '+fin.getDate()+' de '+MESES[fin.getMonth()]+'. Llevas '+ordenadas().length+' fotos guardadas'+(deClases ? '; '+esc(deClases)+'.' : '.')+'</p>'+
       '<button id="bAdelanto">Ver un adelanto</button></div></div>';
     $('bAdelanto').onclick = () => { adelanto = true; pintarRecuerdos(); };
     return;
   }
+  const tabsFuente = misClases.length ? '<div class="fuentes" role="group" aria-label="Qué álbum ver">'+
+    [['yo','Mis fotos'], ...misClases.map(c => [c, nombreClase(c)])].map(([k,t]) =>
+      '<button data-f="'+esc(k)+'" aria-pressed="'+(fuente===k)+'">'+esc(t)+'</button>').join('')+'</div>' : '';
+  const nota = abierto() ? '' : '<div class="aviso">Esto es un adelanto: el álbum de verdad se abre el último día.</div>';
   if (!fotos.length){
-    $('rCuerpo').innerHTML = '<div class="candado"><div class="num">0</div><div><p>Todavía no hay fotos. Sube la primera arriba y aquí irá creciendo tu álbum.</p></div></div>';
-    return;
+    $('rCuerpo').innerHTML = nota + tabsFuente + '<div class="candado"><div class="num">0</div><div><p>'+(fuente==='yo'
+      ? 'Todavía no hay fotos. Sube la primera arriba y aquí irá creciendo tu álbum.'
+      : 'En esta clase todavía nadie ha compartido fotos.')+'</p></div></div>';
+    ligarFuentes(); return;
   }
   const porMes = {};
   for (const x of fotos) (porMes[x.date.slice(0,7)] ??= []).push(x);
   const mejorMes = Object.entries(porMes).sort((a,b)=>b[1].length-a[1].length)[0];
-  const [my,mm] = mejorMes[0].split('-').map(Number);
-  const favs = fotos.filter(x=>x.fav).length;
-  $('rCuerpo').innerHTML =
-    (abierto() ? '' : '<div class="aviso">Esto es un adelanto: el álbum de verdad se abre el último día.</div>')+
+  const [, mm] = mejorMes[0].split('-').map(Number);
+  let cifras;
+  if (fuente === 'yo'){
+    cifras = [[fotos.length,'días guardados'],[racha(),'días seguidos ahora'],[MESES[mm-1],'el mes con más fotos ('+mejorMes[1].length+')'],[fotos.filter(x=>x.fav).length,'favoritas']];
+  } else {
+    const cuenta = {}; for (const x of fotos) cuenta[x.quien] = (cuenta[x.quien]||0)+1;
+    const top = Object.entries(cuenta).sort((a,b)=>b[1]-a[1])[0];
+    cifras = [[fotos.length,'fotos de la clase'],[(miembrosDe[fuente]||[]).length,'compañeros'],[MESES[mm-1],'el mes con más fotos ('+mejorMes[1].length+')'],[top[0],'subió más fotos ('+top[1]+')']];
+  }
+  $('rCuerpo').innerHTML = nota + tabsFuente +
     '<div class="collage"><div><div class="tabs" role="group" aria-label="Estilo del collage">'+
       '<button data-e="mosaico" aria-pressed="'+(estilo==='mosaico')+'">Mosaico de todo el curso</button>'+
-      '<button data-e="polaroid" aria-pressed="'+(estilo==='polaroid')+'">Polaroids de favoritas</button></div>'+
-      '<div class="lienzo" id="lienzo"><p>Montando tu collage…</p></div></div>'+
-    '<div><h3 style="font-size:36px">Tu curso en números</h3><div class="cifras">'+
-      '<div><b>'+fotos.length+'</b><span>días guardados</span></div>'+
-      '<div><b>'+racha()+'</b><span>días seguidos ahora</span></div>'+
-      '<div><b>'+esc(MESES[mm-1])+'</b><span>el mes con más fotos ('+mejorMes[1].length+')</span></div>'+
-      '<div><b>'+favs+'</b><span>favoritas</span></div></div>'+
+      '<button data-e="polaroid" aria-pressed="'+(estilo==='polaroid')+'">'+(fuente==='yo'?'Polaroids de favoritas':'Polaroids')+'</button></div>'+
+      '<div class="lienzo" id="lienzo"><p>Montando el collage…</p></div></div>'+
+    '<div><h3 style="font-size:36px">'+esc(tituloDe(fuente))+' en números</h3><div class="cifras">'+
+      cifras.map(([b,t]) => '<div><b>'+esc(b)+'</b><span>'+esc(t)+'</span></div>').join('')+'</div>'+
       '<div class="row"><button class="main" id="bDescargar">Descargar collage</button><button id="bPase">Ver como pase de fotos</button></div>'+
       '<p class="msg" id="rMsg" style="color:#1b1f3b"></p></div></div>'+
     '<div class="album">'+Object.entries(porMes).map(([k,l])=>{ const [y,m]=k.split('-').map(Number);
       return '<h3>'+MESES[m-1]+' '+y+'</h3><div class="tira">'+l.map(x=>
-        '<figure class="pola" style="margin:0"><img loading="lazy" alt="" src="'+esc(x.url)+'"><p>'+esc(x.note||'Sin nota')+'</p><small>'+esc(bonita(x.date))+'</small></figure>').join('')+'</div>';
+        '<figure class="pola" style="margin:0"><img loading="lazy" alt="" src="'+esc(x.url)+'"><p>'+esc(x.note||'Sin nota')+'</p><small>'+(x.quien?esc(x.quien)+' · ':'')+esc(bonita(x.date))+'</small></figure>').join('')+'</div>';
     }).join('')+'</div>';
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { estilo = b.dataset.e; pintarRecuerdos(); });
+  ligarFuentes();
   $('bDescargar').onclick = descargar;
   $('bPase').onclick = abrirPase;
   hacerCollage();
 }
+function ligarFuentes(){ document.querySelectorAll('.fuentes button').forEach(b => b.onclick = () => { fuente = b.dataset.f; pintarRecuerdos(); }); }
 
-function pintarTodo(){ pintarCab(); pintarPanel(); pintarCal(); pintarRecuerdos();
+function pintarTodo(){ pintarCab(); pintarPanel(); pintarCal(); pintarRecuerdos(); pintarClases();
   $('aNombre').value = cfg.nombre||''; $('aIni').value = cfg.ini; $('aFin').value = cfg.fin; }
 
 /* ---------- collage ---------- */
@@ -465,7 +674,7 @@ let collageBlob = null, collageUrl = null, turno = 0;
 async function hacerCollage(){
   const mio = ++turno;
   try { await document.fonts.load('80px "Gochi Hand"'); } catch {}
-  const fotos = ordenadas();
+  const fotos = fotosDe(fuente);
   let lista = fotos;
   if (estilo === 'polaroid'){
     const fav = fotos.filter(x=>x.fav), resto = fotos.filter(x=>!x.fav);
@@ -476,8 +685,9 @@ async function hacerCollage(){
   const imgs = await Promise.all(lista.map(x => cargaImg(x.url)));
   if (mio !== turno) return;
   const W = 2000, ini = parse(cfg.ini), fin = parse(cfg.fin);
-  const titulo = cfg.nombre ? 'El curso de '+cfg.nombre : 'Mi curso';
-  const sub = 'Curso '+ini.getFullYear()+'–'+fin.getFullYear()+' · '+fotos.length+' días guardados';
+  const titulo = tituloDe(fuente);
+  const gente = new Set(fotos.map(f=>f.quien)).size;
+  const sub = 'Curso '+ini.getFullYear()+'–'+fin.getFullYear()+' · '+fotos.length+(fuente==='yo' ? ' días guardados' : ' fotos de '+gente+(gente===1?' persona':' personas'));
   const c = document.createElement('canvas'), x = c.getContext('2d');
   if (estilo === 'mosaico'){
     const n = imgs.length, cols = Math.max(3, Math.ceil(Math.sqrt(n*0.8))), gap = 8, pad = 60;
@@ -507,8 +717,9 @@ async function hacerCollage(){
       const m = pw*0.06, ft = pw - m*2;
       if (im) recorte(x, im, -pw/2+m, -ph/2+m, ft, ft);
       x.fillStyle = '#1b1f3b'; x.font = Math.round(pw*0.075)+'px "Gochi Hand", cursive'; x.textAlign = 'center';
-      let txt = lista[i].note || bonita(lista[i].date); while (x.measureText(txt).width > ft && txt.length > 4) txt = txt.slice(0,-2);
-      if (txt !== (lista[i].note || bonita(lista[i].date))) txt = txt.trimEnd()+'…';
+      const orig = (lista[i].quien ? lista[i].quien+': ' : '') + (lista[i].note || bonita(lista[i].date));
+      let txt = orig; while (x.measureText(txt).width > ft && txt.length > 4) txt = txt.slice(0,-2);
+      if (txt !== orig) txt = txt.trimEnd()+'…';
       x.fillText(txt, 0, -ph/2 + m + ft + pw*0.11);
       x.fillStyle = '#6b6e85'; x.font = '700 '+Math.round(pw*0.04)+'px Nunito, sans-serif'; x.fillText(bonita(lista[i].date), 0, -ph/2 + m + ft + pw*0.17);
       x.restore(); x.textAlign = 'start';
@@ -523,7 +734,7 @@ async function hacerCollage(){
 }
 async function descargar(){
   if (!collageBlob) return;
-  const nombre = (estilo==='mosaico'?'collage':'polaroids')+'-curso-'+parse(cfg.fin).getFullYear()+'.jpg';
+  const nombre = (estilo==='mosaico'?'collage':'polaroids')+'-'+(fuente==='yo'?'mi-curso':'clase-'+fuente)+'-'+parse(cfg.fin).getFullYear()+'.jpg';
   try {
     const dl = await claude.use('downloads');
     if (!dl) throw 0;
@@ -534,8 +745,8 @@ async function descargar(){
 
 /* ---------- pase de fotos ---------- */
 function abrirPase(){
-  const f = ordenadas();
-  $('carril').innerHTML = f.map(x => '<figure><img alt="" src="'+esc(x.url)+'"><figcaption>'+esc(x.note||'')+'<small>'+esc(bonita(x.date))+'</small></figcaption></figure>').join('');
+  const f = fotosDe(fuente);
+  $('carril').innerHTML = f.map(x => '<figure><img alt="" src="'+esc(x.url)+'"><figcaption>'+esc(x.note||'')+'<small>'+(x.quien?esc(x.quien)+' · ':'')+esc(bonita(x.date))+'</small></figcaption></figure>').join('');
   $('pase').classList.add('on'); $('pase').setAttribute('aria-hidden','false'); $('paseX').focus();
 }
 function moverPase(n){ const c = $('carril'); c.scrollTo({left: Math.round(c.scrollLeft/c.clientWidth + n)*c.clientWidth, behavior:'smooth'}); }
@@ -557,7 +768,7 @@ $('archivo').onchange = e => { elegir(e.target.files[0]); e.target.value = ''; }
 $('foto').addEventListener('drop', e => elegir(e.dataTransfer.files[0]));
 
 function seleccionar(k){
-  sel = k; nuevaFoto = null; if (nuevaUrl) URL.revokeObjectURL(nuevaUrl); nuevaUrl = null;
+  sel = k; compSel = dias[k] ? dias[k].comp !== false : true; nuevaFoto = null; if (nuevaUrl) URL.revokeObjectURL(nuevaUrl); nuevaUrl = null;
   $('nota').value = dias[k]?.note || ''; aviso(''); pintarPanel(); pintarCal();
 }
 $('dia').onchange = e => { if (e.target.value) { seleccionar(e.target.value); irMes(sel); } };
@@ -572,7 +783,7 @@ $('bGuardar').onclick = async () => {
   if (sel > hoyK()) { aviso('Ese día aún no ha llegado.'); return; }
   const b = $('bGuardar'); b.disabled = true; aviso(nuevaFoto ? 'Subiendo la foto…' : 'Guardando…');
   try {
-    await store().guardar(sel, nuevaFoto, $('nota').value.trim(), !!dias[sel]?.fav);
+    await store().guardar(sel, nuevaFoto, $('nota').value.trim(), !!dias[sel]?.fav, compSel);
     nuevaFoto = null; if (nuevaUrl) URL.revokeObjectURL(nuevaUrl); nuevaUrl = null;
     pintarTodo(); aviso('¡Día guardado! '+(sel===hoyK() ? 'Mañana, otra.' : ''));
   } catch (e) {
@@ -580,11 +791,13 @@ $('bGuardar').onclick = async () => {
   } finally { b.disabled = false; pintarPanel(); }
 };
 $('bFav').onclick = async () => { const x = dias[sel]; if (!x) return;
-  try { await store().guardar(sel, null, x.note, !x.fav); pintarTodo(); } catch { aviso('No se ha podido cambiar.'); } };
-$('bBorrar').onclick = () => { $('modalTxt').textContent = '¿Borrar la foto del '+bonita(sel)+'? No se puede deshacer.'; $('modal').classList.add('on'); $('modalNo').focus(); };
+  try { await store().guardar(sel, null, x.note, !x.fav, x.comp !== false); pintarTodo(); } catch { aviso('No se ha podido cambiar.'); } };
+function preguntar(texto, si, fn){ $('modalTxt').textContent = texto; $('modalSi').textContent = si; accionModal = fn; $('modal').classList.add('on'); $('modalNo').focus(); }
+$('comp').onchange = e => { compSel = e.target.checked; };
+$('bBorrar').onclick = () => preguntar('¿Borrar la foto del '+bonita(sel)+'? No se puede deshacer.', 'Sí, borrar', async () => {
+  try { await store().borrar(sel); $('nota').value=''; pintarTodo(); aviso('Borrada.'); } catch { aviso('No se ha podido borrar.'); } });
 $('modalNo').onclick = () => $('modal').classList.remove('on');
-$('modalSi').onclick = async () => { $('modal').classList.remove('on');
-  try { await store().borrar(sel); $('nota').value=''; pintarTodo(); aviso('Borrada.'); } catch { aviso('No se ha podido borrar.'); } };
+$('modalSi').onclick = () => { $('modal').classList.remove('on'); const f = accionModal; accionModal = null; f?.(); };
 
 $('bAjustes').onclick = async () => {
   const ini = $('aIni').value, fin = $('aFin').value;
@@ -599,20 +812,21 @@ $('nota').value = '';
 pintarTodo();
 aviso('Conectando…');
 (async () => {
-  let db = null, assets = null;
+  let db = null, assets = null, user = null;
   const tiempo = new Promise(ok => setTimeout(ok, 12000, 'tarde'));
   try {
-    const r = await Promise.race([Promise.all([claude.use('db'), claude.use('assets')]), tiempo]);
-    if (Array.isArray(r)) [db, assets] = r;
+    const r = await Promise.race([Promise.all([claude.use('db'), claude.use('assets'), claude.use('user')]), tiempo]);
+    if (Array.isArray(r)) [db, assets, user] = r;
   } catch {}
-  if (db && assets){
+  if (user) { try { const me = await user.me(); uid = me.id; esOwner = !!me.isOwner; if (!$('apodo').value && me.name) $('apodo').value = me.name.split(' ')[0]; } catch {} }
+  if (db && assets && (uid || esOwner)){
     backend = 'nube';
     $('donde').textContent = 'Tus fotos se guardan en tu cuenta de Claude: las verás desde el móvil o el ordenador.';
     Nube.arrancar(db, assets); aviso('');
   } else {
     try { await Local.abrir(); backend = 'local'; await Local.cargar();
       $('donde').textContent = 'Ahora mismo las fotos se guardan solo en este navegador. Ábrela con tu cuenta de Claude para guardarlas en la nube.';
-      aviso('');
+      aviso(''); pintarClases();
     } catch { aviso('Este navegador no deja guardar fotos aquí.'); }
   }
   $('nota').value = dias[sel]?.note || $('nota').value;
