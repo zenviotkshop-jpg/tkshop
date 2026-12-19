@@ -99,8 +99,8 @@ input:focus,textarea:focus{border-color:var(--ink);outline:none}
 .card,.semana,.marco,.form,.mes,.caja,.lienzo,.logro{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sombra)}
 
 /* HOY */
-.hoygrid{display:grid;gap:12px;grid-template-areas:"hero" "banner" "semana" "foto" "form"}
-@media(min-width:900px){.hoygrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"foto hero" "foto banner" "foto semana" "foto form";align-items:start;gap:16px}}
+.hoygrid{display:grid;gap:12px;grid-template-areas:"hero" "banner" "selfie" "semana" "foto" "form" "retos"}
+@media(min-width:900px){.hoygrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"foto hero" "foto banner" "foto semana" "foto form" "retos selfie";align-items:start;gap:16px}}
 .hero{grid-area:hero;padding:4px 2px 6px}
 .hero .chispa{display:none}
 .hero .hfecha{display:block;font-size:13px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
@@ -326,6 +326,46 @@ a.wa svg{width:19px;height:19px}
 .addfiesta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;align-items:end}
 .firma{display:flex;flex-direction:column;align-items:center;gap:6px;margin:40px 0 8px;color:var(--soft);font-size:12.5px;text-align:center}
 .firma svg{width:76px;height:76px;opacity:.85}
+/* retos */
+.retos{grid-area:retos;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sombra);padding:14px 16px;--c:var(--gris)}
+.rcab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rcab h3{font-size:18px}
+.rpts{font-size:13.5px;color:var(--soft)}.rpts b{font:700 18px var(--f-tit);color:color-mix(in srgb,var(--gris) 75%,var(--ink))}
+.retos > .nota{margin:4px 0 8px}
+.reto{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.rimg{width:48px;height:48px;border-radius:10px;flex:none;display:grid;place-items:center;background:var(--cell);color:var(--soft);overflow:hidden}
+.rimg svg{width:22px;height:22px}.rimg img{width:100%;height:100%;object-fit:cover}
+.rtxt{flex:1}.rtxt b{display:block;font-weight:700}
+.rtxt small{font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:6px}
+.n10{background:light-dark(#dff3e8,#1f3a30);color:light-dark(#2f7d5b,#86d9b2)}.n20{background:light-dark(#fff1c9,#3a3216);color:light-dark(#8a6400,#ffd77a)}.n30{background:light-dark(#ffe0e3,#43202a);color:light-dark(#b02f45,#ff9fb0)}
+.reto button{min-height:40px;padding:6px 14px;font-size:14px}
+.reto.hecho .rtxt b::after{content:" ✓";color:var(--naranja)}
+.rpie{margin:8px 0 0;font-size:13px;color:var(--soft);font-weight:500}
+.selfie{grid-area:selfie;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:color-mix(in srgb,var(--rosa) 9%,var(--card));border:1px solid color-mix(in srgb,var(--rosa) 22%,var(--card));border-radius:16px;padding:14px 16px;--c:var(--rosa)}
+.selfie > div{flex:1 1 200px}.selfie b{display:block;font:700 16px var(--f-tit)}.selfie span{font-size:13.5px;color:var(--soft)}
+.ranking{list-style:none;margin:0 0 8px;padding:0}
+.ranking li{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.ranking li.yo{background:color-mix(in srgb,var(--verde) 9%,var(--card));border-radius:8px}
+.ranking .pos{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--cell)}
+.ranking .p1{background:#ffd76a;color:#5b4300}.ranking .p2{background:#dfe3ea;color:#3d4553}.ranking .p3{background:#f3c4a3;color:#6b3410}
+.ranking .nom{flex:1;font-weight:600}.ranking .rn{font-size:12.5px;color:var(--soft)}.ranking b{font-family:var(--f-tit);min-width:62px;text-align:right}
+.deds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ded{min-height:38px;padding:6px 12px;font-size:14px}
+.ded.hecha{background:color-mix(in srgb,var(--verde) 12%,var(--card));border-color:color-mix(in srgb,var(--verde) 30%,var(--card));color:color-mix(in srgb,var(--verde) 75%,var(--ink))}
+.caras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
+.cara{margin:0;background:#fff;padding:8px 8px 10px;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px rgba(60,40,20,.10)}
+.cara:first-child{transform:rotate(-1.5deg)}.cara:last-child{transform:rotate(1.2deg)}
+.cara img,.cara .hueco{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;background:#f1ece4;color:#776d64;font-size:13px;text-align:center;padding:8px}
+.cara .hueco button{font-size:13px;min-height:38px;padding:6px 10px}
+.cara figcaption{font:500 19px/1.1 var(--f-mano);color:#1d1916;margin-top:6px}
+.dsell{display:flex;gap:14px;align-items:center}.dsell svg{width:40px;height:40px;flex:none;color:var(--rosa)}
+.dsell b{display:block}.dsell span{font-size:14px;color:var(--soft)}
+.notas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.notita{margin:0;background:#fff6c9;color:#1d1916;padding:18px 16px 12px;border-radius:2px;box-shadow:0 6px 14px rgba(120,70,40,.14)}
+.notita:nth-child(odd){transform:rotate(-1deg)}.notita:nth-child(even){transform:rotate(.8deg)}
+.notita p{margin:0;font:500 22px/1.25 var(--f-mano);white-space:pre-wrap}
+.notita figcaption{text-align:right;font:700 20px var(--f-mano);color:#b04a22;margin-top:8px}
+#dlgDed textarea{min-height:140px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -420,7 +460,12 @@ a.wa svg{width:19px;height:19px}
       <div class="msg" id="msg" role="status"></div>
       <input type="file" id="archivoCam" accept="image/*" capture="environment" hidden>
       <input type="file" id="archivoGal" accept="image/*" hidden>
+      <input type="file" id="archivoReto" accept="image/*" capture="environment" hidden>
+      <input type="file" id="archivoSelfie" accept="image/*" capture="user" hidden>
     </div>
+
+    <div class="selfie" id="selfie" hidden></div>
+    <div class="retos" id="retos" hidden></div>
 
   </div>
 </section>
@@ -480,6 +525,14 @@ a.wa svg{width:19px;height:19px}
     <div id="bloqueYo">
       <h3 class="titsec">Logros</h3>
       <div class="logros" id="logros"></div>
+      <h3 class="titsec">Retos conseguidos</h3>
+      <div id="misRetosR"></div>
+      <h3 class="titsec">Primer día y último día</h3>
+      <div class="caras" id="caras"></div>
+      <div id="dedicSec">
+        <h3 class="titsec">Dedicatorias</h3>
+        <div id="dedics"></div>
+      </div>
       <h3 class="titsec">Carta a tu yo de junio</h3>
       <div class="caja carta" id="carta"></div>
     </div>
@@ -556,11 +609,17 @@ a.wa svg{width:19px;height:19px}
     <svg class="sello" aria-hidden="true" style="color:#f0603c"><use href="#i-sello"/></svg>
     <h2>Se acabó el curso</h2>
     <p id="granTxt">Tu álbum está listo: una historia con todas tus fotos, música y una sorpresa.</p>
+    <button id="granSelfie" hidden>Hacerme el selfie del último día</button>
     <button class="main ic-play" id="granAbrir">Abrir mi álbum</button>
     <button class="ghost" id="granLuego">Ahora no</button>
   </div>
 </div>
 
+<div class="modal" id="dlgDed"><div><h3 style="font-size:20px">Dedicatoria para <span id="dedNombre"></span></h3>
+  <p class="nota" style="margin:6px 0 12px">Se la entregamos el último día de curso, dentro de su álbum. Hasta entonces no se le muestra.</p>
+  <textarea id="dedTxt" maxlength="400" placeholder="Escribe algo bonito, un recuerdo que tengáis juntos…"></textarea>
+  <p class="msg" id="dedMsg"></p>
+  <div class="row"><button id="dedNo">Cancelar</button><button class="main" id="dedSi">Guardar</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <canvas id="confeti" aria-hidden="true"></canvas>
 <div class="modal" id="modal"><div><p id="modalTxt"></p><div class="row"><button id="modalNo">Cancelar</button><button id="modalSi">Sí, borrar</button></div></div></div>
@@ -616,7 +675,9 @@ const Local = {
     try { const c = JSON.parse(localStorage.getItem('diario-cole-cfg')||'null'); if (c) cfg = {...cfg,...c}; } catch {}
     const todos = await new Promise((ok,ko)=>{ const r=this.tx('readonly').getAll(); r.onsuccess=()=>ok(r.result); r.onerror=()=>ko(r.error); });
     dias = {};
-    for (const x of todos) dias[x.date] = {date:x.date, note:'', fav:!!x.fav, blob:x.blob, url: x.blob ? URL.createObjectURL(x.blob) : ''};
+    for (const x of todos){
+      if (String(x.date).startsWith('x:')) { if (x.blob) extrasUrl[x.date] = URL.createObjectURL(x.blob); continue; }
+      dias[x.date] = {date:x.date, note:'', fav:!!x.fav, blob:x.blob, url: x.blob ? URL.createObjectURL(x.blob) : ''}; }
     pintarTodo();
   },
   async guardar(date, blob, note, fav, comp){
@@ -653,7 +714,8 @@ const Nube = {
         misClases = Array.isArray(d.clases) ? d.clases.map(String) : [];
         apodo = String(d.apodo||'');
         if (document.activeElement !== $('apodo')) $('apodo').value = apodo;
-        ultimoSync = firma(apodo, misClases, d.fotos||{});
+        misDedic = d.dedic && typeof d.dedic === 'object' ? d.dedic : {};
+        ultimoSync = firma(apodo, misClases, d.fotos||{}, d.retos||{}, misDedic);
       }
       actualizarSubs(); pintarClases(); pintarPanel(); syncMiembro();
     }, () => avisoClase('No se pueden leer tus clases ahora mismo.'));
@@ -677,7 +739,7 @@ const Nube = {
 
 /* ---------- clases ---------- */
 let ultimoSync = null, cadena = Promise.resolve();
-const firma = (a, c, f) => JSON.stringify([a, c, Object.keys(f).filter(k=>f[k]).sort().map(k=>[k, f[k].a, f[k].n])]);
+const firma = (a, c, f, r = {}, dd = {}) => JSON.stringify([a, c, Object.keys(f).filter(k=>f[k]).sort().map(k=>[k, f[k].a, f[k].n]), Object.keys(r).sort().map(k=>[k, r[k]?.a]), Object.keys(dd).sort().map(k=>[k, dd[k]?.t])]);
 function fotosCompartidas(){
   const f = {};
   for (const x of Object.values(dias)) if (x.assetId && x.comp !== false) f[x.date] = {a:x.assetId, n:''};
@@ -687,10 +749,11 @@ const clasesListas = () => backend==='nube' && uid && diasListos && miembroListo
 function syncMiembro(){
   if (!clasesListas() || (!misClases.length && !miembroExiste)) return;
   const fotos = misClases.length ? fotosCompartidas() : {};
-  const f = firma(apodo, misClases, fotos);
+  const retos = misClases.length ? retosCompartidos() : {}, dedic = misClases.length ? misDedic : {};
+  const f = firma(apodo, misClases, fotos, retos, dedic);
   if (f === ultimoSync) return;
   ultimoSync = f;
-  const cuerpo = {apodo, clases:[...misClases], fotos, ts:Date.now()};
+  const cuerpo = {apodo, clases:[...misClases], fotos, retos, dedic, ts:Date.now()};
   cadena = cadena.then(() => Nube.db.doc('miembros/'+uid).set(cuerpo))
     .catch(() => { ultimoSync = null; avisoClase('No se han podido compartir tus fotos con la clase. Lo intentaré otra vez.'); });
 }
@@ -769,15 +832,29 @@ function pintarClases(){
     return '<div class="caja clase"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>'+esc(nombreClase(c))+'</h3><span class="codigo" aria-label="Código">'+esc(c)+'</span></div>'+
       '<p>'+ms.length+(ms.length===1?' persona':' personas')+' · '+todas.length+(todas.length===1?' foto':' fotos')+'</p>'+
       '<div class="chips">'+ms.map(m => '<span>'+esc(m.apodo||'Alguien')+' · '+Object.values(m.fotos||{}).filter(v=>v&&v.a).length+'</span>').join('')+'</div>'+
+      bloqueRetosClase(c, ms)+
       '<div class="row"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(invitacion(c))+'"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</a>'+
       '<button data-copiar="'+esc(c)+'">Copiar invitación</button><button data-salir="'+esc(c)+'">Salir de la clase</button></div>'+
       (todas.length ? '<h4>Últimas fotos de la clase</h4><div class="tira">'+todas.slice(0,14).map(x =>
         '<figure class="pola" style="margin:0"><img loading="lazy" alt="" src="/_blob/'+encodeURIComponent(x.v.a)+'"><p>'+esc(cap(bonita(x.d)))+'</p><small>'+esc(x.q)+'</small></figure>').join('')+'</div>'
-        : '<p>Todavía nadie ha compartido fotos.</p>')+'</div>';
+        : '<p>Todavía nadie ha compartido fotos.</p>')+bloqueDedic(ms)+'</div>';
   }).join('');
 }
+function bloqueRetosClase(c, ms){
+  const cl = clasificacion(c), w = retosSemana(hoyK()).w, fotosR = [];
+  for (const m of ms) for (const [k, v] of Object.entries(m.id === uid ? retosCompartidos() : (m.retos||{}))) if (v && v.a && k.startsWith('s'+w+':')) fotosR.push({k, a:v.a, q:String(m.apodo||'Alguien')});
+  return '<h4>Clasificación de retos</h4><ol class="ranking">'+cl.map((x, i) => '<li'+(x.id===uid?' class="yo"':'')+'><span class="pos p'+(i+1)+'">'+(i+1)+'</span><span class="nom">'+esc(x.nom)+(x.id===uid?' (tú)':'')+'</span><span class="rn">'+x.n+(x.n===1?' reto':' retos')+'</span><b>'+x.p+' pts</b></li>').join('')+'</ol>'+
+    (fotosR.length ? '<h4>Retos de esta semana</h4><div class="tira">'+fotosR.map(x => '<figure class="pola" style="margin:0"><img loading="lazy" alt="" src="/_blob/'+encodeURIComponent(x.a)+'"><p>'+esc(nombreReto(x.k))+'</p><small>'+esc(x.q)+'</small></figure>').join('')+'</div>' : '');
+}
+function bloqueDedic(ms){
+  const otros = ms.filter(m => m.id !== uid);
+  return '<h4>Dedicatorias</h4>'+(otros.length ? '<p class="nota" style="margin-bottom:8px">Escríbele algo a cada compañero. Se lo entregamos el último día de curso, dentro de su álbum.</p><div class="deds">'+
+    otros.map(m => '<button class="ded'+(misDedic[m.id]?' hecha':'')+'" data-ded="'+esc(m.id)+'" data-nom="'+esc(m.apodo||'Alguien')+'">'+esc(m.apodo||'Alguien')+(misDedic[m.id]?' · escrita':'')+'</button>').join('')+'</div>'
+    : '<p class="nota">Cuando entren tus compañeros podrás escribirles una dedicatoria.</p>');
+}
 $('cLista').onclick = async e => {
-  const cp = e.target.closest('[data-copiar]'), sl = e.target.closest('[data-salir]');
+  const cp = e.target.closest('[data-copiar]'), sl = e.target.closest('[data-salir]'), dd = e.target.closest('[data-ded]');
+  if (dd) { abrirDedic(dd.dataset.ded, dd.dataset.nom); return; }
   if (cp){ const t = invitacion(cp.dataset.copiar);
     try { await navigator.clipboard.writeText(t); avisoClase('Invitación copiada. Pégala en WhatsApp o donde quieras.'); }
     catch { avisoClase(t); } }
@@ -1017,7 +1094,8 @@ function mesPerfecto(){
 }
 function stats(){
   const v = Object.values(dias);
-  return {n:v.length, mejor:mejorRacha(), fav:v.filter(x=>x.fav).length, clases:misClases.length, carta:!!cfg.carta, finde:v.some(x=>finde(parse(x.date))), mes:mesPerfecto()};
+  const pr = puntosDe(misRetos());
+  return {retos:pr.n, plenos:pr.plenos, n:v.length, mejor:mejorRacha(), fav:v.filter(x=>x.fav).length, clases:misClases.length, carta:!!cfg.carta, finde:v.some(x=>finde(parse(x.date))), mes:mesPerfecto()};
 }
 const LOGROS = [
   {id:'primera', t:'Primera foto', d:'El comienzo de todo', i:'1', c:'#6d4fc9', ok:s=>s.n>=1},
@@ -1033,6 +1111,9 @@ const LOGROS = [
   {id:'fav', t:'Coleccionista', d:'5 fotos favoritas', i:'corazon', c:'#d6457f', ok:s=>s.fav>=5},
   {id:'clase', t:'En clase', d:'Entraste en una clase', i:'cla', c:'#1f8a64', ok:s=>s.clases>=1},
   {id:'carta', t:'Cápsula del tiempo', d:'Carta para junio sellada', i:'sobre', c:'#d6457f', ok:s=>s.carta},
+  {id:'reto1', t:'Primer reto', d:'Tu primer objeto encontrado', i:'estrella', c:'#3b6699', ok:s=>s.retos>=1},
+  {id:'reto10', t:'Cazador', d:'10 retos conseguidos', i:'10', c:'#3b6699', ok:s=>s.retos>=10},
+  {id:'pleno', t:'Pleno', d:'Los 3 retos de una semana', i:'3', c:'#3b6699', ok:s=>s.plenos>=1},
   {id:'finde', t:'Ni el finde', d:'Una foto en fin de semana', i:'sol', c:'#1f8a64', ok:s=>s.finde}
 ];
 const logrosDe = s => new Set(LOGROS.filter(l => l.ok(s)).map(l => l.id));
@@ -1144,6 +1225,16 @@ const ESTILOS = {
   calendario: 'El curso entero como un calendario: cada día de cole, su foto.',
   fotomaton: 'Tres tiras de fotomatón en formato vertical, perfecto para estados y stories.'
 };
+function retosConFoto(){
+  return Object.entries(misRetos()).filter(([k, v]) => v && v.ref && PUNTOS[k.split(':')[1]]).sort((a,b) => a[1].ts - b[1].ts)
+    .map(([k, v]) => ({key:k, nombre:nombreReto(k), url:urlExtra(v.ref), ts:v.ts}));
+}
+function pintarMisRetos(){
+  const l = retosConFoto(), pt = puntosDe(misRetos());
+  $('misRetosR').innerHTML = l.length ? '<p class="nota">'+l.length+(l.length===1?' objeto encontrado':' objetos encontrados')+' · '+pt.p+' puntos'+(pt.plenos ? ' · '+pt.plenos+(pt.plenos===1?' pleno':' plenos') : '')+'</p><div class="tira">'+
+    l.slice().reverse().map(r => '<figure class="pola"><img loading="lazy" alt="" src="'+esc(r.url)+'"><p>'+esc(r.nombre)+'</p><small>+'+PUNTOS[r.key.split(':')[1]][0]+' puntos</small></figure>').join('')+'</div>'
+    : '<p class="nota">Cada semana hay tres objetos que encontrar en el cole. Los tienes en la pestaña Hoy.</p>';
+}
 function pintarRecuerdos(){
   if (fuente !== 'yo' && !misClases.includes(fuente)) fuente = 'yo';
   $('fuentes').hidden = !misClases.length;
@@ -1157,7 +1248,7 @@ function pintarRecuerdos(){
     const s = stats(), ok = logrosDe(s);
     $('logros').innerHTML = LOGROS.map(l => '<div class="logro'+(ok.has(l.id)?'':' no')+'" style="--lc:'+l.c+'"><i>'+
       (/^\d+$/.test(l.i) ? l.i : '<svg aria-hidden="true"><use href="#i-'+l.i+'"/></svg>')+'</i><b>'+esc(l.t)+'</b><span>'+esc(l.d)+'</span></div>').join('');
-    pintarCarta();
+    pintarCarta(); pintarCaras(); pintarDedics(); pintarMisRetos();
   }
   const fotos = fotosDe(fuente), porMes = {};
   for (const x of fotos) (porMes[x.date.slice(0,7)] ??= []).push(x);
@@ -1559,8 +1650,12 @@ function guion(tipo, f, mes){
     const fav = lista.filter(x => x.fav); if (fav.length) S.push(ESC.favoritas(fav)); }
   else { const cuenta = {}; for (const x of lista) cuenta[x.quien] = (cuenta[x.quien]||0) + 1;
     S.push(ESC.ranking(Object.entries(cuenta).sort((a,b) => b[1]-a[1]))); }
+  if (esYo){ const rl = retosConFoto(); if (rl.length) S.push(ESC.retos(rl, puntosDe(misRetos()).p)); }
+  else { const cl = clasificacion(f).filter(x => x.p > 0); if (cl.length) S.push(ESC.podio(cl)); }
   if (tipo === 'final'){
+    if (esYo && (cfg.selfieIni || cfg.selfieFin)) S.push(ESC.caras(cfg.selfieIni, cfg.selfieFin));
     if (esYo && cfg.carta) S.push(ESC.carta(cfg.carta, cfg.cartaFecha || cfg.ini));
+    if (esYo){ const dl = dedicRecibidas(); if (dl.length) S.push(ESC.dedicatorias(dl.slice(0, 8))); }
     if (lista.length > 1) S.push(ESC.destacada('Y así terminó', lista.at(-1), ROSA));
     S.push(ESC.final(lista, '¡Hasta el curso que viene!', lista.length+(esYo ? ' días que no olvidarás' : ' fotos de toda la clase')));
   } else S.push(ESC.final(lista, '¡A por la segunda mitad!', 'Llevas '+lista.length+' fotos'));
@@ -1706,7 +1801,7 @@ $('granAbrir').onclick = () => { $('granDia').hidden = true; abrirHistoria('fina
 $('granLuego').onclick = () => { $('granDia').hidden = true; location.hash = 'recuerdos'; };
 
 function pintarTodo(){
-  pintarCab(); pintarPanel(); pintarCal(); pintarRecuerdos(); pintarClases(); pintarBanner(); comprobarGranDia();
+  pintarCab(); pintarPanel(); pintarCal(); pintarRecuerdos(); pintarClases(); pintarBanner(); pintarRetos(); pintarSelfie(); pintarGranSelfie(); comprobarGranDia();
   $('aNombre').value = cfg.nombre||''; $('aIni').value = cfg.ini; $('aFin').value = cfg.fin;
   pintarFiestas();
 }
@@ -1782,6 +1877,224 @@ $('bAjustes').onclick = async () => {
   try { await store().guardarCfg(); $('donde').textContent = 'Ajustes guardados.'; } catch { $('donde').textContent = 'No se han podido guardar los ajustes.'; }
   pintarTodo();
 };
+
+/* ---------- fotos extra (retos y selfies) ---------- */
+const extrasUrl = {};
+const urlExtra = ref => !ref ? '' : String(ref).startsWith('x:') ? (extrasUrl[ref] || '') : '/_blob/'+encodeURIComponent(ref);
+async function subirExtra(blob, k){
+  if (backend === 'nube'){ const a = await Nube.assets.upload(blob); return String(a.id); }
+  const ref = 'x:'+k;
+  await new Promise((ok,ko)=>{ const r=Local.tx('readwrite').put({date:ref, blob}); r.onsuccess=ok; r.onerror=()=>ko(r.error); });
+  if (extrasUrl[ref]) URL.revokeObjectURL(extrasUrl[ref]);
+  extrasUrl[ref] = URL.createObjectURL(blob); return ref;
+}
+function borrarExtra(ref){
+  if (!ref) return;
+  if (String(ref).startsWith('x:')) return; // en local se sobrescribe con la misma clave
+  if (backend === 'nube') Nube.assets.delete(ref).catch(()=>{});
+}
+
+/* ---------- retos de objetos ---------- */
+const OBJ = {
+  10: ['Lápiz','Goma de borrar','Sacapuntas','Estuche','Mochila','Regla','Tijeras','Pegamento de barra','Rotulador','Agenda','Calculadora','Botella de agua','Bocadillo','Cuaderno de cuadros','Bolígrafo rojo','Clip'],
+  20: ['Pizarra','Papelera','Reloj de la clase','Mapa','Globo terráqueo','Fuente del patio','Canasta','Portería','Perchero','Tiza','Borrador de pizarra','Diccionario','Compás','Flauta','Banco del patio','Taquilla','Corcho de anuncios','Enchufe con dibujo'],
+  30: ['Retrete','Extintor','Fotocopiadora','Esqueleto de ciencias','Trofeo','Timbre','Escudo del cole','Puerta de dirección','Microscopio','Salida de emergencia','Botiquín','Plano de evacuación','Balón pinchado','Bandera']
+};
+const NIVEL = {10:'Fácil', 20:'Medio', 30:'Difícil'}, PLENO = 20;
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-');
+const PUNTOS = {}; for (const p of [10,20,30]) for (const o of OBJ[p]) PUNTOS[slug(o)] = [p, o];
+const lunesDe = k => { const d = parse(k); d.setDate(d.getDate() - ((d.getDay()+6)%7)); return d; };
+const semanaN = k => Math.round((lunesDe(k) - new Date(2024,0,1)) / (7*864e5));
+function retosSemana(k){
+  const w = semanaN(k), l = lunesDe(k);
+  const hay = [0,1,2,3,4].some(i => { const d = masDias(l, i); return key(d) >= cfg.ini && key(d) <= cfg.fin && !sinCole(d); });
+  if (!hay) return {w, lista:[], lunes:l};
+  const sel = [[10,5,0],[20,7,3],[30,3,1]].map(([p,a,b]) => OBJ[p][(w*a+b) % OBJ[p].length]);
+  return {w, lunes:l, lista: sel.map(o => ({key:'s'+w+':'+slug(o), nombre:o, pts:PUNTOS[slug(o)][0]}))};
+}
+function puntosDe(retos){
+  let p = 0, n = 0; const porSem = {};
+  for (const k of Object.keys(retos || {})){ const [s, o] = k.split(':'); const v = PUNTOS[o]; if (!v || !retos[k]) continue;
+    p += v[0]; n++; porSem[s] = (porSem[s]||0) + 1; }
+  const plenos = Object.values(porSem).filter(x => x >= 3).length;
+  return {p: p + plenos*PLENO, n, plenos};
+}
+const misRetos = () => cfg.retos && typeof cfg.retos === 'object' ? cfg.retos : {};
+const nombreReto = k => PUNTOS[String(k).split(':')[1]]?.[1] || 'Reto';
+function clasificacion(c){
+  return (miembrosDe[c] || []).map(m => ({id:m.id, nom:String(m.apodo||'Alguien'), ...puntosDe(m.id === uid ? retosCompartidos() : m.retos)}))
+    .sort((a,b) => b.p - a.p || b.n - a.n);
+}
+function retosCompartidos(){
+  const r = {}; for (const [k, v] of Object.entries(misRetos())) if (v && v.ref && !String(v.ref).startsWith('x:')) r[k] = {a:v.ref}; return r;
+}
+let retoSel = null;
+function pintarRetos(){
+  const el = $('retos'), hk = hoyK();
+  if (hk < cfg.ini || hk > cfg.fin) { el.hidden = true; return; }
+  el.hidden = false;
+  const {lista, lunes} = retosSemana(hk), yo = puntosDe(misRetos());
+  let pos = '';
+  const c = misClases.find(c => (miembrosDe[c]||[]).length > 1);
+  if (c){ const cl = clasificacion(c), i = cl.findIndex(x => x.id === uid); if (i >= 0) pos = ' · '+(i+1)+'.º en '+nombreClase(c); }
+  const vie = masDias(lunes, 4), hechos = lista.filter(r => misRetos()[r.key]).length;
+  el.innerHTML = '<div class="rcab"><h3>Retos de la semana</h3><span class="rpts"><b>'+yo.p+'</b> puntos'+esc(pos)+'</span></div>'+
+    (lista.length ? '<p class="nota">Encuentra estos objetos en el cole y hazles una foto antes del domingo. Del '+lunes.getDate()+' al '+vie.getDate()+' de '+MESES[vie.getMonth()]+'.</p>'+
+      lista.map(r => { const v = misRetos()[r.key], u = v ? urlExtra(v.ref) : '';
+        return '<div class="reto'+(v?' hecho':'')+'"><span class="rimg">'+(u ? '<img alt="" src="'+esc(u)+'">' : '<svg aria-hidden="true"><use href="#i-cam"/></svg>')+'</span>'+
+          '<span class="rtxt"><b>'+esc(r.nombre)+'</b><small class="n'+r.pts+'">'+NIVEL[r.pts]+' · +'+r.pts+'</small></span>'+
+          '<button data-reto="'+esc(r.key)+'"'+(v?'':' class="main"')+'>'+(v ? 'Cambiar' : 'Hacer foto')+'</button></div>'; }).join('')+
+      '<p class="rpie">'+(hechos === 3 ? 'Pleno esta semana: +'+PLENO+' puntos extra.' : 'Si haces los tres, ganas +'+PLENO+' puntos extra.')+'</p>'
+    : '<p class="nota">Esta semana no hay cole, así que no hay retos. Vuelven la semana que viene.</p>');
+}
+$('retos').onclick = e => { const b = e.target.closest('[data-reto]'); if (!b) return; retoSel = b.dataset.reto; $('archivoReto').value = ''; $('archivoReto').click(); };
+$('archivoReto').onchange = async e => {
+  const file = e.target.files?.[0], k = retoSel; if (!file || !k) return;
+  if (!retosSemana(hoyK()).lista.some(r => r.key === k)) { toast('Ese reto ya se ha cerrado.', 'candado'); return; }
+  const antes = logrosDe(stats()), era = !!misRetos()[k];
+  toast('Subiendo la foto del reto…', 'cam');
+  try {
+    const blob = await reducir(file), ref = await subirExtra(blob, 'reto-'+k), viejo = misRetos()[k]?.ref;
+    cfg = {...cfg, retos: {...misRetos(), [k]: {ref, ts: Date.now()}}};
+    await store().guardarCfg();
+    if (viejo && viejo !== ref) borrarExtra(viejo);
+    syncMiembro(); pintarRetos(); pintarRecuerdos();
+    const pts = PUNTOS[k.split(':')[1]][0], pleno = retosSemana(hoyK()).lista.every(r => misRetos()[r.key]);
+    if (!era) celebrar(antes, pleno ? '¡Pleno! +'+(pts+PLENO)+' puntos' : 'Reto conseguido: +'+pts+' puntos');
+    else toast('Foto del reto cambiada.', 'cam');
+  } catch { toast('No se ha podido guardar la foto del reto.', 'x'); }
+};
+
+/* ---------- selfies del primer y último día ---------- */
+let selfieSel = null;
+const ultSemana = () => hoyK() >= key(masDias(parse(cfg.fin), -6));
+function pintarSelfie(){
+  const el = $('selfie'), hk = hoyK(), ini = cfg.selfieIni, fin = cfg.selfieFin;
+  let html = '';
+  if (!ini && hk <= mitadK() && hk >= cfg.ini)
+    html = '<div><b>Tu cara de principio de curso</b><span>Hazte un selfie ahora. El último día te harás otro y en tu álbum verás cuánto has cambiado.</span></div><button class="main" data-selfie="ini">Hacerme el selfie</button>';
+  else if (!fin && ultSemana() && hk >= cfg.ini)
+    html = '<div><b>Selfie del último día</b><span>'+(ini ? 'Para ponerlo junto al de principio de curso en tu gran final.' : 'Para cerrar tu álbum con tu cara de final de curso.')+'</span></div><button class="main" data-selfie="fin">Hacerme el selfie</button>';
+  el.hidden = !html; el.innerHTML = html;
+}
+$('selfie').onclick = e => { const b = e.target.closest('[data-selfie]'); if (b) pedirSelfie(b.dataset.selfie); };
+function pedirSelfie(cual){ selfieSel = cual; $('archivoSelfie').value = ''; $('archivoSelfie').click(); }
+$('archivoSelfie').onchange = async e => {
+  const file = e.target.files?.[0], cual = selfieSel; if (!file || !cual) return;
+  toast('Guardando tu selfie…', 'cam');
+  try {
+    const blob = await reducir(file), ref = await subirExtra(blob, 'selfie-'+cual), campo = cual === 'ini' ? 'selfieIni' : 'selfieFin', viejo = cfg[campo]?.ref;
+    cfg = {...cfg, [campo]: {ref, fecha: hoyK()}};
+    await store().guardarCfg();
+    if (viejo && viejo !== ref) borrarExtra(viejo);
+    pintarSelfie(); pintarRecuerdos(); pintarGranSelfie();
+    confeti(90); toast(cual === 'ini' ? 'Selfie guardado. Lo verás junto al del último día.' : 'Selfie del último día guardado.', 'corazon');
+  } catch { toast('No se ha podido guardar el selfie.', 'x'); }
+};
+function pintarCaras(){
+  const el = $('caras'), a = cfg.selfieIni, b = cfg.selfieFin;
+  const marco = (x, t, cual, puede) => '<figure class="cara">'+(x ? '<img alt="" src="'+esc(urlExtra(x.ref))+'">' : '<span class="hueco">'+(puede ? '<button data-selfie2="'+cual+'">Hacerme el selfie</button>' : 'Se hace la última semana')+'</span>')+
+    '<figcaption>'+t+(x ? ' · '+esc(corta(x.fecha)) : '')+'</figcaption></figure>';
+  el.innerHTML = marco(a, 'Principio de curso', 'ini', hoyK() <= mitadK() || !a) + marco(b, 'Último día', 'fin', ultSemana());
+}
+$('caras').onclick = e => { const b = e.target.closest('[data-selfie2]'); if (b) pedirSelfie(b.dataset.selfie2); };
+function pintarGranSelfie(){ $('granSelfie').hidden = !!cfg.selfieFin; }
+$('granSelfie').onclick = () => pedirSelfie('fin');
+
+/* ---------- dedicatorias ---------- */
+let misDedic = {};
+function dedicRecibidas(){
+  const vistos = new Set(), out = [];
+  for (const c of misClases) for (const m of miembrosDe[c] || []){
+    if (m.id === uid || vistos.has(m.id)) continue; vistos.add(m.id);
+    const d = m.dedic && m.dedic[uid]; if (d && d.t) out.push({de: String(m.apodo||'Alguien'), t: String(d.t).slice(0, 400), ts: d.ts||0});
+  }
+  return out.sort((a,b) => a.ts - b.ts);
+}
+function pintarDedics(){
+  const el = $('dedics'), l = dedicRecibidas();
+  $('dedicSec').hidden = !(backend === 'nube' && uid);
+  if (!abierto()){
+    el.innerHTML = '<div class="caja dsell"><svg aria-hidden="true"><use href="#i-sobre"/></svg><div><b>'+(l.length ? 'Tienes '+l.length+(l.length===1?' dedicatoria':' dedicatorias')+' guardada'+(l.length===1?'':'s') : 'Todavía no te han escrito')+'</b>'+
+      '<span>Tus compañeros pueden escribirte desde Clases. Se abren el '+esc(corta(cfg.fin))+', dentro de tu gran final.</span></div></div>';
+  } else el.innerHTML = l.length ? '<div class="notas">'+l.map(d => '<figure class="notita"><p>'+esc(d.t)+'</p><figcaption>— '+esc(d.de)+'</figcaption></figure>').join('')+'</div>'
+    : '<p class="nota">Nadie te escribió dedicatoria este curso.</p>';
+}
+let dedPara = null;
+function abrirDedic(id, nombre){
+  dedPara = id; $('dedNombre').textContent = nombre; $('dedTxt').value = misDedic[id]?.t || ''; $('dedMsg').textContent = '';
+  $('dlgDed').classList.add('on'); setTimeout(() => $('dedTxt').focus(), 50);
+}
+$('dedNo').onclick = () => $('dlgDed').classList.remove('on');
+$('dedSi').onclick = () => {
+  const t = $('dedTxt').value.trim();
+  const n = {...misDedic}; if (t) n[dedPara] = {t, ts: Date.now()}; else delete n[dedPara];
+  misDedic = n; syncMiembro(); pintarClases();
+  $('dlgDed').classList.remove('on'); toast(t ? 'Dedicatoria guardada. Se entrega el último día.' : 'Dedicatoria borrada.', 'sobre');
+};
+
+/* ---------- escenas nuevas de las historias ---------- */
+Object.assign(ESC, {
+  caras(a, b){
+    const ua = a ? urlExtra(a.ref) : '', ub = b ? urlExtra(b.ref) : '';
+    return {dur: 5, urls: [ua, ub].filter(Boolean), draw(x, t, I){
+      fondo(x, ROSA);
+      if (ua && ub){
+        texto(x, 'Mira cuánto has cambiado', W9/2, 300, 92, INK, {alfa:seg(t,0,.6)});
+        const s1 = E.back(seg(t,.3,1.1)), s2 = E.back(seg(t,1.1,1.9));
+        if (s1 > 0) polaroid(x, I(ua), 300 - (1-s1)*700, 980, 470, -.08, 'Primer día', {zoom:1+t*.02});
+        if (s2 > 0) polaroid(x, I(ub), 780 + (1-s2)*700, 1060, 470, .07, 'Último día', {zoom:1+t*.02});
+        texto(x, corta(a.fecha)+'  →  '+corta(b.fecha), W9/2, 1560, 54, ACC, {fuente:'"DM Sans"', peso:700, alfa:seg(t,2,2.6)});
+      } else {
+        const u = ua || ub;
+        texto(x, ua ? 'Así empezaste el curso' : 'Así terminaste el curso', W9/2, 300, 92, INK, {alfa:seg(t,0,.6)});
+        const s = E.back(seg(t,.3,1.1)); polaroid(x, I(u), W9/2, 1000 + (1-s)*600, 700, -.04, corta((a||b).fecha), {zoom:1+t*.02});
+      }
+    }};
+  },
+  dedicatorias(l){
+    const k = l.length, paso = 3.2;
+    return {dur: 1.2 + paso*k, urls: [], draw(x, t){
+      fondo(x, NOCHE);
+      texto(x, 'Te escribieron', W9/2, 250, 110, INK, {alfa:seg(t,0,.6)});
+      texto(x, k+(k===1?' dedicatoria':' dedicatorias'), W9/2, 360, 52, ACC, {fuente:'"DM Sans"', peso:700, alfa:seg(t,.3,.9)});
+      const i = clamp(Math.floor((t-.8)/paso), 0, k-1), tt = t - .8 - i*paso, d = l[i];
+      const s = E.back(seg(tt,0,.6)), sale = seg(tt, paso-.4, paso), rot = (i%2 ? .035 : -.03);
+      x.save(); x.translate(W9/2 + sale*1100, 1050 + (1-s)*900); x.rotate(rot); x.globalAlpha = clamp(s*2);
+      x.shadowColor = 'rgba(120,70,40,.22)'; x.shadowBlur = 40; x.shadowOffsetY = 14;
+      x.fillStyle = '#fff6c9'; x.fillRect(-430, -430, 860, 860); x.shadowColor = 'transparent';
+      x.fillStyle = 'rgba(255,214,120,.7)'; x.fillRect(-90, -460, 180, 56);
+      x.font = '500 66px Caveat'; const ls = lineas(x, d.t, 760).slice(0, 8), y0 = -40 - (ls.length-1)*38;
+      ls.forEach((ln, j) => texto(x, ln, -380, y0 + j*76, 66, INK, {alin:'start', fuente:'Caveat', peso:500, max:760}));
+      texto(x, '— '+d.de, 380, 360, 58, ACC, {alin:'end', fuente:'Caveat', peso:700, max:700});
+      x.restore();
+    }};
+  },
+  retos(lista, pts){
+    const l = lista.slice(-9), n = lista.length;
+    return {dur: 4.6, urls: l.map(r => r.url), draw(x, t, I){
+      fondo(x, CIELO);
+      texto(x, 'Retos conseguidos', W9/2, 250, 104, INK, {alfa:seg(t,0,.6)});
+      texto(x, n+(n===1?' objeto':' objetos')+' · '+Math.round(E.out(seg(t,.4,2))*pts)+' puntos', W9/2, 360, 56, ACC, {fuente:'"DM Sans"', peso:700, alfa:seg(t,.3,.9)});
+      l.forEach((r, i) => { const s = E.back(seg(t,.4+i*.12,1.1+i*.12)); if (s <= 0) return;
+        const X = 200 + (i%3)*340, Y = 720 + Math.floor(i/3)*400;
+        polaroid(x, I(r.url), X, Y + (1-s)*300, 290, ((i*37)%7-3)*.02, r.nombre, {alfa:clamp(s*2)}); });
+    }};
+  },
+  podio(cl){
+    const top = cl.slice(0, 3), alt = [520, 380, 280], orden = [1, 0, 2], cols = ['#ffc94d','#d9dce3','#f0b48a'];
+    return {dur: 4.4, urls: [], draw(x, t){
+      fondo(x, AZUL);
+      texto(x, 'Campeones', W9/2, 300, 130, INK, {alfa:seg(t,0,.6)});
+      texto(x, 'de los retos', W9/2, 420, 64, ACC, {fuente:'"DM Sans"', peso:700, alfa:seg(t,.2,.8)});
+      orden.forEach((j, col) => { const m = top[j]; if (!m) return; const s = E.out(seg(t,.4+col*.25,1.4+col*.25)), h = alt[j]*s, X = 120 + col*290, base = 1560;
+        x.fillStyle = cols[j]; redondo(x, X, base - h, 260, h, 24); x.fill();
+        texto(x, String(j+1), X+130, base - h + 80, 110, INK, {alfa:clamp(s*2)});
+        texto(x, m.nom, X+130, base - h - 110, 56, INK, {max:270, alfa:seg(t,1.2+col*.2,1.7+col*.2)});
+        texto(x, m.p+' pts', X+130, base - h - 40, 46, ACC, {fuente:'"DM Sans"', peso:700, alfa:seg(t,1.2+col*.2,1.7+col*.2)}); });
+    }};
+  }
+});
 
 /* ---------- arranque ---------- */
 ruta();
