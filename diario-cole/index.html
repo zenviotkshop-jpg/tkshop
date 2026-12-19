@@ -182,6 +182,14 @@ textarea{resize:vertical;min-height:90px}
 .d.sel{box-shadow:inset 0 0 0 3px var(--sol)}
 .d.fav::after{content:"";position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:var(--rosa);border:2px solid #fff}
 .d.fuera{visibility:hidden}
+.d.fest{background:repeating-linear-gradient(135deg,light-dark(#d3f3e3,#21463a) 0 6px,light-dark(#e6f9ef,#1a3a30) 6px 12px);color:light-dark(#1f7d5a,#86e0b6)}
+.dia5.fest .c{background:repeating-linear-gradient(135deg,light-dark(#d3f3e3,#21463a) 0 6px,light-dark(#e6f9ef,#1a3a30) 6px 12px);color:light-dark(#1f7d5a,#86e0b6)}
+.fiestas{display:grid;gap:8px;margin:12px 0}
+.fiesta{display:flex;align-items:center;gap:10px;background:var(--cell);border-radius:14px;padding:8px 8px 8px 14px;font-weight:800}
+.fiesta span{flex:1}.fiesta small{display:block;color:var(--soft);font-weight:700}
+.fiesta button{min-height:40px;padding:6px 14px;font-size:14px}
+.fiesta.nac{background:light-dark(#e6f9ef,#1a3a30)}
+.addfiesta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;align-items:end}
 .leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--soft);margin:0 0 14px}
 .leyenda span{display:flex;align-items:center;gap:6px}
 .leyenda i{width:14px;height:14px;border-radius:4px;display:inline-block}
@@ -401,7 +409,7 @@ a.wa svg{width:20px;height:20px}
 <section class="vista" id="v-calendario" hidden>
   <div class="wrap">
     <div class="banda"><svg class="marca" aria-hidden="true"><use href="#i-cal"/></svg><h2>El curso, mes a mes</h2><p id="calRes">Toca un día para ver su foto o rellenar uno que se te pasó.</p></div>
-    <div class="leyenda"><span><i style="background:var(--azul)"></i>Hoy</span><span><i style="background:var(--rosa)"></i>Favorita</span><span><i style="background:var(--sol)"></i>Día elegido</span><span><i style="background:var(--cell)"></i>Sin foto</span></div>
+    <div class="leyenda"><span><i style="background:var(--azul)"></i>Hoy</span><span><i style="background:var(--rosa)"></i>Favorita</span><span><i style="background:var(--sol)"></i>Día elegido</span><span><i style="background:var(--cell)"></i>Sin foto</span><span><i style="background:repeating-linear-gradient(135deg,#bfe9d3 0 3px,#e6f9ef 3px 6px)"></i>Vacaciones o festivo</span></div>
     <div class="meses" id="meses"></div>
   </div>
 </section>
@@ -473,6 +481,22 @@ a.wa svg{width:20px;height:20px}
       </div>
       <button class="main ic-ok" id="bAjustes">Guardar ajustes</button>
       <p class="nota" id="donde" style="margin-top:12px"></p>
+    </div>
+    <h3 class="titsec">Días sin cole</h3>
+    <p class="nota">Las vacaciones y festivos no cuentan para la racha ni para tus días de cole. Ya vienen puestos los que tienen todos los colegios de España. Añade los de tu cole: carnaval, fiestas de tu ciudad o de tu comunidad, días de puente…</p>
+    <div class="caja" style="margin-top:12px">
+      <h3 style="font-size:21px">Añadir un día o unas vacaciones</h3>
+      <div class="addfiesta" style="margin-top:10px">
+        <div class="campo" style="margin:0"><label for="fNom">Qué es</label><input id="fNom" maxlength="40" placeholder="Carnaval"></div>
+        <div class="campo" style="margin:0"><label for="fIni">Desde</label><input type="date" id="fIni"></div>
+        <div class="campo" style="margin:0"><label for="fFin">Hasta (opcional)</label><input type="date" id="fFin"></div>
+        <button class="main ic-mas" id="bFiesta">Añadir</button>
+      </div>
+      <p class="msg" id="fMsg" role="status"></p>
+      <h4 style="font-size:18px;margin-top:8px">Los de tu cole</h4>
+      <div class="fiestas" id="fMias"></div>
+      <h4 style="font-size:18px;margin-top:14px">En todos los colegios de España</h4>
+      <div class="fiestas" id="fNac"></div>
     </div>
   </div>
 </section>
@@ -776,9 +800,38 @@ async function elegir(file){
 }
 
 /* ---------- cálculos ---------- */
+// Vacaciones y festivos que tienen todos los colegios de España, más los que añade cada uno
+function pascua(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mes=Math.floor((h+l-7*m+114)/31),dia=((h+l-7*m+114)%31)+1; return new Date(y,mes-1,dia); }
+const masDias = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+let fiestasCache = null, fiestasFirma = '';
+function fiestasNacionales(){
+  const out = [], y0 = parse(cfg.ini).getFullYear(), y1 = parse(cfg.fin).getFullYear();
+  for (let y = y0-1; y <= y1; y++){
+    for (const [md, n] of [['01-01','Año Nuevo'],['01-06','Reyes'],['05-01','Día del Trabajo'],['08-15','La Asunción'],['10-12','Fiesta Nacional'],['11-01','Todos los Santos'],['12-06','Día de la Constitución'],['12-08','La Inmaculada'],['12-25','Navidad']])
+      out.push({ini:y+'-'+md, fin:y+'-'+md, n, nac:true});
+    out.push({ini:y+'-12-23', fin:(y+1)+'-01-07', n:'Vacaciones de Navidad', nac:true, vac:true});
+    const p = pascua(y);
+    out.push({ini:key(masDias(p,-6)), fin:key(masDias(p,1)), n:'Semana Santa', nac:true, vac:true});
+  }
+  return out;
+}
+const misFiestas = () => Array.isArray(cfg.festivos) ? cfg.festivos.filter(f => f && f.ini) : [];
+function fiestas(){
+  const firma = cfg.ini+cfg.fin+JSON.stringify(misFiestas());
+  if (firma !== fiestasFirma){
+    fiestasFirma = firma; fiestasCache = new Map();
+    for (const f of [...fiestasNacionales(), ...misFiestas()]){
+      const d = parse(f.ini), fin = parse(f.fin && f.fin >= f.ini ? f.fin : f.ini);
+      for (let i = 0; d <= fin && i < 400; i++, d.setDate(d.getDate()+1)) { const k = key(d); if (!fiestasCache.has(k) || !f.nac) fiestasCache.set(k, f.n || 'Sin cole'); }
+    }
+  }
+  return fiestasCache;
+}
+const fiesta = k => fiestas().get(k) || '';
+const sinCole = d => finde(d) || !!fiesta(key(d));
 function diasCole(hasta){
   const out = []; const d = parse(cfg.ini), f = parse(hasta < cfg.fin ? hasta : cfg.fin);
-  for (; d <= f; d.setDate(d.getDate()+1)) if (!finde(d)) out.push(key(d));
+  for (; d <= f; d.setDate(d.getDate()+1)) if (!sinCole(d)) out.push(key(d));
   return out;
 }
 function racha(){
@@ -816,6 +869,7 @@ function pintarCab(){
   $('cuenta').textContent = f > 0 ? 'Faltan '+f+(f===1?' día':' días') : '¡Fin de curso!';
   const yaHoy = !!dias[hoyK()];
   $('frase').textContent = f <= 0 ? '¡Curso terminado! Tu gran final está en Recuerdos.'
+    : fiesta(hoyK()) ? 'Hoy no hay cole: '+fiesta(hoyK())+'. ¡A disfrutar! Este día no cuenta para tu racha.'
     : finde(new Date()) ? 'Hoy no hay cole. ¿Rellenas algún día que se te pasara?'
     : yaHoy ? '¡Foto de hoy hecha! Mañana, otra.' : 'Aún no tienes la foto de hoy. ¡Vamos a por ella!';
   const total = fin - ini, pasado = Math.min(Math.max(parse(hoyK()) - ini, 0), total);
@@ -827,7 +881,7 @@ function pintarCab(){
   const n = Object.keys(dias).length, cole = diasCole(hoyK()).length;
   $('sFotos').textContent = n;
   $('sRacha').textContent = racha();
-  $('sPct').textContent = cole ? Math.min(100, Math.round(100*Object.keys(dias).filter(k=>k>=cfg.ini&&k<=cfg.fin&&!finde(parse(k))).length/cole))+'%' : '0%';
+  $('sPct').textContent = cole ? Math.min(100, Math.round(100*Object.keys(dias).filter(k=>k>=cfg.ini&&k<=cfg.fin&&!sinCole(parse(k))).length/cole))+'%' : '0%';
 }
 
 const VACIO = '<div class="vacio">'+
@@ -848,7 +902,7 @@ function pintarPanel(){
   revelar = false;
   $('cambiar').hidden = !url;
   $('pTitulo').textContent = sel === hoyK() ? 'La foto de hoy' : (x ? 'La foto de ese día' : 'Rellena este día');
-  $('pFecha').textContent = cap(bonita(sel)) + (finde(parse(sel)) ? ' · finde' : '');
+  $('pFecha').textContent = cap(bonita(sel)) + (fiesta(sel) ? ' · '+fiesta(sel) : finde(parse(sel)) ? ' · finde' : '');
   $('dia').value = sel; $('dia').max = hoyK();
   $('bFav').hidden = !x; $('bBorrar').hidden = !x;
   $('bFav').setAttribute('aria-pressed', x?.fav ? 'true' : 'false');
@@ -862,14 +916,14 @@ function pintarPanel(){
 
 function pintarSemana(){
   const h = parse(hoyK()), lunes = new Date(h); lunes.setDate(h.getDate() - ((h.getDay()+6)%7));
-  let hechas = 0;
+  let hechas = 0, lect = 0;
   $('semana').innerHTML = ['L','M','X','J','V'].map((l,i) => {
     const d = new Date(lunes); d.setDate(lunes.getDate()+i); const k = key(d), x = dias[k];
-    if (x) hechas++;
-    return '<button class="dia5'+(k===hoyK()?' hoy':'')+(k===sel?' sel':'')+'" data-k="'+k+'"'+(k>hoyK()?' disabled':'')+' aria-label="'+esc(bonita(k))+(x?', con foto':'')+'">'+
+    const fe = fiesta(k); if (!fe) lect++; if (x && !fe) hechas++;
+    return '<button class="dia5'+(fe?' fest':'')+(k===hoyK()?' hoy':'')+(k===sel?' sel':'')+'" data-k="'+k+'"'+(k>hoyK()?' disabled':'')+' aria-label="'+esc(bonita(k))+(fe?', '+esc(fe):'')+(x?', con foto':'')+'"'+(fe?' title="'+esc(fe)+'"':'')+'>'+
       '<span class="c">'+(x ? '<img alt="" src="'+esc(x.url)+'">' : d.getDate())+'</span><small>'+l+'</small></button>';
   }).join('');
-  $('semTxt').textContent = hechas+' de 5';
+  $('semTxt').textContent = lect ? hechas+' de '+lect : 'Semana sin cole';
 }
 
 /* ---------- calendario ---------- */
@@ -885,11 +939,11 @@ function pintarCal(){
     let celdas = '', con = 0;
     for (let i=0;i<hueco;i++) celdas += '<button class="d fuera" disabled tabindex="-1" aria-hidden="true"></button>';
     for (let d=1; d<=total; d++){
-      const k = y+'-'+pad(m+1)+'-'+pad(d), x = dias[k], fd = finde(new Date(y,m,d));
+      const k = y+'-'+pad(m+1)+'-'+pad(d), x = dias[k], fd = finde(new Date(y,m,d)), fe = fiesta(k);
       const futuro = k > hk, fuera = k < cfg.ini || k > cfg.fin;
       if (x) con++;
-      const cls = ['d', fd&&!x?'fin':'', k===hk?'hoy':'', k===sel?'sel':'', x?.fav?'fav':''].join(' ');
-      celdas += '<button class="'+cls+'" data-k="'+k+'"'+((futuro||fuera)&&!x?' disabled':'')+' aria-label="'+esc(bonita(k))+(x?', con foto':'')+'">'+
+      const cls = ['d', fd&&!x?'fin':'', fe&&!fd&&!x?'fest':'', k===hk?'hoy':'', k===sel?'sel':'', x?.fav?'fav':''].join(' ');
+      celdas += '<button class="'+cls+'" data-k="'+k+'"'+((futuro||fuera)&&!x?' disabled':'')+' aria-label="'+esc(bonita(k))+(fe?', '+esc(fe):'')+(x?', con foto':'')+'"'+(fe?' title="'+esc(fe)+'"':'')+'>'+
         (x ? '<img loading="lazy" alt="" src="'+esc(x.url)+'">' : d)+'</button>';
     }
     if (con && (!mejor || con > mejor[1])) mejor = [MESES[m], con];
@@ -897,7 +951,7 @@ function pintarCal(){
       ['L','M','X','J','V','S','D'].map(l=>'<i>'+l+'</i>').join('')+celdas+'</div></div>';
   }).join('');
   const n = Object.keys(dias).length;
-  $('calRes').textContent = n ? n+(n===1?' día guardado':' días guardados')+(mejor ? '. Tu mejor mes, por ahora: '+mejor[0]+' ('+mejor[1]+').' : '') + ' Toca un día para verlo o rellenarlo.'
+  $('calRes').textContent = n ? n+(n===1?' día guardado':' días guardados')+(mejor ? '. Tu mejor mes, por ahora: '+mejor[0]+' ('+mejor[1]+').' : '') + ' Toca un día para verlo o rellenarlo. Las vacaciones y festivos no cuentan.'
     : 'Toca un día para ver su foto o rellenar uno que se te pasó.';
 }
 function irMes(k){
@@ -934,7 +988,7 @@ function mesPerfecto(){
   const hk = hoyK();
   return mesesCurso().some(([y,m]) => {
     const fin = key(new Date(y,m+1,0)); if (fin >= hk) return false;
-    const ks = []; for (let d = 1; d <= new Date(y,m+1,0).getDate(); d++){ const k = y+'-'+pad(m+1)+'-'+pad(d); if (k >= cfg.ini && k <= cfg.fin && !finde(parse(k))) ks.push(k); }
+    const ks = []; for (let d = 1; d <= new Date(y,m+1,0).getDate(); d++){ const k = y+'-'+pad(m+1)+'-'+pad(d); if (k >= cfg.ini && k <= cfg.fin && !sinCole(parse(k))) ks.push(k); }
     return ks.length >= 5 && ks.every(k => dias[k]);
   });
 }
@@ -1242,7 +1296,7 @@ const COLLAGE = {
         const p = hueco + d - 1, cx = X + (p%7)*(cel+8), cy = Y + 90 + Math.floor(p/7)*(cel+8), k = y+'-'+pad(m+1)+'-'+pad(d);
         x.save(); redondo(x, cx, cy, cel, cel, 14); x.clip();
         if (ims[k]) cubrir(x, ims[k], cx, cy, cel, cel);
-        else { x.fillStyle = finde(new Date(y,m,d)) ? '#f6efe2' : '#ece4d4'; x.fillRect(cx,cy,cel,cel);
+        else { x.fillStyle = sinCole(new Date(y,m,d)) ? '#f6efe2' : '#ece4d4'; x.fillRect(cx,cy,cel,cel);
           texto(x, String(d), cx+cel/2, cy+cel/2, 30, '#a3967c', {fuente:'Nunito'}); }
         x.restore();
       }
@@ -1590,7 +1644,30 @@ $('granLuego').onclick = () => { $('granDia').hidden = true; location.hash = 're
 function pintarTodo(){
   pintarCab(); pintarPanel(); pintarCal(); pintarRecuerdos(); pintarClases(); pintarBanner(); comprobarGranDia();
   $('aNombre').value = cfg.nombre||''; $('aIni').value = cfg.ini; $('aFin').value = cfg.fin;
+  pintarFiestas();
 }
+const rango = f => { const a = corta(f.ini); return f.fin && f.fin > f.ini ? 'Del '+a+' al '+corta(f.fin) : cap(bonita(f.ini)); };
+function pintarFiestas(){
+  const mias = misFiestas().map((f, i) => [f, i]).sort((a,b) => a[0].ini < b[0].ini ? -1 : 1);
+  $('fMias').innerHTML = mias.length ? mias.map(([f, i]) => '<div class="fiesta"><span>'+esc(f.n||'Sin cole')+'<small>'+esc(rango(f))+'</small></span><button class="ic-papelera" data-quita="'+i+'">Quitar</button></div>').join('')
+    : '<p class="nota">Todavía no has añadido ninguno.</p>';
+  const nac = fiestasNacionales().filter(f => (f.fin||f.ini) >= cfg.ini && f.ini <= cfg.fin && (f.vac || !finde(parse(f.ini)))).sort((a,b) => a.ini < b.ini ? -1 : 1);
+  $('fNac').innerHTML = nac.map(f => '<div class="fiesta nac"><span>'+esc(f.n)+'<small>'+esc(rango(f))+'</small></span></div>').join('');
+}
+async function guardarFiestas(lista, txt){
+  cfg = {...cfg, festivos: lista};
+  try { await store().guardarCfg(); $('fMsg').textContent = txt; } catch { $('fMsg').textContent = 'No se ha podido guardar.'; }
+  pintarTodo();
+}
+$('bFiesta').onclick = () => {
+  const n = $('fNom').value.trim() || 'Sin cole', ini = $('fIni').value, fin = $('fFin').value || ini;
+  if (!ini) { $('fMsg').textContent = 'Elige el día en «Desde».'; return; }
+  if (fin < ini) { $('fMsg').textContent = '«Hasta» tiene que ser después de «Desde».'; return; }
+  $('fNom').value = ''; $('fIni').value = ''; $('fFin').value = '';
+  guardarFiestas([...misFiestas(), {n, ini, fin}], 'Añadido: '+n+'. Ya no cuenta como día de cole.');
+};
+$('fMias').onclick = e => { const b = e.target.closest('[data-quita]'); if (!b) return;
+  const l = misFiestas().slice(); const [q] = l.splice(+b.dataset.quita, 1); guardarFiestas(l, 'Quitado: '+(q?.n||'')+'.'); };
 
 
 /* ---------- eventos ---------- */
