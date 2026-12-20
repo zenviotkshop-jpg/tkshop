@@ -1,0 +1,2475 @@
+<roblox version="4">
+  <Item class="ReplicatedStorage" referent="0">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="Folder" referent="1">
+      <Properties>
+        <string name="Name">Remotes</string>
+      </Properties>
+      <Item class="RemoteEvent" referent="2">
+        <Properties>
+          <string name="Name">Accion</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="3">
+        <Properties>
+          <string name="Name">Aviso</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="4">
+        <Properties>
+          <string name="Name">Estado</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="5">
+        <Properties>
+          <string name="Name">ListaSalas</string>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="6">
+      <Properties>
+        <string name="Name">Shared</string>
+      </Properties>
+      <Item class="ModuleScript" referent="7">
+        <Properties>
+          <string name="Name">Config</string>
+          <string name="Source"><![CDATA[-- Datos compartidos entre servidor y cliente.
+
+local Config = {}
+
+Config.NOMBRE_JUEGO = "NOCHE DE AMIGOS"
+
+-- Catálogo de minijuegos que aparece en el menú.
+-- La lógica de cada uno está en ServerScriptService > Fiesta > Juegos.
+Config.JUEGOS = {
+	{
+		id = "conoces",
+		nombre = "¿Cuánto me conoces?",
+		emoji = "🧠",
+		descripcion = "Una persona responde preguntas sobre sí misma y los demás intentan adivinar qué ha contestado.",
+		min = 2,
+		max = 8,
+		color = Color3.fromRGB(120, 90, 255),
+	},
+	{
+		id = "amistad",
+		nombre = "Test de amistad",
+		emoji = "🤝",
+		descripcion = "Responded a la vez a preguntas de «esto o aquello». ¿Qué probabilidad de amistad tenéis?",
+		min = 2,
+		max = 8,
+		color = Color3.fromRGB(255, 90, 150),
+	},
+	{
+		id = "probable",
+		nombre = "¿Quién es más probable que…?",
+		emoji = "👀",
+		descripcion = "Votad quién del grupo es más probable que haga cada cosa. ¡Al final se reparten los títulos!",
+		min = 2,
+		max = 10,
+		color = Color3.fromRGB(255, 170, 40),
+	},
+	{
+		id = "verdadreto",
+		nombre = "Verdad o reto",
+		emoji = "🎲",
+		descripcion = "La ruleta elige a quién le toca. ¿Verdad o reto? Perfecto para jugar en videollamada.",
+		min = 2,
+		max = 10,
+		color = Color3.fromRGB(60, 200, 140),
+	},
+}
+
+function Config.juego(id: string)
+	for _, j in Config.JUEGOS do
+		if j.id == id then
+			return j
+		end
+	end
+	return nil
+end
+
+return Config
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="8">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Folder" referent="9">
+      <Properties>
+        <string name="Name">Fiesta</string>
+      </Properties>
+      <Item class="Folder" referent="10">
+        <Properties>
+          <string name="Name">Juegos</string>
+        </Properties>
+        <Item class="ModuleScript" referent="11">
+          <Properties>
+            <string name="Name">CuantoMeConoces</string>
+            <string name="Source"><![CDATA[-- 🧠 ¿Cuánto me conoces?
+-- Por turnos, una persona (protagonista) responde sobre sí misma y el resto
+-- intenta adivinar lo que ha contestado. Todos responden a la vez.
+
+local Util = require(script.Parent.Parent.Util)
+
+local Juego = { id = "conoces" }
+
+local POR_TURNO = 6
+
+-- `yo`: cómo lo lee el protagonista. `otro`: cómo lo leen los demás (%s = nombre).
+local PREGUNTAS = {
+	{ yo = "¿Cuál es tu comida favorita?", otro = "¿Cuál es la comida favorita de %s?", opciones = { "Pizza", "Hamburguesa", "Sushi", "Pasta" } },
+	{ yo = "¿Qué prefieres hacer un sábado?", otro = "¿Qué prefiere hacer %s un sábado?", opciones = { "Salir con amigos", "Quedarme en casa", "Hacer deporte", "Jugar a videojuegos" } },
+	{ yo = "¿Cuál es tu animal favorito?", otro = "¿Cuál es el animal favorito de %s?", opciones = { "Perro", "Gato", "Panda", "Delfín" } },
+	{ yo = "¿Cuál es tu estación del año favorita?", otro = "¿Cuál es la estación favorita de %s?", opciones = { "Primavera", "Verano", "Otoño", "Invierno" } },
+	{ yo = "¿Qué superpoder elegirías?", otro = "¿Qué superpoder elegiría %s?", opciones = { "Volar", "Ser invisible", "Teletransportarme", "Leer mentes" } },
+	{ yo = "¿Cuál es tu color favorito?", otro = "¿Cuál es el color favorito de %s?", opciones = { "Rojo", "Azul", "Verde", "Morado" } },
+	{ yo = "Si pudieras, ¿a qué hora te despertarías?", otro = "Si pudiera, ¿a qué hora se despertaría %s?", opciones = { "A las 7:00", "A las 9:00", "A las 11:00", "Después de las 12" } },
+	{ yo = "¿Qué te da más miedo?", otro = "¿Qué le da más miedo a %s?", opciones = { "Las arañas", "Las alturas", "La oscuridad", "Hablar en público" } },
+	{ yo = "¿Qué bebida pedirías?", otro = "¿Qué bebida pediría %s?", opciones = { "Agua", "Refresco", "Zumo", "Batido" } },
+	{ yo = "¿Dónde irías de vacaciones?", otro = "¿Dónde iría %s de vacaciones?", opciones = { "A la playa", "A la montaña", "A una gran ciudad", "A un parque de atracciones" } },
+	{ yo = "¿Qué papel tienes en tu grupo de amigos?", otro = "¿Qué papel tiene %s en su grupo de amigos?", opciones = { "La persona graciosa", "La que lo organiza todo", "La que escucha", "La que siempre llega tarde" } },
+	{ yo = "¿Qué harías con 1000 €?", otro = "¿Qué haría %s con 1000 €?", opciones = { "Ahorrarlos", "Viajar", "Comprar ropa", "Videojuegos o tecnología" } },
+	{ yo = "¿Qué tipo de película eliges?", otro = "¿Qué tipo de película elige %s?", opciones = { "Comedia", "Terror", "Animación", "Acción" } },
+	{ yo = "¿Dulce o salado?", otro = "¿Qué prefiere %s?", opciones = { "Dulce", "Salado", "Las dos cosas", "Picante" } },
+	{ yo = "¿Cuál es tu asignatura favorita (o la que era)?", otro = "¿Cuál es la asignatura favorita de %s?", opciones = { "Matemáticas", "Educación física", "Arte o música", "Idiomas" } },
+	{ yo = "¿Qué haces cuando te enfadas?", otro = "¿Qué hace %s cuando se enfada?", opciones = { "Me callo", "Lo digo todo", "Se me pasa en 5 minutos", "Casi nunca me enfado" } },
+	{ yo = "¿Qué app usas más?", otro = "¿Qué app usa más %s?", opciones = { "TikTok", "YouTube", "WhatsApp", "Instagram" } },
+	{ yo = "¿Eres de mañanas o de noches?", otro = "¿%s es de mañanas o de noches?", opciones = { "De mañanas", "De noches", "De ninguna", "De las dos" } },
+	{ yo = "¿Qué es lo primero que haces al despertar?", otro = "¿Qué es lo primero que hace %s al despertar?", opciones = { "Mirar el móvil", "Ir al baño", "Desayunar", "Seguir en la cama" } },
+	{ yo = "¿Qué mascota tendrías si todo fuera posible?", otro = "¿Qué mascota tendría %s si todo fuera posible?", opciones = { "Un perro", "Un gato", "Un dragón", "Un unicornio" } },
+	{ yo = "¿Qué música pones más?", otro = "¿Qué música pone más %s?", opciones = { "Pop", "Reguetón", "Rock", "Rap" } },
+	{ yo = "¿Qué te pones para estar en casa?", otro = "¿Qué se pone %s para estar en casa?", opciones = { "Pijama", "Chándal", "Ropa normal", "Lo primero que pillo" } },
+	{ yo = "¿Cómo sería tu cumpleaños perfecto?", otro = "¿Cómo sería el cumpleaños perfecto de %s?", opciones = { "Una fiesta enorme", "Cena con pocos amigos", "Un viaje", "Un día tranquilo en casa" } },
+	{ yo = "En una película, ¿qué personaje serías?", otro = "En una película, ¿qué personaje sería %s?", opciones = { "El héroe", "El villano", "El amigo gracioso", "El sabio" } },
+	{ yo = "¿Qué te cuesta más?", otro = "¿Qué le cuesta más a %s?", opciones = { "Madrugar", "Guardar un secreto", "Elegir qué comer", "Dejar el móvil" } },
+	{ yo = "¿Qué prefieres en el cine?", otro = "¿Qué prefiere %s en el cine?", opciones = { "Palomitas dulces", "Palomitas saladas", "Nachos", "Nada, solo ver la peli" } },
+	{ yo = "¿Cómo respondes a los mensajes?", otro = "¿Cómo responde %s a los mensajes?", opciones = { "Al instante", "Cuando me acuerdo", "Con audios", "Con stickers y emojis" } },
+	{ yo = "¿Qué es lo que más te hace reír?", otro = "¿Qué es lo que más hace reír a %s?", opciones = { "Los memes", "Los vídeos de caídas", "Los chistes malos", "Mis amigos" } },
+}
+
+local function mensajeNota(valor: number): string
+	if valor >= 1 then
+		return "💯 ¡Le conoces mejor que nadie!"
+	elseif valor >= 0.7 then
+		return "🌟 ¡Le conoces muy bien!"
+	elseif valor >= 0.4 then
+		return "🙂 Le conoces bastante"
+	end
+	return "😅 ¡Tenéis que hablar más!"
+end
+
+local function nuevoTurno(sala)
+	local d = sala.datos
+	d.prota = d.orden[d.turno]
+	d.preguntas = Util.tomar(PREGUNTAS, POR_TURNO)
+	d.i = 1
+	d.fase = "pregunta"
+	d.resp = {}
+	d.puntos = {}
+	d.idTurno = (d.idTurno or 0) + 1
+end
+
+local function comprobar(sala)
+	local d = sala.datos
+	if d.fase == "pregunta" and Util.todosRespondieron(sala, d.resp) then
+		d.fase = "revelar"
+		for _, m in sala.miembros do
+			if m ~= d.prota and d.resp[m] == d.resp[d.prota] then
+				d.puntos[m] = (d.puntos[m] or 0) + 1
+			end
+		end
+	end
+end
+
+function Juego.iniciar(sala)
+	sala.datos = { orden = table.clone(sala.miembros), turno = 1 }
+	nuevoTurno(sala)
+end
+
+function Juego.accion(sala, jugador: Player, tipo: string, valor: any)
+	local d = sala.datos
+	if tipo == "responder" and d.fase == "pregunta" then
+		local q = d.preguntas[d.i]
+		if d.resp[jugador] == nil and Util.indiceValido(valor, #q.opciones) then
+			d.resp[jugador] = valor
+			comprobar(sala)
+		end
+	elseif tipo == "siguiente" and d.fase == "revelar" and (jugador == d.prota or jugador == sala.anfitrion) then
+		d.i += 1
+		if d.i > #d.preguntas then
+			d.fase = "final"
+		else
+			d.fase = "pregunta"
+			d.resp = {}
+		end
+	elseif tipo == "otroTurno" and d.fase == "final" and jugador == sala.anfitrion then
+		d.turno = d.turno % #d.orden + 1
+		nuevoTurno(sala)
+	end
+end
+
+function Juego.alSalir(sala, jugador: Player)
+	local d = sala.datos
+	local pos = table.find(d.orden, jugador)
+	if pos then
+		table.remove(d.orden, pos)
+		if pos < d.turno then
+			d.turno -= 1
+		end
+	end
+	if jugador == d.prota then
+		-- Si se va el protagonista, empieza el turno de otra persona
+		if d.turno > #d.orden then
+			d.turno = 1
+		end
+		nuevoTurno(sala)
+	else
+		comprobar(sala)
+	end
+end
+
+function Juego.vista(sala, jugador: Player)
+	local d = sala.datos
+	local prota: Player = d.prota
+	local nombre = prota.DisplayName
+	local esProta = jugador == prota
+	local q = d.preguntas[d.i]
+	local clave = "conoces:" .. d.idTurno .. ":" .. d.i .. ":" .. d.fase
+
+	if d.fase == "pregunta" then
+		local detalle
+		if d.resp[jugador] then
+			detalle = Util.textoEsperando(sala, d.resp)
+		elseif esProta then
+			detalle = "¡Responde con sinceridad! Los demás intentan adivinarlo."
+		else
+			detalle = "Elige lo que crees que ha respondido " .. nombre .. "."
+		end
+		return {
+			clave = clave,
+			titulo = esProta and "🧠 Responde sobre ti" or ("🧠 ¿Cuánto conoces a " .. nombre .. "?"),
+			progreso = "Pregunta " .. d.i .. "/" .. #d.preguntas,
+			texto = esProta and q.yo or string.format(q.otro, nombre),
+			opciones = q.opciones,
+			elegida = d.resp[jugador],
+			detalle = detalle,
+		}
+	elseif d.fase == "revelar" then
+		local correcta = d.resp[prota]
+		local lineas = {}
+		for _, m in sala.miembros do
+			if m ~= prota and d.resp[m] then
+				local acierto = d.resp[m] == correcta
+				table.insert(lineas, (acierto and "✅ " or "❌ ") .. m.DisplayName .. ": " .. q.opciones[d.resp[m]])
+			end
+		end
+		local botones = {}
+		if esProta or jugador == sala.anfitrion then
+			table.insert(botones, { texto = "Siguiente ▶", accion = "siguiente" })
+		end
+		return {
+			clave = clave,
+			titulo = "🧠 La respuesta de " .. nombre,
+			progreso = "Pregunta " .. d.i .. "/" .. #d.preguntas,
+			texto = string.format(q.otro, nombre),
+			opciones = q.opciones,
+			correcta = correcta,
+			elegida = d.resp[jugador],
+			bloqueado = true,
+			lineas = lineas,
+			botones = botones,
+			detalle = (#botones == 0) and ("Esperando a que " .. nombre .. " pase a la siguiente…") or nil,
+		}
+	end
+
+	-- Final del turno
+	local barras = {}
+	local mejor, mejorValor = nil, -1
+	for _, m in sala.miembros do
+		if m ~= prota then
+			local valor = (d.puntos[m] or 0) / #d.preguntas
+			table.insert(barras, { etiqueta = m.DisplayName, valor = valor, texto = Util.porcentaje(valor) })
+			if valor > mejorValor then
+				mejor, mejorValor = m, valor
+			end
+		end
+	end
+	table.sort(barras, function(a, b)
+		return a.valor > b.valor
+	end)
+
+	local texto
+	if esProta then
+		texto = mejor and (mejor.DisplayName .. " es quien mejor te conoce") or "¡Fin del turno!"
+	else
+		local mio = (d.puntos[jugador] or 0) / #d.preguntas
+		texto = "Conoces a " .. nombre .. " al " .. Util.porcentaje(mio) .. "\n" .. mensajeNota(mio)
+	end
+
+	local botones = {}
+	if jugador == sala.anfitrion and #d.orden > 0 then
+		local siguiente = d.orden[d.turno % #d.orden + 1]
+		table.insert(botones, { texto = "🔄 Ahora le toca a " .. siguiente.DisplayName, accion = "otroTurno" })
+	end
+	return {
+		clave = clave,
+		titulo = "🧠 ¿Cuánto conocen a " .. nombre .. "?",
+		texto = texto,
+		barras = barras,
+		botones = botones,
+		detalle = (#botones == 0) and "El anfitrión elige quién va después." or nil,
+	}
+end
+
+return Juego
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="12">
+          <Properties>
+            <string name="Name">QuienEsMasProbable</string>
+            <string name="Source"><![CDATA[-- 👀 ¿Quién es más probable que…?
+-- Sale una frase y cada uno vota a alguien del grupo (también puedes votarte).
+-- Quien recibe más votos gana ese título. Al final se ve quién tiene más.
+
+local Util = require(script.Parent.Parent.Util)
+
+local Juego = { id = "probable" }
+
+local NUM_RONDAS = 8
+
+local FRASES = {
+	"se ría en el momento más serio",
+	"se quede dormido/a viendo una película",
+	"se pierda en su propia ciudad",
+	"se coma lo último que queda en la nevera",
+	"se haga famoso/a en internet",
+	"llegue tarde a su propia fiesta",
+	"acabe teniendo diez gatos",
+	"hable con las plantas",
+	"gane un concurso de baile",
+	"se olvide el móvil en casa",
+	"sobreviva a un apocalipsis zombi",
+	"cante en la ducha a todo volumen",
+	"se ría de su propio chiste antes de terminarlo",
+	"se pase el día entero en pijama",
+	"llore con una película de dibujos",
+	"invente algo que cambie el mundo",
+	"viaje al espacio",
+	"mande un mensaje al grupo equivocado",
+	"tenga una mascota famosa en internet",
+	"organice la mejor fiesta del año",
+	"tropiece sin que haya nada en el suelo",
+	"se quede jugando hasta las 5 de la mañana",
+	"dé el mejor consejo",
+	"diga «ahora voy» y tarde una hora",
+	"se aprenda una coreografía entera en un día",
+	"gane un concurso de comer tortitas",
+	"cuente una historia y se le olvide el final",
+	"se haga amigo/a de un desconocido en 5 minutos",
+	"se asuste con su propia sombra",
+	"sea quien gane esta partida",
+	"pida lo mismo de siempre en un restaurante",
+	"haga los deberes el último minuto",
+}
+
+local function comprobar(sala)
+	local d = sala.datos
+	if d.fase == "votar" and Util.todosRespondieron(sala, d.votos) then
+		d.fase = "revelar"
+		-- Contar votos
+		local cuenta = {}
+		for _, v in d.votos do
+			cuenta[v] = (cuenta[v] or 0) + 1
+		end
+		local maximo = 0
+		for _, n in cuenta do
+			maximo = math.max(maximo, n)
+		end
+		d.ganadores = {}
+		for idx, n in cuenta do
+			if n == maximo then
+				table.insert(d.ganadores, idx)
+				local nombre = d.candidatos[idx].nombre
+				d.titulos[nombre] = (d.titulos[nombre] or 0) + 1
+			end
+		end
+		table.sort(d.ganadores)
+		d.cuenta = cuenta
+	end
+end
+
+local function nuevaRonda(sala)
+	local d = sala.datos
+	d.fase = "votar"
+	d.votos = {}
+	d.candidatos = {}
+	for _, m in sala.miembros do
+		table.insert(d.candidatos, { jugador = m, nombre = m.DisplayName })
+	end
+end
+
+function Juego.iniciar(sala)
+	sala.datos = {
+		frases = Util.tomar(FRASES, NUM_RONDAS),
+		ronda = 1,
+		titulos = {},
+		partida = math.random(1, 1e6),
+	}
+	nuevaRonda(sala)
+end
+
+function Juego.accion(sala, jugador: Player, tipo: string, valor: any)
+	local d = sala.datos
+	if tipo == "responder" and d.fase == "votar" then
+		if d.votos[jugador] == nil and Util.indiceValido(valor, #d.candidatos) then
+			d.votos[jugador] = valor
+			comprobar(sala)
+		end
+	elseif tipo == "siguiente" and d.fase == "revelar" and jugador == sala.anfitrion then
+		d.ronda += 1
+		if d.ronda > #d.frases then
+			d.fase = "final"
+		else
+			nuevaRonda(sala)
+		end
+	elseif tipo == "repetir" and d.fase == "final" and jugador == sala.anfitrion then
+		Juego.iniciar(sala)
+	end
+end
+
+function Juego.alSalir(sala, _jugador: Player)
+	comprobar(sala)
+end
+
+function Juego.vista(sala, jugador: Player)
+	local d = sala.datos
+	local clave = "probable:" .. d.partida .. ":" .. d.ronda .. ":" .. d.fase
+
+	if d.fase == "votar" or d.fase == "revelar" then
+		local opciones = {}
+		for _, c in d.candidatos do
+			table.insert(opciones, c.nombre)
+		end
+		local vista = {
+			clave = clave,
+			titulo = "👀 ¿Quién es más probable que…",
+			progreso = "Ronda " .. d.ronda .. "/" .. #d.frases,
+			texto = "…" .. d.frases[d.ronda] .. "?",
+			opciones = opciones,
+			elegida = d.votos[jugador],
+		}
+		if d.fase == "votar" then
+			vista.detalle = d.votos[jugador] and Util.textoEsperando(sala, d.votos)
+				or "Vota a alguien del grupo (¡también puedes votarte!)"
+			return vista
+		end
+
+		vista.bloqueado = true
+		vista.correcta = d.ganadores[1]
+		vista.barras = {}
+		local totalVotos = 0
+		for _, n in d.cuenta do
+			totalVotos += n
+		end
+		for idx, c in d.candidatos do
+			local n = d.cuenta[idx] or 0
+			table.insert(vista.barras, {
+				etiqueta = c.nombre,
+				valor = totalVotos > 0 and n / totalVotos or 0,
+				texto = n .. (n == 1 and " voto" or " votos"),
+			})
+		end
+		local nombres = {}
+		for _, idx in d.ganadores do
+			table.insert(nombres, d.candidatos[idx].nombre)
+		end
+		vista.lineas = {
+			(#nombres == 1 and "🏅 ¡" .. nombres[1] .. " se lleva este título!")
+				or ("🤝 Empate entre " .. table.concat(nombres, " y ")),
+		}
+		if jugador == sala.anfitrion then
+			vista.botones = { { texto = "Siguiente ▶", accion = "siguiente" } }
+		else
+			vista.detalle = "Esperando a que " .. sala.anfitrion.DisplayName .. " pase a la siguiente…"
+		end
+		return vista
+	end
+
+	-- Final: ranking de títulos
+	local ranking = {}
+	for nombre, n in d.titulos do
+		table.insert(ranking, { nombre = nombre, n = n })
+	end
+	table.sort(ranking, function(a, b)
+		return a.n > b.n
+	end)
+	local maximo = ranking[1] and ranking[1].n or 1
+	local barras = {}
+	for _, r in ranking do
+		table.insert(barras, {
+			etiqueta = r.nombre,
+			valor = r.n / maximo,
+			texto = r.n .. (r.n == 1 and " título" or " títulos"),
+		})
+	end
+	local vista = {
+		clave = clave,
+		titulo = "👀 ¡Fin de la partida!",
+		texto = ranking[1] and ("👑 " .. ranking[1].nombre .. " es la estrella de la noche") or "¡Fin!",
+		barras = barras,
+	}
+	if jugador == sala.anfitrion then
+		vista.botones = { { texto = "🔄 Otra partida", accion = "repetir" } }
+	end
+	return vista
+end
+
+return Juego
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="13">
+          <Properties>
+            <string name="Name">TestAmistad</string>
+            <string name="Source"><![CDATA[-- 🤝 Test de amistad
+-- Todos responden a la vez preguntas de «esto o aquello». Después de cada una
+-- se ve quién eligió qué, y al final se calcula la probabilidad de amistad
+-- de cada pareja según cuántas respuestas coinciden.
+
+local Util = require(script.Parent.Parent.Util)
+
+local Juego = { id = "amistad" }
+
+local NUM_PREGUNTAS = 10
+
+local PREGUNTAS = {
+	{ "¿Playa o montaña?", { "🏖️ Playa", "⛰️ Montaña" } },
+	{ "¿Perros o gatos?", { "🐶 Perros", "🐱 Gatos" } },
+	{ "¿Pizza o hamburguesa?", { "🍕 Pizza", "🍔 Hamburguesa" } },
+	{ "¿Frío o calor?", { "❄️ Frío", "☀️ Calor" } },
+	{ "¿Películas o series?", { "🎬 Películas", "📺 Series" } },
+	{ "¿Dulce o salado?", { "🍬 Dulce", "🧂 Salado" } },
+	{ "¿Llamar o escribir mensajes?", { "📞 Llamar", "💬 Escribir" } },
+	{ "¿Ciudad o campo?", { "🏙️ Ciudad", "🌳 Campo" } },
+	{ "¿Fiesta o peli en casa?", { "🎉 Fiesta", "🛋️ Peli en casa" } },
+	{ "En un viaje… ¿todo planeado o improvisar?", { "📋 Todo planeado", "🎲 Improvisar" } },
+	{ "¿Volar o ser invisible?", { "🕊️ Volar", "👻 Ser invisible" } },
+	{ "¿Viajar al pasado o al futuro?", { "🦖 Al pasado", "🚀 Al futuro" } },
+	{ "¿Chocolate o vainilla?", { "🍫 Chocolate", "🍦 Vainilla" } },
+	{ "¿Videojuegos o deporte?", { "🎮 Videojuegos", "⚽ Deporte" } },
+	{ "¿Madrugar o trasnochar?", { "🌅 Madrugar", "🌙 Trasnochar" } },
+	{ "¿Cantar o bailar?", { "🎤 Cantar", "💃 Bailar" } },
+	{ "¿Lluvia o sol?", { "🌧️ Lluvia", "🌞 Sol" } },
+	{ "¿Tortilla con cebolla o sin cebolla?", { "🧅 Con cebolla", "🥚 Sin cebolla" } },
+	{ "¿Saber el final de una peli antes de verla?", { "😎 Me da igual", "🙉 ¡Odio los spoilers!" } },
+	{ "¿Tu habitación está…?", { "✨ Ordenada", "🌪️ Desordenada" } },
+	{ "¿Pocos amigos de verdad o muchos amigos?", { "💎 Pocos de verdad", "👥 Muchos" } },
+	{ "¿Hablar o escuchar?", { "🗣️ Hablar", "👂 Escuchar" } },
+	{ "¿Montaña rusa o noria?", { "🎢 Montaña rusa", "🎡 Noria" } },
+	{ "¿Helado o tarta?", { "🍨 Helado", "🎂 Tarta" } },
+	{ "¿Mar o piscina?", { "🌊 Mar", "🏊 Piscina" } },
+	{ "¿Leer un libro o ver un vídeo?", { "📖 Libro", "▶️ Vídeo" } },
+	{ "¿Desayuno dulce o salado?", { "🥞 Dulce", "🥪 Salado" } },
+	{ "¿Música alta o en silencio?", { "🔊 Música alta", "🤫 Silencio" } },
+	{ "¿Superhéroe o villano?", { "🦸 Superhéroe", "🦹 Villano" } },
+	{ "¿Regalar o recibir regalos?", { "🎁 Regalar", "🤲 Recibir" } },
+	{ "¿Foto con filtro o sin filtro?", { "🌈 Con filtro", "📷 Sin filtro" } },
+	{ "¿Zapatillas o chanclas?", { "👟 Zapatillas", "🩴 Chanclas" } },
+	{ "¿Navidad o verano?", { "🎄 Navidad", "🏝️ Verano" } },
+	{ "¿Comer con palillos o con tenedor?", { "🥢 Palillos", "🍴 Tenedor" } },
+}
+
+-- La "probabilidad de amistad" parte de un 30 % y sube con cada coincidencia
+local function probabilidad(coincidencias: number, total: number): number
+	return math.floor(30 + 70 * coincidencias / total + 0.5)
+end
+
+local function titulo(pct: number): string
+	if pct >= 95 then
+		return "💖 ¡Amistad para siempre! Sois casi la misma persona"
+	elseif pct >= 80 then
+		return "🌟 ¡Mejores amigos garantizados!"
+	elseif pct >= 65 then
+		return "😄 Muy buena conexión"
+	elseif pct >= 50 then
+		return "🙂 Diferentes pero compatibles"
+	end
+	return "🤪 Polos opuestos… ¡pero se atraen!"
+end
+
+local function comprobar(sala)
+	local d = sala.datos
+	if d.fase == "pregunta" and Util.todosRespondieron(sala, d.resp) then
+		d.fase = "revelar"
+		d.historial[d.i] = table.clone(d.resp)
+	end
+end
+
+function Juego.iniciar(sala)
+	sala.datos = {
+		preguntas = Util.tomar(PREGUNTAS, NUM_PREGUNTAS),
+		i = 1,
+		fase = "pregunta",
+		resp = {},
+		historial = {},
+		partida = math.random(1, 1e6),
+	}
+end
+
+function Juego.accion(sala, jugador: Player, tipo: string, valor: any)
+	local d = sala.datos
+	if tipo == "responder" and d.fase == "pregunta" then
+		local opciones = d.preguntas[d.i][2]
+		if d.resp[jugador] == nil and Util.indiceValido(valor, #opciones) then
+			d.resp[jugador] = valor
+			comprobar(sala)
+		end
+	elseif tipo == "siguiente" and d.fase == "revelar" and jugador == sala.anfitrion then
+		d.i += 1
+		if d.i > #d.preguntas then
+			d.fase = "final"
+		else
+			d.fase = "pregunta"
+			d.resp = {}
+		end
+	elseif tipo == "repetir" and d.fase == "final" and jugador == sala.anfitrion then
+		Juego.iniciar(sala)
+	end
+end
+
+function Juego.alSalir(sala, _jugador: Player)
+	comprobar(sala)
+end
+
+-- Cuántas respuestas coinciden entre dos jugadores
+local function coincidencias(d, a: Player, b: Player): number
+	local n = 0
+	for _, respuestas in d.historial do
+		if respuestas[a] ~= nil and respuestas[a] == respuestas[b] then
+			n += 1
+		end
+	end
+	return n
+end
+
+function Juego.vista(sala, jugador: Player)
+	local d = sala.datos
+	local clave = "amistad:" .. d.partida .. ":" .. d.i .. ":" .. d.fase
+
+	if d.fase == "pregunta" or d.fase == "revelar" then
+		local pregunta, opciones = d.preguntas[d.i][1], d.preguntas[d.i][2]
+		local vista = {
+			clave = clave,
+			titulo = "🤝 Test de amistad",
+			progreso = "Pregunta " .. d.i .. "/" .. #d.preguntas,
+			texto = pregunta,
+			opciones = opciones,
+			elegida = d.resp[jugador],
+		}
+		if d.fase == "pregunta" then
+			vista.detalle = d.resp[jugador] and Util.textoEsperando(sala, d.resp) or "Elige lo que prefieras tú."
+			return vista
+		end
+
+		-- Revelar quién eligió cada opción
+		vista.bloqueado = true
+		vista.lineas = {}
+		local grupos = {}
+		for _, m in sala.miembros do
+			local r = d.resp[m]
+			if r then
+				grupos[r] = grupos[r] or {}
+				table.insert(grupos[r], m.DisplayName)
+			end
+		end
+		local distintas = 0
+		for idx, nombre in opciones do
+			if grupos[idx] then
+				distintas += 1
+				table.insert(vista.lineas, nombre .. ": " .. table.concat(grupos[idx], ", "))
+			end
+		end
+		if distintas == 1 then
+			table.insert(vista.lineas, 1, "🎉 ¡Todos habéis elegido lo mismo!")
+		end
+		if jugador == sala.anfitrion then
+			vista.botones = { { texto = "Siguiente ▶", accion = "siguiente" } }
+		else
+			vista.detalle = "Esperando a que " .. sala.anfitrion.DisplayName .. " pase a la siguiente…"
+		end
+		return vista
+	end
+
+	-- Resultado final
+	local total = #d.historial
+	local vista = {
+		clave = clave,
+		titulo = "🤝 Resultado del test de amistad",
+	}
+
+	if #sala.miembros == 2 then
+		local a, b = sala.miembros[1], sala.miembros[2]
+		local c = coincidencias(d, a, b)
+		local pct = probabilidad(c, total)
+		vista.texto = a.DisplayName .. " 🤝 " .. b.DisplayName
+		vista.medidor = { valor = pct, etiqueta = "Probabilidad de amistad" }
+		vista.lineas = { titulo(pct), "Habéis coincidido en " .. c .. " de " .. total .. " respuestas." }
+	else
+		-- Con más de dos: todas las parejas, de más a menos compatibles
+		local parejas = {}
+		for i = 1, #sala.miembros do
+			for j = i + 1, #sala.miembros do
+				local a, b = sala.miembros[i], sala.miembros[j]
+				local pct = probabilidad(coincidencias(d, a, b), total)
+				table.insert(parejas, {
+					etiqueta = a.DisplayName .. " + " .. b.DisplayName,
+					valor = pct / 100,
+					texto = pct .. "%",
+					conmigo = (a == jugador or b == jugador),
+				})
+			end
+		end
+		table.sort(parejas, function(x, y)
+			return x.valor > y.valor
+		end)
+		vista.texto = "💞 La pareja más compatible: " .. parejas[1].etiqueta
+		vista.lineas = { titulo(math.floor(parejas[1].valor * 100 + 0.5)) }
+		-- Tu mejor match personal
+		for _, p in parejas do
+			if p.conmigo then
+				table.insert(vista.lineas, "Tu mejor match: " .. p.etiqueta .. " (" .. p.texto .. ")")
+				break
+			end
+		end
+		vista.barras = parejas
+	end
+
+	if jugador == sala.anfitrion then
+		vista.botones = { { texto = "🔄 Otro test", accion = "repetir" } }
+	end
+	return vista
+end
+
+return Juego
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="14">
+          <Properties>
+            <string name="Name">VerdadOReto</string>
+            <string name="Source"><![CDATA[-- 🎲 Verdad o reto
+-- Una ruleta elige a quién le toca. Esa persona elige verdad o reto y sale
+-- una carta. Cuando la cumple, pulsa «Hecho» y gira otra vez la ruleta.
+-- Las respuestas se dicen en voz alta (en la videollamada o el chat de voz).
+
+local Util = require(script.Parent.Parent.Util)
+
+local Juego = { id = "verdadreto" }
+
+local CAMBIOS_POR_TURNO = 1
+
+local VERDADES = {
+	"¿Cuál es la cosa más vergonzosa que te ha pasado en clase?",
+	"¿Qué canción cantas cuando nadie te oye?",
+	"¿Qué es lo más raro que has comido?",
+	"Si pudieras cambiarte el nombre, ¿cuál elegirías?",
+	"¿Cuál ha sido tu peor corte de pelo?",
+	"¿Qué es lo que más te gusta de cada persona de esta partida?",
+	"¿Cuál es tu mayor miedo?",
+	"¿Alguna vez has fingido estar enfermo/a para no ir a algún sitio?",
+	"¿Cuál es tu recuerdo favorito con alguien de aquí?",
+	"¿Qué talento oculto tienes?",
+	"¿Qué harías si fueras invisible durante un día?",
+	"¿Cuál es la peor excusa que has puesto?",
+	"¿Qué serie o película has visto más veces?",
+	"¿Cuál es el emoji que más usas?",
+	"Si fueras un animal, ¿cuál serías y por qué?",
+	"¿Qué es lo más infantil que todavía haces?",
+	"¿Cuál fue tu primer videojuego favorito?",
+	"¿Qué es lo que siempre te hace reír?",
+	"¿A quién de aquí te llevarías a una isla desierta?",
+	"¿Qué comida odias con todas tus fuerzas?",
+	"¿Qué sueño tienes para el futuro?",
+	"¿Cuál es la última cosa que te hizo llorar de risa?",
+	"¿Qué es lo más tonto por lo que te has enfadado?",
+	"¿Qué famoso/a te gustaría que fuera tu mejor amigo/a?",
+	"¿Qué es lo primero en lo que te fijas de una persona nueva?",
+	"¿Cuál es la mentira más pequeña que has dicho hoy?",
+	"¿Qué cosa no sabe nadie de aquí sobre ti? (Algo que quieras contar)",
+	"¿Qué tres cosas te llevarías a una isla desierta?",
+}
+
+local RETOS = {
+	"Imita a un animal durante 10 segundos y que adivinen cuál es",
+	"Habla como un robot hasta tu próximo turno",
+	"Haz bailar a tu avatar: escribe /e dance en el chat",
+	"Canta el estribillo de tu canción favorita",
+	"Di tres veces muy rápido: «Tres tristes tigres tragaban trigo en un trigal»",
+	"Pon tu cara más graciosa a la cámara durante 5 segundos",
+	"Enseña el objeto más raro que tengas cerca",
+	"Habla con un acento diferente hasta tu próximo turno",
+	"Haz que tu avatar salte 10 veces seguidas",
+	"Cuenta un chiste (aunque sea malísimo)",
+	"Imita a alguien de la partida y que adivinen quién es",
+	"Di el abecedario lo más rápido que puedas",
+	"Haz una pose de superhéroe durante 10 segundos",
+	"Inventa una canción de 4 frases sobre otra persona de la partida",
+	"Pon voz de dibujo animado hasta tu próximo turno",
+	"Haz una reverencia exagerada a cada persona de la partida",
+	"Di 5 palabras que rimen con «amigo»",
+	"Baila sin música durante 15 segundos",
+	"Preséntate como si fueras una persona muy famosa",
+	"Busca algo de color azul en menos de 20 segundos y enséñalo",
+	"Aguanta 30 segundos sin reírte mientras los demás intentan hacerte reír",
+	"Describe tu día como si fueras narrador/a de documentales de animales",
+	"Da el pronóstico del tiempo de mañana como en la tele",
+	"Dile un cumplido a cada persona de la partida",
+	"Habla sin usar la letra «a» durante 30 segundos",
+	"Haz que tu avatar dé una vuelta completa al fuego del centro",
+}
+
+local function nuevoTurno(sala)
+	local d = sala.datos
+	-- Elegir a alguien distinto del turno anterior (si hay más de una persona)
+	local candidatos = {}
+	for _, m in sala.miembros do
+		if m ~= d.elegido or #sala.miembros == 1 then
+			table.insert(candidatos, m)
+		end
+	end
+	d.elegido = candidatos[math.random(#candidatos)]
+	d.nombres = {}
+	d.indiceElegido = 1
+	for i, m in sala.miembros do
+		table.insert(d.nombres, m.DisplayName)
+		if m == d.elegido then
+			d.indiceElegido = i
+		end
+	end
+	d.fase = "elegir"
+	d.tipo = nil
+	d.carta = nil
+	d.cambios = 0
+	d.turno += 1
+end
+
+local function sacarCarta(sala)
+	local d = sala.datos
+	local mazo = d.tipo == "verdad" and d.mazoVerdad or d.mazoReto
+	if #mazo == 0 then
+		-- Se han usado todas: barajar de nuevo
+		mazo = Util.mezclar(d.tipo == "verdad" and VERDADES or RETOS)
+		if d.tipo == "verdad" then
+			d.mazoVerdad = mazo
+		else
+			d.mazoReto = mazo
+		end
+	end
+	d.carta = table.remove(mazo)
+end
+
+function Juego.iniciar(sala)
+	sala.datos = {
+		turno = 0,
+		partida = math.random(1, 1e6),
+		mazoVerdad = Util.mezclar(VERDADES),
+		mazoReto = Util.mezclar(RETOS),
+	}
+	nuevoTurno(sala)
+end
+
+function Juego.accion(sala, jugador: Player, tipo: string, _valor: any)
+	local d = sala.datos
+	local puedeControlar = jugador == d.elegido or jugador == sala.anfitrion
+	if d.fase == "elegir" and jugador == d.elegido and (tipo == "verdad" or tipo == "reto") then
+		d.tipo = tipo
+		d.fase = "carta"
+		sacarCarta(sala)
+	elseif d.fase == "carta" and tipo == "otra" and puedeControlar and d.cambios < CAMBIOS_POR_TURNO then
+		d.cambios += 1
+		sacarCarta(sala)
+	elseif
+		(d.fase == "carta" and tipo == "hecho" and puedeControlar)
+		or (d.fase == "elegir" and tipo == "saltar" and jugador == sala.anfitrion)
+	then
+		nuevoTurno(sala)
+	end
+end
+
+function Juego.alSalir(sala, jugador: Player)
+	if jugador == sala.datos.elegido then
+		nuevoTurno(sala)
+	end
+end
+
+function Juego.vista(sala, jugador: Player)
+	local d = sala.datos
+	local nombre = d.elegido.DisplayName
+	local esElegido = jugador == d.elegido
+	local clave = "verdadreto:" .. d.partida .. ":" .. d.turno .. ":" .. d.fase .. ":" .. (d.carta or "")
+
+	if d.fase == "elegir" then
+		local vista = {
+			clave = clave,
+			titulo = "🎲 Verdad o reto",
+			progreso = "Turno " .. d.turno,
+			ruleta = { nombres = d.nombres, elegido = d.indiceElegido, id = d.partida .. ":" .. d.turno },
+			texto = esElegido and "¡Te toca! ¿Qué eliges?" or ("Le toca a " .. nombre),
+		}
+		if esElegido then
+			vista.botones = {
+				{ texto = "💬 Verdad", accion = "verdad", color = Color3.fromRGB(80, 140, 255) },
+				{ texto = "🔥 Reto", accion = "reto", color = Color3.fromRGB(255, 90, 70) },
+			}
+		else
+			vista.detalle = nombre .. " está eligiendo…"
+			if jugador == sala.anfitrion then
+				vista.botones = { { texto = "⏭ Saltar turno", accion = "saltar" } }
+			end
+		end
+		return vista
+	end
+
+	local esVerdad = d.tipo == "verdad"
+	local vista = {
+		clave = clave,
+		titulo = (esVerdad and "💬 VERDAD" or "🔥 RETO") .. " para " .. nombre,
+		progreso = "Turno " .. d.turno,
+		texto = d.carta,
+		detalle = esVerdad and (esElegido and "Responde en voz alta 🎙️" or "¡Escuchad la respuesta!")
+			or (esElegido and "¡A por ello! 💪" or "¡Mirad cómo lo hace!"),
+	}
+	if esElegido or jugador == sala.anfitrion then
+		vista.botones = { { texto = "✅ ¡Hecho!", accion = "hecho", color = Color3.fromRGB(60, 180, 90) } }
+		if d.cambios < CAMBIOS_POR_TURNO then
+			table.insert(vista.botones, { texto = "🔁 Otra carta", accion = "otra" })
+		end
+	end
+	return vista
+end
+
+return Juego
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="ModuleScript" referent="15">
+        <Properties>
+          <string name="Name">Lobby</string>
+          <string name="Source"><![CDATA[-- Construye el escenario: un jardín de noche con una hoguera en el centro,
+-- sofás para sentarse en círculo, guirnaldas de luces y un puesto por juego.
+
+local Lighting = game:GetService("Lighting")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+
+local Lobby = {}
+
+local MADERA = Color3.fromRGB(120, 80, 50)
+local MADERA_OSCURA = Color3.fromRGB(80, 52, 34)
+
+local function parte(padre: Instance, props, clase: string?)
+	local p = Instance.new(clase or "Part")
+	p.Anchored = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	for k, v in props do
+		p[k] = v
+	end
+	p.Parent = padre
+	return p
+end
+
+local function cartel(adornado: Instance, texto: string, color: Color3, altura: number, ancho: number, alto: number)
+	local gui = Instance.new("BillboardGui")
+	gui.Size = UDim2.fromScale(ancho, alto)
+	gui.StudsOffset = Vector3.new(0, altura, 0)
+	gui.MaxDistance = 200
+	gui.LightInfluence = 0
+	local t = Instance.new("TextLabel")
+	t.Size = UDim2.fromScale(1, 1)
+	t.BackgroundTransparency = 1
+	t.Font = Enum.Font.FredokaOne
+	t.TextScaled = true
+	t.TextColor3 = color
+	t.Text = texto
+	t.Parent = gui
+	local s = Instance.new("UIStroke")
+	s.Thickness = 3
+	s.Color = Color3.fromRGB(20, 10, 30)
+	s.Parent = t
+	gui.Parent = adornado
+	return gui
+end
+
+local function luz(padre: Instance, color: Color3, rango: number, brillo: number)
+	local l = Instance.new("PointLight")
+	l.Color = color
+	l.Range = rango
+	l.Brightness = brillo
+	l.Shadows = false
+	l.Parent = padre
+	return l
+end
+
+local function ambiente()
+	Lighting.ClockTime = 20.6
+	Lighting.Brightness = 1.5
+	Lighting.Ambient = Color3.fromRGB(70, 60, 100)
+	Lighting.OutdoorAmbient = Color3.fromRGB(90, 80, 130)
+	Lighting.EnvironmentDiffuseScale = 0.5
+	Lighting.EnvironmentSpecularScale = 0.5
+
+	local atm = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
+	atm.Density = 0.3
+	atm.Color = Color3.fromRGB(120, 100, 180)
+	atm.Decay = Color3.fromRGB(60, 40, 110)
+	atm.Haze = 1.2
+	atm.Parent = Lighting
+
+	local bloom = Lighting:FindFirstChildOfClass("BloomEffect") or Instance.new("BloomEffect")
+	bloom.Intensity = 0.7
+	bloom.Size = 28
+	bloom.Threshold = 1.4
+	bloom.Parent = Lighting
+end
+
+-- Sofá de tres plazas mirando hacia `mira`
+local function sofa(padre: Instance, centro: Vector3, mira: Vector3, color: Color3)
+	local base = CFrame.lookAt(centro, Vector3.new(mira.X, centro.Y, mira.Z))
+	local modelo = Instance.new("Model")
+	modelo.Name = "Sofa"
+	modelo.Parent = padre
+
+	parte(modelo, {
+		Name = "Base",
+		Size = Vector3.new(10, 1.6, 3.6),
+		CFrame = base * CFrame.new(0, 0.8, 0),
+		Color = color,
+		Material = Enum.Material.Fabric,
+	})
+	parte(modelo, {
+		Name = "Respaldo",
+		Size = Vector3.new(10, 3.4, 1),
+		CFrame = base * CFrame.new(0, 2.6, 1.6),
+		Color = color,
+		Material = Enum.Material.Fabric,
+	})
+	for _, lado in { -1, 1 } do
+		parte(modelo, {
+			Name = "Brazo",
+			Size = Vector3.new(1, 2.6, 3.6),
+			CFrame = base * CFrame.new(lado * 5.5, 1.3, 0),
+			Color = color,
+			Material = Enum.Material.Fabric,
+		})
+	end
+	for i = -1, 1 do
+		parte(modelo, {
+			Name = "Asiento",
+			Size = Vector3.new(2.8, 0.4, 2.6),
+			CFrame = base * CFrame.new(i * 3.2, 1.8, -0.3),
+			Color = color:Lerp(Color3.new(1, 1, 1), 0.15),
+			Material = Enum.Material.Fabric,
+		}, "Seat")
+	end
+end
+
+local function hoguera(padre: Instance)
+	local modelo = Instance.new("Model")
+	modelo.Name = "Hoguera"
+	modelo.Parent = padre
+
+	-- Anillo de piedras
+	for i = 1, 10 do
+		local a = i / 10 * math.pi * 2
+		parte(modelo, {
+			Name = "Piedra",
+			Size = Vector3.new(1.6, 1, 1.4),
+			CFrame = CFrame.new(math.cos(a) * 3.4, 0.5, math.sin(a) * 3.4) * CFrame.Angles(0, -a, 0),
+			Color = Color3.fromRGB(110, 110, 120),
+			Material = Enum.Material.Slate,
+		})
+	end
+	-- Troncos
+	for i = 1, 3 do
+		parte(modelo, {
+			Name = "Tronco",
+			Shape = Enum.PartType.Cylinder,
+			Size = Vector3.new(4.5, 0.9, 0.9),
+			CFrame = CFrame.new(0, 0.6, 0) * CFrame.Angles(0, i * math.pi / 3, math.rad(10)),
+			Color = MADERA_OSCURA,
+			Material = Enum.Material.Wood,
+		})
+	end
+	local brasas = parte(modelo, {
+		Name = "Brasas",
+		Size = Vector3.new(2.5, 0.6, 2.5),
+		Position = Vector3.new(0, 0.7, 0),
+		Color = Color3.fromRGB(255, 120, 30),
+		Material = Enum.Material.Neon,
+		CanCollide = false,
+	})
+	local fuego = Instance.new("Fire")
+	fuego.Size = 9
+	fuego.Heat = 12
+	fuego.Color = Color3.fromRGB(255, 140, 40)
+	fuego.SecondaryColor = Color3.fromRGB(255, 60, 20)
+	fuego.Parent = brasas
+	luz(brasas, Color3.fromRGB(255, 150, 70), 40, 3)
+
+	cartel(brasas, "🎉 " .. Config.NOMBRE_JUEGO .. " 🎉", Color3.fromRGB(255, 220, 120), 16, 30, 6)
+	cartel(brasas, "Pulsa 🎮 Juegos para crear una sala o unirte a la de tus amigos", Color3.new(1, 1, 1), 11, 30, 2.5)
+end
+
+local function guirnaldas(padre: Instance, radio: number)
+	local colores = {
+		Color3.fromRGB(255, 220, 120),
+		Color3.fromRGB(255, 120, 180),
+		Color3.fromRGB(120, 200, 255),
+		Color3.fromRGB(160, 255, 150),
+	}
+	local postes = 12
+	local altura = 12
+	for i = 1, postes do
+		local a = i / postes * math.pi * 2
+		local base = Vector3.new(math.cos(a) * radio, 0, math.sin(a) * radio)
+		parte(padre, {
+			Name = "Poste",
+			Size = Vector3.new(0.6, altura, 0.6),
+			Position = base + Vector3.new(0, altura / 2, 0),
+			Color = MADERA_OSCURA,
+			Material = Enum.Material.Wood,
+		})
+		-- Bombillas colgando hasta el siguiente poste (en curva)
+		local a2 = (i + 1) / postes * math.pi * 2
+		local siguiente = Vector3.new(math.cos(a2) * radio, 0, math.sin(a2) * radio)
+		for b = 1, 6 do
+			local t = b / 7
+			local pos = base:Lerp(siguiente, t) + Vector3.new(0, altura - 0.4 - math.sin(t * math.pi) * 2, 0)
+			local bombilla = parte(padre, {
+				Name = "Bombilla",
+				Shape = Enum.PartType.Ball,
+				Size = Vector3.new(0.6, 0.6, 0.6),
+				Position = pos,
+				Color = colores[(b + i) % #colores + 1],
+				Material = Enum.Material.Neon,
+				CanCollide = false,
+				CastShadow = false,
+			})
+			if b == 3 then
+				luz(bombilla, bombilla.Color, 14, 1)
+			end
+		end
+	end
+end
+
+local function puestos(padre: Instance, radio: number)
+	for i, info in Config.JUEGOS do
+		local a = (i - 0.5) / #Config.JUEGOS * math.pi * 2
+		local pos = Vector3.new(math.cos(a) * radio, 0, math.sin(a) * radio)
+		local base = CFrame.lookAt(pos, Vector3.new(0, 0, 0))
+
+		local modelo = Instance.new("Model")
+		modelo.Name = "Puesto_" .. info.id
+		modelo.Parent = padre
+
+		local mostrador = parte(modelo, {
+			Name = "Mostrador",
+			Size = Vector3.new(10, 3.5, 3),
+			CFrame = base * CFrame.new(0, 1.75, 0),
+			Color = info.color,
+			Material = Enum.Material.SmoothPlastic,
+		})
+		for _, lado in { -1, 1 } do
+			parte(modelo, {
+				Name = "Columna",
+				Size = Vector3.new(0.8, 10, 0.8),
+				CFrame = base * CFrame.new(lado * 4.6, 5, 1),
+				Color = Color3.fromRGB(240, 240, 240),
+			})
+		end
+		local techo = parte(modelo, {
+			Name = "Techo",
+			Size = Vector3.new(11, 0.8, 4.5),
+			CFrame = base * CFrame.new(0, 10.4, 0.5),
+			Color = info.color,
+			Material = Enum.Material.Neon,
+		})
+		luz(techo, info.color, 18, 1.5)
+		cartel(techo, info.emoji .. " " .. info.nombre, Color3.new(1, 1, 1), 3.5, 16, 3)
+
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.ActionText = "Jugar"
+		prompt.ObjectText = info.nombre
+		prompt.HoldDuration = 0
+		prompt.MaxActivationDistance = 12
+		prompt.RequiresLineOfSight = false
+		prompt:SetAttribute("JuegoId", info.id)
+		prompt.Parent = mostrador
+	end
+end
+
+local function arboles(padre: Instance)
+	local rng = Random.new(7)
+	for _ = 1, 45 do
+		local a = rng:NextNumber(0, math.pi * 2)
+		local r = rng:NextNumber(70, 160)
+		local x, z = math.cos(a) * r, math.sin(a) * r
+		local alto = rng:NextNumber(10, 20)
+		parte(padre, {
+			Name = "Tronco",
+			Size = Vector3.new(2, alto, 2),
+			Position = Vector3.new(x, alto / 2, z),
+			Color = MADERA_OSCURA,
+			Material = Enum.Material.Wood,
+		})
+		local copa = rng:NextNumber(9, 15)
+		parte(padre, {
+			Name = "Copa",
+			Shape = Enum.PartType.Ball,
+			Size = Vector3.new(copa, copa, copa),
+			Position = Vector3.new(x, alto + copa * 0.3, z),
+			Color = Color3.fromRGB(40, rng:NextInteger(90, 130), 60),
+			Material = Enum.Material.Grass,
+		})
+	end
+end
+
+function Lobby.construir()
+	for _, nombre in { "Baseplate", "SpawnLocation", "Escenario" } do
+		local viejo = workspace:FindFirstChild(nombre)
+		if viejo then
+			viejo:Destroy()
+		end
+	end
+	ambiente()
+
+	local escenario = Instance.new("Folder")
+	escenario.Name = "Escenario"
+
+	parte(escenario, {
+		Name = "Cesped",
+		Size = Vector3.new(400, 2, 400),
+		Position = Vector3.new(0, -1, 0),
+		Color = Color3.fromRGB(60, 120, 60),
+		Material = Enum.Material.Grass,
+	})
+	parte(escenario, {
+		Name = "Tarima",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.4, 64, 64),
+		CFrame = CFrame.new(0, -0.15, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = MADERA,
+		Material = Enum.Material.WoodPlanks,
+	})
+
+	hoguera(escenario)
+
+	local coloresSofa = {
+		Color3.fromRGB(200, 80, 90),
+		Color3.fromRGB(80, 120, 200),
+		Color3.fromRGB(230, 170, 60),
+		Color3.fromRGB(110, 180, 120),
+		Color3.fromRGB(160, 100, 200),
+		Color3.fromRGB(70, 180, 190),
+	}
+	for i, color in coloresSofa do
+		local a = i / #coloresSofa * math.pi * 2
+		sofa(escenario, Vector3.new(math.cos(a) * 15, 0, math.sin(a) * 15), Vector3.new(0, 0, 0), color)
+	end
+
+	guirnaldas(escenario, 30)
+	puestos(escenario, 46)
+	arboles(escenario)
+
+	local spawn = parte(escenario, {
+		Name = "Salida",
+		Size = Vector3.new(8, 0.2, 8),
+		Position = Vector3.new(0, 0.15, 24),
+		Transparency = 1,
+		CanCollide = false,
+		Neutral = true,
+		Duration = 0,
+	}, "SpawnLocation")
+	local decal = spawn:FindFirstChildOfClass("Decal")
+	if decal then
+		decal:Destroy()
+	end
+
+	escenario.Parent = workspace
+end
+
+return Lobby
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="Script" referent="16">
+        <Properties>
+          <string name="Name">Main</string>
+          <token name="RunContext">0</token>
+          <string name="Source"><![CDATA[-- Script principal de "Noche de Amigos": construye el escenario y conecta
+-- los mensajes de los jugadores con el gestor de salas.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Lobby = require(script.Parent.Lobby)
+local Salas = require(script.Parent.Salas)
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local Accion: RemoteEvent = Remotes:WaitForChild("Accion")
+
+Lobby.construir()
+
+-- Límite sencillo para que nadie pueda saturar el servidor pulsando botones
+local ultimaAccion: { [Player]: number } = {}
+
+Accion.OnServerEvent:Connect(function(jugador: Player, datos: any)
+	local ahora = os.clock()
+	if ultimaAccion[jugador] and ahora - ultimaAccion[jugador] < 0.15 then
+		return
+	end
+	ultimaAccion[jugador] = ahora
+	Salas.accion(jugador, datos)
+end)
+
+Players.PlayerRemoving:Connect(function(jugador)
+	Salas.salir(jugador, true)
+	ultimaAccion[jugador] = nil
+end)
+
+print("[Noche de Amigos] Servidor listo")
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="17">
+        <Properties>
+          <string name="Name">Salas</string>
+          <string name="Source"><![CDATA[-- Gestor de salas: crear, unirse, salir, empezar partida y enviar a cada
+-- jugador lo que tiene que ver en pantalla.
+--
+-- Cada minijuego (carpeta Juegos) es un módulo con:
+--   iniciar(sala)                         prepara sala.datos
+--   accion(sala, jugador, tipo, valor)    reacciona a un botón pulsado
+--   vista(sala, jugador) -> vista         lo que ve ese jugador
+--   alSalir(sala, jugador)                (opcional) alguien se ha ido
+--
+-- Una "vista" es una tabla que el cliente sabe dibujar:
+--   clave, titulo, progreso, texto, detalle: string
+--   opciones: {string}, elegida, correcta: number, bloqueado: boolean
+--   barras: {{etiqueta, valor (0-1), texto}}
+--   medidor: {valor (0-100), etiqueta}
+--   ruleta: {nombres = {string}, elegido = number, id = string}
+--   lineas: {string}
+--   botones: {{texto, accion, color?}}
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local Estado: RemoteEvent = Remotes:WaitForChild("Estado")
+local ListaSalas: RemoteEvent = Remotes:WaitForChild("ListaSalas")
+local Aviso: RemoteEvent = Remotes:WaitForChild("Aviso")
+
+local carpetaJuegos = script.Parent:WaitForChild("Juegos")
+local MODULOS = {}
+for _, nombre in { "CuantoMeConoces", "TestAmistad", "QuienEsMasProbable", "VerdadOReto" } do
+	local modulo = require(carpetaJuegos:WaitForChild(nombre))
+	MODULOS[modulo.id] = modulo
+end
+
+local Salas = {}
+
+local salas = {} -- id -> sala
+local salaDe: { [Player]: any } = {} -- jugador -> sala
+
+local LETRAS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+local function nuevoCodigo(): string
+	while true do
+		local c = ""
+		for _ = 1, 4 do
+			local i = math.random(#LETRAS)
+			c ..= string.sub(LETRAS, i, i)
+		end
+		if not salas[c] then
+			return c
+		end
+	end
+end
+
+local function sigueEnElJuego(jugador: Player)
+	return jugador.Parent == Players
+end
+
+local function avisar(jugador: Player, texto: string)
+	if sigueEnElJuego(jugador) then
+		Aviso:FireClient(jugador, texto)
+	end
+end
+
+local function avisarSala(sala, texto: string, excepto: Player?)
+	for _, m in sala.miembros do
+		if m ~= excepto then
+			avisar(m, texto)
+		end
+	end
+end
+
+---------------------------------------------------------------------------
+-- Envío de estado
+---------------------------------------------------------------------------
+
+local function resumenLista()
+	local lista = {}
+	for _, s in salas do
+		table.insert(lista, {
+			id = s.id,
+			juego = s.info.id,
+			anfitrion = s.anfitrion.DisplayName,
+			jugadores = #s.miembros,
+			max = s.info.max,
+			enJuego = s.estado == "jugando",
+		})
+	end
+	table.sort(lista, function(a, b)
+		return a.id < b.id
+	end)
+	return lista
+end
+
+local function publicarLista()
+	ListaSalas:FireAllClients(resumenLista())
+end
+
+local function vistaEspera(sala, jugador: Player)
+	local lineas = {}
+	for _, m in sala.miembros do
+		table.insert(lineas, (m == sala.anfitrion and "👑 " or "🙂 ") .. m.DisplayName)
+	end
+	local faltan = sala.info.min - #sala.miembros
+	local botones = {}
+	local detalle
+	if faltan > 0 then
+		detalle = "Faltan " .. faltan .. " jugador(es). Dile a tus amigos que pulsen «Unirse» en tu sala."
+	elseif jugador == sala.anfitrion then
+		detalle = "¡Todo listo! Pulsa Empezar cuando estéis todos."
+		table.insert(botones, { texto = "▶ Empezar", accion = "empezar", color = Color3.fromRGB(60, 180, 90) })
+	else
+		detalle = "Esperando a que " .. sala.anfitrion.DisplayName .. " empiece…"
+	end
+	return {
+		clave = "espera:" .. sala.id,
+		titulo = sala.info.emoji .. " " .. sala.info.nombre,
+		texto = sala.info.descripcion,
+		lineas = lineas,
+		detalle = detalle,
+		botones = botones,
+	}
+end
+
+function Salas.enviar(jugador: Player)
+	if not sigueEnElJuego(jugador) then
+		return
+	end
+	local sala = salaDe[jugador]
+	if not sala then
+		Estado:FireClient(jugador, {})
+		return
+	end
+
+	local vista
+	if sala.estado == "jugando" then
+		local ok, resultado = pcall(sala.modulo.vista, sala, jugador)
+		if ok then
+			vista = resultado
+		else
+			warn("[Salas] Error en la vista de", sala.info.id, resultado)
+			vista = { titulo = "Ups", texto = "Algo ha fallado. El anfitrión puede terminar la partida." }
+		end
+		-- El anfitrión siempre puede terminar la partida y volver a la sala
+		if jugador == sala.anfitrion then
+			vista.botones = vista.botones or {}
+			table.insert(vista.botones, {
+				texto = "🏠 Terminar",
+				accion = "terminar",
+				color = Color3.fromRGB(110, 110, 125),
+			})
+		end
+	else
+		vista = vistaEspera(sala, jugador)
+	end
+
+	local miembros = {}
+	for _, m in sala.miembros do
+		table.insert(miembros, m.DisplayName)
+	end
+	Estado:FireClient(jugador, {
+		sala = {
+			id = sala.id,
+			juego = sala.info.id,
+			anfitrion = sala.anfitrion.DisplayName,
+			esAnfitrion = jugador == sala.anfitrion,
+			estado = sala.estado,
+			miembros = miembros,
+		},
+		vista = vista,
+	})
+end
+
+function Salas.actualizar(sala)
+	for _, m in sala.miembros do
+		Salas.enviar(m)
+	end
+end
+
+---------------------------------------------------------------------------
+-- Operaciones
+---------------------------------------------------------------------------
+
+function Salas.salir(jugador: Player, seVaDelJuego: boolean?)
+	local sala = salaDe[jugador]
+	if not sala then
+		return
+	end
+	salaDe[jugador] = nil
+	local pos = table.find(sala.miembros, jugador)
+	if pos then
+		table.remove(sala.miembros, pos)
+	end
+	if not seVaDelJuego then
+		Salas.enviar(jugador)
+	end
+
+	if #sala.miembros == 0 then
+		salas[sala.id] = nil
+	else
+		avisarSala(sala, "👋 " .. jugador.DisplayName .. " ha salido de la sala")
+		if sala.anfitrion == jugador then
+			sala.anfitrion = sala.miembros[1]
+			avisarSala(sala, "👑 " .. sala.anfitrion.DisplayName .. " es ahora quien dirige la sala")
+		end
+		if sala.estado == "jugando" then
+			if #sala.miembros < sala.info.min then
+				sala.estado = "espera"
+				avisarSala(sala, "No quedan jugadores suficientes: volvéis a la sala")
+			elseif sala.modulo.alSalir then
+				local ok, err = pcall(sala.modulo.alSalir, sala, jugador)
+				if not ok then
+					warn("[Salas] Error en alSalir:", err)
+					sala.estado = "espera"
+				end
+			end
+		end
+		Salas.actualizar(sala)
+	end
+	publicarLista()
+end
+
+function Salas.crear(jugador: Player, idJuego: any)
+	local info = type(idJuego) == "string" and Config.juego(idJuego)
+	if not info or not MODULOS[idJuego] then
+		return
+	end
+	Salas.salir(jugador)
+	local sala = {
+		id = nuevoCodigo(),
+		info = info,
+		modulo = MODULOS[idJuego],
+		anfitrion = jugador,
+		miembros = { jugador },
+		estado = "espera",
+		datos = {},
+	}
+	salas[sala.id] = sala
+	salaDe[jugador] = sala
+	Salas.actualizar(sala)
+	publicarLista()
+	-- Avisar al resto del servidor de que hay una sala nueva
+	for _, otro in Players:GetPlayers() do
+		if otro ~= jugador and not salaDe[otro] then
+			avisar(otro, "🎉 " .. jugador.DisplayName .. " ha creado una sala de «" .. info.nombre .. "»")
+		end
+	end
+end
+
+function Salas.unirse(jugador: Player, id: any)
+	local sala = type(id) == "string" and salas[id]
+	if not sala then
+		avisar(jugador, "Esa sala ya no existe")
+		return
+	end
+	if salaDe[jugador] == sala then
+		return
+	end
+	if sala.estado ~= "espera" then
+		avisar(jugador, "Esa sala ya está jugando. ¡Espera a que terminen!")
+		return
+	end
+	if #sala.miembros >= sala.info.max then
+		avisar(jugador, "Esa sala está llena")
+		return
+	end
+	Salas.salir(jugador)
+	table.insert(sala.miembros, jugador)
+	salaDe[jugador] = sala
+	avisarSala(sala, "🙌 " .. jugador.DisplayName .. " se ha unido", jugador)
+	Salas.actualizar(sala)
+	publicarLista()
+end
+
+function Salas.accion(jugador: Player, datos: any)
+	if type(datos) ~= "table" or type(datos.tipo) ~= "string" then
+		return
+	end
+	local tipo = datos.tipo
+
+	if tipo == "crear" then
+		Salas.crear(jugador, datos.juego)
+		return
+	elseif tipo == "unirse" then
+		Salas.unirse(jugador, datos.id)
+		return
+	elseif tipo == "salir" then
+		Salas.salir(jugador)
+		return
+	elseif tipo == "sincronizar" then
+		Salas.enviar(jugador)
+		ListaSalas:FireClient(jugador, resumenLista())
+		return
+	end
+
+	local sala = salaDe[jugador]
+	if not sala then
+		return
+	end
+
+	if tipo == "empezar" then
+		if jugador ~= sala.anfitrion or sala.estado ~= "espera" or #sala.miembros < sala.info.min then
+			return
+		end
+		sala.estado = "jugando"
+		local ok, err = pcall(sala.modulo.iniciar, sala)
+		if not ok then
+			warn("[Salas] Error al iniciar:", err)
+			sala.estado = "espera"
+		end
+	elseif tipo == "terminar" then
+		if jugador ~= sala.anfitrion then
+			return
+		end
+		sala.estado = "espera"
+	elseif sala.estado == "jugando" then
+		local ok, err = pcall(sala.modulo.accion, sala, jugador, tipo, datos.valor)
+		if not ok then
+			warn("[Salas] Error en la acción", tipo, err)
+		end
+	else
+		return
+	end
+	Salas.actualizar(sala)
+	publicarLista()
+end
+
+-- Solo para pruebas
+function Salas._estado()
+	return salas, salaDe
+end
+
+return Salas
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="18">
+        <Properties>
+          <string name="Name">Util</string>
+          <string name="Source"><![CDATA[-- Funciones de ayuda que usan todos los minijuegos.
+
+local Util = {}
+
+-- Devuelve una copia desordenada de la lista.
+function Util.mezclar<T>(lista: { T }): { T }
+	local copia = table.clone(lista)
+	for i = #copia, 2, -1 do
+		local j = math.random(i)
+		copia[i], copia[j] = copia[j], copia[i]
+	end
+	return copia
+end
+
+-- Devuelve `n` elementos al azar de la lista, sin repetir.
+function Util.tomar<T>(lista: { T }, n: number): { T }
+	local mezclada = Util.mezclar(lista)
+	local resultado = {}
+	for i = 1, math.min(n, #mezclada) do
+		resultado[i] = mezclada[i]
+	end
+	return resultado
+end
+
+-- ¿Han respondido todos los miembros de la sala?
+function Util.todosRespondieron(sala, respuestas): boolean
+	for _, m in sala.miembros do
+		if respuestas[m] == nil then
+			return false
+		end
+	end
+	return true
+end
+
+-- Texto "Esperando a: Ana, Luis" con quien falta por responder.
+function Util.textoEsperando(sala, respuestas): string
+	local faltan = {}
+	for _, m in sala.miembros do
+		if respuestas[m] == nil then
+			table.insert(faltan, m.DisplayName)
+		end
+	end
+	if #faltan == 0 then
+		return ""
+	end
+	return "⏳ Esperando a: " .. table.concat(faltan, ", ")
+end
+
+-- ¿Es un número entero entre 1 y max?
+function Util.indiceValido(valor: any, max: number): boolean
+	return type(valor) == "number" and valor % 1 == 0 and valor >= 1 and valor <= max
+end
+
+function Util.porcentaje(valor: number): string
+	return math.floor(valor * 100 + 0.5) .. "%"
+end
+
+return Util
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="19">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="20">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="Folder" referent="21">
+        <Properties>
+          <string name="Name">Cliente</string>
+        </Properties>
+        <Item class="LocalScript" referent="22">
+          <Properties>
+            <string name="Name">Interfaz</string>
+            <string name="Source"><![CDATA[-- Interfaz de "Noche de Amigos".
+-- Muestra el menú (juegos y salas abiertas) y dibuja la "vista" que manda el
+-- servidor durante la partida: pregunta, opciones, resultados, ruleta, etc.
+
+local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local Accion: RemoteEvent = Remotes:WaitForChild("Accion")
+local Estado: RemoteEvent = Remotes:WaitForChild("Estado")
+local ListaSalas: RemoteEvent = Remotes:WaitForChild("ListaSalas")
+local Aviso: RemoteEvent = Remotes:WaitForChild("Aviso")
+
+local jugador = Players.LocalPlayer
+
+---------------------------------------------------------------------------
+-- Estilo
+---------------------------------------------------------------------------
+
+local FUENTE_TITULO = Enum.Font.FredokaOne
+local FUENTE = Enum.Font.GothamMedium
+local FUENTE_NEGRITA = Enum.Font.GothamBold
+
+local FONDO = Color3.fromRGB(28, 22, 44)
+local TARJETA = Color3.fromRGB(46, 38, 70)
+local TARJETA_CLARA = Color3.fromRGB(66, 56, 98)
+local ACENTO = Color3.fromRGB(150, 110, 255)
+local VERDE = Color3.fromRGB(60, 190, 100)
+local TEXTO_SUAVE = Color3.fromRGB(200, 190, 225)
+local BLANCO = Color3.new(1, 1, 1)
+
+local function esquinas(obj: GuiObject, radio: number)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, radio)
+	c.Parent = obj
+end
+
+local function borde(obj: GuiObject, color: Color3, grosor: number)
+	local s = Instance.new("UIStroke")
+	s.Color = color
+	s.Thickness = grosor
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	s.Parent = obj
+	return s
+end
+
+local function relleno(obj: GuiObject, px: number)
+	local p = Instance.new("UIPadding")
+	p.PaddingTop = UDim.new(0, px)
+	p.PaddingBottom = UDim.new(0, px)
+	p.PaddingLeft = UDim.new(0, px)
+	p.PaddingRight = UDim.new(0, px)
+	p.Parent = obj
+end
+
+local function lista(obj: GuiObject, separacion: number, horizontal: boolean?)
+	local l = Instance.new("UIListLayout")
+	l.Padding = UDim.new(0, separacion)
+	l.SortOrder = Enum.SortOrder.LayoutOrder
+	if horizontal then
+		l.FillDirection = Enum.FillDirection.Horizontal
+		l.HorizontalAlignment = Enum.HorizontalAlignment.Center
+		l.VerticalAlignment = Enum.VerticalAlignment.Center
+	end
+	l.Parent = obj
+	return l
+end
+
+local orden = 0
+local function siguienteOrden()
+	orden += 1
+	return orden
+end
+
+-- Texto que crece hacia abajo según su contenido
+local function etiqueta(padre: Instance, texto: string, tamano: number, color: Color3?, fuente: Enum.Font?): TextLabel
+	local t = Instance.new("TextLabel")
+	t.BackgroundTransparency = 1
+	t.Size = UDim2.new(1, 0, 0, 0)
+	t.AutomaticSize = Enum.AutomaticSize.Y
+	t.TextWrapped = true
+	t.RichText = false
+	t.Text = texto
+	t.TextSize = tamano
+	t.Font = fuente or FUENTE
+	t.TextColor3 = color or BLANCO
+	t.LayoutOrder = siguienteOrden()
+	t.Parent = padre
+	return t
+end
+
+local function boton(padre: Instance, texto: string, color: Color3?, ancho: UDim?, alto: number?): TextButton
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(ancho or UDim.new(0, 180), UDim.new(0, alto or 46))
+	b.BackgroundColor3 = color or ACENTO
+	b.Text = texto
+	b.TextColor3 = BLANCO
+	b.Font = FUENTE_NEGRITA
+	b.TextSize = 17
+	b.TextWrapped = true
+	b.AutoButtonColor = true
+	b.LayoutOrder = siguienteOrden()
+	esquinas(b, 12)
+	b.Parent = padre
+	return b
+end
+
+local function marco(padre: Instance, color: Color3?, transparente: boolean?): Frame
+	local f = Instance.new("Frame")
+	f.Size = UDim2.new(1, 0, 0, 0)
+	f.AutomaticSize = Enum.AutomaticSize.Y
+	f.BackgroundColor3 = color or TARJETA
+	f.BackgroundTransparency = transparente and 1 or 0
+	f.LayoutOrder = siguienteOrden()
+	f.Parent = padre
+	return f
+end
+
+local function enviar(datos)
+	Accion:FireServer(datos)
+end
+
+---------------------------------------------------------------------------
+-- Estructura de la pantalla
+---------------------------------------------------------------------------
+
+local pantalla = Instance.new("ScreenGui")
+pantalla.Name = "NocheDeAmigos"
+pantalla.ResetOnSpawn = false
+pantalla.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+pantalla.Parent = jugador:WaitForChild("PlayerGui")
+
+local botonAbrir = boton(pantalla, "🎮 Juegos", ACENTO, UDim.new(0, 150), 50)
+botonAbrir.Position = UDim2.fromOffset(16, 16)
+botonAbrir.TextSize = 20
+borde(botonAbrir, BLANCO, 2)
+
+local panel = Instance.new("Frame")
+panel.Name = "Panel"
+panel.AnchorPoint = Vector2.new(0.5, 0.5)
+panel.Position = UDim2.fromScale(0.5, 0.52)
+panel.Size = UDim2.fromScale(0.92, 0.84)
+panel.BackgroundColor3 = FONDO
+panel.BackgroundTransparency = 0.04
+panel.Visible = false
+esquinas(panel, 20)
+borde(panel, ACENTO, 3)
+panel.Parent = pantalla
+
+local limite = Instance.new("UISizeConstraint")
+limite.MaxSize = Vector2.new(660, 600)
+limite.Parent = panel
+
+-- Cabecera
+local cabecera = Instance.new("Frame")
+cabecera.Size = UDim2.new(1, 0, 0, 58)
+cabecera.BackgroundTransparency = 1
+cabecera.Parent = panel
+
+local tituloPanel = Instance.new("TextLabel")
+tituloPanel.BackgroundTransparency = 1
+tituloPanel.Position = UDim2.fromOffset(20, 8)
+tituloPanel.Size = UDim2.new(1, -190, 0, 42)
+tituloPanel.Font = FUENTE_TITULO
+tituloPanel.TextScaled = true
+tituloPanel.TextXAlignment = Enum.TextXAlignment.Left
+tituloPanel.TextColor3 = BLANCO
+tituloPanel.Text = ""
+tituloPanel.Parent = cabecera
+
+local textoProgreso = Instance.new("TextLabel")
+textoProgreso.BackgroundTransparency = 1
+textoProgreso.AnchorPoint = Vector2.new(1, 0)
+textoProgreso.Position = UDim2.new(1, -66, 0, 16)
+textoProgreso.Size = UDim2.fromOffset(120, 26)
+textoProgreso.Font = FUENTE_NEGRITA
+textoProgreso.TextSize = 15
+textoProgreso.TextColor3 = TEXTO_SUAVE
+textoProgreso.TextXAlignment = Enum.TextXAlignment.Right
+textoProgreso.Text = ""
+textoProgreso.Parent = cabecera
+
+local cerrar = boton(cabecera, "✕", Color3.fromRGB(200, 60, 80), UDim.new(0, 42), 42)
+cerrar.AnchorPoint = Vector2.new(1, 0)
+cerrar.Position = UDim2.new(1, -12, 0, 8)
+
+-- Contenido desplazable
+local contenido = Instance.new("ScrollingFrame")
+contenido.Name = "Contenido"
+contenido.Position = UDim2.fromOffset(0, 62)
+contenido.Size = UDim2.new(1, 0, 1, -66)
+contenido.BackgroundTransparency = 1
+contenido.BorderSizePixel = 0
+contenido.CanvasSize = UDim2.new()
+contenido.AutomaticCanvasSize = Enum.AutomaticSize.Y
+contenido.ScrollBarThickness = 6
+contenido.ScrollBarImageColor3 = ACENTO
+contenido.Parent = panel
+
+local function abrir(visible: boolean)
+	panel.Visible = visible
+	botonAbrir.Text = visible and "✕ Cerrar" or "🎮 Juegos"
+end
+
+botonAbrir.Activated:Connect(function()
+	abrir(not panel.Visible)
+end)
+cerrar.Activated:Connect(function()
+	abrir(false)
+end)
+
+---------------------------------------------------------------------------
+-- Avisos
+---------------------------------------------------------------------------
+
+local zonaAvisos = Instance.new("Frame")
+zonaAvisos.AnchorPoint = Vector2.new(0.5, 0)
+zonaAvisos.Position = UDim2.new(0.5, 0, 0, 14)
+zonaAvisos.Size = UDim2.fromOffset(460, 200)
+zonaAvisos.BackgroundTransparency = 1
+zonaAvisos.Parent = pantalla
+local listaAvisos = lista(zonaAvisos, 6)
+listaAvisos.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+local function mostrarAviso(texto: string)
+	local caja = Instance.new("TextLabel")
+	caja.Size = UDim2.new(0, 0, 0, 38)
+	caja.AutomaticSize = Enum.AutomaticSize.X
+	caja.BackgroundColor3 = FONDO
+	caja.BackgroundTransparency = 0.1
+	caja.TextColor3 = BLANCO
+	caja.Font = FUENTE_NEGRITA
+	caja.TextSize = 16
+	caja.Text = texto
+	caja.LayoutOrder = siguienteOrden()
+	esquinas(caja, 12)
+	relleno(caja, 10)
+	borde(caja, ACENTO, 2)
+	caja.Parent = zonaAvisos
+	task.delay(3.5, function()
+		TweenService:Create(caja, TweenInfo.new(0.4), { BackgroundTransparency = 1, TextTransparency = 1 }):Play()
+		task.wait(0.4)
+		caja:Destroy()
+	end)
+end
+
+Aviso.OnClientEvent:Connect(mostrarAviso)
+
+---------------------------------------------------------------------------
+-- Estado recibido del servidor
+---------------------------------------------------------------------------
+
+local estado = {} -- { sala = ..., vista = ... }
+local salasAbiertas = {}
+local destacado: string? = nil -- juego resaltado al usar un puesto del escenario
+local animado: { [string]: boolean } = {} -- animaciones ya mostradas (por clave)
+
+---------------------------------------------------------------------------
+-- Menú principal
+---------------------------------------------------------------------------
+
+local function dibujarMenu()
+	tituloPanel.Text = "🎉 " .. Config.NOMBRE_JUEGO
+	textoProgreso.Text = ""
+
+	etiqueta(contenido, "Elige un juego y crea una sala. Tus amigos podrán unirse desde «Salas abiertas».", 16, TEXTO_SUAVE)
+
+	for _, info in Config.JUEGOS do
+		local tarjeta = marco(contenido, TARJETA)
+		esquinas(tarjeta, 14)
+		relleno(tarjeta, 12)
+		if destacado == info.id then
+			borde(tarjeta, info.color, 3)
+		end
+
+		local franja = Instance.new("Frame")
+		franja.Size = UDim2.new(0, 6, 1, 0)
+		franja.Position = UDim2.fromOffset(-12, 0)
+		franja.BackgroundColor3 = info.color
+		franja.BorderSizePixel = 0
+		franja.Parent = tarjeta
+
+		local textos = marco(tarjeta, nil, true)
+		textos.Size = UDim2.new(1, -170, 0, 0)
+		lista(textos, 4)
+		etiqueta(textos, info.emoji .. "  " .. info.nombre, 20, BLANCO, FUENTE_TITULO).TextXAlignment = Enum.TextXAlignment.Left
+		etiqueta(textos, info.descripcion, 14, TEXTO_SUAVE).TextXAlignment = Enum.TextXAlignment.Left
+		etiqueta(textos, "👥 " .. info.min .. "–" .. info.max .. " jugadores", 13, info.color, FUENTE_NEGRITA).TextXAlignment =
+			Enum.TextXAlignment.Left
+
+		local crear = boton(tarjeta, "➕ Crear sala", info.color, UDim.new(0, 150), 46)
+		crear.AnchorPoint = Vector2.new(1, 0.5)
+		crear.Position = UDim2.new(1, 0, 0.5, 0)
+		crear.Activated:Connect(function()
+			enviar({ tipo = "crear", juego = info.id })
+		end)
+	end
+
+	etiqueta(contenido, "🚪 Salas abiertas", 20, BLANCO, FUENTE_TITULO).TextXAlignment = Enum.TextXAlignment.Left
+
+	if #salasAbiertas == 0 then
+		etiqueta(contenido, "Todavía no hay salas. ¡Crea una y avisa a tus amigos!", 15, TEXTO_SUAVE)
+	end
+	for _, s in salasAbiertas do
+		local info = Config.juego(s.juego)
+		local fila = marco(contenido, TARJETA)
+		fila.AutomaticSize = Enum.AutomaticSize.None
+		fila.Size = UDim2.new(1, 0, 0, 58)
+		esquinas(fila, 12)
+		relleno(fila, 8)
+
+		local texto = Instance.new("TextLabel")
+		texto.BackgroundTransparency = 1
+		texto.Size = UDim2.new(1, -150, 1, 0)
+		texto.Font = FUENTE_NEGRITA
+		texto.TextSize = 16
+		texto.TextWrapped = true
+		texto.TextXAlignment = Enum.TextXAlignment.Left
+		texto.TextColor3 = BLANCO
+		texto.Text = (info and (info.emoji .. " " .. info.nombre) or s.juego)
+			.. "\nSala de "
+			.. s.anfitrion
+			.. " · "
+			.. s.jugadores
+			.. "/"
+			.. s.max
+		texto.Parent = fila
+
+		local lleno = s.jugadores >= s.max
+		local unirse = boton(
+			fila,
+			s.enJuego and "Jugando…" or (lleno and "Llena" or "Unirse"),
+			(s.enJuego or lleno) and Color3.fromRGB(90, 90, 100) or VERDE,
+			UDim.new(0, 130),
+			42
+		)
+		unirse.AnchorPoint = Vector2.new(1, 0.5)
+		unirse.Position = UDim2.new(1, 0, 0.5, 0)
+		unirse.AutoButtonColor = not (s.enJuego or lleno)
+		unirse.Activated:Connect(function()
+			if not s.enJuego and not lleno then
+				enviar({ tipo = "unirse", id = s.id })
+			end
+		end)
+	end
+end
+
+---------------------------------------------------------------------------
+-- Partes de una vista
+---------------------------------------------------------------------------
+
+local function dibujarRuleta(ruleta, ocultosHastaFin: { GuiObject }, ordenVisual: number)
+	local caja = marco(contenido, TARJETA)
+	caja.LayoutOrder = ordenVisual
+	caja.AutomaticSize = Enum.AutomaticSize.None
+	caja.Size = UDim2.new(1, 0, 0, 90)
+	esquinas(caja, 16)
+	borde(caja, Color3.fromRGB(255, 210, 80), 3)
+
+	local nombre = Instance.new("TextLabel")
+	nombre.BackgroundTransparency = 1
+	nombre.Size = UDim2.fromScale(1, 1)
+	nombre.Font = FUENTE_TITULO
+	nombre.TextSize = 40
+	nombre.TextColor3 = Color3.fromRGB(255, 220, 100)
+	nombre.Parent = caja
+
+	local final = ruleta.nombres[ruleta.elegido] or "?"
+	if animado[ruleta.id] then
+		nombre.Text = "🎯 " .. final
+		return
+	end
+	animado[ruleta.id] = true
+
+	-- Ocultar lo que desvela el resultado hasta que pare la ruleta
+	for _, obj in ocultosHastaFin do
+		obj.Visible = false
+	end
+	task.spawn(function()
+		local pasos = 22 + #ruleta.nombres
+		local i = math.random(#ruleta.nombres)
+		for paso = 1, pasos do
+			i = i % #ruleta.nombres + 1
+			-- Que el último nombre que se vea sea el elegido
+			if paso == pasos then
+				i = ruleta.elegido
+			end
+			if not nombre.Parent then
+				return
+			end
+			nombre.Text = ruleta.nombres[i]
+			task.wait(0.04 + (paso / pasos) ^ 3 * 0.35)
+		end
+		nombre.Text = "🎯 " .. final
+		nombre.TextSize = 48
+		TweenService:Create(nombre, TweenInfo.new(0.3, Enum.EasingStyle.Back), { TextSize = 40 }):Play()
+		for _, obj in ocultosHastaFin do
+			if obj.Parent then
+				obj.Visible = true
+			end
+		end
+	end)
+end
+
+local function dibujarMedidor(medidor, clave: string)
+	local caja = marco(contenido, TARJETA)
+	esquinas(caja, 16)
+	relleno(caja, 14)
+	lista(caja, 8)
+
+	local numero = etiqueta(caja, "0%", 64, Color3.fromRGB(255, 120, 180), FUENTE_TITULO)
+	local fondoBarra = marco(caja, Color3.fromRGB(30, 24, 48))
+	fondoBarra.AutomaticSize = Enum.AutomaticSize.None
+	fondoBarra.Size = UDim2.new(1, 0, 0, 22)
+	esquinas(fondoBarra, 11)
+	local barra = Instance.new("Frame")
+	barra.Size = UDim2.fromScale(0, 1)
+	barra.BackgroundColor3 = Color3.fromRGB(255, 100, 170)
+	barra.Parent = fondoBarra
+	esquinas(barra, 11)
+	etiqueta(caja, medidor.etiqueta or "", 16, TEXTO_SUAVE, FUENTE_NEGRITA)
+
+	local objetivo = medidor.valor or 0
+	local claveAnim = "medidor:" .. clave
+	if animado[claveAnim] then
+		numero.Text = objetivo .. "%"
+		barra.Size = UDim2.fromScale(objetivo / 100, 1)
+		return
+	end
+	animado[claveAnim] = true
+	TweenService:Create(barra, TweenInfo.new(2.5, Enum.EasingStyle.Quart), { Size = UDim2.fromScale(objetivo / 100, 1) }):Play()
+	task.spawn(function()
+		local inicio = os.clock()
+		while numero.Parent do
+			local t = math.min((os.clock() - inicio) / 2.5, 1)
+			local suave = 1 - (1 - t) ^ 4
+			numero.Text = math.floor(objetivo * suave + 0.5) .. "%"
+			if t >= 1 then
+				break
+			end
+			task.wait()
+		end
+	end)
+end
+
+local function dibujarOpciones(vista)
+	local caja = marco(contenido, nil, true)
+	local rejilla = Instance.new("UIGridLayout")
+	rejilla.CellSize = UDim2.new(0.5, -6, 0, 58)
+	rejilla.CellPadding = UDim2.fromOffset(12, 10)
+	rejilla.SortOrder = Enum.SortOrder.LayoutOrder
+	rejilla.Parent = caja
+
+	-- El servidor es quien decide si ya has respondido (vista.elegida)
+	local bloqueado = vista.bloqueado or vista.elegida ~= nil
+	local pulsado = false
+
+	for i, texto in vista.opciones do
+		local color = TARJETA_CLARA
+		local prefijo = ""
+		if vista.correcta == i then
+			color = VERDE
+			prefijo = "⭐ "
+		elseif vista.elegida == i then
+			color = ACENTO
+			prefijo = "✔ "
+		elseif bloqueado then
+			color = TARJETA
+		end
+		local b = boton(caja, prefijo .. texto, color)
+		b.LayoutOrder = i
+		b.AutoButtonColor = not bloqueado
+		if vista.elegida == i then
+			borde(b, BLANCO, 2)
+		end
+		b.Activated:Connect(function()
+			if bloqueado or pulsado then
+				return
+			end
+			pulsado = true
+			b.BackgroundColor3 = ACENTO
+			b.Text = "✔ " .. texto
+			enviar({ tipo = "responder", valor = i })
+		end)
+	end
+end
+
+local function dibujarBarras(barras, clave: string)
+	local claveAnim = "barras:" .. clave
+	local animar = not animado[claveAnim]
+	animado[claveAnim] = true
+
+	for _, datos in barras do
+		local fila = marco(contenido, nil, true)
+		fila.AutomaticSize = Enum.AutomaticSize.None
+		fila.Size = UDim2.new(1, 0, 0, 30)
+
+		local nombre = Instance.new("TextLabel")
+		nombre.BackgroundTransparency = 1
+		nombre.Size = UDim2.new(0.36, -8, 1, 0)
+		nombre.Font = FUENTE_NEGRITA
+		nombre.TextSize = 15
+		nombre.TextColor3 = BLANCO
+		nombre.TextXAlignment = Enum.TextXAlignment.Right
+		nombre.TextTruncate = Enum.TextTruncate.AtEnd
+		nombre.Text = datos.etiqueta
+		nombre.Parent = fila
+
+		local fondoBarra = Instance.new("Frame")
+		fondoBarra.Position = UDim2.fromScale(0.36, 0.15)
+		fondoBarra.Size = UDim2.fromScale(0.46, 0.7)
+		fondoBarra.BackgroundColor3 = TARJETA
+		esquinas(fondoBarra, 8)
+		fondoBarra.Parent = fila
+
+		local barra = Instance.new("Frame")
+		barra.BackgroundColor3 = ACENTO
+		barra.Size = UDim2.fromScale(animar and 0 or datos.valor, 1)
+		esquinas(barra, 8)
+		barra.Parent = fondoBarra
+		if animar then
+			TweenService:Create(barra, TweenInfo.new(1.2, Enum.EasingStyle.Quart), {
+				Size = UDim2.fromScale(math.clamp(datos.valor, 0, 1), 1),
+			}):Play()
+		end
+
+		local valor = Instance.new("TextLabel")
+		valor.BackgroundTransparency = 1
+		valor.Position = UDim2.new(0.82, 8, 0, 0)
+		valor.Size = UDim2.new(0.18, -8, 1, 0)
+		valor.Font = FUENTE_NEGRITA
+		valor.TextSize = 15
+		valor.TextColor3 = TEXTO_SUAVE
+		valor.TextXAlignment = Enum.TextXAlignment.Left
+		valor.Text = datos.texto or ""
+		valor.Parent = fila
+	end
+end
+
+local function dibujarBotones(botones): Frame
+	local fila = marco(contenido, nil, true)
+	fila.AutomaticSize = Enum.AutomaticSize.None
+	fila.Size = UDim2.new(1, 0, 0, 52)
+	lista(fila, 10, true)
+	for _, b in botones do
+		local nuevo = boton(fila, b.texto, b.color)
+		nuevo.Activated:Connect(function()
+			enviar({ tipo = b.accion })
+		end)
+	end
+	return fila
+end
+
+---------------------------------------------------------------------------
+-- Sala y vista
+---------------------------------------------------------------------------
+
+local function dibujarSala()
+	local sala = estado.sala
+	local vista = estado.vista or {}
+	local clave = vista.clave or ""
+
+	tituloPanel.Text = vista.titulo or ""
+	textoProgreso.Text = vista.progreso or ""
+
+	-- Barra de la sala con el botón de salir
+	local barraSala = marco(contenido, TARJETA)
+	barraSala.AutomaticSize = Enum.AutomaticSize.None
+	barraSala.Size = UDim2.new(1, 0, 0, 44)
+	esquinas(barraSala, 12)
+	local info = Instance.new("TextLabel")
+	info.BackgroundTransparency = 1
+	info.Position = UDim2.fromOffset(12, 0)
+	info.Size = UDim2.new(1, -140, 1, 0)
+	info.Font = FUENTE
+	info.TextSize = 14
+	info.TextColor3 = TEXTO_SUAVE
+	info.TextXAlignment = Enum.TextXAlignment.Left
+	info.TextTruncate = Enum.TextTruncate.AtEnd
+	info.Text = "Sala de " .. sala.anfitrion .. " · " .. #sala.miembros .. " jugadores: " .. table.concat(sala.miembros, ", ")
+	info.Parent = barraSala
+	local salir = boton(barraSala, "🚪 Salir", Color3.fromRGB(110, 60, 80), UDim.new(0, 110), 34)
+	salir.AnchorPoint = Vector2.new(1, 0.5)
+	salir.Position = UDim2.new(1, -6, 0.5, 0)
+	salir.Activated:Connect(function()
+		enviar({ tipo = "salir" })
+	end)
+
+	local ocultosHastaRuleta = {}
+	-- Hueco para la ruleta justo debajo de la barra de la sala
+	local ordenRuleta = siguienteOrden()
+
+	if vista.texto then
+		local t = etiqueta(contenido, vista.texto, vista.ruleta and 22 or 26, BLANCO, FUENTE_TITULO)
+		if vista.ruleta then
+			table.insert(ocultosHastaRuleta, t)
+		end
+	end
+	if vista.medidor then
+		dibujarMedidor(vista.medidor, clave)
+	end
+	if vista.opciones then
+		dibujarOpciones(vista)
+	end
+	if vista.barras then
+		dibujarBarras(vista.barras, clave)
+	end
+	if vista.lineas then
+		for _, linea in vista.lineas do
+			etiqueta(contenido, linea, 17, BLANCO, FUENTE_NEGRITA)
+		end
+	end
+	if vista.detalle and vista.detalle ~= "" then
+		local d = etiqueta(contenido, vista.detalle, 15, TEXTO_SUAVE)
+		if vista.ruleta then
+			table.insert(ocultosHastaRuleta, d)
+		end
+	end
+	if vista.botones and #vista.botones > 0 then
+		local fila = dibujarBotones(vista.botones)
+		if vista.ruleta then
+			table.insert(ocultosHastaRuleta, fila)
+		end
+	end
+	-- La ruleta se dibuja al final para poder ocultar el texto que desvela
+	-- a quién le toca, pero se coloca en el hueco reservado arriba.
+	if vista.ruleta then
+		dibujarRuleta(vista.ruleta, ocultosHastaRuleta, ordenRuleta)
+	end
+end
+
+local function dibujar()
+	for _, hijo in contenido:GetChildren() do
+		hijo:Destroy()
+	end
+	orden = 0
+	local disposicion = lista(contenido, 12)
+	disposicion.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	relleno(contenido, 16)
+
+	if estado.sala then
+		dibujarSala()
+	else
+		dibujarMenu()
+	end
+end
+
+---------------------------------------------------------------------------
+-- Conexiones
+---------------------------------------------------------------------------
+
+local ultimaClave = nil
+
+Estado.OnClientEvent:Connect(function(nuevo)
+	estado = nuevo or {}
+	local clave = estado.vista and estado.vista.clave
+	-- Abrir el panel automáticamente cuando hay una pantalla nueva de la partida
+	if estado.sala and clave ~= ultimaClave then
+		abrir(true)
+	end
+	ultimaClave = clave
+	if estado.sala then
+		destacado = nil
+	end
+	dibujar()
+end)
+
+ListaSalas.OnClientEvent:Connect(function(nuevaLista)
+	salasAbiertas = nuevaLista or {}
+	if not estado.sala then
+		dibujar()
+	end
+end)
+
+-- Puestos del escenario: abren el menú con ese juego resaltado
+ProximityPromptService.PromptTriggered:Connect(function(prompt)
+	local id = prompt:GetAttribute("JuegoId")
+	if not id then
+		return
+	end
+	if estado.sala then
+		mostrarAviso("Ya estás en una sala. Sal de ella para elegir otro juego.")
+	else
+		destacado = id
+		dibujar()
+	end
+	abrir(true)
+end)
+
+dibujar()
+enviar({ tipo = "sincronizar" })
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

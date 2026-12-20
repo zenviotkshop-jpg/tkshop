@@ -1,0 +1,33 @@
+{
+  "name": "NocheDeAmigos",
+  "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      },
+      "Remotes": {
+        "$className": "Folder",
+        "Accion": { "$className": "RemoteEvent" },
+        "Estado": { "$className": "RemoteEvent" },
+        "ListaSalas": { "$className": "RemoteEvent" },
+        "Aviso": { "$className": "RemoteEvent" }
+      }
+    },
+
+    "ServerScriptService": {
+      "Fiesta": {
+        "$path": "src/server"
+      }
+    },
+
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Cliente": {
+          "$path": "src/client"
+        }
+      }
+    }
+  }
+}
