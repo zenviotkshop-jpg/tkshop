@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu colorimetría y tu estilo</title>
+<meta name="claude:search" content="Test de colorimetría personal y asesor de estilo según la silueta. Subes una foto de tu cara, marcas piel, pelo y ojos, y te dice tu estación de color (12 estaciones), tu paleta, metales y maquillaje. Con una foto de cuerpo entero, altura y peso, calcula tu tipo de cuerpo y te recomienda prendas. Todo se procesa en el navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1b1418,#f3eef0);--mute:light-dark(#6d5f66,#b9aab1);--line:light-dark(#eadde3,#3a2a32);--blush:light-dark(#f8e8ee,#24171d);--berry:#7a1f4b;--berry2:light-dark(#7a1f4b,#e58bb3);--acc:#ff5a3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(30px,4.5vw,44px)}h3{font-size:22px;margin-bottom:8px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--berry);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:40px}
+header p{font-size:17px;max-width:60ch;opacity:.92}
+.wheel{width:min(240px,60vw);aspect-ratio:1;border-radius:50%;justify-self:center;background:conic-gradient(#FF8F7A,#FFC93C,#7ED957,#00B5AD,#1F51FF,#6A2C91,#E0218A,#B3001B,#6E1E23,#C0582E,#A3B18A,#B392AC,#9CC7EA,#FF8F7A);position:relative;box-shadow:0 0 0 10px rgba(255,255,255,.12)}
+.wheel::after{content:"";position:absolute;inset:26%;border-radius:50%;background:var(--berry)}
+.priv{display:inline-block;margin-top:6px;font-size:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:99px}
+section{padding-block:44px;border-bottom:1px solid var(--line)}
+section.alt{background:var(--blush)}
+.lead{color:var(--mute);max-width:70ch;margin:10px 0 24px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.stage{border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid var(--line);align-items:center}
+.viewport{max-height:70vh;overflow:auto;position:relative;background:light-dark(#f3eef0,#0d0a0b)}
+.viewport canvas{display:block;cursor:crosshair;touch-action:manipulation}
+.drop{display:grid;place-items:center;text-align:center;gap:10px;padding:48px 20px;min-height:320px;color:var(--mute)}
+.drop.over{outline:3px dashed var(--acc);outline-offset:-10px}
+button,.btn,label.btn{font:600 15px Manrope,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:focus-visible,input:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.tg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);flex:none}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+input[type=number],select{font:16px Manrope,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input[type=range]{accent-color:var(--acc);min-height:44px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.samples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.sw{text-align:center;font-size:13px;color:var(--mute)}
+.sw i{display:block;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);margin-bottom:4px;background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 8px)}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend{font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px}
+.opts input{accent-color:var(--acc);width:18px;height:18px}
+.opts label:has(input:checked){border-color:var(--acc);background:light-dark(#fff1ee,#3a1c16)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:16px}
+.fields label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.hint{font-size:14px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.result{margin-top:36px;display:none}
+.result.on{display:block}
+.hero-res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding:28px;border-radius:20px;color:#fff;margin-bottom:28px}
+.hero-res p{opacity:.92;font-size:17px}
+.kicker{font-size:15px;font-weight:700;opacity:.85;margin-bottom:6px}
+.drapes{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.drape{text-align:center;font-size:14px;font-weight:600}
+.drape div{width:min(170px,38vw);aspect-ratio:1;border-radius:50%;border:22px solid #999;background-repeat:no-repeat;background-color:#ccc;margin:0 auto 8px;transition:border-color .25s}
+.axes{display:grid;gap:12px;margin-bottom:28px}
+.axis{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px}
+.axis .tr{height:12px;border-radius:99px;background:var(--line);position:relative}
+.axis .tr b{position:absolute;top:-5px;width:22px;height:22px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);transform:translateX(-50%)}
+.axis span:last-child{text-align:end}
+.pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.chip{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);cursor:pointer;padding:0;display:block;text-align:start;min-height:0;font-weight:400}
+.chip i{display:block;height:64px}
+.chip span{display:block;padding:6px 8px;font-size:13px;line-height:1.3}
+.chip[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.card ul{margin:0;padding-left:18px}.card li{margin-bottom:4px}
+.big{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(34px,5vw,48px);line-height:1}
+.rows{display:grid;gap:10px;margin:14px 0 4px}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.row div{height:26px;border-radius:8px;background:var(--berry2);color:var(--bg);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px}
+.steps{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:4px;font-size:14px}
+.steps li{display:flex;gap:8px;align-items:center;color:var(--mute)}
+.steps li.now{color:var(--ink);font-weight:700}
+.steps li.ok{color:var(--ink)}
+.steps li.ok::after{content:"✓";color:var(--acc);font-weight:700}
+.mode{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.capsule{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.cap{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px;background:var(--bg)}
+.cap i{width:40px;height:40px;border-radius:10px;flex:none;border:1px solid var(--line)}
+.err{color:var(--acc);font-weight:600;font-size:14px;min-height:1.2em;margin-top:8px}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+@media(max-width:860px){header .wrap,.grid,.hero-res{grid-template-columns:minmax(0,1fr)}.wheel{width:150px}.samples{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.pal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <h1>Descubre tus colores y el estilo que mejor te sienta</h1>
+    <p>Sube una foto de tu cara con luz natural y sin filtros: analizamos el tono de tu piel, pelo y ojos para encontrar tu estación de color. Añade una foto de cuerpo entero con tu altura y peso y te decimos qué prendas favorecen tu silueta.</p>
+    <span class="priv">Tus fotos no salen de tu dispositivo: todo se calcula en el navegador</span>
+  </div>
+  <div class="wheel" aria-hidden="true"></div>
+</div></header>
+
+<section id="color"><div class="wrap">
+  <h2>Tus colores</h2>
+  <p class="lead">Mejor una foto de día, junto a una ventana, sin maquillaje, con la cara de frente y el pelo visible. Después toca en la foto sobre tu mejilla, tu pelo y el iris de un ojo. Si tocas algo blanco (el blanco del ojo, una pared o un papel), corregimos la luz de la foto.</p>
+  <div class="grid">
+    <div class="stage">
+      <div class="bar" id="fBar" hidden>
+        <button class="tg" data-t="skin" aria-pressed="true"><span class="dot" style="background:#ff5a3c"></span>Piel</button>
+        <button class="tg" data-t="hair" aria-pressed="false"><span class="dot" style="background:#2b7bff"></span>Pelo</button>
+        <button class="tg" data-t="eye" aria-pressed="false"><span class="dot" style="background:#18b070"></span>Ojo</button>
+        <button class="tg" data-t="white" aria-pressed="false"><span class="dot" style="background:#fff"></span>Blanco</button>
+        <label class="hint" style="display:flex;align-items:center;gap:6px;margin-left:auto">Zoom <input type="range" id="fZoom" min="1" max="4" step="0.25" value="1"></label>
+        <label class="btn">Cambiar foto<input type="file" id="fFile2" accept="image/*"></label>
+      </div>
+      <div class="viewport" id="fView">
+        <label class="drop" id="fDrop">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="9" r="4.5"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+          <strong style="color:var(--ink)">Sube o arrastra una foto de tu cara</strong>
+          <span class="btn primary">Elegir foto</span>
+          <input type="file" id="fFile" accept="image/*">
+        </label>
+        <canvas id="fCan" hidden></canvas>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Lo que hemos medido</h3>
+      <div class="samples" id="samples"></div>
+      <p class="hint" id="fTip">Sube una foto para empezar.</p>
+      <h3 style="margin-top:18px">Tres preguntas rápidas</h3>
+      <fieldset><legend>¿De qué color ves las venas de tu muñeca?</legend><div class="opts">
+        <label><input type="radio" name="veins" id="vG" value="1">Verdosas</label>
+        <label><input type="radio" name="veins" id="vB" value="-1">Azules o moradas</label>
+        <label><input type="radio" name="veins" id="vM" value="0">Mezcla / no sé</label>
+      </div></fieldset>
+      <fieldset><legend>¿Qué joyas te quedan mejor?</legend><div class="opts">
+        <label><input type="radio" name="metal" id="mG" value="1">Doradas</label>
+        <label><input type="radio" name="metal" id="mS" value="-1">Plateadas</label>
+        <label><input type="radio" name="metal" id="mB" value="0">Las dos</label>
+      </div></fieldset>
+      <fieldset><legend>Junto a la cara, ¿qué blanco te favorece?</legend><div class="opts">
+        <label><input type="radio" name="white" id="wO" value="-1">Blanco puro</label>
+        <label><input type="radio" name="white" id="wC" value="1">Crema / blanco roto</label>
+        <label><input type="radio" name="white" id="wN" value="0">No lo sé</label>
+      </div></fieldset>
+      <button class="primary" id="fGo" disabled>Ver mis colores</button>
+      <div class="err" id="fErr"></div>
+    </div>
+  </div>
+
+  <div class="result" id="fRes">
+    <div class="hero-res" id="sHero">
+      <div>
+        <div class="kicker">Tu estación de color</div>
+        <h2 id="sName" style="font-size:clamp(38px,6vw,56px)"></h2>
+        <p id="sDesc" style="margin-top:12px"></p>
+        <p id="sAlt" style="font-size:15px"></p>
+      </div>
+      <div class="drapes">
+        <div class="drape"><div id="dGood"></div><span id="dGoodL">Te favorece</span></div>
+        <div class="drape"><div id="dBad"></div><span id="dBadL">Mejor evitar</span></div>
+      </div>
+    </div>
+    <h3>Por qué</h3>
+    <div class="axes" id="axes"></div>
+    <h3>Tu paleta <span class="hint" style="font-family:Manrope">· toca un color para probarlo junto a tu cara</span></h3>
+    <div class="pal" id="pal"></div>
+    <h3>Neutros para la base de tu armario</h3>
+    <div class="pal" id="neu"></div>
+    <h3>Colores que te apagan</h3>
+    <div class="pal" id="avoid"></div>
+    <div class="cols">
+      <div class="card"><h3>Metales y joyas</h3><p id="cMetal"></p></div>
+      <div class="card"><h3>Maquillaje</h3><p id="cMake"></p></div>
+      <div class="card"><h3>Color de pelo</h3><p id="cHair"></p></div>
+    </div>
+    <p class="note">El resultado es orientativo: la luz y la cámara cambian los colores. Si dudas entre dos estaciones, prueba prendas de ambas paletas frente a un espejo con luz de día.</p>
+  </div>
+</div></section>
+
+<section id="silueta" class="alt"><div class="wrap">
+  <h2>Tu silueta</h2>
+  <p class="lead">Foto de cuerpo entero, de frente, con ropa ajustada o deportiva y los brazos un poco separados del cuerpo. Marca en la foto los extremos de tus hombros, cintura y cadera, y también la cabeza y los pies. Si prefieres, escribe tus medidas con cinta métrica.</p>
+  <div class="grid">
+    <div class="stage">
+      <div class="bar" id="bBar" hidden>
+        <button id="bUndo">Deshacer</button>
+        <button id="bReset">Empezar de nuevo</button>
+        <label class="hint" style="display:flex;align-items:center;gap:6px;margin-left:auto">Zoom <input type="range" id="bZoom" min="1" max="3" step="0.25" value="1"></label>
+        <label class="btn">Cambiar foto<input type="file" id="bFile2" accept="image/*"></label>
+      </div>
+      <div class="viewport" id="bView">
+        <label class="drop" id="bDrop">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="4" r="2.2"/><path d="M8 8h8l-1 7h-6zM9.5 15l-.8 7M14.5 15l.8 7M8 8l-2 6M16 8l2 6"/></svg>
+          <strong style="color:var(--ink)">Sube o arrastra una foto de cuerpo entero</strong>
+          <span class="btn primary">Elegir foto</span>
+          <input type="file" id="bFile" accept="image/*">
+        </label>
+        <canvas id="bCan" hidden></canvas>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="mode" role="group" aria-label="Cómo medir">
+        <button class="tg" id="mPhoto" aria-pressed="true">Marcar en la foto</button>
+        <button class="tg" id="mTape" aria-pressed="false">Tengo mis medidas</button>
+      </div>
+      <ol class="steps" id="steps"></ol>
+      <div class="fields" id="tape" hidden>
+        <label>Pecho / busto (cm)<input type="number" id="tB" min="50" max="200" inputmode="decimal"></label>
+        <label>Cintura (cm)<input type="number" id="tW" min="40" max="200" inputmode="decimal"></label>
+        <label>Cadera (cm)<input type="number" id="tH" min="50" max="220" inputmode="decimal"></label>
+      </div>
+      <div class="fields">
+        <label>Altura (cm)<input type="number" id="hgt" min="120" max="230" inputmode="decimal" placeholder="165"></label>
+        <label>Peso (kg)<input type="number" id="wgt" min="30" max="250" inputmode="decimal" placeholder="60"></label>
+        <label>Ropa que sueles llevar<select id="cut"><option value="f">Femenina</option><option value="m">Masculina</option></select></label>
+      </div>
+      <button class="primary" id="bGo">Ver mi estilo</button>
+      <div class="err" id="bErr"></div>
+    </div>
+  </div>
+
+  <div class="result" id="bRes">
+    <div class="cols" style="margin-bottom:24px">
+      <div class="card">
+        <div class="kicker" style="color:var(--mute)">Tu tipo de cuerpo</div>
+        <div class="big" id="shName"></div>
+        <p id="shDesc" style="margin-top:10px"></p>
+        <div class="rows" id="shRows"></div>
+      </div>
+      <div class="card">
+        <h3>Tu objetivo al vestir</h3>
+        <p id="shGoal"></p>
+        <h3 style="margin-top:14px">Altura y complexión</h3>
+        <p id="shBuild"></p>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>Partes de arriba</h3><ul id="lTop"></ul></div>
+      <div class="card"><h3>Partes de abajo</h3><ul id="lBot"></ul></div>
+      <div class="card"><h3>Prendas estrella</h3><ul id="lKey"></ul></div>
+      <div class="card"><h3>Mejor evitar</h3><ul id="lAvoid"></ul></div>
+    </div>
+    <div id="capWrap" style="margin-top:28px">
+      <h3>Tu armario básico, en tus colores</h3>
+      <p class="hint" id="capHint"></p>
+      <div class="capsule" id="capsule"></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Herramienta orientativa basada en el sistema de 12 estaciones de color y en los tipos de silueta más usados en asesoría de imagen. No guarda ni envía tus fotos.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(x,a=-1,b=1)=>Math.max(a,Math.min(b,x));
+
+/* ---------- Datos de las 12 estaciones ---------- */
+const P=s=>s.split('|').map(x=>{const [n,h]=x.split(':');return {n,h}});
+const SEASONS={
+ 'light-spring':{name:'Primavera clara',bg:'#f2a385',desc:'Tus rasgos son claros y luminosos con un fondo cálido y delicado. Te sientan los colores ligeros, frescos y con un punto dorado.',
+  pal:P('Melocotón:#FFC49B|Coral claro:#FF8F7A|Amarillo mantequilla:#FCE48D|Verde manzana:#B5E08C|Aguamarina:#7FD8C9|Azul cielo cálido:#8EC9F0|Pervinca:#A9B4F2|Rosa salmón:#F7A1A1|Turquesa claro:#4FC9C9|Lila cálido:#C9A8E0|Camel claro:#D6B48A|Verde menta cálido:#9EE0B2'),
+  neu:P('Marfil:#FFF8E7|Beige arena:#E6D3B3|Camel claro:#CDA977|Gris piedra cálido:#B9AE9E|Marino claro:#4A5D8A'),
+  avoid:P('Negro:#121212|Burdeos:#5C1A2B|Gris marengo:#3B3F45|Berenjena:#3E1F4F|Mostaza oscura:#9C7A1A'),
+  metal:'Oro claro y oro rosa, piezas finas y brillantes. Perlas color crema.',make:'Labios coral, melocotón o rosa cálido. Colorete melocotón. Sombras doradas suaves y marrón claro en lugar de negro.',hair:'Rubio miel, dorado o castaño claro con reflejos dorados. Evita los tonos muy oscuros o ceniza.'},
+ 'true-spring':{name:'Primavera cálida',bg:'#e9794a',desc:'Todo en ti tiene un fondo dorado: piel, pelo y ojos. Brillas con colores cálidos, alegres y vivos, como los de una mañana de sol.',
+  pal:P('Coral:#FF6F59|Mandarina:#FF9A3C|Amarillo dorado:#FFC93C|Verde lima cálido:#9ACD32|Verde hierba:#4CAF50|Turquesa:#00B5AD|Azul aguamarina:#3FA7D6|Rojo amapola:#E63B2E|Rosa salmón:#FA8072|Camel:#C19A6B|Marrón dorado:#A0692E|Violeta cálido:#8E6BD1'),
+  neu:P('Marfil cálido:#FFF1D6|Beige cálido:#DCC3A1|Camel:#C19A6B|Chocolate con leche:#8B5A2B|Marino cálido:#2F4A7A'),
+  avoid:P('Negro:#121212|Gris frío:#8C939B|Fucsia frío:#D1006F|Burdeos:#5C1A2B|Berenjena:#4B1E3F'),
+  metal:'Oro amarillo, latón, carey y madera.',make:'Labios coral, melocotón o rojo anaranjado. Colorete albaricoque. Sombras bronce y doradas.',hair:'Dorado, cobrizo claro, rubio fresa o castaño con mechas miel.'},
+ 'bright-spring':{name:'Primavera brillante',bg:'#e8434f',desc:'Tienes contraste y colores intensos con un toque cálido. Los tonos vivos y limpios te iluminan; los empolvados y grisáceos te apagan.',
+  pal:P('Rojo amapola:#F2352B|Coral intenso:#FF5A4E|Rosa chicle cálido:#FF4F8B|Amarillo limón:#FFE135|Esmeralda cálido:#00A86B|Turquesa intenso:#00C1C1|Azul brillante:#1E6FE0|Violeta brillante:#8A4FFF|Naranja:#FF7F11|Verde lima:#7ED957|Fucsia cálido:#F0388C|Azul marino:#1F2F6B'),
+  neu:P('Blanco roto:#FAFAF5|Beige claro:#E8D8BE|Camel:#C49A6C|Gris carbón:#3C3C3C|Azul marino:#1F2F6B'),
+  avoid:P('Malva grisáceo:#A9939A|Caqui apagado:#8F8A64|Topo:#8B7D6B|Mostaza oscura:#9C7A1A|Gris medio:#8C8C8C'),
+  metal:'Oro brillante y oro blanco pulido. Piezas con brillo, cristal y esmalte de color.',make:'Labios rojo coral, sandía o rosa cálido intenso. Colorete rosa coral. Delineado marrón oscuro o azul marino.',hair:'Castaño con brillo dorado, castaño oscuro cálido o rubio dorado intenso.'},
+ 'light-summer':{name:'Verano claro',bg:'#9fb2d6',desc:'Eres de rasgos claros y suaves con un fondo frío o rosado. Te favorecen los tonos pastel, frescos y aireados.',
+  pal:P('Rosa empolvado:#F4B6C2|Lavanda:#C8B6E2|Azul cielo:#9CC7EA|Pervinca:#9FA8DA|Menta fría:#A8E6CF|Verde agua:#7FC8B8|Frambuesa suave:#D9718A|Malva:#C3A0B8|Azul pizarra claro:#7D9DB8|Rosa chicle suave:#F59AB5|Azul hielo:#CDE3F5|Lila:#B9A3D6'),
+  neu:P('Blanco suave:#F7F7F4|Gris perla:#D9DCE1|Gris azulado:#8A9BAE|Topo rosado:#B8A6A0|Marino suave:#3E4E6E'),
+  avoid:P('Negro:#121212|Naranja:#FF7F11|Mostaza:#C9A227|Chocolate:#4E2E1E|Verde oliva:#6B6B2A'),
+  metal:'Plata, oro blanco y oro rosa claro. Perlas blancas.',make:'Labios rosa suave o frambuesa claro. Colorete rosa frío. Sombras gris topo, lavanda y malva.',hair:'Rubio ceniza, rubio beige o castaño claro frío. Evita los cobrizos.'},
+ 'true-summer':{name:'Verano frío',bg:'#6d84b5',desc:'Tu fondo es claramente frío y tus rasgos tienen un contraste medio. Te favorecen los azules, rosas y lilas con un toque de gris.',
+  pal:P('Azul medio:#5B7DB1|Frambuesa:#C2457A|Rosa frío:#E58FB1|Azul lavanda:#8E9CD6|Ciruela suave:#8E4F7E|Verde azulado:#3E8E8A|Azul pizarra:#5E7891|Burdeos suave:#8C3B57|Menta fría:#98D7C2|Lila:#B29BD0|Rosa frambuesa claro:#D7739B|Azul denim:#4F6FA0'),
+  neu:P('Blanco suave:#F4F4F2|Gris medio frío:#9AA1AA|Gris carbón azulado:#4A525C|Azul marino:#2C3E62|Topo rosado:#A9958F'),
+  avoid:P('Naranja:#FF7F11|Amarillo dorado:#FFC93C|Camel:#C19A6B|Verde lima:#9ACD32|Marrón dorado:#A0692E'),
+  metal:'Plata, oro blanco y platino. Acabados satinados.',make:'Labios rosa frambuesa o malva rosado. Colorete rosa frío. Sombras gris azulado y ciruela suave.',hair:'Castaño ceniza o rubio oscuro ceniza. Si te tiñes, evita reflejos dorados o cobre.'},
+ 'soft-summer':{name:'Verano suave',bg:'#8f8499',desc:'Tus colores son suaves y algo grisáceos, con poco contraste y un fondo frío o neutro. Te favorecen los tonos empolvados y elegantes.',
+  pal:P('Malva:#B392AC|Rosa viejo:#C98C9A|Azul grisáceo:#7895B2|Verde salvia:#9CAF88|Verde azulado suave:#6A9A9A|Ciruela grisácea:#7D5A75|Lavanda grisácea:#A89CC8|Frambuesa apagada:#A8506E|Azul denim:#5D7A9E|Rosa empolvado:#D4A5A5|Verde eucalipto:#7FA69A|Azul acero:#6E8299'),
+  neu:P('Blanco hueso frío:#EDEBE6|Gris piedra:#A3A6A8|Topo:#8B7D78|Carbón suave:#55555B|Marino grisáceo:#3F4C5E'),
+  avoid:P('Negro:#121212|Blanco puro:#FFFFFF|Naranja:#FF7F11|Amarillo limón:#FFE135|Rojo amapola:#F2352B'),
+  metal:'Plata mate, peltre y oro rosa suave.',make:'Labios rosa viejo, malva o nude rosado. Colorete rosa empolvado. Sombras topo y gris malva.',hair:'Castaño ceniza o rubio oscuro mate. Las mechas finas y suaves te van mejor que el contraste fuerte.'},
+ 'soft-autumn':{name:'Otoño suave',bg:'#a3906b',desc:'Eres cálido pero suave, con poco contraste. Los colores tierra apagados, verdes salvia y melocotones suaves te dan armonía.',
+  pal:P('Salvia:#A3B18A|Oliva suave:#8A8A5C|Melocotón apagado:#E0A98B|Terracota suave:#C6765A|Camel:#C19A6B|Mostaza suave:#C9A54A|Verde azulado apagado:#5F8A85|Rosa palo cálido:#D8A39D|Caqui:#A39E73|Coral apagado:#D98C78|Petróleo suave:#4F7A82|Marrón topo:#8B7355'),
+  neu:P('Crudo:#F2E8D5|Beige:#D8C3A5|Camel:#C19A6B|Topo cálido:#8B7D6B|Chocolate con leche:#7B5B43'),
+  avoid:P('Negro:#121212|Blanco puro:#FFFFFF|Fucsia:#E0218A|Azul eléctrico:#1F51FF|Rojo frío:#C8102E'),
+  metal:'Oro mate, bronce y oro envejecido.',make:'Labios nude cálido, rosa melocotón o terracota suave. Colorete melocotón. Sombras marrón cálido y verde oliva.',hair:'Castaño claro dorado mate, rubio oscuro o mechas caramelo suaves.'},
+ 'true-autumn':{name:'Otoño cálido',bg:'#b0602f',desc:'Tu fondo es rico y dorado. Te favorecen los colores de la tierra y las especias: mostaza, terracota, oliva y cobre.',
+  pal:P('Mostaza:#D4A017|Calabaza:#D9772B|Terracota:#C0582E|Óxido:#A0442A|Verde oliva:#6B7A2A|Verde musgo:#5A6B2F|Verde petróleo:#1F5F5B|Camel:#C19A6B|Rojo tomate:#C8382C|Dorado viejo:#B8860B|Azul petróleo:#23565E|Chocolate:#5C3A21'),
+  neu:P('Crema cálido:#F3E3C3|Camel:#C19A6B|Caqui:#9C8B5A|Chocolate:#5C3A21|Oliva oscuro:#3F4A1F'),
+  avoid:P('Negro:#121212|Rosa chicle:#FF69B4|Azul hielo:#CDE9F7|Gris frío:#8C939B|Fucsia:#E0218A'),
+  metal:'Oro amarillo, cobre, bronce, madera y carey.',make:'Labios terracota, ladrillo o nude canela. Colorete melocotón tostado. Sombras bronce, cobre y verde musgo.',hair:'Cobrizo, caoba, castaño chocolate o caramelo.'},
+ 'deep-autumn':{name:'Otoño profundo',bg:'#5e2a1f',desc:'Tienes rasgos oscuros e intensos con un fondo cálido. Te favorecen los colores profundos y ricos: vino, bosque, chocolate y especias.',
+  pal:P('Burdeos cálido:#6E1E23|Rojo ladrillo:#9C2E20|Verde bosque:#2E4B2E|Oliva oscuro:#4F5A1F|Mostaza oscura:#B8860B|Petróleo:#1C4E52|Berenjena cálida:#4E2A3A|Naranja quemado:#C1541B|Ciruela:#5E2440|Camel tostado:#A6754A|Marino profundo:#1B2A44|Teja:#B5532F'),
+  neu:P('Crema:#EFE2C6|Camel tostado:#A6754A|Café:#6F4E37|Chocolate amargo:#3E2515|Negro suave:#1E1A17'),
+  avoid:P('Rosa bebé:#F8C8DC|Azul pastel:#AFCBEA|Lavanda:#C8B6E2|Gris claro frío:#D0D4D9|Blanco puro:#FFFFFF'),
+  metal:'Oro viejo, cobre y bronce. Piezas con peso y textura.',make:'Labios ladrillo, vino cálido o chocolate. Colorete terracota. Sombras marrón oscuro, bronce y verde bosque.',hair:'Castaño oscuro, chocolate o negro cálido, con reflejos caoba si quieres luz.'},
+ 'deep-winter':{name:'Invierno profundo',bg:'#2a1b3d',desc:'Tus rasgos son oscuros y con mucho contraste, sobre un fondo frío. Te favorecen los colores intensos y profundos, y el negro te sienta de maravilla.',
+  pal:P('Negro:#0A0A0A|Blanco puro:#FFFFFF|Rojo cereza:#B3001B|Burdeos frío:#5B0F2E|Esmeralda:#00704A|Azul zafiro:#0F3C8C|Morado intenso:#5B1A7A|Fucsia oscuro:#B0105E|Verde pino:#0B4D3B|Turquesa oscuro:#006D77|Ciruela:#4B0F3E|Azul marino:#101C3D'),
+  neu:P('Blanco puro:#FFFFFF|Gris carbón:#2F3136|Negro:#0A0A0A|Azul marino:#101C3D|Gris marengo:#4A4D55'),
+  avoid:P('Naranja:#FF7F11|Beige:#D8C3A5|Mostaza:#C9A227|Melocotón:#FFC49B|Caqui:#A39E73'),
+  metal:'Plata, platino y oro blanco. Piezas llamativas y geométricas.',make:'Labios cereza, vino o tono baya. Colorete frambuesa. Delineado negro y sombras ciruela o gris carbón.',hair:'Negro, castaño muy oscuro o castaño frío. Evita los reflejos cobre y dorados.'},
+ 'true-winter':{name:'Invierno frío',bg:'#1d2f6b',desc:'Tu fondo es frío y tus rasgos contrastan. Te favorecen los colores puros y helados: blanco, negro, rojo azulado, fucsia y azul royal.',
+  pal:P('Negro:#0A0A0A|Blanco puro:#FFFFFF|Rojo frío:#C8102E|Fucsia:#E0218A|Azul royal:#1D3FBB|Azul hielo:#CDE9F7|Esmeralda:#009B77|Violeta:#6A2C91|Rosa hielo:#F6D1E3|Turquesa frío:#00A3AD|Gris marengo:#3B3F45|Azul marino:#14213D'),
+  neu:P('Blanco puro:#FFFFFF|Gris claro frío:#D0D4D9|Gris marengo:#3B3F45|Azul marino:#14213D|Negro:#0A0A0A'),
+  avoid:P('Naranja:#FF7F11|Camel:#C19A6B|Mostaza:#C9A227|Marrón dorado:#A0692E|Melocotón:#FFC49B'),
+  metal:'Plata y platino, acabados pulidos. Diamantes o circonitas.',make:'Labios rojo azulado o fucsia. Colorete rosa frío. Sombras gris, plata y azul marino.',hair:'Negro azulado, castaño oscuro frío o canas plateadas.'},
+ 'bright-winter':{name:'Invierno brillante',bg:'#c4105e',desc:'Tienes mucho contraste y un fondo frío. Los colores vivos, nítidos y brillantes son tu mejor aliado; los apagados te restan luz.',
+  pal:P('Rojo puro:#E10600|Fucsia eléctrico:#F0167F|Azul eléctrico:#1F51FF|Esmeralda brillante:#00A86B|Turquesa:#00C4CC|Limón helado:#FFF44F|Violeta:#7B2FF7|Rosa chicle:#FF4FA3|Azul royal:#1D3FBB|Negro:#0A0A0A|Blanco puro:#FFFFFF|Verde menta intenso:#2FD3A0'),
+  neu:P('Blanco puro:#FFFFFF|Gris claro:#D6D8DC|Gris carbón:#2F3136|Azul marino:#14213D|Negro:#0A0A0A'),
+  avoid:P('Beige:#D8C3A5|Mostaza:#C9A227|Caqui:#A39E73|Malva grisáceo:#A9939A|Topo:#8B7D6B'),
+  metal:'Plata brillante, oro blanco y piezas con cristal.',make:'Labios rojo intenso o fucsia. Colorete rosa vivo. Delineado negro definido.',hair:'Castaño oscuro o negro con brillo. Un contraste nítido con tu piel te favorece.'}
+};
+
+/* ---------- Color ---------- */
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const unl=c=>{c=c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055;return Math.round(clamp(c,0,1)*255)};
+function labOfLin([r,g,b]){
+  const X=(.4124*r+.3576*g+.1805*b)/.95047,Y=.2126*r+.7152*g+.0722*b,Z=(.0193*r+.1192*g+.9505*b)/1.08883;
+  const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;
+  const fx=f(X),fy=f(Y),fz=f(Z),L=116*fy-16,a=500*(fx-fy),bb=200*(fy-fz);
+  let h=Math.atan2(bb,a)*180/Math.PI;if(h<0)h+=360;
+  return {L,a,b:bb,C:Math.hypot(a,bb),h};
+}
+const hex=rgb=>'#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
+
+/* ---------- Utilidades de imagen ---------- */
+function loadFile(file){
+  return new Promise((ok,ko)=>{
+    if(!file||!/^image\//.test(file.type))return ko(new Error('Elige un archivo de imagen (JPG o PNG).'));
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{const m=1400,s=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);ok({c,x,data:x.getImageData(0,0,c.width,c.height)})};
+    img.onerror=()=>ko(new Error('No hemos podido abrir esa imagen. Prueba con JPG o PNG.'));
+    img.src=url;
+  });
+}
+function sampleAt(src,x,y,r){
+  const {data,width:w,height:h}=src.data,R=[],G=[],B=[];
+  for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(i*i+j*j>r*r)continue;const px=Math.round(x+i),py=Math.round(y+j);if(px<0||py<0||px>=w||py>=h)continue;const k=(py*w+px)*4;R.push(data[k]);G.push(data[k+1]);B.push(data[k+2])}
+  const med=a=>{a.sort((p,q)=>p-q);return a[a.length>>1]};
+  return [med(R),med(G),med(B)];
+}
+function autoSkin(src){
+  const {data,width:w,height:h}=src.data,R=[],G=[],B=[];let sx=0,sy=0,n=0;
+  const st=Math.max(1,Math.round(w/300));
+  for(let y=Math.round(h*.25);y<h*.7;y+=st)for(let x=Math.round(w*.3);x<w*.7;x+=st){
+    const k=(y*w+x)*4,r=data[k],g=data[k+1],b=data[k+2];
+    const Y=.299*r+.587*g+.114*b,cb=128-.168736*r-.331264*g+.5*b,cr=128+.5*r-.418688*g-.081312*b;
+    if(Y>50&&Y<235&&cb>77&&cb<127&&cr>133&&cr<173&&r>g&&r>b){R.push(r);G.push(g);B.push(b);sx+=x;sy+=y;n++}
+  }
+  if(n<40)return null;
+  const med=a=>{a.sort((p,q)=>p-q);return a[a.length>>1]};
+  return {rgb:[med(R),med(G),med(B)],x:sx/n,y:sy/n};
+}
+function setupDrop(drop,inputs,cb){
+  inputs.forEach(i=>i.addEventListener('change',e=>{if(e.target.files[0])cb(e.target.files[0]);e.target.value=''}));
+  ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+  ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+  drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)cb(f)});
+}
+
+/* ---------- Cara ---------- */
+const F={src:null,pts:{},target:'skin',zoom:1,auto:null};
+const TG={skin:{l:'Piel',c:'#ff5a3c',r:.012,tip:'Toca tu mejilla, en una zona sin sombra ni brillo.'},hair:{l:'Pelo',c:'#2b7bff',r:.01,tip:'Toca tu pelo en una zona con su color natural (sin reflejo de luz). Si no tienes pelo, toca una ceja.'},eye:{l:'Ojo',c:'#18b070',r:.004,tip:'Haz zoom y toca el iris (la parte de color) de un ojo, sin tocar la pupila ni el brillo.'},white:{l:'Blanco',c:'#ffffff',r:.006,tip:'Opcional: toca algo blanco (blanco del ojo, una pared o un papel) para corregir la luz.'}};
+const fCan=$('fCan');
+
+function drawFace(){
+  if(!F.src)return;
+  const vw=$('fView').clientWidth,sc=vw*F.zoom/F.src.c.width;
+  fCan.width=Math.round(F.src.c.width*sc);fCan.height=Math.round(F.src.c.height*sc);
+  const x=fCan.getContext('2d');x.drawImage(F.src.c,0,0,fCan.width,fCan.height);
+  for(const [k,p] of Object.entries(F.pts)){const r=Math.max(7,TG[k].r*F.src.c.width*sc);x.lineWidth=3;x.strokeStyle='#000';x.beginPath();x.arc(p.x*sc,p.y*sc,r+1.5,0,7);x.stroke();x.strokeStyle=TG[k].c;x.lineWidth=2.5;x.beginPath();x.arc(p.x*sc,p.y*sc,r,0,7);x.stroke()}
+}
+function corrected(rgb){
+  let L=rgb.map(lin);
+  if(F.pts.white){const w=F.pts.white.rgb.map(lin),m=(w[0]+w[1]+w[2])/3;if(m>.05)L=L.map((v,i)=>v*m/Math.max(w[i],.01))}
+  return L;
+}
+function renderSamples(){
+  $('samples').innerHTML=Object.entries(TG).map(([k,t])=>{const p=F.pts[k];const col=p?hex(corrected(p.rgb).map(unl)):'';return `<div class="sw"><i style="${p?'background:'+col:''}"></i>${t.l}${k==='skin'&&p&&p.auto?' (auto)':''}</div>`}).join('');
+  $('fGo').disabled=!F.pts.skin;
+}
+function setTarget(t){F.target=t;document.querySelectorAll('#fBar .tg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('fTip').textContent=TG[t].tip}
+async function loadFace(file){
+  $('fErr').textContent='';
+  try{F.src=await loadFile(file)}catch(e){$('fErr').textContent=e.message;return}
+  F.pts={};F.zoom=1;$('fZoom').value=1;
+  const a=autoSkin(F.src);if(a)F.pts.skin={x:a.x,y:a.y,rgb:a.rgb,auto:true};
+  F.photo=F.src.c.toDataURL('image/jpeg',.85);
+  $('fDrop').hidden=true;fCan.hidden=false;$('fBar').hidden=false;
+  setTarget(a?'hair':'skin');drawFace();renderSamples();
+  if(a)$('fTip').textContent='Hemos detectado tu piel automáticamente; tócala tú si quieres afinar. Ahora toca tu pelo.';
+}
+setupDrop($('fDrop'),[$('fFile'),$('fFile2')],loadFace);
+$('fBar').addEventListener('click',e=>{const b=e.target.closest('.tg');if(b)setTarget(b.dataset.t)});
+$('fZoom').addEventListener('input',e=>{F.zoom=+e.target.value;drawFace()});
+fCan.addEventListener('click',e=>{
+  const r=fCan.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*F.src.c.width,y=(e.clientY-r.top)/r.height*F.src.c.height;
+  const rad=Math.max(1,Math.round(TG[F.target].r*F.src.c.width));
+  F.pts[F.target]={x,y,rgb:sampleAt(F.src,x,y,rad)};
+  const order=['skin','hair','eye','white'],next=order.find(k=>!F.pts[k]);
+  drawFace();renderSamples();if(next)setTarget(next);else $('fTip').textContent='¡Listo! Puedes volver a tocar cualquier punto para corregirlo.';
+});
+const ro=new ResizeObserver(()=>{drawFace();drawBody()});ro.observe($('fView'));
+
+function radio(n){const el=document.querySelector(`input[name=${n}]:checked`);return el?+el.value:0}
+function analyze(){
+  const lab=k=>F.pts[k]?labOfLin(corrected(F.pts[k].rgb)):null;
+  const s=lab('skin'),hr=lab('hair'),ey=lab('eye');
+  if(!s){$('fErr').textContent='Marca al menos tu piel en la foto.';return}
+  if(s.L<15||s.L>92){$('fErr').textContent='La zona de piel marcada parece demasiado oscura o quemada por la luz. Prueba otra zona o una foto con luz más uniforme.';return}
+  $('fErr').textContent='';
+  // Temperatura
+  let temp=clamp((s.h-56)/9)*.55;
+  if(hr)temp+=(hr.C<5?-.5:clamp((hr.C-9)/7))*.15;
+  temp+=(radio('veins')+radio('metal')+radio('white'))*.12;temp=clamp(temp);
+  // Valor (claro / profundo)
+  const parts=[[(s.L-60)/14,.5]];if(hr)parts.push([(hr.L-32)/22,.3]);if(ey)parts.push([(ey.L-38)/14,.2]);
+  const wsum=parts.reduce((a,p)=>a+p[1],0);const value=clamp(parts.reduce((a,p)=>a+p[0]*p[1],0)/wsum);
+  // Claridad (brillante / suave)
+  let contrast=hr?Math.abs(s.L-hr.L):20;if(ey)contrast=Math.max(contrast,Math.abs(s.L-ey.L)*.9);
+  const cp=[[(contrast-30)/16,.55],[(s.C-21)/7,.15]];if(ey)cp.push([(ey.C-12)/10,.3]);
+  const cw=cp.reduce((a,p)=>a+p[1],0);const clar=clamp(cp.reduce((a,p)=>a+p[0]*p[1],0)/cw);
+  const pick=ax=>{
+    if(ax==='v')return value>=0?(temp>=0?'light-spring':'light-summer'):(temp>=0?'deep-autumn':'deep-winter');
+    if(ax==='c')return clar>=0?(temp>=0?'bright-spring':'bright-winter'):(temp>=0?'soft-autumn':'soft-summer');
+    return temp>=0?(clar+value*.5>=0?'true-spring':'true-autumn'):(clar>=0?'true-winter':'true-summer');
+  };
+  const axes=[['t',Math.abs(temp)],['v',Math.abs(value)],['c',Math.abs(clar)]].sort((a,b)=>b[1]-a[1]);
+  const main=pick(axes[0][0]);let alt=pick(axes[1][0]);if(alt===main)alt=pick(axes[2][0]);
+  showSeason(main,alt,{temp,value,clar},axes[0][1]-axes[1][1]);
+}
+let SEASON=null;
+function chips(list,el,kind){el.innerHTML=list.map((c,i)=>`<button class="chip" data-k="${kind}" data-i="${i}" aria-pressed="false"><i style="background:${c.h}"></i><span>${esc(c.n)}</span></button>`).join('')}
+function setDrape(id,col,label,lid){
+  const d=$(id),p=F.pts.skin,c=F.src.c;d.style.borderColor=col;$(lid).textContent=label;
+  const D=d.clientWidth||170,span=c.width*.5,bw=D*c.width/span;
+  const cx=p?p.x:c.width/2,cy=p?(p.y-c.height*.04):c.height*.45;
+  d.style.backgroundImage=`url(${F.photo})`;d.style.backgroundSize=`${bw}px auto`;
+  d.style.backgroundPosition=`${D/2-cx/c.width*bw}px ${D/2-cy/c.width*bw}px`;
+}
+function showSeason(key,alt,ax,gap){
+  const S=SEASONS[key];SEASON=key;
+  $('sHero').style.background=S.bg;{const [r,g,b]=[1,3,5].map(i=>parseInt(S.bg.slice(i,i+2),16));$('sHero').style.color=(.299*r+.587*g+.114*b)>150?'#1b1418':'#fff'}$('sName').textContent=S.name;$('sDesc').textContent=S.desc;
+  $('sAlt').textContent=gap<.15?`Estás cerca de ${SEASONS[alt].name}: si algunos colores de tu paleta no te convencen, prueba también esa.`:`Segunda opción: ${SEASONS[alt].name}.`;
+  const bars=[['Fría',ax.temp,'Cálida'],['Profunda',ax.value,'Clara'],['Suave',ax.clar,'Brillante']];
+  $('axes').innerHTML=bars.map(([a,v,b])=>`<div class="axis"><span>${a}</span><div class="tr"><b style="left:${(v+1)*50}%"></b></div><span>${b}</span></div>`).join('');
+  chips(S.pal,$('pal'),'pal');chips(S.neu,$('neu'),'neu');chips(S.avoid,$('avoid'),'avoid');
+  $('cMetal').textContent=S.metal;$('cMake').textContent=S.make;$('cHair').textContent=S.hair;
+  $('fRes').classList.add('on');
+  setDrape('dGood',S.pal[0].h,'Te favorece: '+S.pal[0].n,'dGoodL');setDrape('dBad',S.avoid[0].h,'Te apaga: '+S.avoid[0].n,'dBadL');
+  $('pal').firstElementChild.setAttribute('aria-pressed','true');$('avoid').firstElementChild.setAttribute('aria-pressed','true');
+  $('fRes').scrollIntoView({behavior:'smooth',block:'start'});
+  renderCapsule();
+}
+$('fGo').addEventListener('click',analyze);
+$('fRes').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b||!SEASON)return;const S=SEASONS[SEASON],c=S[b.dataset.k][+b.dataset.i];
+  const bad=b.dataset.k==='avoid';
+  document.querySelectorAll(bad?'#avoid .chip':'#pal .chip,#neu .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(bad)setDrape('dBad',c.h,'Te apaga: '+c.n,'dBadL');else setDrape('dGood',c.h,'Te favorece: '+c.n,'dGoodL');
+});
+
+/* ---------- Cuerpo ---------- */
+const STEPS=[['sL','Hombro izquierdo (extremo exterior)'],['sR','Hombro derecho (extremo exterior)'],['wL','Cintura, lado izquierdo (parte más estrecha)'],['wR','Cintura, lado derecho'],['hL','Cadera, lado izquierdo (parte más ancha)'],['hR','Cadera, lado derecho'],['top','Parte de arriba de la cabeza'],['feet','Suelo, a la altura de los pies']];
+const B={src:null,pts:[],zoom:1,mode:'photo'};const bCan=$('bCan');
+function renderSteps(){$('steps').innerHTML=STEPS.map((s,i)=>`<li class="${i<B.pts.length?'ok':i===B.pts.length&&B.src?'now':''}">${i+1}. ${s[1]}</li>`).join('')}
+function drawBody(){
+  if(!B.src)return;const vw=$('bView').clientWidth,sc=vw*B.zoom/B.src.c.width;
+  bCan.width=Math.round(B.src.c.width*sc);bCan.height=Math.round(B.src.c.height*sc);
+  const x=bCan.getContext('2d');x.drawImage(B.src.c,0,0,bCan.width,bCan.height);
+  const col=['#ff5a3c','#ff5a3c','#2b7bff','#2b7bff','#18b070','#18b070','#ffcc00','#ffcc00'];
+  for(let i=0;i<B.pts.length;i+=2){const a=B.pts[i],b=B.pts[i+1];if(!b)break;x.strokeStyle=col[i];x.lineWidth=3;x.setLineDash(i>=6?[6,5]:[]);x.beginPath();x.moveTo(a.x*sc,a.y*sc);x.lineTo(b.x*sc,b.y*sc);x.stroke()}
+  x.setLineDash([]);
+  B.pts.forEach((p,i)=>{x.fillStyle=col[i];x.strokeStyle='#000';x.lineWidth=2;x.beginPath();x.arc(p.x*sc,p.y*sc,7,0,7);x.fill();x.stroke()});
+}
+async function loadBody(file){
+  $('bErr').textContent='';
+  try{B.src=await loadFile(file)}catch(e){$('bErr').textContent=e.message;return}
+  B.pts=[];B.zoom=1;$('bZoom').value=1;$('bDrop').hidden=true;bCan.hidden=false;$('bBar').hidden=false;drawBody();renderSteps();
+}
+setupDrop($('bDrop'),[$('bFile'),$('bFile2')],loadBody);
+bCan.addEventListener('click',e=>{if(B.pts.length>=STEPS.length)return;const r=bCan.getBoundingClientRect();B.pts.push({x:(e.clientX-r.left)/r.width*B.src.c.width,y:(e.clientY-r.top)/r.height*B.src.c.height});drawBody();renderSteps()});
+$('bUndo').addEventListener('click',()=>{B.pts.pop();drawBody();renderSteps()});
+$('bReset').addEventListener('click',()=>{B.pts=[];drawBody();renderSteps()});
+$('bZoom').addEventListener('input',e=>{B.zoom=+e.target.value;drawBody()});
+function setMode(m){B.mode=m;$('mPhoto').setAttribute('aria-pressed',m==='photo');$('mTape').setAttribute('aria-pressed',m==='tape');$('tape').hidden=m!=='tape';$('steps').hidden=m!=='photo'}
+$('mPhoto').addEventListener('click',()=>setMode('photo'));$('mTape').addEventListener('click',()=>setMode('tape'));
+
+const SHAPES={f:{
+ hour:{n:'Reloj de arena',d:'Hombros y caderas equilibrados, con la cintura claramente marcada.',g:'Acompañar tu cintura sin esconderla: prendas que sigan tu forma.',t:['Escote en V o cruzado','Blusas y camisas entalladas o metidas por dentro','Bodys y punto fino','Chaquetas cortas a la altura de la cintura'],b:['Pantalón de tiro alto, recto o acampanado','Falda lápiz o midi con algo de vuelo','Vaqueros de tiro alto con cinturón'],k:['Vestido cruzado (wrap)','Blazer entallado o con cinturón','Cinturón fino o medio en la cintura'],a:['Prendas rectas y anchas que no marcan la cintura','Tops con mucho volumen en el pecho','Tiro muy bajo']},
+ pear:{n:'Triángulo (pera)',d:'Tus caderas son más anchas que tus hombros.',g:'Dar protagonismo a la parte de arriba para equilibrar con las caderas.',t:['Escote barco, cuadrado u off-shoulder','Hombros estructurados o mangas con volumen','Colores claros y estampados arriba','Detalles en el cuello: lazos, volantes, collares'],b:['Tonos oscuros y lisos abajo','Falda en A o evasé','Pantalón recto o wide leg de tiro alto','Tejidos con caída, sin bolsillos llamativos'],k:['Vestido evasé o con escote marcado','Chaqueta corta que termine en la cintura','Blazer con hombro marcado'],a:['Bolsillos, adornos o volantes en la cadera','Pitillos muy claros o brillantes','Chaquetas que terminan justo en la parte más ancha de la cadera']},
+ inv:{n:'Triángulo invertido',d:'Tus hombros son más anchos que tus caderas.',g:'Suavizar la línea de los hombros y dar volumen a la parte de abajo.',t:['Escote en V profundo o halter','Tirantes finos y tejidos fluidos','Colores oscuros y lisos arriba','Mangas raglán o caídas'],b:['Faldas con vuelo, plisadas o con volantes','Pantalón palazzo, wide leg o cargo','Colores claros y estampados abajo','Bolsillos y detalles en la cadera'],k:['Vestido de cuerpo sencillo y falda con vuelo','Mono de pernera ancha','Falda midi plisada'],a:['Hombreras y mangas abullonadas','Escote barco y rayas horizontales arriba','Pitillos con tops voluminosos']},
+ rect:{n:'Rectángulo',d:'Hombros, cintura y cadera tienen medidas parecidas: una línea recta y atlética.',g:'Crear curvas donde quieras o sacar partido a tu línea limpia con prendas estructuradas.',t:['Tops con peplum o cruzados','Cuellos con detalles, capas y texturas','Camisas anudadas a la cintura'],b:['Faldas con vuelo o tulipa','Pantalón paperbag o de pinzas','Tiro alto con cinturón'],k:['Cinturón para crear cintura','Vestido camisero con cinturón','Blazer recto oversize con pantalón sastre'],a:['Prendas totalmente rectas de un solo tono sin nada que marque','Tejidos muy finos y pegados sin estructura']},
+ oval:{n:'Óvalo (manzana)',d:'El volumen se concentra en la zona media; normalmente con piernas y brazos más estilizados.',g:'Alargar el torso con líneas verticales y lucir piernas, escote y brazos.',t:['Escote en V','Tejidos con caída que no se pegan al vientre','Corte imperio (marca justo bajo el pecho)','Sobrecamisa o chaqueta larga abierta'],b:['Pantalón recto de tiro medio-alto, sin pinzas','Faldas y vestidos por la rodilla para lucir piernas','Leggings o pitillos con túnica larga'],k:['Vestido imperio o camisero sin cinturón','Kimono o abrigo largo abierto','Look monocolor de arriba abajo'],a:['Cinturones anchos en la cintura','Tejidos rígidos o muy ceñidos en el vientre','Cuellos altos y cerrados con mucho volumen']}
+},m:{
+ inv:{n:'Triángulo invertido (V)',d:'Hombros y pecho mucho más anchos que la cintura.',g:'Equilibrar dando algo de presencia a la parte de abajo.',t:['Camisetas de cuello en V o henley','Camisas de corte regular, no slim extremo','Punto fino y tejidos ligeros arriba'],b:['Pantalón recto o chino con algo de volumen','Cargo y pantalones con bolsillos laterales','Colores claros abajo'],k:['Chaqueta sin hombreras','Bomber o cazadora corta','Chino recto en tonos claros'],a:['Hombreras y rayas horizontales arriba','Pantalones skinny que estrechan las piernas','Camisetas de compresión']},
+ trap:{n:'Trapecio',d:'Hombros algo más anchos que la cintura, en proporción equilibrada.',g:'Casi todo te queda bien: la clave es la talla y el ajuste.',t:['Polos y camisas slim o regular','Punto ajustado','Blazer entallado'],b:['Pantalón slim o recto','Vaquero de tiro medio','Chino a tu medida'],k:['Traje a medida','Cazadora vaquera o de cuero','Camisa oxford'],a:['Tallas demasiado grandes que esconden tu forma','Prendas excesivamente ceñidas']},
+ rect:{n:'Rectángulo',d:'Hombros, cintura y cadera con anchuras parecidas.',g:'Construir forma en los hombros y el pecho.',t:['Capas: camisa abierta sobre camiseta','Rayas horizontales y bolsillos de pecho','Chaquetas con hombro estructurado'],b:['Pantalón recto o slim','Tonos más oscuros que la parte de arriba'],k:['Blazer con hombro marcado','Chaqueta de trabajo o sobrecamisa','Jersey de punto grueso'],a:['Prendas muy ceñidas sin estructura','Camisetas de tirantes solas']},
+ tri:{n:'Triángulo',d:'Caderas más anchas que los hombros.',g:'Ensanchar visualmente la parte de arriba.',t:['Colores claros y estampados arriba','Cuello redondo o barco','Chaquetas con hombro estructurado','Bolsillos en el pecho'],b:['Tonos oscuros y lisos','Corte recto, sin pinzas','Tejidos con caída'],k:['Blazer estructurado','Jersey de rayas horizontales','Pantalón oscuro recto'],a:['Skinny y pantalones claros','Chaquetas cortas que terminan en la cadera','Bolsillos abultados en los laterales']},
+ oval:{n:'Óvalo',d:'El volumen se concentra en la zona media.',g:'Crear líneas verticales y un look limpio de arriba abajo.',t:['Cuello en V','Camisa por fuera de corte recto','Rayas verticales finas','Blazer de un botón, desabrochado'],b:['Pantalón recto de tiro medio','Mismo tono que la parte de arriba o cercano'],k:['Abrigo largo','Look monocolor','Sobrecamisa abierta'],a:['Camisetas ceñidas','Cinturones llamativos','Rayas horizontales anchas']}
+}};
+
+function classify(cut,S,W,H,photo){
+  if(cut==='f'){
+    if(W>=(photo?.95:.9)*Math.min(S,H))return 'oval';
+    const r=S/H;if(r>(photo?1.12:1.05))return 'inv';if(r<(photo?.95:.95))return 'pear';
+    return W/((S+H)/2)<=(photo?.78:.76)?'hour':'rect';
+  }
+  if(W>=(photo?.97:1)*S)return 'oval';
+  if(H>S*(photo?1:1.02))return 'tri';
+  const r=S/W;if(r>=(photo?1.5:1.3))return 'inv';if(r>=(photo?1.25:1.12))return 'trap';return 'rect';
+}
+function bodyGo(){
+  const cut=$('cut').value,h=+$('hgt').value,w=+$('wgt').value;let S,W,H,legs=null,photo=B.mode==='photo';
+  if(photo){
+    if(!B.src){$('bErr').textContent='Sube una foto o usa “Tengo mis medidas”.';return}
+    if(B.pts.length<6){$('bErr').textContent='Marca al menos hombros, cintura y cadera (6 puntos).';return}
+    const d=(a,b)=>Math.abs(B.pts[a].x-B.pts[b].x);S=d(0,1);W=d(2,3);H=d(4,5);
+    if(B.pts.length>=8){const top=B.pts[6].y,ft=B.pts[7].y,wy=(B.pts[2].y+B.pts[3].y)/2;if(ft-top>50)legs=(ft-wy)/(ft-top)}
+  }else{S=+$('tB').value;W=+$('tW').value;H=+$('tH').value;if(!S||!W||!H){$('bErr').textContent='Escribe tus tres medidas en centímetros.';return}}
+  if(!S||!W||!H){$('bErr').textContent='Alguna medida ha salido a cero: revisa los puntos.';return}
+  $('bErr').textContent='';
+  const key=classify(cut,S,W,H,photo),sh=SHAPES[cut][key];
+  $('shName').textContent=sh.n;$('shDesc').textContent=sh.d;$('shGoal').textContent=sh.g;
+  const mx=Math.max(S,W,H),lab=[[photo?'Hombros':(cut==='f'?'Busto':'Pecho'),S],['Cintura',W],['Cadera',H]];
+  $('shRows').innerHTML=lab.map(([n,v])=>`<div class="row"><span>${n}</span><div style="width:${Math.max(18,v/mx*100)}%">${photo?Math.round(v/mx*100)+'%':Math.round(v)+' cm'}</div></div>`).join('');
+  // Altura, complexión y piernas
+  const tips=[];
+  if(h>=120&&h<=230){
+    const small=cut==='f'?158:170,tall=cut==='f'?175:186;
+    if(h<small)tips.push(`Con ${h} cm te favorece alargar la figura: looks monocolor o en tonos parecidos, tiro alto, largos cortos o tobilleros, zapato con algo de tacón o puntera fina, y estampados pequeños. Evita los largos a media pantorrilla y las prendas muy oversize.`);
+    else if(h>tall)tips.push(`Con ${h} cm puedes llevar volumen y largos midi o maxi, cortar la figura con contrastes de color arriba y abajo, cinturones anchos y estampados grandes.`);
+    else tips.push(`Con ${h} cm tienes una altura media: puedes jugar con casi todos los largos. Elige el largo según el efecto que quieras: corto para alargar, midi para un aire más elegante.`);
+  }
+  if(h>=120&&w>=30){
+    const bmi=w/((h/100)**2);
+    if(bmi<18.5)tips.push('Complexión menuda: las texturas (punto grueso, pana, tweed), las capas y los estampados de tamaño medio te dan presencia.');
+    else if(bmi<25)tips.push('Complexión media: puedes usar tejidos finos o gruesos; prioriza el ajuste a tu talla.');
+    else tips.push('Complexión con volumen: te favorecen los tejidos con caída y algo de cuerpo (ni muy rígidos ni muy finos), las prendas a tu talla (ni ceñidas ni holgadas) y los estampados de tamaño medio.');
+    tips.push(`IMC orientativo: ${bmi.toFixed(1)}. Solo lo usamos para elegir tejidos; no mide tu salud ni tu forma física.`);
+  }
+  if(legs){
+    if(legs<.57)tips.push('Según la foto, tus piernas son algo cortas en proporción al torso: el tiro alto, los zapatos del mismo tono que el pantalón y meter la camiseta por dentro te equilibran.');
+    else if(legs>.63)tips.push('Según la foto, tienes piernas largas en proporción al torso: puedes usar tiro medio o bajo, camisetas por fuera y cinturones que corten la figura.');
+    else tips.push('Según la foto, tus piernas y torso están bien proporcionados.');
+  }
+  if(!tips.length)tips.push('Escribe tu altura y tu peso para recibir consejos de largos y tejidos.');
+  $('shBuild').innerHTML=tips.map(esc).join('<br><br>');
+  const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('lTop').innerHTML=li(sh.t);$('lBot').innerHTML=li(sh.b);$('lKey').innerHTML=li(sh.k);$('lAvoid').innerHTML=li(sh.a);
+  BODY={cut,key};renderCapsule();
+  $('bRes').classList.add('on');$('bRes').scrollIntoView({behavior:'smooth',block:'start'});
+}
+let BODY=null;
+$('bGo').addEventListener('click',bodyGo);
+function renderCapsule(){
+  if(!BODY)return;const sh=SHAPES[BODY.cut][BODY.key];
+  if(!SEASON){$('capHint').textContent='Haz también el test de colores (arriba) y aquí verás estas prendas en tu paleta.';$('capsule').innerHTML=sh.k.map(k=>`<div class="cap"><i style="background:var(--line)"></i>${esc(k)}</div>`).join('');return}
+  const S=SEASONS[SEASON];$('capHint').textContent=`Combinando tu silueta (${sh.n}) con tu estación (${S.name}).`;
+  const items=[[sh.t[0],S.pal[0]],[sh.t[1]||sh.t[0],S.pal[4]],[sh.b[0],S.neu[3]],[sh.b[1]||sh.b[0],S.neu[1]],[sh.k[0],S.pal[2]],[sh.k[1]||sh.k[0],S.neu[4]],['Accesorio o bolso',S.pal[7]],['Camiseta básica',S.neu[0]]];
+  $('capsule').innerHTML=items.map(([g,c])=>`<div class="cap"><i style="background:${c.h}"></i><span><strong>${esc(g)}</strong><br><span class="hint">${esc(c.n)}</span></span></div>`).join('');
+}
+renderSamples();renderSteps();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
