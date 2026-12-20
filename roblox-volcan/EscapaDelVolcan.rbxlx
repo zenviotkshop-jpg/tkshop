@@ -1,0 +1,1795 @@
+<roblox version="4">
+  <Item class="Players" referent="0">
+    <Properties>
+      <string name="Name">Players</string>
+      <bool name="CharacterAutoLoads">true</bool>
+    </Properties>
+  </Item>
+  <Item class="ReplicatedStorage" referent="1">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="Folder" referent="2">
+      <Properties>
+        <string name="Name">Remotes</string>
+      </Properties>
+      <Item class="RemoteEvent" referent="3">
+        <Properties>
+          <string name="Name">Aviso</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteFunction" referent="4">
+        <Properties>
+          <string name="Name">Comprar</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="5">
+        <Properties>
+          <string name="Name">MonedaCogida</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="6">
+        <Properties>
+          <string name="Name">VolverInicio</string>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="7">
+      <Properties>
+        <string name="Name">Shared</string>
+      </Properties>
+      <Item class="ModuleScript" referent="8">
+        <Properties>
+          <string name="Name">Config</string>
+          <string name="Source"><![CDATA[-- Configuración compartida entre servidor y cliente.
+-- Cambia estos valores para ajustar la dificultad, los premios y la tienda.
+
+local Config = {}
+
+Config.NOMBRE_JUEGO = "ESCAPA DEL VOLCÁN"
+
+-- Número de fases (checkpoints) entre la salida y la meta.
+Config.NUM_FASES = 20
+
+-- Monedas
+Config.VALOR_MONEDA = 1 -- monedas que da cada moneda del mapa
+Config.REAPARICION_MONEDA = 45 -- segundos hasta que puedes volver a coger la misma moneda
+Config.PREMIO_META = 50 -- monedas por llegar a la meta
+
+-- Trampolines (los aplica el cliente)
+Config.FUERZA_TRAMPOLIN = 105
+
+-- Guardado
+Config.NOMBRE_DATASTORE = "EscapaDelVolcan_v1"
+Config.AUTOGUARDADO_SEGUNDOS = 120
+
+-- Valores base del personaje
+Config.VELOCIDAD_BASE = 16
+Config.SALTO_BASE = 50
+
+-- Tienda: cada objeto tiene una lista de precios (uno por nivel) y la lista
+-- de valores que se aplican en cada nivel (el índice 1 es el nivel 0).
+Config.TIENDA = {
+	{
+		id = "Velocidad",
+		nombre = "Botas rápidas",
+		descripcion = "Corres más rápido",
+		precios = { 10, 25, 50, 100 },
+		valores = { 16, 19, 22, 25, 28 },
+	},
+	{
+		id = "Salto",
+		nombre = "Muelles",
+		descripcion = "Saltas más alto",
+		precios = { 15, 35, 70, 140 },
+		valores = { 50, 54, 58, 62, 66 },
+	},
+	{
+		id = "Estela",
+		nombre = "Estela de fuego",
+		descripcion = "Dejas un rastro de fuego",
+		precios = { 60 },
+		valores = { 0, 1 },
+	},
+}
+
+function Config.objetoTienda(id: string)
+	for _, objeto in Config.TIENDA do
+		if objeto.id == id then
+			return objeto
+		end
+	end
+	return nil
+end
+
+-- Colores del tema volcánico
+Config.COLORES = {
+	roca = Color3.fromRGB(58, 50, 48),
+	rocaClara = Color3.fromRGB(96, 84, 78),
+	lava = Color3.fromRGB(255, 85, 0),
+	lavaOscura = Color3.fromRGB(200, 40, 0),
+	checkpoint = Color3.fromRGB(70, 70, 80),
+	checkpointHecho = Color3.fromRGB(60, 200, 90),
+	oro = Color3.fromRGB(255, 200, 40),
+	trampolin = Color3.fromRGB(80, 230, 120),
+	fragil = Color3.fromRGB(255, 160, 60),
+	movil = Color3.fromRGB(90, 160, 255),
+	cinta = Color3.fromRGB(40, 40, 46),
+}
+
+return Config
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="9">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Folder" referent="10">
+      <Properties>
+        <string name="Name">Juego</string>
+      </Properties>
+      <Item class="ModuleScript" referent="11">
+        <Properties>
+          <string name="Name">Datos</string>
+          <string name="Source"><![CDATA[-- Carga y guarda el progreso de cada jugador con DataStoreService.
+-- Los valores "vivos" están en leaderstats (Monedas, Fase, Victorias)
+-- y en atributos del jugador (niveles de la tienda).
+--
+-- En Studio, para que guarde hay que activar:
+-- Game Settings > Security > Enable Studio Access to API Services.
+-- Si no está activado, el juego funciona igual pero sin guardar.
+
+local DataStoreService = game:GetService("DataStoreService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+
+local Datos = {}
+
+local POR_DEFECTO = {
+	Monedas = 0,
+	Fase = 1,
+	Victorias = 0,
+	Velocidad = 0,
+	Salto = 0,
+	Estela = 0,
+}
+
+local almacen
+do
+	local ok, resultado = pcall(function()
+		return DataStoreService:GetDataStore(Config.NOMBRE_DATASTORE)
+	end)
+	if ok then
+		almacen = resultado
+	else
+		warn("[Datos] DataStore no disponible, el progreso no se guardará:", resultado)
+	end
+end
+
+local cargados: { [Player]: boolean } = {}
+
+local function clave(jugador: Player)
+	return "jugador_" .. jugador.UserId
+end
+
+local function crearValor(padre: Instance, nombre: string, valor: number)
+	local v = Instance.new("IntValue")
+	v.Name = nombre
+	v.Value = valor
+	v.Parent = padre
+	return v
+end
+
+function Datos.cargar(jugador: Player)
+	local guardado = nil
+	if almacen then
+		local ok, resultado = pcall(function()
+			return almacen:GetAsync(clave(jugador))
+		end)
+		if ok then
+			guardado = resultado
+		else
+			warn("[Datos] Error al cargar a", jugador.Name, resultado)
+		end
+	end
+
+	local datos = table.clone(POR_DEFECTO)
+	if type(guardado) == "table" then
+		for k, v in guardado do
+			if POR_DEFECTO[k] ~= nil and type(v) == "number" then
+				datos[k] = v
+			end
+		end
+	end
+	datos.Fase = math.clamp(datos.Fase, 1, Config.NUM_FASES + 1)
+
+	local stats = Instance.new("Folder")
+	stats.Name = "leaderstats"
+	crearValor(stats, "Fase", datos.Fase)
+	crearValor(stats, "Monedas", datos.Monedas)
+	crearValor(stats, "Victorias", datos.Victorias)
+	stats.Parent = jugador
+
+	for _, objeto in Config.TIENDA do
+		jugador:SetAttribute("Nivel_" .. objeto.id, datos[objeto.id] or 0)
+	end
+
+	cargados[jugador] = true
+end
+
+function Datos.guardar(jugador: Player)
+	if not almacen or not cargados[jugador] then
+		return
+	end
+	local stats = jugador:FindFirstChild("leaderstats")
+	if not stats then
+		return
+	end
+
+	local datos = {
+		Monedas = stats.Monedas.Value,
+		Fase = stats.Fase.Value,
+		Victorias = stats.Victorias.Value,
+	}
+	for _, objeto in Config.TIENDA do
+		datos[objeto.id] = jugador:GetAttribute("Nivel_" .. objeto.id) or 0
+	end
+
+	local ok, err = pcall(function()
+		almacen:SetAsync(clave(jugador), datos)
+	end)
+	if not ok then
+		warn("[Datos] Error al guardar a", jugador.Name, err)
+	end
+end
+
+function Datos.salir(jugador: Player)
+	Datos.guardar(jugador)
+	cargados[jugador] = nil
+end
+
+function Datos.iniciar(Players: Players)
+	-- Autoguardado periódico
+	task.spawn(function()
+		while true do
+			task.wait(Config.AUTOGUARDADO_SEGUNDOS)
+			for _, jugador in Players:GetPlayers() do
+				task.spawn(Datos.guardar, jugador)
+			end
+		end
+	end)
+
+	-- Guardar a todos al cerrar el servidor
+	game:BindToClose(function()
+		if RunService:IsStudio() and not almacen then
+			return
+		end
+		local pendientes = 0
+		for _, jugador in Players:GetPlayers() do
+			pendientes += 1
+			task.spawn(function()
+				Datos.guardar(jugador)
+				pendientes -= 1
+			end)
+		end
+		local inicio = os.clock()
+		while pendientes > 0 and os.clock() - inicio < 25 do
+			task.wait(0.1)
+		end
+	end)
+end
+
+return Datos
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="Script" referent="12">
+        <Properties>
+          <string name="Name">Main</string>
+          <token name="RunContext">0</token>
+          <string name="Source"><![CDATA[-- Script principal del servidor de "Escapa del Volcán".
+-- Construye el mapa, gestiona checkpoints, lava, monedas, tienda y meta.
+
+local CollectionService = game:GetService("CollectionService")
+local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local MapBuilder = require(script.Parent.MapBuilder)
+local Datos = require(script.Parent.Datos)
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local Aviso: RemoteEvent = Remotes:WaitForChild("Aviso")
+local MonedaCogida: RemoteEvent = Remotes:WaitForChild("MonedaCogida")
+local VolverInicio: RemoteEvent = Remotes:WaitForChild("VolverInicio")
+local Comprar: RemoteFunction = Remotes:WaitForChild("Comprar")
+
+---------------------------------------------------------------------------
+-- Ambiente volcánico
+---------------------------------------------------------------------------
+
+local function prepararAmbiente()
+	Lighting.ClockTime = 18.6
+	Lighting.Brightness = 2
+	Lighting.Ambient = Color3.fromRGB(90, 50, 40)
+	Lighting.OutdoorAmbient = Color3.fromRGB(140, 80, 60)
+	Lighting.FogColor = Color3.fromRGB(120, 50, 30)
+
+	local atmosfera = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
+	atmosfera.Density = 0.38
+	atmosfera.Offset = 0.2
+	atmosfera.Color = Color3.fromRGB(255, 140, 90)
+	atmosfera.Decay = Color3.fromRGB(120, 40, 20)
+	atmosfera.Glare = 0.4
+	atmosfera.Haze = 2
+	atmosfera.Parent = Lighting
+
+	local brillo = Lighting:FindFirstChildOfClass("BloomEffect") or Instance.new("BloomEffect")
+	brillo.Intensity = 0.8
+	brillo.Size = 30
+	brillo.Threshold = 1.6
+	brillo.Parent = Lighting
+
+	local color = Lighting:FindFirstChildOfClass("ColorCorrectionEffect") or Instance.new("ColorCorrectionEffect")
+	color.TintColor = Color3.fromRGB(255, 235, 220)
+	color.Saturation = 0.15
+	color.Contrast = 0.1
+	color.Parent = Lighting
+end
+
+prepararAmbiente()
+
+---------------------------------------------------------------------------
+-- Mapa
+---------------------------------------------------------------------------
+
+local mapa = MapBuilder.construir()
+local checkpoints = mapa.checkpoints
+local INDICE_META = Config.NUM_FASES + 1
+
+---------------------------------------------------------------------------
+-- Utilidades
+---------------------------------------------------------------------------
+
+local function jugadorDesdeParte(parte: BasePart): (Player?, Humanoid?)
+	local modelo = parte:FindFirstAncestorOfClass("Model")
+	if not modelo then
+		return nil, nil
+	end
+	local humanoide = modelo:FindFirstChildOfClass("Humanoid")
+	if not humanoide or humanoide.Health <= 0 then
+		return nil, nil
+	end
+	return Players:GetPlayerFromCharacter(modelo), humanoide
+end
+
+local function avisar(jugador: Player, texto: string, tipo: string?)
+	Aviso:FireClient(jugador, texto, tipo or "info")
+end
+
+local function stat(jugador: Player, nombre: string): IntValue?
+	local stats = jugador:FindFirstChild("leaderstats")
+	return stats and stats:FindFirstChild(nombre) :: IntValue?
+end
+
+---------------------------------------------------------------------------
+-- Mejoras de la tienda aplicadas al personaje
+---------------------------------------------------------------------------
+
+local function valorMejora(jugador: Player, id: string)
+	local objeto = Config.objetoTienda(id)
+	local nivel = jugador:GetAttribute("Nivel_" .. id) or 0
+	return objeto.valores[math.clamp(nivel + 1, 1, #objeto.valores)]
+end
+
+local function ponerEstela(personaje: Model, activa: boolean)
+	local raiz = personaje:FindFirstChild("HumanoidRootPart")
+	if not raiz then
+		return
+	end
+	local existente = raiz:FindFirstChild("EstelaFuego")
+	if not activa then
+		if existente then
+			existente:Destroy()
+		end
+		return
+	end
+	if existente then
+		return
+	end
+
+	local a0 = Instance.new("Attachment")
+	a0.Name = "EstelaA0"
+	a0.Position = Vector3.new(0, 0.8, 0)
+	a0.Parent = raiz
+	local a1 = Instance.new("Attachment")
+	a1.Name = "EstelaA1"
+	a1.Position = Vector3.new(0, -0.8, 0)
+	a1.Parent = raiz
+
+	local estela = Instance.new("Trail")
+	estela.Name = "EstelaFuego"
+	estela.Attachment0 = a0
+	estela.Attachment1 = a1
+	estela.Lifetime = 0.5
+	estela.LightEmission = 1
+	estela.Color = ColorSequence.new(Color3.fromRGB(255, 220, 60), Color3.fromRGB(255, 40, 0))
+	estela.Transparency = NumberSequence.new(0.1, 1)
+	estela.Parent = raiz
+end
+
+local function aplicarMejoras(jugador: Player)
+	local personaje = jugador.Character
+	local humanoide = personaje and personaje:FindFirstChildOfClass("Humanoid")
+	if not humanoide then
+		return
+	end
+	humanoide.UseJumpPower = true
+	humanoide.WalkSpeed = valorMejora(jugador, "Velocidad")
+	humanoide.JumpPower = valorMejora(jugador, "Salto")
+	ponerEstela(personaje, valorMejora(jugador, "Estela") == 1)
+end
+
+---------------------------------------------------------------------------
+-- Jugadores
+---------------------------------------------------------------------------
+
+local yaGanado: { [Player]: boolean } = {}
+
+local function alAparecer(jugador: Player, personaje: Model)
+	local raiz = personaje:WaitForChild("HumanoidRootPart", 10)
+	if not raiz then
+		return
+	end
+	aplicarMejoras(jugador)
+
+	local fase = stat(jugador, "Fase")
+	local indice = fase and fase.Value or 1
+	local cp = checkpoints[indice] or checkpoints[1]
+	task.wait() -- dejar que el personaje termine de cargar
+	personaje:PivotTo(CFrame.new(cp.Position + Vector3.new(0, 4, 0)) * CFrame.Angles(0, math.pi, 0))
+end
+
+local function alEntrar(jugador: Player)
+	Datos.cargar(jugador)
+	yaGanado[jugador] = (stat(jugador, "Fase") :: IntValue).Value >= INDICE_META
+
+	jugador.CharacterAdded:Connect(function(personaje)
+		alAparecer(jugador, personaje)
+	end)
+	if jugador.Character then
+		task.spawn(alAparecer, jugador, jugador.Character)
+	end
+
+	for _, objeto in Config.TIENDA do
+		jugador:GetAttributeChangedSignal("Nivel_" .. objeto.id):Connect(function()
+			aplicarMejoras(jugador)
+		end)
+	end
+end
+
+Players.PlayerAdded:Connect(alEntrar)
+for _, jugador in Players:GetPlayers() do
+	task.spawn(alEntrar, jugador)
+end
+
+Players.PlayerRemoving:Connect(function(jugador)
+	Datos.salir(jugador)
+	yaGanado[jugador] = nil
+end)
+
+Datos.iniciar(Players)
+
+---------------------------------------------------------------------------
+-- Checkpoints y meta
+---------------------------------------------------------------------------
+
+local function ganar(jugador: Player)
+	if yaGanado[jugador] then
+		return
+	end
+	yaGanado[jugador] = true
+	local monedas = stat(jugador, "Monedas")
+	local victorias = stat(jugador, "Victorias")
+	if monedas then
+		monedas.Value += Config.PREMIO_META
+	end
+	if victorias then
+		victorias.Value += 1
+	end
+	avisar(jugador, "🏆 ¡HAS ESCAPADO DEL VOLCÁN! +" .. Config.PREMIO_META .. " monedas", "victoria")
+	for _, otro in Players:GetPlayers() do
+		if otro ~= jugador then
+			avisar(otro, "🏆 " .. jugador.DisplayName .. " ha llegado a la meta", "info")
+		end
+	end
+	task.spawn(Datos.guardar, jugador)
+end
+
+for _, cp in checkpoints do
+	local indice = cp:GetAttribute("Indice")
+	cp.Touched:Connect(function(parte)
+		local jugador = jugadorDesdeParte(parte)
+		if not jugador then
+			return
+		end
+		local fase = stat(jugador, "Fase")
+		if not fase then
+			return
+		end
+		-- Solo se puede avanzar (y como mucho saltarse un checkpoint)
+		if indice > fase.Value and indice <= fase.Value + 2 then
+			fase.Value = indice
+			if indice == INDICE_META then
+				ganar(jugador)
+			else
+				avisar(jugador, "✅ Fase " .. indice .. " / " .. Config.NUM_FASES, "checkpoint")
+			end
+		end
+	end)
+end
+
+VolverInicio.OnServerEvent:Connect(function(jugador)
+	local fase = stat(jugador, "Fase")
+	if fase then
+		fase.Value = 1
+	end
+	yaGanado[jugador] = false
+	jugador:LoadCharacter()
+end)
+
+---------------------------------------------------------------------------
+-- Lava: mata al tocarla
+---------------------------------------------------------------------------
+
+local function conectarLava(parte: BasePart)
+	parte.Touched:Connect(function(otra)
+		local _, humanoide = jugadorDesdeParte(otra)
+		if humanoide then
+			humanoide.Health = 0
+		end
+	end)
+end
+
+for _, parte in CollectionService:GetTagged("Lava") do
+	conectarLava(parte)
+end
+CollectionService:GetInstanceAddedSignal("Lava"):Connect(conectarLava)
+
+---------------------------------------------------------------------------
+-- Monedas: cada jugador puede coger cada moneda una vez cada X segundos
+---------------------------------------------------------------------------
+
+local cogidas: { [Player]: { [BasePart]: number } } = {}
+
+Players.PlayerRemoving:Connect(function(jugador)
+	cogidas[jugador] = nil
+end)
+
+for _, m in CollectionService:GetTagged("Moneda") do
+	m.Touched:Connect(function(parte)
+		local jugador = jugadorDesdeParte(parte)
+		if not jugador then
+			return
+		end
+		local registro = cogidas[jugador]
+		if not registro then
+			registro = {}
+			cogidas[jugador] = registro
+		end
+		local ahora = os.clock()
+		if registro[m] and ahora - registro[m] < Config.REAPARICION_MONEDA then
+			return
+		end
+		registro[m] = ahora
+		local monedas = stat(jugador, "Monedas")
+		if monedas then
+			monedas.Value += Config.VALOR_MONEDA
+		end
+		MonedaCogida:FireClient(jugador, m)
+	end)
+end
+
+---------------------------------------------------------------------------
+-- Plataformas frágiles
+---------------------------------------------------------------------------
+
+for _, p in CollectionService:GetTagged("Fragil") do
+	local colorOriginal = p.Color
+	local ocupada = false
+	p.Touched:Connect(function(parte)
+		if ocupada or not jugadorDesdeParte(parte) then
+			return
+		end
+		ocupada = true
+		-- Parpadea, desaparece y vuelve
+		for _ = 1, 3 do
+			p.Color = Color3.fromRGB(255, 255, 255)
+			task.wait(0.08)
+			p.Color = colorOriginal
+			task.wait(0.08)
+		end
+		TweenService:Create(p, TweenInfo.new(0.2), { Transparency = 0.85 }):Play()
+		p.CanCollide = false
+		task.wait(2.5)
+		p.CanCollide = true
+		TweenService:Create(p, TweenInfo.new(0.3), { Transparency = 0 }):Play()
+		task.wait(0.3)
+		ocupada = false
+	end)
+end
+
+---------------------------------------------------------------------------
+-- Tienda
+---------------------------------------------------------------------------
+
+Comprar.OnServerInvoke = function(jugador: Player, id: any)
+	if type(id) ~= "string" then
+		return false, "Objeto no válido"
+	end
+	local objeto = Config.objetoTienda(id)
+	if not objeto then
+		return false, "Objeto no válido"
+	end
+	local atributo = "Nivel_" .. id
+	local nivel = jugador:GetAttribute(atributo) or 0
+	local precio = objeto.precios[nivel + 1]
+	if not precio then
+		return false, "Ya tienes el nivel máximo"
+	end
+	local monedas = stat(jugador, "Monedas")
+	if not monedas or monedas.Value < precio then
+		return false, "Te faltan monedas"
+	end
+	monedas.Value -= precio
+	jugador:SetAttribute(atributo, nivel + 1)
+	return true, "¡Has comprado " .. objeto.nombre .. "!"
+end
+
+---------------------------------------------------------------------------
+-- Animación de plataformas móviles y barras giratorias
+---------------------------------------------------------------------------
+
+local parametrosSolape = OverlapParams.new()
+parametrosSolape.FilterType = Enum.RaycastFilterType.Include
+
+RunService.Heartbeat:Connect(function()
+	local t = os.clock()
+
+	for _, m in MapBuilder.moviles do
+		m.alinPos.Position = m.centro + Vector3.new(math.sin(t * m.velocidad + m.fase) * m.amplitud, 0, 0)
+	end
+
+	-- Personajes vivos para comprobar contacto con las barras
+	local personajes = {}
+	for _, jugador in Players:GetPlayers() do
+		if jugador.Character then
+			table.insert(personajes, jugador.Character)
+		end
+	end
+	parametrosSolape.FilterDescendantsInstances = personajes
+
+	for _, g in MapBuilder.giratorios do
+		local angulo = t * g.velocidad
+		for _, b in g.barras do
+			b.parte.CFrame = CFrame.new(g.centro) * CFrame.Angles(0, angulo + b.desfase, 0)
+			if #personajes > 0 then
+				-- Touched no siempre salta si la barra se mueve por CFrame,
+				-- así que comprobamos el solape a mano.
+				for _, tocada in workspace:GetPartsInPart(b.parte, parametrosSolape) do
+					local _, humanoide = jugadorDesdeParte(tocada)
+					if humanoide then
+						humanoide.Health = 0
+					end
+				end
+			end
+		end
+	end
+end)
+
+print("[Escapa del Volcán] Servidor listo con " .. Config.NUM_FASES .. " fases")
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="13">
+        <Properties>
+          <string name="Name">MapBuilder</string>
+          <string name="Source"><![CDATA[-- Construye todo el mapa por código al arrancar el servidor:
+-- salida, fases con obstáculos, checkpoints, monedas, lava y meta.
+-- Así el juego no depende de ningún modelo hecho a mano en Studio.
+
+local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local C = Config.COLORES
+
+local MapBuilder = {}
+
+-- Listas que el servidor anima cada frame (ver Main.server.luau)
+MapBuilder.moviles = {}
+MapBuilder.giratorios = {}
+
+---------------------------------------------------------------------------
+-- Utilidades
+---------------------------------------------------------------------------
+
+local function crearParte(props, padre: Instance, clase: string?)
+	local p = Instance.new(clase or "Part")
+	p.Anchored = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Material = Enum.Material.Basalt
+	p.Color = C.roca
+	for clave, valor in props do
+		p[clave] = valor
+	end
+	p.Parent = padre
+	return p
+end
+
+-- Crea un bloque cuya cara superior queda centrada en `top`.
+local function plataforma(padre: Instance, top: Vector3, tam: Vector3, props: { [string]: any }?)
+	local datos = props or {}
+	datos.Size = tam
+	datos.Position = top - Vector3.new(0, tam.Y / 2, 0)
+	return crearParte(datos, padre)
+end
+
+-- Bloque de lava: mata al tocarlo.
+local function lava(padre: Instance, top: Vector3, tam: Vector3)
+	local p = plataforma(padre, top, tam, {
+		Name = "Lava",
+		Material = Enum.Material.Neon,
+		Color = C.lava,
+	})
+	CollectionService:AddTag(p, "Lava")
+	return p
+end
+
+local function moneda(padre: Instance, posicion: Vector3)
+	local m = crearParte({
+		Name = "Moneda",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.5, 3, 3),
+		CFrame = CFrame.new(posicion) * CFrame.Angles(0, math.rad(90), 0),
+		Material = Enum.Material.Neon,
+		Color = C.oro,
+		CanCollide = false,
+		CastShadow = false,
+	}, padre)
+	CollectionService:AddTag(m, "Moneda")
+	return m
+end
+
+local function cartel(adornado: BasePart, texto: string, color: Color3, altura: number, tamano: number?)
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "Cartel"
+	gui.Size = UDim2.fromScale(tamano or 8, (tamano or 8) / 4)
+	gui.StudsOffset = Vector3.new(0, altura, 0)
+	gui.AlwaysOnTop = false
+	gui.MaxDistance = 150
+	gui.Adornee = adornado
+
+	local etiqueta = Instance.new("TextLabel")
+	etiqueta.Size = UDim2.fromScale(1, 1)
+	etiqueta.BackgroundTransparency = 1
+	etiqueta.Text = texto
+	etiqueta.TextScaled = true
+	etiqueta.Font = Enum.Font.FredokaOne
+	etiqueta.TextColor3 = color
+	etiqueta.Parent = gui
+
+	local borde = Instance.new("UIStroke")
+	borde.Thickness = 3
+	borde.Color = Color3.new(0, 0, 0)
+	borde.Parent = etiqueta
+
+	gui.Parent = adornado
+	return gui
+end
+
+---------------------------------------------------------------------------
+-- Tipos de fase. Cada función recibe:
+--   padre: el Model de la fase
+--   s:     punto (centro del borde delantero, a ras de suelo) del checkpoint anterior
+--   d:     dificultad de 0 (fácil) a 1 (difícil)
+--   ctx:   { indice = número de fase }
+-- y devuelve el punto donde empieza el siguiente checkpoint.
+---------------------------------------------------------------------------
+
+-- 1) Saltos entre bloques en zigzag
+local function saltos(padre, s: Vector3, d: number)
+	local n = 6
+	local hueco = 2.5 + 3 * d
+	local tam = 5 - d
+	local z, y = s.Z, s.Y
+	for i = 1, n do
+		z += hueco + tam / 2
+		y += 0.8
+		local x = s.X + ((i % 2 == 0) and 2.5 or -2.5)
+		plataforma(padre, Vector3.new(x, y, z), Vector3.new(tam, 1, tam), { Color = C.rocaClara })
+		if i == 3 or i == 6 then
+			moneda(padre, Vector3.new(x, y + 3, z))
+		end
+		z += tam / 2
+	end
+	return Vector3.new(s.X, y, z + hueco)
+end
+
+-- 2) Piedras sobre un río de lava
+local function caminoLava(padre, s: Vector3, d: number)
+	local n = 7
+	local hueco = 2 + 2.5 * d
+	local tam = 3.5 - 0.5 * d
+	local total = n * (hueco + tam) + hueco
+	lava(padre, Vector3.new(s.X, s.Y - 1.5, s.Z + total / 2), Vector3.new(16, 1, total))
+	local z = s.Z
+	for i = 1, n do
+		z += hueco + tam / 2
+		local x = s.X + math.sin(i * 1.3) * 3.5
+		plataforma(padre, Vector3.new(x, s.Y, z), Vector3.new(tam, 4, tam), { Color = C.rocaClara })
+		if i == 4 then
+			moneda(padre, Vector3.new(x, s.Y + 3, z))
+		end
+		z += tam / 2
+	end
+	return Vector3.new(s.X, s.Y, z + hueco)
+end
+
+-- 3) Plataformas frágiles que se caen al pisarlas
+local function fragiles(padre, s: Vector3, d: number)
+	local n = 6
+	local hueco = 2.5 + 2 * d
+	local tam = 5
+	local z = s.Z
+	for i = 1, n do
+		z += hueco + tam / 2
+		local x = s.X + math.cos(i * 1.7) * 3
+		local p = plataforma(padre, Vector3.new(x, s.Y, z), Vector3.new(tam, 1, tam), {
+			Name = "Fragil",
+			Color = C.fragil,
+			Material = Enum.Material.Sandstone,
+		})
+		CollectionService:AddTag(p, "Fragil")
+		if i == 3 then
+			moneda(padre, Vector3.new(x, s.Y + 3, z))
+		end
+		z += tam / 2
+	end
+	return Vector3.new(s.X, s.Y, z + hueco)
+end
+
+-- 4) Vigas estrechas con dos giros
+local function viga(padre, s: Vector3, d: number, ctx)
+	local ancho = 2 - d
+	local lado = (ctx.indice % 2 == 0) and 1 or -1
+	local y = s.Y
+	local props = { Color = Color3.fromRGB(110, 70, 40), Material = Enum.Material.WoodPlanks }
+
+	plataforma(padre, Vector3.new(s.X, y, s.Z + 7), Vector3.new(ancho, 1, 14), table.clone(props))
+	local pz = s.Z + 14 + 1.5
+	plataforma(padre, Vector3.new(s.X, y, pz), Vector3.new(3, 1, 3))
+	plataforma(padre, Vector3.new(s.X + lado * 6.5, y, pz), Vector3.new(10, 1, ancho), table.clone(props))
+	local px = s.X + lado * 13
+	plataforma(padre, Vector3.new(px, y, pz), Vector3.new(3, 1, 3))
+	moneda(padre, Vector3.new(px, y + 3, pz))
+	plataforma(padre, Vector3.new(px, y, pz + 1.5 + 7), Vector3.new(ancho, 1, 14), table.clone(props))
+	return Vector3.new(px, y, pz + 1.5 + 14)
+end
+
+-- 5) Cinta transportadora que te empuja hacia atrás, con barras de lava
+local function cinta(padre, s: Vector3, d: number)
+	local largo = 34
+	local velocidad = 6 + 6 * d
+	local c = plataforma(padre, Vector3.new(s.X, s.Y, s.Z + 1 + largo / 2), Vector3.new(8, 1, largo), {
+		Name = "Cinta",
+		Color = C.cinta,
+		Material = Enum.Material.DiamondPlate,
+	})
+	c.AssemblyLinearVelocity = Vector3.new(0, 0, -velocidad)
+
+	-- Flechas que indican el sentido de la cinta
+	for i = 1, 4 do
+		plataforma(padre, Vector3.new(s.X, s.Y + 0.05, s.Z + 1 + i * largo / 5), Vector3.new(4, 0.1, 0.4), {
+			Material = Enum.Material.Neon,
+			Color = Color3.fromRGB(255, 230, 0),
+			CanCollide = false,
+		})
+	end
+
+	for i = 1, 3 do
+		lava(padre, Vector3.new(s.X, s.Y + 1, s.Z + 1 + i * largo / 4), Vector3.new(8, 1, 1))
+	end
+	moneda(padre, Vector3.new(s.X, s.Y + 4, s.Z + 1 + largo * 0.375))
+	return Vector3.new(s.X, s.Y, s.Z + 2 + largo)
+end
+
+-- 6) Plataformas que se mueven de lado a lado
+local function moviles(padre, s: Vector3, d: number)
+	local n = 3
+	local tam = 7
+	local amplitud = 7 + 3 * d
+	local velocidad = 0.9 + 1.1 * d
+	local z = s.Z
+	for i = 1, n do
+		z += 3 + tam / 2
+		local p = plataforma(padre, Vector3.new(s.X, s.Y, z), Vector3.new(tam, 1, tam), {
+			Name = "PlataformaMovil",
+			Color = C.movil,
+			Material = Enum.Material.Metal,
+			Anchored = false,
+		})
+		local anclaje = Instance.new("Attachment")
+		anclaje.Parent = p
+
+		local alinPos = Instance.new("AlignPosition")
+		alinPos.Mode = Enum.PositionAlignmentMode.OneAttachment
+		alinPos.Attachment0 = anclaje
+		alinPos.Position = p.Position
+		alinPos.MaxForce = math.huge
+		alinPos.MaxVelocity = math.huge
+		alinPos.Responsiveness = 40
+		alinPos.Parent = p
+
+		local alinRot = Instance.new("AlignOrientation")
+		alinRot.Mode = Enum.OrientationAlignmentMode.OneAttachment
+		alinRot.Attachment0 = anclaje
+		alinRot.RigidityEnabled = true
+		alinRot.CFrame = CFrame.new()
+		alinRot.Parent = p
+
+		table.insert(MapBuilder.moviles, {
+			parte = p,
+			alinPos = alinPos,
+			centro = p.Position,
+			amplitud = amplitud,
+			velocidad = velocidad,
+			fase = i * 1.6,
+		})
+		if i == 2 then
+			moneda(padre, Vector3.new(s.X, s.Y + 3, z))
+		end
+		z += tam / 2
+	end
+	return Vector3.new(s.X, s.Y, z + 3)
+end
+
+-- 7) Pasillo con muros de lava: hay que encontrar el hueco
+local function laberinto(padre, s: Vector3, d: number)
+	local largo = 36
+	local ancho = 14
+	local huecoMuro = 4.5 - 1.5 * d
+	plataforma(padre, Vector3.new(s.X, s.Y, s.Z + largo / 2), Vector3.new(ancho, 1, largo), { Color = C.rocaClara })
+	local muros = 4
+	for i = 1, muros do
+		local z = s.Z + i * largo / (muros + 1)
+		-- Posición del hueco: alterna a izquierda y derecha
+		local hx = s.X + ((i % 2 == 0) and 1 or -1) * (ancho / 2 - huecoMuro / 2 - 0.5)
+		local izqAncho = (hx - huecoMuro / 2) - (s.X - ancho / 2)
+		local derAncho = (s.X + ancho / 2) - (hx + huecoMuro / 2)
+		if izqAncho > 0.1 then
+			lava(padre, Vector3.new(s.X - ancho / 2 + izqAncho / 2, s.Y + 10, z), Vector3.new(izqAncho, 10, 1))
+		end
+		if derAncho > 0.1 then
+			lava(padre, Vector3.new(s.X + ancho / 2 - derAncho / 2, s.Y + 10, z), Vector3.new(derAncho, 10, 1))
+		end
+		if i == 2 then
+			moneda(padre, Vector3.new(hx, s.Y + 3, z))
+		end
+	end
+	return Vector3.new(s.X, s.Y, s.Z + largo)
+end
+
+-- 8) Disco con una barra de lava giratoria (dos en cruz si es difícil)
+local function giratorio(padre, s: Vector3, d: number)
+	local radio = 14
+	local centro = Vector3.new(s.X, s.Y, s.Z + 1 + radio)
+	crearParte({
+		Name = "Disco",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(1, radio * 2, radio * 2),
+		CFrame = CFrame.new(centro - Vector3.new(0, 0.5, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = C.rocaClara,
+	}, padre)
+	crearParte({
+		Name = "Eje",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(4, 2.5, 2.5),
+		CFrame = CFrame.new(centro + Vector3.new(0, 2, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = C.roca,
+		Material = Enum.Material.Metal,
+	}, padre)
+
+	local alturaBarra = centro + Vector3.new(0, 1.5, 0)
+	local barras = {}
+	local numBarras = d > 0.5 and 2 or 1
+	for b = 1, numBarras do
+		local barra = crearParte({
+			Name = "BarraLava",
+			Size = Vector3.new(radio * 2 - 1, 1, 1),
+			CFrame = CFrame.new(alturaBarra) * CFrame.Angles(0, (b - 1) * math.pi / 2, 0),
+			Material = Enum.Material.Neon,
+			Color = C.lava,
+			CanCollide = false,
+		}, padre)
+		CollectionService:AddTag(barra, "Lava")
+		table.insert(barras, { parte = barra, desfase = (b - 1) * math.pi / 2 })
+	end
+	table.insert(MapBuilder.giratorios, {
+		barras = barras,
+		centro = alturaBarra,
+		velocidad = 1.2 + 1.4 * d,
+	})
+	moneda(padre, centro + Vector3.new(radio * 0.6, 3.5, 0))
+	return Vector3.new(s.X, s.Y, s.Z + 2 + radio * 2)
+end
+
+-- 9) Trampolín que te lanza a una plataforma alta
+local function trampolin(padre, s: Vector3, d: number)
+	local z = s.Z + 2 + 3
+	local t = plataforma(padre, Vector3.new(s.X, s.Y, z), Vector3.new(6, 1, 6), {
+		Name = "Trampolin",
+		Color = C.trampolin,
+		Material = Enum.Material.Neon,
+	})
+	CollectionService:AddTag(t, "Trampolin")
+	-- Muelle decorativo bajo el trampolín
+	plataforma(padre, Vector3.new(s.X, s.Y - 1, z), Vector3.new(4, 3, 4), {
+		Color = Color3.fromRGB(150, 150, 160),
+		Material = Enum.Material.Metal,
+	})
+
+	local altura = 12 + 4 * d
+	local zDestino = z + 3 + 6 + 5
+	plataforma(padre, Vector3.new(s.X, s.Y + altura, zDestino), Vector3.new(12, 1, 10), { Color = C.rocaClara })
+	moneda(padre, Vector3.new(s.X, s.Y + altura / 2 + 5, (z + zDestino) / 2))
+	return Vector3.new(s.X, s.Y + altura, zDestino + 5)
+end
+
+local ORDEN = { saltos, caminoLava, fragiles, viga, cinta, moviles, laberinto, giratorio, trampolin }
+
+---------------------------------------------------------------------------
+-- Checkpoints, salida y meta
+---------------------------------------------------------------------------
+
+local function checkpoint(padre: Instance, inicio: Vector3, indice: number, esMeta: boolean)
+	local esSalida = indice == 1
+	local tam = (esSalida or esMeta) and 24 or 12
+	local centro = inicio + Vector3.new(0, 0, tam / 2)
+
+	local props = {
+		Name = esMeta and "Meta" or (esSalida and "Salida" or ("Checkpoint" .. indice)),
+		Size = Vector3.new(tam, 1, tam),
+		Position = centro - Vector3.new(0, 0.5, 0),
+		Color = esMeta and C.oro or C.checkpoint,
+		Material = esMeta and Enum.Material.Neon or Enum.Material.Slate,
+	}
+
+	local p
+	if esSalida then
+		p = crearParte(props, padre, "SpawnLocation")
+		p.Neutral = true
+		p.Duration = 0
+		p.Color = C.checkpointHecho
+		local decal = p:FindFirstChildOfClass("Decal")
+		if decal then
+			decal:Destroy()
+		end
+	else
+		p = crearParte(props, padre)
+	end
+	p:SetAttribute("Indice", indice)
+	p:SetAttribute("EsMeta", esMeta)
+	CollectionService:AddTag(p, "Checkpoint")
+
+	-- Poste con bandera
+	local poste = plataforma(padre, centro + Vector3.new(tam / 2 - 1, 8, tam / 2 - 1), Vector3.new(0.6, 8, 0.6), {
+		Name = "Poste",
+		Color = Color3.fromRGB(220, 220, 220),
+		Material = Enum.Material.Metal,
+	})
+	local bandera = crearParte({
+		Name = "Bandera",
+		Size = Vector3.new(0.2, 2, 3),
+		Position = poste.Position + Vector3.new(0, 3, -1.8),
+		Material = Enum.Material.Neon,
+		Color = esMeta and C.oro or C.lava,
+		CanCollide = false,
+	}, padre)
+	bandera:SetAttribute("BanderaDe", indice)
+
+	if esMeta then
+		cartel(p, "🏆 META 🏆", C.oro, 10, 14)
+		-- Trofeo
+		local base = plataforma(padre, centro + Vector3.new(0, 2, 0), Vector3.new(4, 2, 4), {
+			Color = C.roca,
+			Material = Enum.Material.Marble,
+		})
+		crearParte({
+			Name = "Trofeo",
+			Shape = Enum.PartType.Ball,
+			Size = Vector3.new(4, 4, 4),
+			Position = base.Position + Vector3.new(0, 3, 0),
+			Material = Enum.Material.Neon,
+			Color = C.oro,
+		}, padre)
+	elseif esSalida then
+		cartel(p, Config.NOMBRE_JUEGO, Color3.fromRGB(255, 140, 0), 14, 20)
+		cartel(poste, "¡Llega a la meta sin tocar la lava!", Color3.new(1, 1, 1), 6, 14)
+	else
+		cartel(poste, "FASE " .. indice, Color3.new(1, 1, 1), 6, 6)
+	end
+
+	return p, inicio + Vector3.new(0, 0, tam)
+end
+
+---------------------------------------------------------------------------
+-- Decoración
+---------------------------------------------------------------------------
+
+local function decorar(padre: Instance, zMin: number, zMax: number, yBase: number)
+	local rng = Random.new(2026)
+	local decor = Instance.new("Folder")
+	decor.Name = "Decoracion"
+	decor.Parent = padre
+
+	-- Mar de lava enorme bajo todo el mapa
+	local mar = crearParte({
+		Name = "MarDeLava",
+		Size = Vector3.new(2048, 4, 2048),
+		Position = Vector3.new(0, yBase - 40, (zMin + zMax) / 2),
+		Material = Enum.Material.CrackedLava,
+		Color = C.lava,
+	}, decor)
+	CollectionService:AddTag(mar, "Lava")
+
+	local chispas = Instance.new("ParticleEmitter")
+	chispas.Rate = 60
+	chispas.Lifetime = NumberRange.new(3, 6)
+	chispas.Speed = NumberRange.new(6, 14)
+	chispas.SpreadAngle = Vector2.new(20, 20)
+	chispas.LightEmission = 1
+	chispas.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.6),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	chispas.Color = ColorSequence.new(Color3.fromRGB(255, 200, 60), Color3.fromRGB(255, 60, 0))
+	chispas.EmissionDirection = Enum.NormalId.Top
+	chispas.Parent = mar
+
+	-- Pilares de roca volcánica a ambos lados del recorrido
+	local z = zMin - 40
+	while z < zMax + 40 do
+		for _, lado in { -1, 1 } do
+			local alto = rng:NextNumber(40, 140)
+			local ancho = rng:NextNumber(14, 34)
+			local x = lado * rng:NextNumber(70, 150)
+			crearParte({
+				Name = "Roca",
+				Size = Vector3.new(ancho, alto, ancho * rng:NextNumber(0.7, 1.3)),
+				CFrame = CFrame.new(x, yBase - 40 + alto / 2, z)
+					* CFrame.Angles(rng:NextNumber(-0.15, 0.15), rng:NextNumber(0, math.pi), rng:NextNumber(-0.15, 0.15)),
+				Color = (rng:NextNumber() > 0.5) and C.roca or C.rocaClara,
+			}, decor)
+		end
+		z += rng:NextNumber(25, 45)
+	end
+end
+
+---------------------------------------------------------------------------
+-- Construcción principal
+---------------------------------------------------------------------------
+
+function MapBuilder.construir()
+	local existente = workspace:FindFirstChild("Mapa")
+	if existente then
+		existente:Destroy()
+	end
+	-- Quitar la placa base y spawns por defecto si los hubiera
+	for _, nombre in { "Baseplate", "SpawnLocation" } do
+		local obj = workspace:FindFirstChild(nombre)
+		if obj then
+			obj:Destroy()
+		end
+	end
+
+	local mapa = Instance.new("Folder")
+	mapa.Name = "Mapa"
+
+	local checkpoints = {}
+	local cursor = Vector3.new(0, 20, 0)
+	local yMin = cursor.Y
+
+	for i = 1, Config.NUM_FASES do
+		local cp, frente = checkpoint(mapa, cursor, i, false)
+		checkpoints[i] = cp
+
+		local modelo = Instance.new("Model")
+		modelo.Name = string.format("Fase%02d", i)
+		modelo.Parent = mapa
+
+		local d = (i - 1) / math.max(Config.NUM_FASES - 1, 1)
+		local tipo = ORDEN[(i - 1) % #ORDEN + 1]
+		cursor = tipo(modelo, frente, d, { indice = i })
+
+		-- Lámina de lava bajo cada fase: si te caes, mueres rápido
+		local cf, tam = modelo:GetBoundingBox()
+		local suelo = cf.Position.Y - tam.Y / 2 - 10
+		yMin = math.min(yMin, suelo)
+		lava(mapa, Vector3.new(cf.Position.X, suelo, cf.Position.Z), Vector3.new(tam.X + 40, 1, tam.Z + 16))
+	end
+
+	local meta = checkpoint(mapa, cursor, Config.NUM_FASES + 1, true)
+	checkpoints[Config.NUM_FASES + 1] = meta
+
+	decorar(mapa, 0, cursor.Z + 24, yMin)
+
+	mapa.Parent = workspace
+
+	-- El servidor controla las plataformas móviles para que todos las vean igual
+	for _, m in MapBuilder.moviles do
+		m.parte:SetNetworkOwner(nil)
+	end
+
+	return {
+		checkpoints = checkpoints,
+		meta = meta,
+	}
+end
+
+return MapBuilder
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="14">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="15">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="Folder" referent="16">
+        <Properties>
+          <string name="Name">Cliente</string>
+        </Properties>
+        <Item class="LocalScript" referent="17">
+          <Properties>
+            <string name="Name">Efectos</string>
+            <string name="Source"><![CDATA[-- Efectos del lado del cliente: trampolines, monedas que giran,
+-- checkpoints que se ponen verdes y confeti al ganar.
+
+local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local Aviso: RemoteEvent = Remotes:WaitForChild("Aviso")
+local MonedaCogida: RemoteEvent = Remotes:WaitForChild("MonedaCogida")
+
+local jugador = Players.LocalPlayer
+local valorFase: IntValue = jugador:WaitForChild("leaderstats"):WaitForChild("Fase")
+
+---------------------------------------------------------------------------
+-- Trampolines: el personaje es del cliente, así que el impulso se aplica aquí
+---------------------------------------------------------------------------
+
+local ultimoSalto = 0
+
+local function conectarTrampolin(parte: BasePart)
+	local colorOriginal = parte.Color
+	parte.Touched:Connect(function(otra)
+		local personaje = jugador.Character
+		if not personaje or not otra:IsDescendantOf(personaje) then
+			return
+		end
+		local raiz = personaje:FindFirstChild("HumanoidRootPart") :: BasePart?
+		local humanoide = personaje:FindFirstChildOfClass("Humanoid")
+		if not raiz or not humanoide or humanoide.Health <= 0 then
+			return
+		end
+		if os.clock() - ultimoSalto < 0.4 then
+			return
+		end
+		ultimoSalto = os.clock()
+		local v = raiz.AssemblyLinearVelocity
+		raiz.AssemblyLinearVelocity = Vector3.new(v.X, Config.FUERZA_TRAMPOLIN, v.Z)
+
+		parte.Color = Color3.new(1, 1, 1)
+		TweenService:Create(parte, TweenInfo.new(0.4), { Color = colorOriginal }):Play()
+	end)
+end
+
+for _, p in CollectionService:GetTagged("Trampolin") do
+	conectarTrampolin(p)
+end
+CollectionService:GetInstanceAddedSignal("Trampolin"):Connect(conectarTrampolin)
+
+---------------------------------------------------------------------------
+-- Monedas: giran y se ocultan (solo para ti) cuando las coges
+---------------------------------------------------------------------------
+
+local monedas: { [BasePart]: CFrame } = {}
+
+local function registrarMoneda(m: BasePart)
+	monedas[m] = m.CFrame
+end
+for _, m in CollectionService:GetTagged("Moneda") do
+	registrarMoneda(m)
+end
+CollectionService:GetInstanceAddedSignal("Moneda"):Connect(registrarMoneda)
+CollectionService:GetInstanceRemovedSignal("Moneda"):Connect(function(m)
+	monedas[m] = nil
+end)
+
+RunService.RenderStepped:Connect(function()
+	local t = os.clock()
+	for m, cfBase in monedas do
+		-- Sube y baja un poco y gira sobre el eje vertical
+		m.CFrame = CFrame.new(cfBase.Position + Vector3.new(0, math.sin(t * 2) * 0.3, 0)) * CFrame.Angles(0, t * 3, 0)
+	end
+end)
+
+MonedaCogida.OnClientEvent:Connect(function(m: BasePart)
+	if not m then
+		return
+	end
+	m.Transparency = 1
+	local brillo = Instance.new("Part")
+	brillo.Anchored = true
+	brillo.CanCollide = false
+	brillo.CanTouch = false
+	brillo.CanQuery = false
+	brillo.Shape = Enum.PartType.Ball
+	brillo.Material = Enum.Material.Neon
+	brillo.Color = Config.COLORES.oro
+	brillo.Size = Vector3.new(1, 1, 1)
+	brillo.Position = m.Position
+	brillo.Parent = workspace
+	TweenService:Create(brillo, TweenInfo.new(0.35), { Size = Vector3.new(6, 6, 6), Transparency = 1 }):Play()
+	task.delay(0.4, function()
+		brillo:Destroy()
+	end)
+	task.delay(Config.REAPARICION_MONEDA, function()
+		if m.Parent then
+			m.Transparency = 0
+		end
+	end)
+end)
+
+---------------------------------------------------------------------------
+-- Checkpoints superados en verde
+---------------------------------------------------------------------------
+
+local function pintarCheckpoints()
+	local fase = valorFase.Value
+	for _, cp in CollectionService:GetTagged("Checkpoint") do
+		local indice = cp:GetAttribute("Indice")
+		if indice and not cp:GetAttribute("EsMeta") then
+			cp.Color = (indice <= fase) and Config.COLORES.checkpointHecho or Config.COLORES.checkpoint
+		end
+	end
+end
+valorFase.Changed:Connect(pintarCheckpoints)
+CollectionService:GetInstanceAddedSignal("Checkpoint"):Connect(pintarCheckpoints)
+pintarCheckpoints()
+
+---------------------------------------------------------------------------
+-- Confeti al ganar
+---------------------------------------------------------------------------
+
+local function confeti()
+	local personaje = jugador.Character
+	local raiz = personaje and personaje:FindFirstChild("HumanoidRootPart")
+	if not raiz then
+		return
+	end
+	local colores = {
+		Color3.fromRGB(255, 80, 80),
+		Color3.fromRGB(255, 200, 40),
+		Color3.fromRGB(80, 220, 120),
+		Color3.fromRGB(80, 160, 255),
+		Color3.fromRGB(220, 100, 255),
+	}
+	local rng = Random.new()
+	for _ = 1, 60 do
+		local trozo = Instance.new("Part")
+		trozo.Size = Vector3.new(0.6, 0.1, 0.9)
+		trozo.Color = colores[rng:NextInteger(1, #colores)]
+		trozo.Material = Enum.Material.Neon
+		trozo.CanCollide = false
+		trozo.CanTouch = false
+		trozo.CanQuery = false
+		trozo.CFrame = raiz.CFrame * CFrame.new(rng:NextNumber(-3, 3), 4, rng:NextNumber(-3, 3))
+		trozo.AssemblyLinearVelocity = Vector3.new(rng:NextNumber(-20, 20), rng:NextNumber(40, 70), rng:NextNumber(-20, 20))
+		trozo.AssemblyAngularVelocity = Vector3.new(rng:NextNumber(-10, 10), rng:NextNumber(-10, 10), rng:NextNumber(-10, 10))
+		trozo.Parent = workspace
+		task.delay(4, function()
+			trozo:Destroy()
+		end)
+	end
+end
+
+Aviso.OnClientEvent:Connect(function(_, tipo)
+	if tipo == "victoria" then
+		confeti()
+	end
+end)
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="LocalScript" referent="18">
+          <Properties>
+            <string name="Name">Interfaz</string>
+            <string name="Source"><![CDATA[-- Interfaz del jugador: marcador, tienda, avisos y botón de volver al inicio.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local Aviso: RemoteEvent = Remotes:WaitForChild("Aviso")
+local VolverInicio: RemoteEvent = Remotes:WaitForChild("VolverInicio")
+local Comprar: RemoteFunction = Remotes:WaitForChild("Comprar")
+
+local jugador = Players.LocalPlayer
+local stats = jugador:WaitForChild("leaderstats")
+local valorMonedas: IntValue = stats:WaitForChild("Monedas")
+local valorFase: IntValue = stats:WaitForChild("Fase")
+
+local FUENTE = Enum.Font.FredokaOne
+local NARANJA = Color3.fromRGB(255, 120, 20)
+local OSCURO = Color3.fromRGB(30, 22, 20)
+
+---------------------------------------------------------------------------
+-- Utilidades de UI
+---------------------------------------------------------------------------
+
+local function esquinas(obj: GuiObject, radio: number)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, radio)
+	c.Parent = obj
+end
+
+local function borde(obj: GuiObject, color: Color3, grosor: number)
+	local s = Instance.new("UIStroke")
+	s.Color = color
+	s.Thickness = grosor
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	s.Parent = obj
+end
+
+local function texto(padre: Instance, props): TextLabel
+	local t = Instance.new("TextLabel")
+	t.BackgroundTransparency = 1
+	t.Font = FUENTE
+	t.TextColor3 = Color3.new(1, 1, 1)
+	t.TextScaled = true
+	for k, v in props do
+		t[k] = v
+	end
+	t.Parent = padre
+	return t
+end
+
+local function boton(padre: Instance, props): TextButton
+	local b = Instance.new("TextButton")
+	b.Font = FUENTE
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.TextScaled = true
+	b.AutoButtonColor = true
+	b.BackgroundColor3 = NARANJA
+	for k, v in props do
+		b[k] = v
+	end
+	esquinas(b, 10)
+	borde(b, Color3.new(0, 0, 0), 2)
+	local relleno = Instance.new("UIPadding")
+	relleno.PaddingTop = UDim.new(0.15, 0)
+	relleno.PaddingBottom = UDim.new(0.15, 0)
+	relleno.Parent = b
+	b.Parent = padre
+	return b
+end
+
+---------------------------------------------------------------------------
+-- Pantalla principal
+---------------------------------------------------------------------------
+
+local pantalla = Instance.new("ScreenGui")
+pantalla.Name = "InterfazVolcan"
+pantalla.ResetOnSpawn = false
+pantalla.IgnoreGuiInset = false
+pantalla.Parent = jugador:WaitForChild("PlayerGui")
+
+-- Marcador superior
+local marcador = Instance.new("Frame")
+marcador.AnchorPoint = Vector2.new(0.5, 0)
+marcador.Position = UDim2.new(0.5, 0, 0, 10)
+marcador.Size = UDim2.fromOffset(360, 54)
+marcador.BackgroundColor3 = OSCURO
+marcador.BackgroundTransparency = 0.15
+esquinas(marcador, 14)
+borde(marcador, NARANJA, 3)
+marcador.Parent = pantalla
+
+local textoMonedas = texto(marcador, {
+	Size = UDim2.new(0.5, -10, 0.7, 0),
+	Position = UDim2.new(0, 10, 0.15, 0),
+	TextColor3 = Config.COLORES.oro,
+	Text = "",
+})
+local textoFase = texto(marcador, {
+	Size = UDim2.new(0.5, -10, 0.7, 0),
+	Position = UDim2.new(0.5, 0, 0.15, 0),
+	Text = "",
+})
+
+-- Barra de progreso bajo el marcador
+local barraFondo = Instance.new("Frame")
+barraFondo.AnchorPoint = Vector2.new(0.5, 0)
+barraFondo.Position = UDim2.new(0.5, 0, 0, 70)
+barraFondo.Size = UDim2.fromOffset(360, 10)
+barraFondo.BackgroundColor3 = OSCURO
+esquinas(barraFondo, 5)
+barraFondo.Parent = pantalla
+
+local barraRelleno = Instance.new("Frame")
+barraRelleno.Size = UDim2.fromScale(0, 1)
+barraRelleno.BackgroundColor3 = NARANJA
+esquinas(barraRelleno, 5)
+barraRelleno.Parent = barraFondo
+
+local function actualizarMarcador()
+	textoMonedas.Text = "🪙 " .. valorMonedas.Value
+	local fase = valorFase.Value
+	if fase > Config.NUM_FASES then
+		textoFase.Text = "🏆 ¡META!"
+	else
+		textoFase.Text = "🌋 Fase " .. fase .. "/" .. Config.NUM_FASES
+	end
+	local progreso = math.clamp((fase - 1) / Config.NUM_FASES, 0, 1)
+	TweenService:Create(barraRelleno, TweenInfo.new(0.4), { Size = UDim2.fromScale(progreso, 1) }):Play()
+end
+
+local ultimoValorMonedas = valorMonedas.Value
+valorMonedas.Changed:Connect(function(nuevo)
+	actualizarMarcador()
+	if nuevo > ultimoValorMonedas then
+		-- Pequeño "salto" del texto al ganar monedas
+		textoMonedas.Size = UDim2.new(0.5, -4, 0.85, 0)
+		TweenService:Create(textoMonedas, TweenInfo.new(0.25, Enum.EasingStyle.Back), {
+			Size = UDim2.new(0.5, -10, 0.7, 0),
+		}):Play()
+	end
+	ultimoValorMonedas = nuevo
+end)
+valorFase.Changed:Connect(actualizarMarcador)
+actualizarMarcador()
+
+-- Botones laterales
+local panelBotones = Instance.new("Frame")
+panelBotones.AnchorPoint = Vector2.new(0, 0.5)
+panelBotones.Position = UDim2.new(0, 12, 0.5, 0)
+panelBotones.Size = UDim2.fromOffset(150, 120)
+panelBotones.BackgroundTransparency = 1
+panelBotones.Parent = pantalla
+
+local lista = Instance.new("UIListLayout")
+lista.Padding = UDim.new(0, 10)
+lista.Parent = panelBotones
+
+local botonTienda = boton(panelBotones, {
+	Size = UDim2.fromOffset(150, 50),
+	Text = "🛒 Tienda",
+})
+local botonInicio = boton(panelBotones, {
+	Size = UDim2.fromOffset(150, 50),
+	Text = "↩ Al inicio",
+	BackgroundColor3 = Color3.fromRGB(90, 90, 100),
+})
+
+---------------------------------------------------------------------------
+-- Avisos
+---------------------------------------------------------------------------
+
+local avisoActual = 0
+
+local function mostrarAviso(mensaje: string, tipo: string?)
+	avisoActual += 1
+	local mio = avisoActual
+
+	local existente = pantalla:FindFirstChild("Aviso")
+	if existente then
+		existente:Destroy()
+	end
+
+	local grande = tipo == "victoria"
+	local etiqueta = texto(pantalla, {
+		Name = "Aviso",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, grande and 0.35 or 0.22),
+		Size = grande and UDim2.fromOffset(700, 80) or UDim2.fromOffset(460, 44),
+		Text = mensaje,
+		TextColor3 = (tipo == "error" and Color3.fromRGB(255, 90, 90))
+			or (tipo == "checkpoint" and Color3.fromRGB(120, 255, 140))
+			or (grande and Config.COLORES.oro)
+			or Color3.new(1, 1, 1),
+		TextTransparency = 1,
+	})
+	local trazo = Instance.new("UIStroke")
+	trazo.Thickness = 3
+	trazo.Transparency = 1
+	trazo.Parent = etiqueta
+
+	local entrada = TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	TweenService:Create(etiqueta, entrada, { TextTransparency = 0 }):Play()
+	TweenService:Create(trazo, entrada, { Transparency = 0 }):Play()
+
+	task.delay(grande and 5 or 2.2, function()
+		if mio ~= avisoActual or not etiqueta.Parent then
+			return
+		end
+		local salida = TweenInfo.new(0.5)
+		TweenService:Create(etiqueta, salida, { TextTransparency = 1 }):Play()
+		TweenService:Create(trazo, salida, { Transparency = 1 }):Play()
+		task.wait(0.5)
+		etiqueta:Destroy()
+	end)
+end
+
+Aviso.OnClientEvent:Connect(mostrarAviso)
+
+---------------------------------------------------------------------------
+-- Tienda
+---------------------------------------------------------------------------
+
+local tienda = Instance.new("Frame")
+tienda.Name = "Tienda"
+tienda.AnchorPoint = Vector2.new(0.5, 0.5)
+tienda.Position = UDim2.fromScale(0.5, 0.55)
+tienda.Size = UDim2.fromOffset(480, 90 + #Config.TIENDA * 90)
+tienda.BackgroundColor3 = OSCURO
+tienda.Visible = false
+esquinas(tienda, 16)
+borde(tienda, NARANJA, 4)
+tienda.Parent = pantalla
+
+texto(tienda, {
+	Size = UDim2.new(1, -80, 0, 40),
+	Position = UDim2.fromOffset(20, 15),
+	Text = "🛒 TIENDA DEL VOLCÁN",
+	TextXAlignment = Enum.TextXAlignment.Left,
+	TextColor3 = NARANJA,
+})
+
+local cerrar = boton(tienda, {
+	Size = UDim2.fromOffset(44, 44),
+	Position = UDim2.new(1, -58, 0, 14),
+	Text = "X",
+	BackgroundColor3 = Color3.fromRGB(200, 50, 50),
+})
+
+local filas = {}
+
+for i, objeto in Config.TIENDA do
+	local fila = Instance.new("Frame")
+	fila.Size = UDim2.new(1, -30, 0, 78)
+	fila.Position = UDim2.fromOffset(15, 70 + (i - 1) * 90)
+	fila.BackgroundColor3 = Color3.fromRGB(55, 42, 38)
+	esquinas(fila, 12)
+	fila.Parent = tienda
+
+	texto(fila, {
+		Size = UDim2.new(0.6, 0, 0.45, 0),
+		Position = UDim2.fromScale(0.04, 0.08),
+		Text = objeto.nombre,
+		TextXAlignment = Enum.TextXAlignment.Left,
+	})
+	local detalle = texto(fila, {
+		Size = UDim2.new(0.6, 0, 0.32, 0),
+		Position = UDim2.fromScale(0.04, 0.58),
+		Text = "",
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextColor3 = Color3.fromRGB(200, 190, 180),
+	})
+	local botonComprar = boton(fila, {
+		AnchorPoint = Vector2.new(1, 0.5),
+		Size = UDim2.new(0.32, 0, 0.7, 0),
+		Position = UDim2.fromScale(0.96, 0.5),
+		Text = "",
+		BackgroundColor3 = Color3.fromRGB(60, 180, 80),
+	})
+
+	filas[objeto.id] = { objeto = objeto, detalle = detalle, boton = botonComprar }
+
+	botonComprar.Activated:Connect(function()
+		local ok, mensaje = Comprar:InvokeServer(objeto.id)
+		mostrarAviso(mensaje, ok and "checkpoint" or "error")
+	end)
+end
+
+local function actualizarTienda()
+	for id, f in filas do
+		local nivel = jugador:GetAttribute("Nivel_" .. id) or 0
+		local maximo = #f.objeto.precios
+		local precio = f.objeto.precios[nivel + 1]
+		f.detalle.Text = f.objeto.descripcion .. " · Nivel " .. nivel .. "/" .. maximo
+		if precio then
+			f.boton.Text = "🪙 " .. precio
+			local puede = valorMonedas.Value >= precio
+			f.boton.BackgroundColor3 = puede and Color3.fromRGB(60, 180, 80) or Color3.fromRGB(110, 110, 110)
+		else
+			f.boton.Text = "MÁX"
+			f.boton.BackgroundColor3 = Color3.fromRGB(200, 160, 40)
+		end
+	end
+end
+
+for _, objeto in Config.TIENDA do
+	jugador:GetAttributeChangedSignal("Nivel_" .. objeto.id):Connect(actualizarTienda)
+end
+valorMonedas.Changed:Connect(actualizarTienda)
+actualizarTienda()
+
+botonTienda.Activated:Connect(function()
+	tienda.Visible = not tienda.Visible
+	if tienda.Visible then
+		actualizarTienda()
+	end
+end)
+cerrar.Activated:Connect(function()
+	tienda.Visible = false
+end)
+
+---------------------------------------------------------------------------
+-- Volver al inicio (con confirmación)
+---------------------------------------------------------------------------
+
+local confirmando = false
+botonInicio.Activated:Connect(function()
+	if not confirmando then
+		confirmando = true
+		botonInicio.Text = "¿Seguro?"
+		botonInicio.BackgroundColor3 = Color3.fromRGB(200, 60, 60)
+		task.delay(3, function()
+			confirmando = false
+			botonInicio.Text = "↩ Al inicio"
+			botonInicio.BackgroundColor3 = Color3.fromRGB(90, 90, 100)
+		end)
+		return
+	end
+	confirmando = false
+	botonInicio.Text = "↩ Al inicio"
+	botonInicio.BackgroundColor3 = Color3.fromRGB(90, 90, 100)
+	VolverInicio:FireServer()
+end)
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="Workspace" referent="19">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <float name="FallenPartsDestroyHeight">-200</float>
+      <bool name="NeedsPivotMigration">false</bool>
+    </Properties>
+  </Item>
+</roblox>

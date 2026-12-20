@@ -1,0 +1,45 @@
+{
+  "name": "EscapaDelVolcan",
+  "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      },
+      "Remotes": {
+        "$className": "Folder",
+        "Aviso": { "$className": "RemoteEvent" },
+        "MonedaCogida": { "$className": "RemoteEvent" },
+        "VolverInicio": { "$className": "RemoteEvent" },
+        "Comprar": { "$className": "RemoteFunction" }
+      }
+    },
+
+    "ServerScriptService": {
+      "Juego": {
+        "$path": "src/server"
+      }
+    },
+
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Cliente": {
+          "$path": "src/client"
+        }
+      }
+    },
+
+    "Workspace": {
+      "$properties": {
+        "FallenPartsDestroyHeight": -200
+      }
+    },
+
+    "Players": {
+      "$properties": {
+        "CharacterAutoLoads": true
+      }
+    }
+  }
+}
