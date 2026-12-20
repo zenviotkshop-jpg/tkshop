@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tu colorimetría y tu estilo</title>
-<meta name="claude:search" content="Test de colorimetría personal y asesor de estilo según la silueta. Subes una foto de tu cara, marcas piel, pelo y ojos, y te dice tu estación de color (12 estaciones), tu paleta, metales y maquillaje. Con una foto de cuerpo entero, altura y peso, calcula tu tipo de cuerpo y te recomienda prendas. Todo se procesa en el navegador.">
+<meta name="claude:search" content="Test de colorimetría personal y asesor de estilo según la silueta. Subes una foto de tu cara y detecta automáticamente piel, pelo, cejas y ojos con IA en el navegador, y te dice tu estación de color (12 estaciones), tu paleta, metales y maquillaje. Con una foto de cuerpo entero mide solo hombros, cintura y cadera y, con tu altura y peso, calcula tu tipo de cuerpo y te recomienda prendas. Todo se procesa en el navegador.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 input[type=number],select{font:16px Manrope,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 input[type=range]{accent-color:var(--acc);min-height:44px}
 .panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
-.samples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.samples{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
 .sw{text-align:center;font-size:13px;color:var(--mute)}
 .sw i{display:block;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);margin-bottom:4px;background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 8px)}
 fieldset{border:0;padding:0;margin:0 0 16px}
@@ -90,9 +90,12 @@ legend{font-weight:700;margin-bottom:6px}
 .capsule{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
 .cap{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px;background:var(--bg)}
 .cap i{width:40px;height:40px;border-radius:10px;flex:none;border:1px solid var(--line)}
+.stat{font-size:14px;font-weight:600;padding:10px 12px;border-radius:10px;background:var(--blush);margin:0 0 12px}
+.stat.busy::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border:2px solid var(--acc);border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-1px}
+@keyframes sp{to{transform:rotate(360deg)}}
 .err{color:var(--acc);font-weight:600;font-size:14px;min-height:1.2em;margin-top:8px}
 footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
-@media(max-width:860px){header .wrap,.grid,.hero-res{grid-template-columns:minmax(0,1fr)}.wheel{width:150px}.samples{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:860px){header .wrap,.grid,.hero-res{grid-template-columns:minmax(0,1fr)}.wheel{width:150px}.samples{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:600px){.pal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -109,12 +112,14 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
 
 <section id="color"><div class="wrap">
   <h2>Tus colores</h2>
-  <p class="lead">Mejor una foto de día, junto a una ventana, sin maquillaje, con la cara de frente y el pelo visible. Después toca en la foto sobre tu mejilla, tu pelo y el iris de un ojo. Si tocas algo blanco (el blanco del ojo, una pared o un papel), corregimos la luz de la foto.</p>
+  <p class="lead">Mejor una foto de día, junto a una ventana, sin maquillaje, con la cara de frente y el pelo visible. Detectamos automáticamente el color de tu piel, tu pelo, tus cejas y tus ojos. Si algún color no se parece al tuyo, elige qué corregir y toca en la foto.</p>
+  <p class="lead" style="margin-top:-12px"><strong style="color:var(--ink)">Truco para más precisión:</strong> sujeta un folio blanco junto a tu cara al hacer la foto. Lo detectamos solo y corregimos la luz, que es lo que más cambia los colores.</p>
   <div class="grid">
     <div class="stage">
       <div class="bar" id="fBar" hidden>
         <button class="tg" data-t="skin" aria-pressed="true"><span class="dot" style="background:#ff5a3c"></span>Piel</button>
         <button class="tg" data-t="hair" aria-pressed="false"><span class="dot" style="background:#2b7bff"></span>Pelo</button>
+        <button class="tg" data-t="brow" aria-pressed="false"><span class="dot" style="background:#a24bff"></span>Cejas</button>
         <button class="tg" data-t="eye" aria-pressed="false"><span class="dot" style="background:#18b070"></span>Ojo</button>
         <button class="tg" data-t="white" aria-pressed="false"><span class="dot" style="background:#fff"></span>Blanco</button>
         <label class="hint" style="display:flex;align-items:center;gap:6px;margin-left:auto">Zoom <input type="range" id="fZoom" min="1" max="4" step="0.25" value="1"></label>
@@ -132,6 +137,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
     </div>
     <div class="panel">
       <h3>Lo que hemos medido</h3>
+      <p class="stat" id="fStat" hidden></p>
       <div class="samples" id="samples"></div>
       <p class="hint" id="fTip">Sube una foto para empezar.</p>
       <h3 style="margin-top:18px">Tres preguntas rápidas</h3>
@@ -187,10 +193,11 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
 
 <section id="silueta" class="alt"><div class="wrap">
   <h2>Tu silueta</h2>
-  <p class="lead">Foto de cuerpo entero, de frente, con ropa ajustada o deportiva y los brazos un poco separados del cuerpo. Marca en la foto los extremos de tus hombros, cintura y cadera, y también la cabeza y los pies. Si prefieres, escribe tus medidas con cinta métrica.</p>
+  <p class="lead">Foto de cuerpo entero, de frente, con ropa ajustada o deportiva y los brazos un poco separados del cuerpo. Mejor con los brazos un poco separados del cuerpo y el fondo despejado. Medimos automáticamente tus hombros, tu cintura, tu cadera y la proporción entre piernas y torso. Si prefieres, escribe tus medidas con cinta métrica.</p>
   <div class="grid">
     <div class="stage">
       <div class="bar" id="bBar" hidden>
+        <button id="bAuto">Detectar otra vez</button>
         <button id="bUndo">Deshacer</button>
         <button id="bReset">Empezar de nuevo</button>
         <label class="hint" style="display:flex;align-items:center;gap:6px;margin-left:auto">Zoom <input type="range" id="bZoom" min="1" max="3" step="0.25" value="1"></label>
@@ -211,6 +218,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
         <button class="tg" id="mPhoto" aria-pressed="true">Marcar en la foto</button>
         <button class="tg" id="mTape" aria-pressed="false">Tengo mis medidas</button>
       </div>
+      <p class="stat" id="bStat" hidden></p>
       <ol class="steps" id="steps"></ol>
       <div class="fields" id="tape" hidden>
         <label>Pecho / busto (cm)<input type="number" id="tB" min="50" max="200" inputmode="decimal"></label>
@@ -346,7 +354,7 @@ function loadFile(file){
   return new Promise((ok,ko)=>{
     if(!file||!/^image\//.test(file.type))return ko(new Error('Elige un archivo de imagen (JPG o PNG).'));
     const url=URL.createObjectURL(file),img=new Image();
-    img.onload=()=>{const m=1400,s=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);ok({c,x,data:x.getImageData(0,0,c.width,c.height)})};
+    img.onload=()=>{const m=2000,s=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);ok({c,x,data:x.getImageData(0,0,c.width,c.height)})};
     img.onerror=()=>ko(new Error('No hemos podido abrir esa imagen. Prueba con JPG o PNG.'));
     img.src=url;
   });
@@ -378,7 +386,7 @@ function setupDrop(drop,inputs,cb){
 
 /* ---------- Cara ---------- */
 const F={src:null,pts:{},target:'skin',zoom:1,auto:null};
-const TG={skin:{l:'Piel',c:'#ff5a3c',r:.012,tip:'Toca tu mejilla, en una zona sin sombra ni brillo.'},hair:{l:'Pelo',c:'#2b7bff',r:.01,tip:'Toca tu pelo en una zona con su color natural (sin reflejo de luz). Si no tienes pelo, toca una ceja.'},eye:{l:'Ojo',c:'#18b070',r:.004,tip:'Haz zoom y toca el iris (la parte de color) de un ojo, sin tocar la pupila ni el brillo.'},white:{l:'Blanco',c:'#ffffff',r:.006,tip:'Opcional: toca algo blanco (blanco del ojo, una pared o un papel) para corregir la luz.'}};
+const TG={skin:{l:'Piel',c:'#ff5a3c',r:.012,tip:'Toca tu mejilla, en una zona sin sombra ni brillo.'},hair:{l:'Pelo',c:'#2b7bff',r:.01,tip:'Toca tu pelo en una zona con su color natural (sin reflejo de luz). Si no tienes pelo, toca una ceja.'},brow:{l:'Cejas',c:'#a24bff',r:.008,tip:'Toca una de tus cejas.'},eye:{l:'Ojo',c:'#18b070',r:.004,tip:'Haz zoom y toca el iris (la parte de color) de un ojo, sin tocar la pupila ni el brillo.'},white:{l:'Blanco',c:'#ffffff',r:.006,tip:'Opcional: toca algo blanco (blanco del ojo, una pared o un papel) para corregir la luz.'}};
 const fCan=$('fCan');
 
 function drawFace(){
@@ -390,11 +398,11 @@ function drawFace(){
 }
 function corrected(rgb){
   let L=rgb.map(lin);
-  if(F.pts.white){const w=F.pts.white.rgb.map(lin),m=(w[0]+w[1]+w[2])/3;if(m>.05)L=L.map((v,i)=>v*m/Math.max(w[i],.01))}
+  if(F.pts.white){const w=F.pts.white.rgb.map(lin),m=(w[0]+w[1]+w[2])/3,k=F.pts.white.auto?.75:1;if(m>.05)L=L.map((v,i)=>v*clamp(1+(m/Math.max(w[i],.01)-1)*k,.6,1.6))}
   return L;
 }
 function renderSamples(){
-  $('samples').innerHTML=Object.entries(TG).map(([k,t])=>{const p=F.pts[k];const col=p?hex(corrected(p.rgb).map(unl)):'';return `<div class="sw"><i style="${p?'background:'+col:''}"></i>${t.l}${k==='skin'&&p&&p.auto?' (auto)':''}</div>`}).join('');
+  $('samples').innerHTML=Object.entries(TG).map(([k,t])=>{const p=F.pts[k];const col=p?hex(corrected(p.rgb).map(unl)):'';return `<div class="sw"><i style="${p?'background:'+col:''}"></i>${t.l}</div>`}).join('');
   $('fGo').disabled=!F.pts.skin;
 }
 function setTarget(t){F.target=t;document.querySelectorAll('#fBar .tg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('fTip').textContent=TG[t].tip}
@@ -402,11 +410,13 @@ async function loadFace(file){
   $('fErr').textContent='';
   try{F.src=await loadFile(file)}catch(e){$('fErr').textContent=e.message;return}
   F.pts={};F.zoom=1;$('fZoom').value=1;
-  const a=autoSkin(F.src);if(a)F.pts.skin={x:a.x,y:a.y,rgb:a.rgb,auto:true};
   F.photo=F.src.c.toDataURL('image/jpeg',.85);
   $('fDrop').hidden=true;fCan.hidden=false;$('fBar').hidden=false;
-  setTarget(a?'hair':'skin');drawFace();renderSamples();
-  if(a)$('fTip').textContent='Hemos detectado tu piel automáticamente; tócala tú si quieres afinar. Ahora toca tu pelo.';
+  drawFace();renderSamples();
+  const ok=await autoFace();
+  drawFace();renderSamples();
+  if(ok){setTarget('skin');$('fTip').textContent='Si algún color no se parece al tuyo, elige arriba qué corregir y toca en la foto.'}
+  else{const a=autoSkin(F.src);if(a)F.pts.skin={x:a.x,y:a.y,rgb:a.rgb,auto:true};renderSamples();setTarget(a?'hair':'skin')}
 }
 setupDrop($('fDrop'),[$('fFile'),$('fFile2')],loadFace);
 $('fBar').addEventListener('click',e=>{const b=e.target.closest('.tg');if(b)setTarget(b.dataset.t)});
@@ -415,28 +425,28 @@ fCan.addEventListener('click',e=>{
   const r=fCan.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*F.src.c.width,y=(e.clientY-r.top)/r.height*F.src.c.height;
   const rad=Math.max(1,Math.round(TG[F.target].r*F.src.c.width));
   F.pts[F.target]={x,y,rgb:sampleAt(F.src,x,y,rad)};
-  const order=['skin','hair','eye','white'],next=order.find(k=>!F.pts[k]);
-  drawFace();renderSamples();if(next)setTarget(next);else $('fTip').textContent='¡Listo! Puedes volver a tocar cualquier punto para corregirlo.';
+  const order=['skin','hair','brow','eye'],next=order.find(k=>!F.pts[k]);
+  drawFace();renderSamples();if(next&&!F.autoOk)setTarget(next);else $('fTip').textContent='Corregido. Puedes tocar otro punto si lo necesitas.';
 });
 const ro=new ResizeObserver(()=>{drawFace();drawBody()});ro.observe($('fView'));
 
 function radio(n){const el=document.querySelector(`input[name=${n}]:checked`);return el?+el.value:0}
 function analyze(){
   const lab=k=>F.pts[k]?labOfLin(corrected(F.pts[k].rgb)):null;
-  const s=lab('skin'),hr=lab('hair'),ey=lab('eye');
+  const s=lab('skin'),hr=lab('hair')||lab('brow'),ey=lab('eye');
   if(!s){$('fErr').textContent='Marca al menos tu piel en la foto.';return}
   if(s.L<15||s.L>92){$('fErr').textContent='La zona de piel marcada parece demasiado oscura o quemada por la luz. Prueba otra zona o una foto con luz más uniforme.';return}
   $('fErr').textContent='';
   // Temperatura
-  let temp=clamp((s.h-56)/9)*.55;
-  if(hr)temp+=(hr.C<5?-.5:clamp((hr.C-9)/7))*.15;
+  let temp=clamp((s.h-48)/16)*.45;
+  if(hr&&hr.L>22){const warm=hr.h>25&&hr.h<85?clamp((hr.C-10)/10):-.3;temp+=(hr.C<6?-.3:warm)*.4}
   temp+=(radio('veins')+radio('metal')+radio('white'))*.12;temp=clamp(temp);
   // Valor (claro / profundo)
-  const parts=[[(s.L-60)/14,.5]];if(hr)parts.push([(hr.L-32)/22,.3]);if(ey)parts.push([(ey.L-38)/14,.2]);
-  const wsum=parts.reduce((a,p)=>a+p[1],0);const value=clamp(parts.reduce((a,p)=>a+p[0]*p[1],0)/wsum);
+  const parts=[[(s.L-60)/14,.55]];if(hr)parts.push([(hr.L-32)/22,.35]);if(ey)parts.push([(ey.L-38)/14,.1]);
+  const wsum=parts.reduce((a,p)=>a+p[1],0);const value=clamp(parts.reduce((a,p)=>a+clamp(p[0],-1.5,1.5)*p[1],0)/wsum);
   // Claridad (brillante / suave)
-  let contrast=hr?Math.abs(s.L-hr.L):20;if(ey)contrast=Math.max(contrast,Math.abs(s.L-ey.L)*.9);
-  const cp=[[(contrast-30)/16,.55],[(s.C-21)/7,.15]];if(ey)cp.push([(ey.C-12)/10,.3]);
+  let contrast=hr?Math.abs(s.L-hr.L):20;if(ey)contrast=Math.max(contrast,Math.abs(s.L-ey.L)*.6);
+  const cp=[[(contrast-30)/16,.55],[(s.C-21)/7,.15]];if(ey)cp.push([(ey.C-12)/10,.2]);
   const cw=cp.reduce((a,p)=>a+p[1],0);const clar=clamp(cp.reduce((a,p)=>a+p[0]*p[1],0)/cw);
   const pick=ax=>{
     if(ax==='v')return value>=0?(temp>=0?'light-spring':'light-summer'):(temp>=0?'deep-autumn':'deep-winter');
@@ -460,6 +470,7 @@ function showSeason(key,alt,ax,gap){
   const S=SEASONS[key];SEASON=key;
   $('sHero').style.background=S.bg;{const [r,g,b]=[1,3,5].map(i=>parseInt(S.bg.slice(i,i+2),16));$('sHero').style.color=(.299*r+.587*g+.114*b)>150?'#1b1418':'#fff'}$('sName').textContent=S.name;$('sDesc').textContent=S.desc;
   $('sAlt').textContent=gap<.15?`Estás cerca de ${SEASONS[alt].name}: si algunos colores de tu paleta no te convencen, prueba también esa.`:`Segunda opción: ${SEASONS[alt].name}.`;
+  if(Math.abs(ax.temp)<.12)$('sAlt').textContent+=' Tu subtono sale casi neutro: responder a las tres preguntas ayuda mucho a afinar.';
   const bars=[['Fría',ax.temp,'Cálida'],['Profunda',ax.value,'Clara'],['Suave',ax.clar,'Brillante']];
   $('axes').innerHTML=bars.map(([a,v,b])=>`<div class="axis"><span>${a}</span><div class="tr"><b style="left:${(v+1)*50}%"></b></div><span>${b}</span></div>`).join('');
   chips(S.pal,$('pal'),'pal');chips(S.neu,$('neu'),'neu');chips(S.avoid,$('avoid'),'avoid');
@@ -478,6 +489,79 @@ $('fRes').addEventListener('click',e=>{
   if(bad)setDrape('dBad',c.h,'Te apaga: '+c.n,'dBadL');else setDrape('dGood',c.h,'Te favorece: '+c.n,'dGoodL');
 });
 
+/* ---------- Detección automática (MediaPipe, en el navegador) ---------- */
+let VIS=null;const MODELS={};
+function vision(){
+  if(!VIS)VIS=import('./mp/vision_bundle.mjs').then(m=>({m,fs:{wasmLoaderPath:new URL('mp/vision_wasm_internal.js',location.href).href,wasmBinaryPath:new URL('mp/vision_wasm_internal.wasm',location.href).href}}));
+  return VIS;
+}
+async function model(kind){
+  if(!MODELS[kind])MODELS[kind]=vision().then(({m,fs})=>kind==='hair'
+    ?m.ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:'mp/hair_segmenter.tflite',delegate:'CPU'},runningMode:'IMAGE',outputCategoryMask:false,outputConfidenceMasks:true})
+    :kind==='face'?m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'mp/face_landmarker.task',delegate:'CPU'},runningMode:'IMAGE',numFaces:1})
+    :m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'mp/pose_landmarker_lite.task',delegate:'CPU'},runningMode:'IMAGE',numPoses:1,outputSegmentationMasks:true}));
+  MODELS[kind].catch(()=>{delete MODELS[kind];VIS=null});
+  return MODELS[kind];
+}
+function status(id,msg,busy){const e=$(id);e.hidden=!msg;e.textContent=msg||'';e.classList.toggle('busy',!!busy)}
+const labOf=p=>labOfLin(p.map(lin));
+const dE=(a,b)=>Math.hypot(a.L-b.L,a.a-b.a,a.b-b.b);
+function pixCircle(src,x,y,r0,r1){const {data,width:w,height:h}=src.data,out=[];const R=Math.ceil(r1),st=Math.max(1,Math.round(R/14));
+  for(let j=-R;j<=R;j+=st)for(let i=-R;i<=R;i+=st){const q=Math.hypot(i,j);if(q>r1||q<r0)continue;const px=Math.round(x+i),py=Math.round(y+j);if(px<0||py<0||px>=w||py>=h)continue;const k=(py*w+px)*4;out.push([data[k],data[k+1],data[k+2]])}return out}
+function pixRect(src,x0,y0,x1,y1){const {data,width:w,height:h}=src.data,out=[];[x0,x1]=[Math.max(0,Math.min(x0,x1)),Math.min(w-1,Math.max(x0,x1))];[y0,y1]=[Math.max(0,Math.min(y0,y1)),Math.min(h-1,Math.max(y0,y1))];
+  const st=Math.max(1,Math.round(Math.sqrt((x1-x0)*(y1-y0)/2500)));for(let y=Math.round(y0);y<=y1;y+=st)for(let x=Math.round(x0);x<=x1;x+=st){const k=(y*w+x)*4;out.push([data[k],data[k+1],data[k+2]])}return out}
+const lum=p=>.299*p[0]+.587*p[1]+.114*p[2];
+function trim(a,lo,hi){a=a.slice().sort((p,q)=>lum(p)-lum(q));return a.slice(Math.floor(a.length*lo),Math.max(Math.floor(a.length*lo)+1,Math.ceil(a.length*(1-hi))))}
+function medRGB(a){const m=c=>{const v=a.map(p=>p[c]).sort((p,q)=>p-q);return v[v.length>>1]};return [m(0),m(1),m(2)]}
+async function autoFace(){
+  status('fStat','Cargando el analizador (la primera vez tarda unos segundos)…',true);
+  let lm=null;
+  try{const fl=await model('face');status('fStat','Buscando tu cara…',true);lm=fl.detect(F.src.c).faceLandmarks?.[0]}catch(e){console.error(e)}
+  F.autoOk=false;
+  if(!lm){status('fStat','No hemos encontrado una cara clara en la foto. Prueba con una foto de frente y bien iluminada, o marca tú la piel, el pelo y los ojos tocando en la foto.');return false}
+  const W=F.src.c.width,H=F.src.c.height,P=i=>({x:lm[i].x*W,y:lm[i].y*H}),d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const fw=d(P(234),P(454)),fh=d(P(10),P(152)),nose=P(1);
+  // Piel: mejillas y frente
+  let sk=[];for(const i of [50,280,151,205,425])sk=sk.concat(pixCircle(F.src,P(i).x,P(i).y,0,fw*.035));
+  const skin=medRGB(trim(sk,.15,.15)),skL=labOf(skin);
+  F.pts.skin={...P(50),rgb:skin,auto:true};
+  // Ojos: anillo del iris (sin pupila ni brillos ni párpado)
+  let ir=[];for(const [c,e] of [[468,469],[473,474]]){const C=P(c),r=d(C,P(e));ir=ir.concat(pixCircle(F.src,C.x,C.y,r*.3,r*.85))}
+  ir=ir.filter(p=>dE(labOf(p),skL)>12);
+  if(ir.length>8)F.pts.eye={...P(468),rgb:medRGB(trim(ir,.1,.2)),auto:true};
+  // Blanco del ojo: referencia para corregir la luz de la foto
+  let sc=[];const corners=[33,133,362,263].map(P);
+  for(const [c,e] of [[468,469],[473,474]]){const C=P(c),r=d(C,P(e));corners.filter(k=>d(k,C)<fw*.25).forEach(k=>{const q=d(k,C);if(q>r*1.4)sc=sc.concat(pixCircle(F.src,C.x+(k.x-C.x)*(r*1.35/q+.25*(1-r*1.35/q)),C.y+(k.y-C.y)*(r*1.35/q+.25*(1-r*1.35/q)),0,r*.4))})}
+  if(sc.length>4){const w=medRGB(trim(sc,.85,.02));const l=labOf(w);if(l.L>50&&l.L>skL.L+3&&l.C<15)F.pts.white={...P(468),rgb:w,auto:true}}
+  // Cejas
+  let br=[];for(const i of [70,63,105,66,107,336,296,334,293,300])br=br.concat(pixCircle(F.src,P(i).x,P(i).y,0,fw*.015));
+  br=br.filter(p=>dE(labOf(p),skL)>6);
+  if(br.length>8)F.pts.brow={...P(105),rgb:medRGB(trim(br,0,.5)),auto:true};
+  // Pelo: segmentación de pelo con IA
+  F.noHair=true;const top=P(10);
+  try{
+    const hs=await model('hair'),res=hs.segment(F.src.c),mk=res.confidenceMasks?.[res.confidenceMasks.length-1];
+    if(mk){
+      const mw=mk.width,mh=mk.height,cf=mk.getAsFloat32Array(),{data,width:w,height:h}=F.src.data;
+      const st=Math.max(1,Math.floor(Math.sqrt(mw*mh/40000))),hp=[];let best=null,bd=1e9;const ref={x:top.x,y:top.y-fh*.12};
+      for(let y=0;y<mh;y+=st)for(let x=0;x<mw;x+=st){if(cf[y*mw+x]<.75)continue;const px=Math.round(x/mw*w),py=Math.round(y/mh*h),k=(py*w+px)*4;hp.push([data[k],data[k+1],data[k+2]]);const dd=Math.hypot(px-ref.x,py-ref.y);if(dd<bd){bd=dd;best={x:px,y:py}}}
+      res.confidenceMasks.forEach(m=>m.close());
+      F.hairAt=(px,py)=>cf[Math.min(mh-1,Math.round(py/h*mh))*mw+Math.min(mw-1,Math.round(px/w*mw))]>.4;
+      if(hp.length*st*st/(mw*mh)*w*h>fw*fh*.04){F.pts.hair={...best,rgb:medRGB(trim(hp,.5,.08)),auto:true};F.noHair=false}
+    }
+  }catch(e){console.error(e)}
+  // Referencia blanca: folio, pared o prenda blanca fuera de la cara
+  {const {data,width:w,height:h}=F.src.data,xs2=lm.map(p=>p.x*W),ys2=lm.map(p=>p.y*H);
+   const bx0=Math.min(...xs2)-fw*.15,bx1=Math.max(...xs2)+fw*.15,by0=Math.min(...ys2)-fh*.3,by1=Math.max(...ys2)+fh*.1;
+   const st=Math.max(1,Math.floor(Math.sqrt(w*h/40000)));let tot=0;const wp=[];let at=null;
+   for(let y=0;y<h;y+=st)for(let x=0;x<w;x+=st){tot++;if(x>bx0&&x<bx1&&y>by0&&y<by1)continue;if(F.hairAt&&F.hairAt(x,y))continue;const k=(y*w+x)*4,p=[data[k],data[k+1],data[k+2]];if(Math.min(...p)>=250)continue;const l=labOf(p);if(l.L>65&&l.C<18){wp.push(p);at=at||{x,y}}}
+   if(wp.length>tot*.015)F.pts.white={...at,rgb:medRGB(trim(wp,.5,.02)),auto:true,paper:true};}
+  F.autoOk=true;
+  const wb=F.pts.white?(F.pts.white.paper?' Hemos encontrado algo blanco en la foto y lo hemos usado para corregir la luz.':' Hemos corregido la luz de la foto usando el blanco de tus ojos.'):' Consejo: si sujetas un folio blanco junto a tu cara, corregimos la luz y el resultado es más preciso.';
+  status('fStat',(F.noHair?'Listo. No vemos bien tu pelo (puede que lo tengas recogido, muy corto o del color del fondo), así que usamos el color de tus cejas.':'Listo: hemos detectado tu piel, tu pelo, tus cejas y tus ojos.')+wb);
+  return true;
+}
+
 /* ---------- Cuerpo ---------- */
 const STEPS=[['sL','Hombro izquierdo (extremo exterior)'],['sR','Hombro derecho (extremo exterior)'],['wL','Cintura, lado izquierdo (parte más estrecha)'],['wR','Cintura, lado derecho'],['hL','Cadera, lado izquierdo (parte más ancha)'],['hR','Cadera, lado derecho'],['top','Parte de arriba de la cabeza'],['feet','Suelo, a la altura de los pies']];
 const B={src:null,pts:[],zoom:1,mode:'photo'};const bCan=$('bCan');
@@ -495,9 +579,41 @@ async function loadBody(file){
   $('bErr').textContent='';
   try{B.src=await loadFile(file)}catch(e){$('bErr').textContent=e.message;return}
   B.pts=[];B.zoom=1;$('bZoom').value=1;$('bDrop').hidden=true;bCan.hidden=false;$('bBar').hidden=false;drawBody();renderSteps();
+  await autoBody();
+}
+async function autoBody(){
+  status('bStat','Cargando el analizador de postura (la primera vez tarda unos segundos)…',true);
+  let res=null;
+  try{const pl=await model('pose');status('bStat','Midiendo tu silueta…',true);res=pl.detect(B.src.c)}catch(e){console.error(e)}
+  const lm=res?.landmarks?.[0],mk=res?.segmentationMasks?.[0];
+  if(!lm||!mk){status('bStat','No hemos podido detectar tu cuerpo. Usa una foto de cuerpo entero, de frente, o marca los puntos tocando en la foto.');res?.segmentationMasks?.forEach(m=>m.close());return}
+  const W=B.src.c.width,H=B.src.c.height,mw=mk.width,mh=mk.height,mask=mk.getAsFloat32Array().slice();res.segmentationMasks.forEach(m=>m.close());
+  const P=i=>({x:lm[i].x*W,y:lm[i].y*H,v:lm[i].visibility??1});
+  const on=(x,y)=>{const mx=Math.round(x/W*(mw-1)),my=Math.round(y/H*(mh-1));return mx>=0&&my>=0&&mx<mw&&my<mh&&mask[my*mw+mx]>.5};
+  const sh=[P(11),P(12)],hp=[P(23),P(24)],el=[P(13),P(14)],wr=[P(15),P(16)];
+  const shY=(sh[0].y+sh[1].y)/2,hipY=(hp[0].y+hp[1].y)/2,T=hipY-shY,cx=(sh[0].x+sh[1].x+hp[0].x+hp[1].x)/4;
+  if(T<10){status('bStat','La foto no parece de cuerpo entero y de frente. Marca los puntos tocando en la foto.');return}
+  const st=Math.max(1,W/400);
+  function run(y,lim){let x0=cx,x1=cx;if(!on(cx,y))return null;while(x0>0&&on(x0-st,y))x0-=st;while(x1<W-1&&on(x1+st,y))x1+=st;if(lim){x0=Math.max(x0,lim[0]);x1=Math.min(x1,lim[1])}return {x0,x1,w:x1-x0,y}}
+  function scan(y0,y1,best){let r=null;for(let y=y0;y<=y1;y+=Math.max(1,T/60)){const q=run(y,best.lim);if(q&&(!r||(best.max?q.w>r.w:q.w<r.w)))r=q}return r}
+  const elx=el.map(p=>p.x).sort((a,b)=>a-b),wrx=wr.map(p=>p.x).sort((a,b)=>a-b);
+  const sd=Math.hypot(sh[0].x-sh[1].x,sh[0].y-sh[1].y),hd=Math.hypot(hp[0].x-hp[1].x,hp[0].y-hp[1].y),scx=(sh[0].x+sh[1].x)/2,hcx=(hp[0].x+hp[1].x)/2;
+  const S=scan(shY,shY+T*.12,{max:1,lim:[scx-sd*.68,scx+sd*.68]});
+  const Wt=scan(shY+T*.45,hipY-T*.02,{max:0,lim:elx[1]-elx[0]>T*.3?elx:null});
+  const hl=[hcx-hd*1.05,hcx+hd*1.05];const Hp=scan(hipY-T*.05,hipY+T*.3,{max:1,lim:wrx[1]-wrx[0]>T*.3?[Math.max(wrx[0],hl[0]),Math.min(wrx[1],hl[1])]:hl});
+  if(!S||!Wt||!Hp){status('bStat','No hemos podido separar bien tu silueta del fondo. Marca los puntos tocando en la foto.');return}
+  let topY=null;const nx=P(0).x;for(let y=0;y<shY;y+=st){if(on(nx,y)){topY=y;break}}
+  const feetY=Math.max(...[29,30,31,32].map(i=>P(i).y));
+  B.pts=[{x:S.x0,y:S.y},{x:S.x1,y:S.y},{x:Wt.x0,y:Wt.y},{x:Wt.x1,y:Wt.y},{x:Hp.x0,y:Hp.y},{x:Hp.x1,y:Hp.y}];
+  const full=topY!=null&&feetY<H*1.02&&[27,28].every(i=>P(i).v>.5);
+  if(full)B.pts.push({x:nx,y:topY},{x:nx,y:Math.min(H-1,feetY)});
+  drawBody();renderSteps();
+  const armsTouch=Wt.w>=S.w*.98,armsUp=wr.some(p=>p.y<shY+T*.3),turned=sd<T*.45;
+  status('bStat',(full?'Listo: hemos medido hombros, cintura, cadera y la proporción de tus piernas.':'Listo: hemos medido hombros, cintura y cadera (no se ven tus pies, así que no calculamos la proporción de las piernas).')+(armsUp?' Tienes los brazos levantados o doblados: para medir mejor, usa una foto con los brazos relajados a los lados.':'')+(turned?' Parece que estás de lado: la medición es más fiable de frente.':'')+(armsTouch&&!armsUp?' Parece que tus brazos tocan la cintura: si el resultado no te encaja, repite la foto con los brazos separados.':'')+' Si algún punto no está bien, pulsa Deshacer y márcalo tú.');
 }
 setupDrop($('bDrop'),[$('bFile'),$('bFile2')],loadBody);
 bCan.addEventListener('click',e=>{if(B.pts.length>=STEPS.length)return;const r=bCan.getBoundingClientRect();B.pts.push({x:(e.clientX-r.left)/r.width*B.src.c.width,y:(e.clientY-r.top)/r.height*B.src.c.height});drawBody();renderSteps()});
+$('bAuto').addEventListener('click',()=>{if(B.src){B.pts=[];drawBody();renderSteps();autoBody()}});
 $('bUndo').addEventListener('click',()=>{B.pts.pop();drawBody();renderSteps()});
 $('bReset').addEventListener('click',()=>{B.pts=[];drawBody();renderSteps()});
 $('bZoom').addEventListener('input',e=>{B.zoom=+e.target.value;drawBody()});
