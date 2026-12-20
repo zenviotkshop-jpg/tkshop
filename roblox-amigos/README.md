@@ -52,6 +52,32 @@ Para crear un **minijuego nuevo**:
 
 No hace falta tocar la interfaz: el cliente sabe dibujar cualquier vista.
 
+## Robux, espera de resultados y frases propias
+
+**Espera antes de los resultados.** Al terminar «¿Cuánto me conoces?» (cada turno), el «Test de amistad» y «¿Quién es más probable…?», sale una cuenta atrás de 2:30 antes de los resultados. Se cambia en `Config.ESPERA_RESULTADOS` (en segundos; con `0` no hay espera).
+
+**Qué se puede comprar** (precios en `Config.PRODUCTOS` y `Config.VIP`):
+
+| Producto | Precio | Qué hace |
+|---|---|---|
+| ⏩ Saltar espera | R$ 25 | Quita la cuenta atrás para toda la sala |
+| ✏️ Cambiar respuesta | R$ 10 | Deja volver a responder o votar (conoces, amistad, probable) |
+| 💡 Pista 50/50 | R$ 15 | Tacha dos respuestas falsas en «¿Cuánto me conoces?» |
+| 🔁 Otra carta | R$ 10 | Otra carta en «Verdad o reto» cuando ya se usó el cambio gratis |
+| 👑 Pase VIP (Game Pass) | R$ 199 | Sin esperas para toda su sala, corona y 15 frases propias en vez de 5 |
+
+Si alguien compra algo y ya no se puede usar (por ejemplo, otro saltó la espera antes), se le guarda para la próxima vez.
+
+**Cómo ponerlos a la venta:**
+1. Publica el juego (*File → Publish to Roblox*).
+2. En [Creator Hub](https://create.roblox.com/dashboard/creations), abre el juego → *Monetization → Developer Products* y crea los 4 productos con el precio que quieras.
+3. En *Monetization → Passes* crea el pase VIP.
+4. Copia cada ID en `id = ...` de `Config.PRODUCTOS` y `Config.VIP`, recompila y vuelve a publicar.
+
+Mientras un ID sea `0`, en Studio la compra se simula gratis para poder probarla; en un servidor real sale el aviso «todavía no está a la venta». Las compras se registran en el DataStore `NocheDeAmigos_Compras_v1` y nunca se aplican dos veces. Para probar en Studio, activa *Game Settings → Security → Enable Studio Access to API Services*.
+
+**Frases propias en «¿Quién es más probable…?».** En la sala de espera cada jugador puede escribir sus frases (5, o 15 con VIP; 30 por sala). Pasan por el filtro de texto obligatorio de Roblox y salen en la partida con el nombre de quien la escribió. El anfitrión puede borrarlas. Los límites están en `Config.FRASES_PROPIAS`.
+
 ## Estructura
 
 ```
@@ -62,6 +88,8 @@ src/server/Main.server.luau       Arranque del servidor
 src/server/Lobby.luau             Escenario: jardín, hoguera, sofás, luces, puestos
 src/server/Salas.luau             Salas: crear, unirse, salir, anfitrión, envío de pantallas
 src/server/Util.luau              Ayudas comunes
+src/server/Compras.luau           Robux: productos, pase VIP, recibos y compras guardadas
+src/server/Filtro.luau            Filtro de texto de Roblox para las frases propias
 src/server/Juegos/*.luau          Lógica de cada minijuego
 src/client/Interfaz.client.luau   Menú, salas y dibujo de las pantallas
 ```

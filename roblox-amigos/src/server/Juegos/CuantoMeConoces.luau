@@ -58,6 +58,7 @@ local function nuevoTurno(sala)
 	d.i = 1
 	d.fase = "pregunta"
 	d.resp = {}
+	d.pistas = {}
 	d.puntos = {}
 	d.idTurno = (d.idTurno or 0) + 1
 end
@@ -91,9 +92,14 @@ function Juego.accion(sala, jugador: Player, tipo: string, valor: any)
 		d.i += 1
 		if d.i > #d.preguntas then
 			d.fase = "final"
+			-- Espera de pago antes de los resultados del turno
+			if sala.iniciarEspera then
+				sala.iniciarEspera()
+			end
 		else
 			d.fase = "pregunta"
 			d.resp = {}
+			d.pistas = {}
 		end
 	elseif tipo == "otroTurno" and d.fase == "final" and jugador == sala.anfitrion then
 		d.turno = d.turno % #d.orden + 1
@@ -121,6 +127,56 @@ function Juego.alSalir(sala, jugador: Player)
 	end
 end
 
+---------------------------------------------------------------------------
+-- Compras con Robux
+---------------------------------------------------------------------------
+
+function Juego.puedeUsar(sala, jugador: Player, producto: string): (boolean, string?)
+	local d = sala.datos
+	if d.fase ~= "pregunta" then
+		return false, "Solo mientras se responde una pregunta"
+	end
+	if producto == "CambiarRespuesta" then
+		if d.resp[jugador] == nil then
+			return false, "Todavía no has respondido"
+		end
+		return true
+	elseif producto == "Pista" then
+		if jugador == d.prota then
+			return false, "¡No necesitas pista para responder sobre ti! 😄"
+		elseif d.resp[jugador] ~= nil then
+			return false, "Ya has respondido"
+		elseif d.resp[d.prota] == nil then
+			return false, "La pista se puede usar cuando " .. d.prota.DisplayName .. " haya respondido"
+		elseif d.pistas[jugador] then
+			return false, "Ya has usado la pista en esta pregunta"
+		end
+		return true
+	end
+	return false
+end
+
+function Juego.usar(sala, jugador: Player, producto: string): boolean
+	if not Juego.puedeUsar(sala, jugador, producto) then
+		return false
+	end
+	local d = sala.datos
+	if producto == "CambiarRespuesta" then
+		d.resp[jugador] = nil
+		return true
+	end
+	-- Pista 50/50: quitar dos respuestas incorrectas al azar
+	local q = d.preguntas[d.i]
+	local incorrectas = {}
+	for idx = 1, #q.opciones do
+		if idx ~= d.resp[d.prota] then
+			table.insert(incorrectas, idx)
+		end
+	end
+	d.pistas[jugador] = Util.tomar(incorrectas, 2)
+	return true
+end
+
 function Juego.vista(sala, jugador: Player)
 	local d = sala.datos
 	local prota: Player = d.prota
@@ -138,6 +194,13 @@ function Juego.vista(sala, jugador: Player)
 		else
 			detalle = "Elige lo que crees que ha respondido " .. nombre .. "."
 		end
+		local botones = {}
+		if Juego.puedeUsar(sala, jugador, "Pista") then
+			table.insert(botones, { accion = "comprar", valor = "Pista" })
+		end
+		if Juego.puedeUsar(sala, jugador, "CambiarRespuesta") then
+			table.insert(botones, { accion = "comprar", valor = "CambiarRespuesta" })
+		end
 		return {
 			clave = clave,
 			titulo = esProta and "🧠 Responde sobre ti" or ("🧠 ¿Cuánto conoces a " .. nombre .. "?"),
@@ -145,7 +208,9 @@ function Juego.vista(sala, jugador: Player)
 			texto = esProta and q.yo or string.format(q.otro, nombre),
 			opciones = q.opciones,
 			elegida = d.resp[jugador],
+			descartadas = d.pistas[jugador],
 			detalle = detalle,
+			botones = botones,
 		}
 	elseif d.fase == "revelar" then
 		local correcta = d.resp[prota]

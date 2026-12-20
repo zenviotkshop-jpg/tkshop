@@ -82,6 +82,78 @@ Config.JUEGOS = {
 	},
 }
 
+---------------------------------------------------------------------------
+-- Espera antes de los resultados
+---------------------------------------------------------------------------
+
+-- Segundos de espera antes de enseñar los resultados finales (2 min 30 s).
+-- Se puede saltar pagando "SaltarEspera" o si alguien de la sala es VIP.
+-- Pon 0 para quitar la espera.
+Config.ESPERA_RESULTADOS = 150
+
+---------------------------------------------------------------------------
+-- Robux
+-- Crea cada producto en Creator Hub (tu juego > Monetización > Developer
+-- Products / Passes) y copia aquí su ID. El precio se pone allí; el de
+-- aquí es solo el que se muestra mientras el ID siga a 0.
+-- Con el ID a 0, en Studio las compras se simulan gratis para poder probar.
+---------------------------------------------------------------------------
+
+Config.PRODUCTOS = {
+	SaltarEspera = {
+		id = 0,
+		nombre = "Saltar espera",
+		emoji = "⏩",
+		descripcion = "Enseña los resultados ya, para toda la sala",
+		precio = 25,
+	},
+	CambiarRespuesta = {
+		id = 0,
+		nombre = "Cambiar respuesta",
+		emoji = "✏️",
+		descripcion = "Vuelve a elegir mientras los demás responden",
+		precio = 10,
+	},
+	Pista = {
+		id = 0,
+		nombre = "Pista 50/50",
+		emoji = "💡",
+		descripcion = "Quita dos respuestas incorrectas",
+		precio = 15,
+	},
+	CartaExtra = {
+		id = 0,
+		nombre = "Otra carta",
+		emoji = "🔁",
+		descripcion = "Cambia tu verdad o reto otra vez",
+		precio = 10,
+	},
+}
+
+Config.VIP = {
+	id = 0,
+	nombre = "Pase VIP",
+	emoji = "👑",
+	precio = 199,
+	ventajas = {
+		"Sin esperas de resultados para toda tu sala",
+		"Corona 👑 junto a tu nombre",
+		"Hasta 15 frases propias en «¿Quién es más probable…?» (en vez de 5)",
+	},
+}
+
+---------------------------------------------------------------------------
+-- Frases propias (¿Quién es más probable que…?)
+---------------------------------------------------------------------------
+
+Config.FRASES_PROPIAS = {
+	porJugador = 5,
+	porJugadorVIP = 15,
+	maxSala = 30,
+	largoMin = 4,
+	largoMax = 80,
+}
+
 function Config.juego(id: string)
 	for _, j in Config.JUEGOS do
 		if j.id == id then
@@ -105,11 +177,430 @@ return Config
       <Properties>
         <string name="Name">Fiesta</string>
       </Properties>
-      <Item class="Folder" referent="10">
+      <Item class="ModuleScript" referent="10">
+        <Properties>
+          <string name="Name">Compras</string>
+          <string name="Source"><![CDATA[-- Compras con Robux: productos de un solo uso (Developer Products) y el
+-- pase VIP (Game Pass).
+--
+-- Cómo funciona una compra:
+--   1. El jugador pulsa un botón de pago. Antes de cobrar se comprueba que
+--      se puede usar ahora mismo (p. ej. que haya una espera que saltar).
+--   2. Si ya tiene una compra guardada de ese producto, se usa esa.
+--   3. Si no, Roblox le enseña la ventana de compra.
+--   4. Roblox llama a ProcessReceipt: se guarda la compra en el DataStore
+--      (nunca dos veces la misma) y se aplica. Si ya no se puede aplicar
+--      (la espera acabó mientras pagaba), se queda guardada para la próxima.
+--
+-- Con el ID de un producto a 0, en Studio la compra se simula gratis.
+
+local DataStoreService = game:GetService("DataStoreService")
+local MarketplaceService = game:GetService("MarketplaceService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Aviso: RemoteEvent = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Aviso")
+
+local Compras = {}
+
+-- Salas rellena estas funciones al arrancar
+Compras.puedeUsar = function(_jugador: Player, _clave: string): (boolean, string?)
+	return false, nil
+end
+Compras.aplicar = function(_jugador: Player, _clave: string): boolean
+	return false
+end
+Compras.alCambiar = function(_jugador: Player) end
+
+local almacen
+do
+	local ok, resultado = pcall(function()
+		return DataStoreService:GetDataStore("NocheDeAmigos_Compras_v1")
+	end)
+	if ok then
+		almacen = resultado
+	end
+end
+
+local datos: { [Player]: { creditos: { [string]: number } } } = {}
+local pendiente: { [Player]: string } = {}
+local precios: { [string]: number } = {}
+local claveDeProducto: { [number]: string } = {}
+for clave, p in Config.PRODUCTOS do
+	if p.id ~= 0 then
+		claveDeProducto[p.id] = clave
+	end
+end
+
+local function clave(jugador: Player)
+	return "j_" .. jugador.UserId
+end
+
+local function avisar(jugador: Player, texto: string)
+	if jugador.Parent == Players then
+		Aviso:FireClient(jugador, texto)
+	end
+end
+
+---------------------------------------------------------------------------
+-- Consultas
+---------------------------------------------------------------------------
+
+function Compras.esVIP(jugador: Player): boolean
+	return jugador:GetAttribute("VIP") == true
+end
+
+function Compras.creditos(jugador: Player): { [string]: number }
+	local d = datos[jugador]
+	return d and d.creditos or {}
+end
+
+function Compras.precio(claveProducto: string): number
+	if claveProducto == "VIP" then
+		return precios.VIP or Config.VIP.precio
+	end
+	return precios[claveProducto] or Config.PRODUCTOS[claveProducto].precio
+end
+
+-- Texto para un botón de pago: "⏩ Saltar espera · R$ 25" o "(tienes 2)"
+function Compras.textoBoton(jugador: Player, claveProducto: string): string
+	local p = Config.PRODUCTOS[claveProducto]
+	local n = Compras.creditos(jugador)[claveProducto] or 0
+	if n > 0 then
+		return p.emoji .. " " .. p.nombre .. " (tienes " .. n .. ")"
+	end
+	return p.emoji .. " " .. p.nombre .. " · R$ " .. Compras.precio(claveProducto)
+end
+
+---------------------------------------------------------------------------
+-- Guardado de compras
+---------------------------------------------------------------------------
+
+local function cargar(jugador: Player)
+	local guardado = nil
+	if almacen then
+		local ok, res = pcall(function()
+			return almacen:GetAsync(clave(jugador))
+		end)
+		if not ok then
+			warn("[Compras] No se pudieron cargar las compras de", jugador.Name, res)
+			return -- sin datos cargados no se procesan recibos (se reintentan)
+		end
+		guardado = res
+	end
+	local creditos = {}
+	if type(guardado) == "table" and type(guardado.creditos) == "table" then
+		for k, v in guardado.creditos do
+			if Config.PRODUCTOS[k] and type(v) == "number" then
+				creditos[k] = v
+			end
+		end
+	end
+	datos[jugador] = { creditos = creditos }
+end
+
+-- Gasta una compra guardada (en memoria y en el DataStore)
+local function consumir(jugador: Player, claveProducto: string)
+	local d = datos[jugador]
+	if not d then
+		return
+	end
+	d.creditos[claveProducto] = math.max((d.creditos[claveProducto] or 0) - 1, 0)
+	if almacen then
+		task.spawn(function()
+			pcall(function()
+				almacen:UpdateAsync(clave(jugador), function(viejo)
+					viejo = viejo or { creditos = {}, recibos = {} }
+					viejo.creditos = viejo.creditos or {}
+					viejo.creditos[claveProducto] = math.max((viejo.creditos[claveProducto] or 0) - 1, 0)
+					return viejo
+				end)
+			end)
+		end)
+	end
+end
+
+-- Intenta usar una compra guardada ahora mismo
+local function intentarUsar(jugador: Player, claveProducto: string): boolean
+	if (Compras.creditos(jugador)[claveProducto] or 0) <= 0 then
+		return false
+	end
+	local ok = Compras.puedeUsar(jugador, claveProducto)
+	if ok and Compras.aplicar(jugador, claveProducto) then
+		consumir(jugador, claveProducto)
+		Compras.alCambiar(jugador)
+		return true
+	end
+	return false
+end
+
+-- Se acaba de conseguir una unidad de un producto: usarla si se esperaba
+local function recibido(jugador: Player, claveProducto: string)
+	local esperaba = pendiente[jugador] == claveProducto
+	pendiente[jugador] = nil
+	if esperaba and intentarUsar(jugador, claveProducto) then
+		return
+	end
+	local p = Config.PRODUCTOS[claveProducto]
+	avisar(jugador, "💾 «" .. p.nombre .. "» guardado para la próxima vez")
+	Compras.alCambiar(jugador)
+end
+
+local function procesarRecibo(info)
+	local jugador = Players:GetPlayerByUserId(info.PlayerId)
+	local claveProducto = claveDeProducto[info.ProductId]
+	if not jugador or not claveProducto or not datos[jugador] then
+		-- Roblox lo reintentará más tarde (p. ej. cuando vuelva a entrar)
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+
+	local yaProcesado = false
+	if almacen then
+		local ok, err = pcall(function()
+			almacen:UpdateAsync(clave(jugador), function(viejo)
+				yaProcesado = false
+				viejo = viejo or { creditos = {}, recibos = {} }
+				viejo.creditos = viejo.creditos or {}
+				viejo.recibos = viejo.recibos or {}
+				if table.find(viejo.recibos, info.PurchaseId) then
+					yaProcesado = true
+					return nil -- no cambiar nada
+				end
+				viejo.creditos[claveProducto] = (viejo.creditos[claveProducto] or 0) + 1
+				table.insert(viejo.recibos, info.PurchaseId)
+				while #viejo.recibos > 50 do
+					table.remove(viejo.recibos, 1)
+				end
+				return viejo
+			end)
+		end)
+		if not ok then
+			warn("[Compras] Error guardando el recibo:", err)
+			return Enum.ProductPurchaseDecision.NotProcessedYet
+		end
+	end
+
+	if not yaProcesado then
+		local d = datos[jugador]
+		d.creditos[claveProducto] = (d.creditos[claveProducto] or 0) + 1
+		task.spawn(recibido, jugador, claveProducto)
+	end
+	return Enum.ProductPurchaseDecision.PurchaseGranted
+end
+
+---------------------------------------------------------------------------
+-- Pedir compras (desde los botones)
+---------------------------------------------------------------------------
+
+function Compras.pedir(jugador: Player, claveProducto: any)
+	local p = type(claveProducto) == "string" and Config.PRODUCTOS[claveProducto]
+	if not p then
+		return
+	end
+	if not datos[jugador] then
+		avisar(jugador, "Tus compras todavía se están cargando, prueba en unos segundos")
+		return
+	end
+	local ok, motivo = Compras.puedeUsar(jugador, claveProducto)
+	if not ok then
+		avisar(jugador, motivo or "Ahora mismo no se puede usar")
+		return
+	end
+	-- ¿Tiene una guardada?
+	if intentarUsar(jugador, claveProducto) then
+		return
+	end
+	if p.id == 0 then
+		if RunService:IsStudio() then
+			avisar(jugador, "🧪 Compra simulada (modo prueba, no se cobra)")
+			datos[jugador].creditos[claveProducto] = (datos[jugador].creditos[claveProducto] or 0) + 1
+			pendiente[jugador] = claveProducto
+			recibido(jugador, claveProducto)
+		else
+			avisar(jugador, "Este producto todavía no está a la venta")
+		end
+		return
+	end
+	pendiente[jugador] = claveProducto
+	MarketplaceService:PromptProductPurchase(jugador, p.id)
+end
+
+local function darVIP(jugador: Player)
+	if Compras.esVIP(jugador) then
+		return
+	end
+	jugador:SetAttribute("VIP", true)
+	avisar(jugador, "👑 ¡Ya eres VIP! Gracias por apoyar el juego")
+	Compras.alCambiar(jugador)
+	-- Corona sobre la cabeza si ya tiene personaje
+	if jugador.Character then
+		Compras.ponerCorona(jugador.Character)
+	end
+end
+
+function Compras.pedirVIP(jugador: Player)
+	if Compras.esVIP(jugador) then
+		avisar(jugador, "Ya eres VIP 👑")
+		return
+	end
+	if Config.VIP.id == 0 then
+		if RunService:IsStudio() then
+			avisar(jugador, "🧪 Pase VIP simulado (modo prueba, no se cobra)")
+			darVIP(jugador)
+		else
+			avisar(jugador, "El pase VIP todavía no está a la venta")
+		end
+		return
+	end
+	MarketplaceService:PromptGamePassPurchase(jugador, Config.VIP.id)
+end
+
+function Compras.ponerCorona(personaje: Model)
+	local cabeza = personaje:WaitForChild("Head", 10)
+	if not cabeza or cabeza:FindFirstChild("CoronaVIP") then
+		return
+	end
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "CoronaVIP"
+	gui.Size = UDim2.fromOffset(60, 40)
+	gui.StudsOffset = Vector3.new(0, 2.6, 0)
+	gui.AlwaysOnTop = false
+	local t = Instance.new("TextLabel")
+	t.Size = UDim2.fromScale(1, 1)
+	t.BackgroundTransparency = 1
+	t.TextScaled = true
+	t.Text = "👑"
+	t.Parent = gui
+	gui.Parent = cabeza
+end
+
+---------------------------------------------------------------------------
+-- Arranque
+---------------------------------------------------------------------------
+
+local function alEntrar(jugador: Player)
+	task.spawn(cargar, jugador)
+	if Config.VIP.id ~= 0 then
+		local ok, tiene = pcall(function()
+			return MarketplaceService:UserOwnsGamePassAsync(jugador.UserId, Config.VIP.id)
+		end)
+		if ok and tiene then
+			jugador:SetAttribute("VIP", true)
+		end
+	end
+	jugador.CharacterAdded:Connect(function(personaje)
+		if Compras.esVIP(jugador) then
+			Compras.ponerCorona(personaje)
+		end
+	end)
+	if jugador.Character and Compras.esVIP(jugador) then
+		task.spawn(Compras.ponerCorona, jugador.Character)
+	end
+end
+
+function Compras.iniciar()
+	MarketplaceService.ProcessReceipt = procesarRecibo
+
+	MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(jugador, idPase, comprado)
+		if comprado and idPase == Config.VIP.id then
+			darVIP(jugador)
+		end
+	end)
+	MarketplaceService.PromptProductPurchaseFinished:Connect(function(idUsuario, _idProducto, comprado)
+		-- Si cancela la ventana de compra, olvidamos lo que estaba pendiente
+		if not comprado then
+			local jugador = Players:GetPlayerByUserId(idUsuario)
+			if jugador then
+				pendiente[jugador] = nil
+			end
+		end
+	end)
+
+	Players.PlayerAdded:Connect(alEntrar)
+	for _, jugador in Players:GetPlayers() do
+		task.spawn(alEntrar, jugador)
+	end
+	Players.PlayerRemoving:Connect(function(jugador)
+		datos[jugador] = nil
+		pendiente[jugador] = nil
+	end)
+
+	-- Precios reales desde Roblox (los de Config son solo de reserva)
+	task.spawn(function()
+		for claveProducto, p in Config.PRODUCTOS do
+			if p.id ~= 0 then
+				local ok, info = pcall(function()
+					return MarketplaceService:GetProductInfo(p.id, Enum.InfoType.Product)
+				end)
+				if ok and info and info.PriceInRobux then
+					precios[claveProducto] = info.PriceInRobux
+				end
+			end
+		end
+		if Config.VIP.id ~= 0 then
+			local ok, info = pcall(function()
+				return MarketplaceService:GetProductInfo(Config.VIP.id, Enum.InfoType.GamePass)
+			end)
+			if ok and info and info.PriceInRobux then
+				precios.VIP = info.PriceInRobux
+			end
+		end
+	end)
+end
+
+-- Solo para pruebas
+Compras._datos = datos
+
+return Compras
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="11">
+        <Properties>
+          <string name="Name">Filtro</string>
+          <string name="Source"><![CDATA[-- Filtro de texto obligatorio de Roblox.
+-- Todo texto escrito por un jugador que vayan a ver otros jugadores tiene que
+-- pasar por TextService antes de mostrarse. Si el filtro falla, el texto NO
+-- se muestra (devuelve nil).
+-- Nota: en Studio el filtro no cambia nada; en el juego publicado sí.
+
+local TextService = game:GetService("TextService")
+
+local Filtro = {}
+
+-- Limpia espacios repetidos y recorta.
+function Filtro.limpiar(texto: string): string
+	texto = string.gsub(texto, "[%c]", " ")
+	texto = string.gsub(texto, "%s+", " ")
+	texto = string.gsub(texto, "^%s+", "")
+	texto = string.gsub(texto, "%s+$", "")
+	return texto
+end
+
+-- Devuelve el texto filtrado para enseñarlo a todos, o nil si no se pudo.
+function Filtro.paraTodos(texto: string, autor: Player): string?
+	local ok, resultado = pcall(function()
+		local filtrado = TextService:FilterStringAsync(texto, autor.UserId, Enum.TextFilterContext.PublicChat)
+		return filtrado:GetNonChatStringForBroadcastAsync()
+	end)
+	if ok and type(resultado) == "string" then
+		return resultado
+	end
+	warn("[Filtro] No se pudo filtrar el texto:", resultado)
+	return nil
+end
+
+return Filtro
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="Folder" referent="12">
         <Properties>
           <string name="Name">Juegos</string>
         </Properties>
-        <Item class="ModuleScript" referent="11">
+        <Item class="ModuleScript" referent="13">
           <Properties>
             <string name="Name">CuantoMeConoces</string>
             <string name="Source"><![CDATA[-- 🧠 ¿Cuánto me conoces?
@@ -172,6 +663,7 @@ local function nuevoTurno(sala)
 	d.i = 1
 	d.fase = "pregunta"
 	d.resp = {}
+	d.pistas = {}
 	d.puntos = {}
 	d.idTurno = (d.idTurno or 0) + 1
 end
@@ -205,9 +697,14 @@ function Juego.accion(sala, jugador: Player, tipo: string, valor: any)
 		d.i += 1
 		if d.i > #d.preguntas then
 			d.fase = "final"
+			-- Espera de pago antes de los resultados del turno
+			if sala.iniciarEspera then
+				sala.iniciarEspera()
+			end
 		else
 			d.fase = "pregunta"
 			d.resp = {}
+			d.pistas = {}
 		end
 	elseif tipo == "otroTurno" and d.fase == "final" and jugador == sala.anfitrion then
 		d.turno = d.turno % #d.orden + 1
@@ -235,6 +732,56 @@ function Juego.alSalir(sala, jugador: Player)
 	end
 end
 
+---------------------------------------------------------------------------
+-- Compras con Robux
+---------------------------------------------------------------------------
+
+function Juego.puedeUsar(sala, jugador: Player, producto: string): (boolean, string?)
+	local d = sala.datos
+	if d.fase ~= "pregunta" then
+		return false, "Solo mientras se responde una pregunta"
+	end
+	if producto == "CambiarRespuesta" then
+		if d.resp[jugador] == nil then
+			return false, "Todavía no has respondido"
+		end
+		return true
+	elseif producto == "Pista" then
+		if jugador == d.prota then
+			return false, "¡No necesitas pista para responder sobre ti! 😄"
+		elseif d.resp[jugador] ~= nil then
+			return false, "Ya has respondido"
+		elseif d.resp[d.prota] == nil then
+			return false, "La pista se puede usar cuando " .. d.prota.DisplayName .. " haya respondido"
+		elseif d.pistas[jugador] then
+			return false, "Ya has usado la pista en esta pregunta"
+		end
+		return true
+	end
+	return false
+end
+
+function Juego.usar(sala, jugador: Player, producto: string): boolean
+	if not Juego.puedeUsar(sala, jugador, producto) then
+		return false
+	end
+	local d = sala.datos
+	if producto == "CambiarRespuesta" then
+		d.resp[jugador] = nil
+		return true
+	end
+	-- Pista 50/50: quitar dos respuestas incorrectas al azar
+	local q = d.preguntas[d.i]
+	local incorrectas = {}
+	for idx = 1, #q.opciones do
+		if idx ~= d.resp[d.prota] then
+			table.insert(incorrectas, idx)
+		end
+	end
+	d.pistas[jugador] = Util.tomar(incorrectas, 2)
+	return true
+end
+
 function Juego.vista(sala, jugador: Player)
 	local d = sala.datos
 	local prota: Player = d.prota
@@ -252,6 +799,13 @@ function Juego.vista(sala, jugador: Player)
 		else
 			detalle = "Elige lo que crees que ha respondido " .. nombre .. "."
 		end
+		local botones = {}
+		if Juego.puedeUsar(sala, jugador, "Pista") then
+			table.insert(botones, { accion = "comprar", valor = "Pista" })
+		end
+		if Juego.puedeUsar(sala, jugador, "CambiarRespuesta") then
+			table.insert(botones, { accion = "comprar", valor = "CambiarRespuesta" })
+		end
 		return {
 			clave = clave,
 			titulo = esProta and "🧠 Responde sobre ti" or ("🧠 ¿Cuánto conoces a " .. nombre .. "?"),
@@ -259,7 +813,9 @@ function Juego.vista(sala, jugador: Player)
 			texto = esProta and q.yo or string.format(q.otro, nombre),
 			opciones = q.opciones,
 			elegida = d.resp[jugador],
+			descartadas = d.pistas[jugador],
 			detalle = detalle,
+			botones = botones,
 		}
 	elseif d.fase == "revelar" then
 		local correcta = d.resp[prota]
@@ -332,13 +888,17 @@ return Juego
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="12">
+        <Item class="ModuleScript" referent="14">
           <Properties>
             <string name="Name">QuienEsMasProbable</string>
             <string name="Source"><![CDATA[-- 👀 ¿Quién es más probable que…?
 -- Sale una frase y cada uno vota a alguien del grupo (también puedes votarte).
 -- Quien recibe más votos gana ese título. Al final se ve quién tiene más.
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Filtro = require(script.Parent.Parent.Filtro)
 local Util = require(script.Parent.Parent.Util)
 
 local Juego = { id = "probable" }
@@ -416,9 +976,23 @@ local function nuevaRonda(sala)
 	end
 end
 
+-- Frases para la partida: primero las propias de la sala, luego las del juego
+local function frasesDePartida(sala)
+	local lista = {}
+	local propias = Util.mezclar(sala.frasesPropias or {})
+	for i = 1, math.min(#propias, 15) do
+		table.insert(lista, { texto = propias[i].texto, autor = propias[i].autor })
+	end
+	local faltan = math.max(NUM_RONDAS - #lista, 0)
+	for _, f in Util.tomar(FRASES, faltan) do
+		table.insert(lista, { texto = f })
+	end
+	return Util.mezclar(lista)
+end
+
 function Juego.iniciar(sala)
 	sala.datos = {
-		frases = Util.tomar(FRASES, NUM_RONDAS),
+		frases = frasesDePartida(sala),
 		ronda = 1,
 		titulos = {},
 		partida = math.random(1, 1e6),
@@ -437,6 +1011,10 @@ function Juego.accion(sala, jugador: Player, tipo: string, valor: any)
 		d.ronda += 1
 		if d.ronda > #d.frases then
 			d.fase = "final"
+			-- Espera de pago antes del ranking final
+			if sala.iniciarEspera then
+				sala.iniciarEspera()
+			end
 		else
 			nuevaRonda(sala)
 		end
@@ -447,6 +1025,128 @@ end
 
 function Juego.alSalir(sala, _jugador: Player)
 	comprobar(sala)
+end
+
+---------------------------------------------------------------------------
+-- Compras con Robux
+---------------------------------------------------------------------------
+
+function Juego.puedeUsar(sala, jugador: Player, producto: string): (boolean, string?)
+	local d = sala.datos
+	if producto == "CambiarRespuesta" then
+		if d.fase ~= "votar" then
+			return false, "Solo mientras se responde"
+		elseif d.votos[jugador] == nil then
+			return false, "Todavía no has respondido"
+		end
+		return true
+	end
+	return false
+end
+
+function Juego.usar(sala, jugador: Player, producto: string): boolean
+	if not Juego.puedeUsar(sala, jugador, producto) then
+		return false
+	end
+	sala.datos.votos[jugador] = nil
+	return true
+end
+
+---------------------------------------------------------------------------
+-- Frases propias (se escriben en la sala de espera)
+---------------------------------------------------------------------------
+
+local function limiteDe(jugador: Player): number
+	local c = Config.FRASES_PROPIAS
+	return jugador:GetAttribute("VIP") and c.porJugadorVIP or c.porJugador
+end
+
+local function cuantasDe(sala, jugador: Player): number
+	local n = 0
+	for _, f in sala.frasesPropias or {} do
+		if f.autorId == jugador.UserId then
+			n += 1
+		end
+	end
+	return n
+end
+
+function Juego.vistaEspera(sala, jugador: Player, vista)
+	local propias = sala.frasesPropias or {}
+	local c = Config.FRASES_PROPIAS
+	table.insert(vista.lineas, "✍️ Frases propias de la sala: " .. #propias)
+	-- Las tres últimas, para que se vea que se han añadido
+	for i = math.max(#propias - 2, 1), #propias do
+		table.insert(vista.lineas, "«…" .. propias[i].texto .. "?» — " .. propias[i].autor)
+	end
+	local mias, limite = cuantasDe(sala, jugador), limiteDe(jugador)
+	if mias < limite and #propias < c.maxSala then
+		vista.entrada = {
+			etiqueta = "✍️ Escribe tu frase (" .. mias .. "/" .. limite .. "): ¿Quién es más probable que…",
+			ejemplo = "…se coma una pizza entera",
+			accion = "frase",
+			max = c.largoMax,
+		}
+	elseif mias >= limite and not jugador:GetAttribute("VIP") then
+		table.insert(vista.lineas, "👑 Con el pase VIP puedes escribir hasta " .. c.porJugadorVIP .. " frases")
+	end
+	if jugador == sala.anfitrion and #propias > 0 then
+		table.insert(vista.botones, {
+			texto = "🗑 Borrar frases",
+			accion = "borrarFrases",
+			color = Color3.fromRGB(110, 110, 125),
+		})
+	end
+end
+
+-- Devuelve (cambiado, mensaje para el jugador)
+function Juego.accionEspera(sala, jugador: Player, tipo: string, valor: any): (boolean, string?)
+	sala.frasesPropias = sala.frasesPropias or {}
+	local c = Config.FRASES_PROPIAS
+	if tipo == "borrarFrases" and jugador == sala.anfitrion then
+		sala.frasesPropias = {}
+		return true, "🗑 Frases borradas"
+	end
+	if tipo ~= "frase" or type(valor) ~= "string" then
+		return false
+	end
+	if cuantasDe(sala, jugador) >= limiteDe(jugador) or #sala.frasesPropias >= c.maxSala then
+		return false, "Ya no caben más frases"
+	end
+	-- Quitar el principio de la pregunta y los signos si los han escrito
+	local texto = Filtro.limpiar(string.sub(valor, 1, 300))
+	local minusculas = string.lower(texto)
+	for _, inicio in { "¿quién es más probable que", "quién es más probable que", "¿quien es mas probable que", "quien es mas probable que" } do
+		if string.sub(minusculas, 1, #inicio) == inicio then
+			texto = string.sub(texto, #inicio + 1)
+			break
+		end
+	end
+	texto = Filtro.limpiar(texto)
+	texto = string.gsub(texto, "^…%s*", "")
+	texto = string.gsub(texto, "^%.%.%.%s*", "")
+	texto = string.gsub(texto, "%?+$", "")
+	texto = Filtro.limpiar(texto)
+	local largo = utf8.len(texto) or #texto
+	if largo < c.largoMin then
+		return false, "La frase es demasiado corta"
+	elseif largo > c.largoMax then
+		return false, "La frase es demasiado larga (máximo " .. c.largoMax .. " letras)"
+	end
+	-- Filtro obligatorio de Roblox antes de enseñarla a nadie
+	local filtrado = Filtro.paraTodos(texto, jugador)
+	if not filtrado then
+		return false, "No se ha podido comprobar la frase, prueba otra vez"
+	end
+	-- Mientras se filtraba pueden haber cambiado las cosas
+	if sala.estado ~= "espera" then
+		return false, "La partida ya ha empezado"
+	end
+	if cuantasDe(sala, jugador) >= limiteDe(jugador) or #sala.frasesPropias >= c.maxSala then
+		return false, "Ya no caben más frases"
+	end
+	table.insert(sala.frasesPropias, { texto = filtrado, autor = jugador.DisplayName, autorId = jugador.UserId })
+	return true, "✍️ ¡Frase añadida!"
 end
 
 function Juego.vista(sala, jugador: Player)
@@ -462,13 +1162,19 @@ function Juego.vista(sala, jugador: Player)
 			clave = clave,
 			titulo = "👀 ¿Quién es más probable que…",
 			progreso = "Ronda " .. d.ronda .. "/" .. #d.frases,
-			texto = "…" .. d.frases[d.ronda] .. "?",
+			texto = "…" .. d.frases[d.ronda].texto .. "?",
 			opciones = opciones,
 			elegida = d.votos[jugador],
 		}
 		if d.fase == "votar" then
 			vista.detalle = d.votos[jugador] and Util.textoEsperando(sala, d.votos)
 				or "Vota a alguien del grupo (¡también puedes votarte!)"
+			if d.frases[d.ronda].autor then
+				vista.detalle = "✍️ Frase de " .. d.frases[d.ronda].autor .. " · " .. vista.detalle
+			end
+			if Juego.puedeUsar(sala, jugador, "CambiarRespuesta") then
+				vista.botones = { { accion = "comprar", valor = "CambiarRespuesta" } }
+			end
 			return vista
 		end
 
@@ -536,7 +1242,7 @@ return Juego
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="13">
+        <Item class="ModuleScript" referent="15">
           <Properties>
             <string name="Name">TestAmistad</string>
             <string name="Source"><![CDATA[-- 🤝 Test de amistad
@@ -636,6 +1342,10 @@ function Juego.accion(sala, jugador: Player, tipo: string, valor: any)
 		d.i += 1
 		if d.i > #d.preguntas then
 			d.fase = "final"
+			-- Espera de pago antes de los resultados
+			if sala.iniciarEspera then
+				sala.iniciarEspera()
+			end
 		else
 			d.fase = "pregunta"
 			d.resp = {}
@@ -660,6 +1370,31 @@ local function coincidencias(d, a: Player, b: Player): number
 	return n
 end
 
+---------------------------------------------------------------------------
+-- Compras con Robux
+---------------------------------------------------------------------------
+
+function Juego.puedeUsar(sala, jugador: Player, producto: string): (boolean, string?)
+	local d = sala.datos
+	if producto == "CambiarRespuesta" then
+		if d.fase ~= "pregunta" then
+			return false, "Solo mientras se responde"
+		elseif d.resp[jugador] == nil then
+			return false, "Todavía no has respondido"
+		end
+		return true
+	end
+	return false
+end
+
+function Juego.usar(sala, jugador: Player, producto: string): boolean
+	if not Juego.puedeUsar(sala, jugador, producto) then
+		return false
+	end
+	sala.datos.resp[jugador] = nil
+	return true
+end
+
 function Juego.vista(sala, jugador: Player)
 	local d = sala.datos
 	local clave = "amistad:" .. d.partida .. ":" .. d.i .. ":" .. d.fase
@@ -676,6 +1411,9 @@ function Juego.vista(sala, jugador: Player)
 		}
 		if d.fase == "pregunta" then
 			vista.detalle = d.resp[jugador] and Util.textoEsperando(sala, d.resp) or "Elige lo que prefieras tú."
+			if Juego.puedeUsar(sala, jugador, "CambiarRespuesta") then
+				vista.botones = { { accion = "comprar", valor = "CambiarRespuesta" } }
+			end
 			return vista
 		end
 
@@ -762,7 +1500,7 @@ return Juego
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="14">
+        <Item class="ModuleScript" referent="16">
           <Properties>
             <string name="Name">VerdadOReto</string>
             <string name="Source"><![CDATA[-- 🎲 Verdad o reto
@@ -910,6 +1648,33 @@ function Juego.alSalir(sala, jugador: Player)
 	end
 end
 
+---------------------------------------------------------------------------
+-- Compras con Robux
+---------------------------------------------------------------------------
+
+function Juego.puedeUsar(sala, jugador: Player, producto: string): (boolean, string?)
+	local d = sala.datos
+	if producto ~= "CartaExtra" then
+		return false
+	end
+	if d.fase ~= "carta" then
+		return false, "Primero hay que elegir verdad o reto"
+	elseif jugador ~= d.elegido and jugador ~= sala.anfitrion then
+		return false, "Solo quien tiene el turno puede cambiar la carta"
+	elseif d.cambios < CAMBIOS_POR_TURNO then
+		return false, "Todavía tienes un cambio gratis"
+	end
+	return true
+end
+
+function Juego.usar(sala, jugador: Player, producto: string): boolean
+	if not Juego.puedeUsar(sala, jugador, producto) then
+		return false
+	end
+	sacarCarta(sala)
+	return true
+end
+
 function Juego.vista(sala, jugador: Player)
 	local d = sala.datos
 	local nombre = d.elegido.DisplayName
@@ -950,7 +1715,9 @@ function Juego.vista(sala, jugador: Player)
 	if esElegido or jugador == sala.anfitrion then
 		vista.botones = { { texto = "✅ ¡Hecho!", accion = "hecho", color = Color3.fromRGB(60, 180, 90) } }
 		if d.cambios < CAMBIOS_POR_TURNO then
-			table.insert(vista.botones, { texto = "🔁 Otra carta", accion = "otra" })
+			table.insert(vista.botones, { texto = "🔁 Otra carta (gratis)", accion = "otra" })
+		else
+			table.insert(vista.botones, { accion = "comprar", valor = "CartaExtra" })
 		end
 	end
 	return vista
@@ -961,7 +1728,7 @@ return Juego
           </Properties>
         </Item>
       </Item>
-      <Item class="ModuleScript" referent="15">
+      <Item class="ModuleScript" referent="17">
         <Properties>
           <string name="Name">Lobby</string>
           <string name="Source"><![CDATA[-- Construye el escenario: un jardín de noche con una hoguera en el centro,
@@ -1313,7 +2080,7 @@ return Lobby
 ]]></string>
         </Properties>
       </Item>
-      <Item class="Script" referent="16">
+      <Item class="Script" referent="18">
         <Properties>
           <string name="Name">Main</string>
           <token name="RunContext">0</token>
@@ -1325,11 +2092,13 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Lobby = require(script.Parent.Lobby)
 local Salas = require(script.Parent.Salas)
+local Compras = require(script.Parent.Compras)
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local Accion: RemoteEvent = Remotes:WaitForChild("Accion")
 
 Lobby.construir()
+Compras.iniciar()
 
 -- Límite sencillo para que nadie pueda saturar el servidor pulsando botones
 local ultimaAccion: { [Player]: number } = {}
@@ -1352,7 +2121,7 @@ print("[Noche de Amigos] Servidor listo")
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="17">
+      <Item class="ModuleScript" referent="19">
         <Properties>
           <string name="Name">Salas</string>
           <string name="Source"><![CDATA[-- Gestor de salas: crear, unirse, salir, empezar partida y enviar a cada
@@ -1363,6 +2132,13 @@ print("[Noche de Amigos] Servidor listo")
 --   accion(sala, jugador, tipo, valor)    reacciona a un botón pulsado
 --   vista(sala, jugador) -> vista         lo que ve ese jugador
 --   alSalir(sala, jugador)                (opcional) alguien se ha ido
+--   puedeUsar(sala, jugador, producto)    (opcional) ¿se puede usar esa compra ahora?
+--   usar(sala, jugador, producto)         (opcional) aplica una compra
+--   vistaEspera(sala, jugador, vista)     (opcional) añade cosas a la sala de espera
+--   accionEspera(sala, jugador, tipo, v)  (opcional) botones de la sala de espera
+--
+-- Para enseñar los resultados finales tras la espera de pago, el juego llama
+-- a sala.iniciarEspera() justo cuando pasa a su pantalla final.
 --
 -- Una "vista" es una tabla que el cliente sabe dibujar:
 --   clave, titulo, progreso, texto, detalle: string
@@ -1371,12 +2147,16 @@ print("[Noche de Amigos] Servidor listo")
 --   medidor: {valor (0-100), etiqueta}
 --   ruleta: {nombres = {string}, elegido = number, id = string}
 --   lineas: {string}
---   botones: {{texto, accion, color?}}
+--   botones: {{texto, accion, valor?, color?}}   (accion "comprar" + valor = producto)
+--   cuentaAtras: {fin = hora del servidor}       (el cliente cuenta los segundos)
+--   entrada: {etiqueta, ejemplo, accion, max}    (caja de texto + botón Añadir)
+--   descartadas: {number}                         (opciones tachadas por la pista)
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
+local Compras = require(script.Parent.Compras)
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local Estado: RemoteEvent = Remotes:WaitForChild("Estado")
 local ListaSalas: RemoteEvent = Remotes:WaitForChild("ListaSalas")
@@ -1453,10 +2233,70 @@ local function publicarLista()
 	ListaSalas:FireAllClients(resumenLista())
 end
 
+local function nombreConCorona(jugador: Player): string
+	return (Compras.esVIP(jugador) and "👑 " or "") .. jugador.DisplayName
+end
+
+---------------------------------------------------------------------------
+-- Espera antes de los resultados
+---------------------------------------------------------------------------
+
+local function vipDeLaSala(sala): Player?
+	for _, m in sala.miembros do
+		if Compras.esVIP(m) then
+			return m
+		end
+	end
+	return nil
+end
+
+local contadorEsperas = 0
+
+local function terminarEspera(sala)
+	sala.espera = nil
+end
+
+local function iniciarEspera(sala)
+	if Config.ESPERA_RESULTADOS <= 0 then
+		return
+	end
+	local vip = vipDeLaSala(sala)
+	if vip then
+		avisarSala(sala, "👑 Sin espera gracias al pase VIP de " .. vip.DisplayName)
+		return
+	end
+	contadorEsperas += 1
+	local espera = {
+		id = contadorEsperas,
+		fin = workspace:GetServerTimeNow() + Config.ESPERA_RESULTADOS,
+	}
+	sala.espera = espera
+	task.delay(Config.ESPERA_RESULTADOS, function()
+		if sala.espera == espera then
+			terminarEspera(sala)
+			Salas.actualizar(sala)
+		end
+	end)
+end
+
+local function vistaEsperaResultados(sala, _jugador: Player)
+	return {
+		clave = "resultados:" .. sala.espera.id,
+		titulo = sala.info.emoji .. " ¡Casi listo!",
+		texto = "Los resultados salen en…",
+		cuentaAtras = { fin = sala.espera.fin },
+		lineas = { "Mientras tanto: ¿quién creéis que ha ganado? ¡Apostad en la llamada! 😏" },
+		detalle = "Si alguien de la sala tiene el 👑 pase VIP, no hay esperas.",
+		botones = {
+			{ texto = "Saltar espera", accion = "comprar", valor = "SaltarEspera" },
+		},
+	}
+end
+
 local function vistaEspera(sala, jugador: Player)
 	local lineas = {}
 	for _, m in sala.miembros do
-		table.insert(lineas, (m == sala.anfitrion and "👑 " or "🙂 ") .. m.DisplayName)
+		table.insert(lineas, (m == sala.anfitrion and "🏠 " or "🙂 ") .. nombreConCorona(m))
 	end
 	local faltan = sala.info.min - #sala.miembros
 	local botones = {}
@@ -1469,13 +2309,29 @@ local function vistaEspera(sala, jugador: Player)
 	else
 		detalle = "Esperando a que " .. sala.anfitrion.DisplayName .. " empiece…"
 	end
-	return {
+	local vista = {
 		clave = "espera:" .. sala.id,
 		titulo = sala.info.emoji .. " " .. sala.info.nombre,
 		texto = sala.info.descripcion,
 		lineas = lineas,
 		detalle = detalle,
 		botones = botones,
+	}
+	if sala.modulo.vistaEspera then
+		local ok, err = pcall(sala.modulo.vistaEspera, sala, jugador, vista)
+		if not ok then
+			warn("[Salas] Error en vistaEspera:", err)
+		end
+	end
+	return vista
+end
+
+-- Lo que el cliente necesita para la tienda (VIP, precios, compras guardadas)
+local function datosTienda(jugador: Player)
+	return {
+		vip = Compras.esVIP(jugador),
+		precioVIP = Compras.precio("VIP"),
+		creditos = Compras.creditos(jugador),
 	}
 end
 
@@ -1485,12 +2341,14 @@ function Salas.enviar(jugador: Player)
 	end
 	local sala = salaDe[jugador]
 	if not sala then
-		Estado:FireClient(jugador, {})
+		Estado:FireClient(jugador, { tienda = datosTienda(jugador) })
 		return
 	end
 
 	local vista
-	if sala.estado == "jugando" then
+	if sala.estado == "jugando" and sala.espera then
+		vista = vistaEsperaResultados(sala, jugador)
+	elseif sala.estado == "jugando" then
 		local ok, resultado = pcall(sala.modulo.vista, sala, jugador)
 		if ok then
 			vista = resultado
@@ -1511,9 +2369,17 @@ function Salas.enviar(jugador: Player)
 		vista = vistaEspera(sala, jugador)
 	end
 
+	-- Botones de pago: poner el precio o las compras guardadas
+	for _, b in vista.botones or {} do
+		if b.accion == "comprar" and Config.PRODUCTOS[b.valor] then
+			b.texto = Compras.textoBoton(jugador, b.valor)
+			b.color = b.color or Color3.fromRGB(230, 170, 30)
+		end
+	end
+
 	local miembros = {}
 	for _, m in sala.miembros do
-		table.insert(miembros, m.DisplayName)
+		table.insert(miembros, nombreConCorona(m))
 	end
 	Estado:FireClient(jugador, {
 		sala = {
@@ -1525,6 +2391,7 @@ function Salas.enviar(jugador: Player)
 			miembros = miembros,
 		},
 		vista = vista,
+		tienda = datosTienda(jugador),
 	})
 end
 
@@ -1563,6 +2430,7 @@ function Salas.salir(jugador: Player, seVaDelJuego: boolean?)
 		if sala.estado == "jugando" then
 			if #sala.miembros < sala.info.min then
 				sala.estado = "espera"
+				terminarEspera(sala)
 				avisarSala(sala, "No quedan jugadores suficientes: volvéis a la sala")
 			elseif sala.modulo.alSalir then
 				local ok, err = pcall(sala.modulo.alSalir, sala, jugador)
@@ -1592,6 +2460,9 @@ function Salas.crear(jugador: Player, idJuego: any)
 		estado = "espera",
 		datos = {},
 	}
+	sala.iniciarEspera = function()
+		iniciarEspera(sala)
+	end
 	salas[sala.id] = sala
 	salaDe[jugador] = sala
 	Salas.actualizar(sala)
@@ -1648,6 +2519,12 @@ function Salas.accion(jugador: Player, datos: any)
 		Salas.enviar(jugador)
 		ListaSalas:FireClient(jugador, resumenLista())
 		return
+	elseif tipo == "comprar" then
+		Compras.pedir(jugador, datos.valor)
+		return
+	elseif tipo == "comprarVIP" then
+		Compras.pedirVIP(jugador)
+		return
 	end
 
 	local sala = salaDe[jugador]
@@ -1660,6 +2537,7 @@ function Salas.accion(jugador: Player, datos: any)
 			return
 		end
 		sala.estado = "jugando"
+		terminarEspera(sala)
 		local ok, err = pcall(sala.modulo.iniciar, sala)
 		if not ok then
 			warn("[Salas] Error al iniciar:", err)
@@ -1670,16 +2548,91 @@ function Salas.accion(jugador: Player, datos: any)
 			return
 		end
 		sala.estado = "espera"
+		terminarEspera(sala)
 	elseif sala.estado == "jugando" then
+		if sala.espera then
+			return -- durante la espera solo se puede pagar para saltarla
+		end
 		local ok, err = pcall(sala.modulo.accion, sala, jugador, tipo, datos.valor)
 		if not ok then
 			warn("[Salas] Error en la acción", tipo, err)
+		end
+	elseif sala.modulo.accionEspera then
+		local ok, cambiado, mensaje = pcall(sala.modulo.accionEspera, sala, jugador, tipo, datos.valor)
+		if not ok then
+			warn("[Salas] Error en accionEspera:", cambiado)
+			return
+		end
+		if mensaje then
+			avisar(jugador, mensaje)
+		end
+		if not cambiado then
+			return
 		end
 	else
 		return
 	end
 	Salas.actualizar(sala)
 	publicarLista()
+end
+
+---------------------------------------------------------------------------
+-- Compras: cuándo se pueden usar y qué hacen
+---------------------------------------------------------------------------
+
+Compras.puedeUsar = function(jugador: Player, producto: string): (boolean, string?)
+	local sala = salaDe[jugador]
+	if not sala or sala.estado ~= "jugando" then
+		return false, "Solo se puede usar durante una partida"
+	end
+	if producto == "SaltarEspera" then
+		if sala.espera then
+			return true
+		end
+		return false, "No hay ninguna espera ahora mismo"
+	end
+	if sala.espera or not sala.modulo.puedeUsar then
+		return false, "Ahora mismo no se puede usar"
+	end
+	local ok, puede, motivo = pcall(sala.modulo.puedeUsar, sala, jugador, producto)
+	if ok and puede then
+		return true
+	end
+	return false, (ok and motivo) or "Ahora mismo no se puede usar"
+end
+
+Compras.aplicar = function(jugador: Player, producto: string): boolean
+	local sala = salaDe[jugador]
+	if not sala then
+		return false
+	end
+	local hecho = false
+	if producto == "SaltarEspera" then
+		if sala.espera then
+			terminarEspera(sala)
+			avisarSala(sala, "⏩ " .. jugador.DisplayName .. " ha saltado la espera. ¡Resultados!")
+			hecho = true
+		end
+	elseif sala.modulo.usar then
+		local ok, res = pcall(sala.modulo.usar, sala, jugador, producto)
+		hecho = ok and res == true
+		if not ok then
+			warn("[Salas] Error al usar", producto, res)
+		end
+	end
+	if hecho then
+		Salas.actualizar(sala)
+	end
+	return hecho
+end
+
+Compras.alCambiar = function(jugador: Player)
+	local sala = salaDe[jugador]
+	if sala then
+		Salas.actualizar(sala)
+	else
+		Salas.enviar(jugador)
+	end
 end
 
 -- Solo para pruebas
@@ -1691,7 +2644,7 @@ return Salas
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="18">
+      <Item class="ModuleScript" referent="20">
         <Properties>
           <string name="Name">Util</string>
           <string name="Source"><![CDATA[-- Funciones de ayuda que usan todos los minijuegos.
@@ -1757,19 +2710,19 @@ return Util
       </Item>
     </Item>
   </Item>
-  <Item class="StarterPlayer" referent="19">
+  <Item class="StarterPlayer" referent="21">
     <Properties>
       <string name="Name">StarterPlayer</string>
     </Properties>
-    <Item class="StarterPlayerScripts" referent="20">
+    <Item class="StarterPlayerScripts" referent="22">
       <Properties>
         <string name="Name">StarterPlayerScripts</string>
       </Properties>
-      <Item class="Folder" referent="21">
+      <Item class="Folder" referent="23">
         <Properties>
           <string name="Name">Cliente</string>
         </Properties>
-        <Item class="LocalScript" referent="22">
+        <Item class="LocalScript" referent="24">
           <Properties>
             <string name="Name">Interfaz</string>
             <string name="Source"><![CDATA[-- Interfaz de "Noche de Amigos".
@@ -1780,6 +2733,7 @@ local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
@@ -2073,6 +3027,46 @@ local function dibujarMenu()
 		end)
 	end
 
+	-- Pase VIP y compras guardadas
+	local tienda = estado.tienda or {}
+	local vip = marco(contenido, Color3.fromRGB(70, 52, 20))
+	esquinas(vip, 14)
+	relleno(vip, 12)
+	borde(vip, Color3.fromRGB(255, 200, 60), 2)
+	local textosVip = marco(vip, nil, true)
+	textosVip.Size = UDim2.new(1, -170, 0, 0)
+	lista(textosVip, 4)
+	etiqueta(textosVip, Config.VIP.emoji .. "  " .. Config.VIP.nombre, 20, Color3.fromRGB(255, 220, 110), FUENTE_TITULO).TextXAlignment =
+		Enum.TextXAlignment.Left
+	for _, ventaja in Config.VIP.ventajas do
+		etiqueta(textosVip, "• " .. ventaja, 14, BLANCO).TextXAlignment = Enum.TextXAlignment.Left
+	end
+	local guardadas = {}
+	for claveProducto, n in tienda.creditos or {} do
+		local p = Config.PRODUCTOS[claveProducto]
+		if p and n > 0 then
+			table.insert(guardadas, p.emoji .. " " .. p.nombre .. " ×" .. n)
+		end
+	end
+	if #guardadas > 0 then
+		etiqueta(textosVip, "💾 Tienes guardado: " .. table.concat(guardadas, ", "), 13, TEXTO_SUAVE).TextXAlignment =
+			Enum.TextXAlignment.Left
+	end
+	local comprarVip = boton(
+		vip,
+		tienda.vip and "✅ Ya eres VIP" or ("👑 R$ " .. (tienda.precioVIP or Config.VIP.precio)),
+		tienda.vip and Color3.fromRGB(90, 90, 100) or Color3.fromRGB(230, 170, 30),
+		UDim.new(0, 150),
+		46
+	)
+	comprarVip.AnchorPoint = Vector2.new(1, 0.5)
+	comprarVip.Position = UDim2.new(1, 0, 0.5, 0)
+	comprarVip.Activated:Connect(function()
+		if not tienda.vip then
+			enviar({ tipo = "comprarVIP" })
+		end
+	end)
+
 	etiqueta(contenido, "🚪 Salas abiertas", 20, BLANCO, FUENTE_TITULO).TextXAlignment = Enum.TextXAlignment.Left
 
 	if #salasAbiertas == 0 then
@@ -2235,7 +3229,11 @@ local function dibujarOpciones(vista)
 	for i, texto in vista.opciones do
 		local color = TARJETA_CLARA
 		local prefijo = ""
-		if vista.correcta == i then
+		local descartada = vista.descartadas and table.find(vista.descartadas, i) ~= nil
+		if descartada and not bloqueado then
+			color = Color3.fromRGB(35, 28, 52)
+			prefijo = "✖ "
+		elseif vista.correcta == i then
 			color = VERDE
 			prefijo = "⭐ "
 		elseif vista.elegida == i then
@@ -2250,8 +3248,12 @@ local function dibujarOpciones(vista)
 		if vista.elegida == i then
 			borde(b, BLANCO, 2)
 		end
+		if descartada and not bloqueado then
+			b.AutoButtonColor = false
+			b.TextColor3 = Color3.fromRGB(120, 110, 150)
+		end
 		b.Activated:Connect(function()
-			if bloqueado or pulsado then
+			if bloqueado or pulsado or descartada then
 				return
 			end
 			pulsado = true
@@ -2316,16 +3318,104 @@ end
 
 local function dibujarBotones(botones): Frame
 	local fila = marco(contenido, nil, true)
-	fila.AutomaticSize = Enum.AutomaticSize.None
-	fila.Size = UDim2.new(1, 0, 0, 52)
-	lista(fila, 10, true)
+	local disposicion = lista(fila, 10, true)
+	disposicion.Wraps = true
 	for _, b in botones do
-		local nuevo = boton(fila, b.texto, b.color)
+		local esCompra = b.accion == "comprar"
+		local nuevo = boton(fila, b.texto or "", b.color, UDim.new(0, esCompra and 230 or 180))
+		if esCompra then
+			borde(nuevo, Color3.fromRGB(255, 235, 150), 2)
+		end
 		nuevo.Activated:Connect(function()
-			enviar({ tipo = b.accion })
+			enviar({ tipo = b.accion, valor = b.valor })
 		end)
 	end
 	return fila
+end
+
+-- Cuenta atrás que se actualiza sola con la hora del servidor
+local function dibujarCuentaAtras(cuenta)
+	local caja = marco(contenido, TARJETA)
+	caja.AutomaticSize = Enum.AutomaticSize.None
+	caja.Size = UDim2.new(1, 0, 0, 96)
+	esquinas(caja, 16)
+	borde(caja, Color3.fromRGB(230, 170, 30), 3)
+	local reloj = Instance.new("TextLabel")
+	reloj.BackgroundTransparency = 1
+	reloj.Size = UDim2.fromScale(1, 1)
+	reloj.Font = FUENTE_TITULO
+	reloj.TextSize = 64
+	reloj.TextColor3 = Color3.fromRGB(255, 210, 90)
+	reloj.Parent = caja
+	task.spawn(function()
+		while reloj.Parent do
+			local quedan = math.max(0, math.ceil(cuenta.fin - workspace:GetServerTimeNow()))
+			reloj.Text = string.format("⏳ %d:%02d", quedan // 60, quedan % 60)
+			task.wait(0.25)
+		end
+	end)
+end
+
+-- Caja de texto con botón (p. ej. para escribir frases propias).
+-- Se guarda lo escrito para no perderlo si la pantalla se redibuja.
+local textoEntrada = ""
+local entradaConFoco = false
+
+local function dibujarEntrada(entrada)
+	local caja = marco(contenido, TARJETA)
+	esquinas(caja, 14)
+	relleno(caja, 12)
+	lista(caja, 8)
+	etiqueta(caja, entrada.etiqueta or "", 15, BLANCO, FUENTE_NEGRITA).TextXAlignment = Enum.TextXAlignment.Left
+
+	local fila = marco(caja, nil, true)
+	fila.AutomaticSize = Enum.AutomaticSize.None
+	fila.Size = UDim2.new(1, 0, 0, 46)
+
+	local cajaTexto = Instance.new("TextBox")
+	cajaTexto.Size = UDim2.new(1, -130, 1, 0)
+	cajaTexto.BackgroundColor3 = Color3.fromRGB(30, 24, 48)
+	cajaTexto.TextColor3 = BLANCO
+	cajaTexto.PlaceholderText = entrada.ejemplo or ""
+	cajaTexto.PlaceholderColor3 = Color3.fromRGB(140, 130, 170)
+	cajaTexto.Font = FUENTE
+	cajaTexto.TextSize = 16
+	cajaTexto.TextXAlignment = Enum.TextXAlignment.Left
+	cajaTexto.ClearTextOnFocus = false
+	cajaTexto.Text = textoEntrada
+	esquinas(cajaTexto, 10)
+	relleno(cajaTexto, 8)
+	cajaTexto.Parent = fila
+
+	local anadir = boton(fila, "➕ Añadir", VERDE, UDim.new(0, 120), 46)
+	anadir.AnchorPoint = Vector2.new(1, 0)
+	anadir.Position = UDim2.new(1, 0, 0, 0)
+
+	local maximo = entrada.max or 80
+	cajaTexto:GetPropertyChangedSignal("Text"):Connect(function()
+		if utf8.len(cajaTexto.Text) and utf8.len(cajaTexto.Text) > maximo then
+			cajaTexto.Text = string.sub(cajaTexto.Text, 1, utf8.offset(cajaTexto.Text, maximo + 1) - 1)
+		end
+		textoEntrada = cajaTexto.Text
+	end)
+
+	local function mandar()
+		local texto = cajaTexto.Text
+		if #texto > 0 then
+			textoEntrada = ""
+			cajaTexto.Text = ""
+			enviar({ tipo = entrada.accion, valor = texto })
+		end
+	end
+	anadir.Activated:Connect(mandar)
+	cajaTexto.FocusLost:Connect(function(conEnter)
+		if conEnter then
+			mandar()
+		end
+	end)
+	if entradaConFoco then
+		cajaTexto:CaptureFocus()
+	end
 end
 
 ---------------------------------------------------------------------------
@@ -2373,6 +3463,9 @@ local function dibujarSala()
 			table.insert(ocultosHastaRuleta, t)
 		end
 	end
+	if vista.cuentaAtras then
+		dibujarCuentaAtras(vista.cuentaAtras)
+	end
 	if vista.medidor then
 		dibujarMedidor(vista.medidor, clave)
 	end
@@ -2393,6 +3486,9 @@ local function dibujarSala()
 			table.insert(ocultosHastaRuleta, d)
 		end
 	end
+	if vista.entrada then
+		dibujarEntrada(vista.entrada)
+	end
 	if vista.botones and #vista.botones > 0 then
 		local fila = dibujarBotones(vista.botones)
 		if vista.ruleta then
@@ -2407,6 +3503,9 @@ local function dibujarSala()
 end
 
 local function dibujar()
+	-- Recordar si se estaba escribiendo para devolver el foco tras redibujar
+	local enFoco = UserInputService:GetFocusedTextBox()
+	entradaConFoco = enFoco ~= nil and enFoco:IsDescendantOf(contenido)
 	for _, hijo in contenido:GetChildren() do
 		hijo:Destroy()
 	end

@@ -143,6 +143,33 @@ function Juego.alSalir(sala, jugador: Player)
 	end
 end
 
+---------------------------------------------------------------------------
+-- Compras con Robux
+---------------------------------------------------------------------------
+
+function Juego.puedeUsar(sala, jugador: Player, producto: string): (boolean, string?)
+	local d = sala.datos
+	if producto ~= "CartaExtra" then
+		return false
+	end
+	if d.fase ~= "carta" then
+		return false, "Primero hay que elegir verdad o reto"
+	elseif jugador ~= d.elegido and jugador ~= sala.anfitrion then
+		return false, "Solo quien tiene el turno puede cambiar la carta"
+	elseif d.cambios < CAMBIOS_POR_TURNO then
+		return false, "Todavía tienes un cambio gratis"
+	end
+	return true
+end
+
+function Juego.usar(sala, jugador: Player, producto: string): boolean
+	if not Juego.puedeUsar(sala, jugador, producto) then
+		return false
+	end
+	sacarCarta(sala)
+	return true
+end
+
 function Juego.vista(sala, jugador: Player)
 	local d = sala.datos
 	local nombre = d.elegido.DisplayName
@@ -183,7 +210,9 @@ function Juego.vista(sala, jugador: Player)
 	if esElegido or jugador == sala.anfitrion then
 		vista.botones = { { texto = "✅ ¡Hecho!", accion = "hecho", color = Color3.fromRGB(60, 180, 90) } }
 		if d.cambios < CAMBIOS_POR_TURNO then
-			table.insert(vista.botones, { texto = "🔁 Otra carta", accion = "otra" })
+			table.insert(vista.botones, { texto = "🔁 Otra carta (gratis)", accion = "otra" })
+		else
+			table.insert(vista.botones, { accion = "comprar", valor = "CartaExtra" })
 		end
 	end
 	return vista

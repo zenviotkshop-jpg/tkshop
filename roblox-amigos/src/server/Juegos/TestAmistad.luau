@@ -95,6 +95,10 @@ function Juego.accion(sala, jugador: Player, tipo: string, valor: any)
 		d.i += 1
 		if d.i > #d.preguntas then
 			d.fase = "final"
+			-- Espera de pago antes de los resultados
+			if sala.iniciarEspera then
+				sala.iniciarEspera()
+			end
 		else
 			d.fase = "pregunta"
 			d.resp = {}
@@ -119,6 +123,31 @@ local function coincidencias(d, a: Player, b: Player): number
 	return n
 end
 
+---------------------------------------------------------------------------
+-- Compras con Robux
+---------------------------------------------------------------------------
+
+function Juego.puedeUsar(sala, jugador: Player, producto: string): (boolean, string?)
+	local d = sala.datos
+	if producto == "CambiarRespuesta" then
+		if d.fase ~= "pregunta" then
+			return false, "Solo mientras se responde"
+		elseif d.resp[jugador] == nil then
+			return false, "Todavía no has respondido"
+		end
+		return true
+	end
+	return false
+end
+
+function Juego.usar(sala, jugador: Player, producto: string): boolean
+	if not Juego.puedeUsar(sala, jugador, producto) then
+		return false
+	end
+	sala.datos.resp[jugador] = nil
+	return true
+end
+
 function Juego.vista(sala, jugador: Player)
 	local d = sala.datos
 	local clave = "amistad:" .. d.partida .. ":" .. d.i .. ":" .. d.fase
@@ -135,6 +164,9 @@ function Juego.vista(sala, jugador: Player)
 		}
 		if d.fase == "pregunta" then
 			vista.detalle = d.resp[jugador] and Util.textoEsperando(sala, d.resp) or "Elige lo que prefieras tú."
+			if Juego.puedeUsar(sala, jugador, "CambiarRespuesta") then
+				vista.botones = { { accion = "comprar", valor = "CambiarRespuesta" } }
+			end
 			return vista
 		end
 

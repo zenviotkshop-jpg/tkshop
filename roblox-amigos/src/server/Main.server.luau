@@ -6,11 +6,13 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Lobby = require(script.Parent.Lobby)
 local Salas = require(script.Parent.Salas)
+local Compras = require(script.Parent.Compras)
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local Accion: RemoteEvent = Remotes:WaitForChild("Accion")
 
 Lobby.construir()
+Compras.iniciar()
 
 -- Límite sencillo para que nadie pueda saturar el servidor pulsando botones
 local ultimaAccion: { [Player]: number } = {}

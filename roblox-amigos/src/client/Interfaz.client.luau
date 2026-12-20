@@ -6,6 +6,7 @@ local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
@@ -299,6 +300,46 @@ local function dibujarMenu()
 		end)
 	end
 
+	-- Pase VIP y compras guardadas
+	local tienda = estado.tienda or {}
+	local vip = marco(contenido, Color3.fromRGB(70, 52, 20))
+	esquinas(vip, 14)
+	relleno(vip, 12)
+	borde(vip, Color3.fromRGB(255, 200, 60), 2)
+	local textosVip = marco(vip, nil, true)
+	textosVip.Size = UDim2.new(1, -170, 0, 0)
+	lista(textosVip, 4)
+	etiqueta(textosVip, Config.VIP.emoji .. "  " .. Config.VIP.nombre, 20, Color3.fromRGB(255, 220, 110), FUENTE_TITULO).TextXAlignment =
+		Enum.TextXAlignment.Left
+	for _, ventaja in Config.VIP.ventajas do
+		etiqueta(textosVip, "• " .. ventaja, 14, BLANCO).TextXAlignment = Enum.TextXAlignment.Left
+	end
+	local guardadas = {}
+	for claveProducto, n in tienda.creditos or {} do
+		local p = Config.PRODUCTOS[claveProducto]
+		if p and n > 0 then
+			table.insert(guardadas, p.emoji .. " " .. p.nombre .. " ×" .. n)
+		end
+	end
+	if #guardadas > 0 then
+		etiqueta(textosVip, "💾 Tienes guardado: " .. table.concat(guardadas, ", "), 13, TEXTO_SUAVE).TextXAlignment =
+			Enum.TextXAlignment.Left
+	end
+	local comprarVip = boton(
+		vip,
+		tienda.vip and "✅ Ya eres VIP" or ("👑 R$ " .. (tienda.precioVIP or Config.VIP.precio)),
+		tienda.vip and Color3.fromRGB(90, 90, 100) or Color3.fromRGB(230, 170, 30),
+		UDim.new(0, 150),
+		46
+	)
+	comprarVip.AnchorPoint = Vector2.new(1, 0.5)
+	comprarVip.Position = UDim2.new(1, 0, 0.5, 0)
+	comprarVip.Activated:Connect(function()
+		if not tienda.vip then
+			enviar({ tipo = "comprarVIP" })
+		end
+	end)
+
 	etiqueta(contenido, "🚪 Salas abiertas", 20, BLANCO, FUENTE_TITULO).TextXAlignment = Enum.TextXAlignment.Left
 
 	if #salasAbiertas == 0 then
@@ -461,7 +502,11 @@ local function dibujarOpciones(vista)
 	for i, texto in vista.opciones do
 		local color = TARJETA_CLARA
 		local prefijo = ""
-		if vista.correcta == i then
+		local descartada = vista.descartadas and table.find(vista.descartadas, i) ~= nil
+		if descartada and not bloqueado then
+			color = Color3.fromRGB(35, 28, 52)
+			prefijo = "✖ "
+		elseif vista.correcta == i then
 			color = VERDE
 			prefijo = "⭐ "
 		elseif vista.elegida == i then
@@ -476,8 +521,12 @@ local function dibujarOpciones(vista)
 		if vista.elegida == i then
 			borde(b, BLANCO, 2)
 		end
+		if descartada and not bloqueado then
+			b.AutoButtonColor = false
+			b.TextColor3 = Color3.fromRGB(120, 110, 150)
+		end
 		b.Activated:Connect(function()
-			if bloqueado or pulsado then
+			if bloqueado or pulsado or descartada then
 				return
 			end
 			pulsado = true
@@ -542,16 +591,104 @@ end
 
 local function dibujarBotones(botones): Frame
 	local fila = marco(contenido, nil, true)
-	fila.AutomaticSize = Enum.AutomaticSize.None
-	fila.Size = UDim2.new(1, 0, 0, 52)
-	lista(fila, 10, true)
+	local disposicion = lista(fila, 10, true)
+	disposicion.Wraps = true
 	for _, b in botones do
-		local nuevo = boton(fila, b.texto, b.color)
+		local esCompra = b.accion == "comprar"
+		local nuevo = boton(fila, b.texto or "", b.color, UDim.new(0, esCompra and 230 or 180))
+		if esCompra then
+			borde(nuevo, Color3.fromRGB(255, 235, 150), 2)
+		end
 		nuevo.Activated:Connect(function()
-			enviar({ tipo = b.accion })
+			enviar({ tipo = b.accion, valor = b.valor })
 		end)
 	end
 	return fila
+end
+
+-- Cuenta atrás que se actualiza sola con la hora del servidor
+local function dibujarCuentaAtras(cuenta)
+	local caja = marco(contenido, TARJETA)
+	caja.AutomaticSize = Enum.AutomaticSize.None
+	caja.Size = UDim2.new(1, 0, 0, 96)
+	esquinas(caja, 16)
+	borde(caja, Color3.fromRGB(230, 170, 30), 3)
+	local reloj = Instance.new("TextLabel")
+	reloj.BackgroundTransparency = 1
+	reloj.Size = UDim2.fromScale(1, 1)
+	reloj.Font = FUENTE_TITULO
+	reloj.TextSize = 64
+	reloj.TextColor3 = Color3.fromRGB(255, 210, 90)
+	reloj.Parent = caja
+	task.spawn(function()
+		while reloj.Parent do
+			local quedan = math.max(0, math.ceil(cuenta.fin - workspace:GetServerTimeNow()))
+			reloj.Text = string.format("⏳ %d:%02d", quedan // 60, quedan % 60)
+			task.wait(0.25)
+		end
+	end)
+end
+
+-- Caja de texto con botón (p. ej. para escribir frases propias).
+-- Se guarda lo escrito para no perderlo si la pantalla se redibuja.
+local textoEntrada = ""
+local entradaConFoco = false
+
+local function dibujarEntrada(entrada)
+	local caja = marco(contenido, TARJETA)
+	esquinas(caja, 14)
+	relleno(caja, 12)
+	lista(caja, 8)
+	etiqueta(caja, entrada.etiqueta or "", 15, BLANCO, FUENTE_NEGRITA).TextXAlignment = Enum.TextXAlignment.Left
+
+	local fila = marco(caja, nil, true)
+	fila.AutomaticSize = Enum.AutomaticSize.None
+	fila.Size = UDim2.new(1, 0, 0, 46)
+
+	local cajaTexto = Instance.new("TextBox")
+	cajaTexto.Size = UDim2.new(1, -130, 1, 0)
+	cajaTexto.BackgroundColor3 = Color3.fromRGB(30, 24, 48)
+	cajaTexto.TextColor3 = BLANCO
+	cajaTexto.PlaceholderText = entrada.ejemplo or ""
+	cajaTexto.PlaceholderColor3 = Color3.fromRGB(140, 130, 170)
+	cajaTexto.Font = FUENTE
+	cajaTexto.TextSize = 16
+	cajaTexto.TextXAlignment = Enum.TextXAlignment.Left
+	cajaTexto.ClearTextOnFocus = false
+	cajaTexto.Text = textoEntrada
+	esquinas(cajaTexto, 10)
+	relleno(cajaTexto, 8)
+	cajaTexto.Parent = fila
+
+	local anadir = boton(fila, "➕ Añadir", VERDE, UDim.new(0, 120), 46)
+	anadir.AnchorPoint = Vector2.new(1, 0)
+	anadir.Position = UDim2.new(1, 0, 0, 0)
+
+	local maximo = entrada.max or 80
+	cajaTexto:GetPropertyChangedSignal("Text"):Connect(function()
+		if utf8.len(cajaTexto.Text) and utf8.len(cajaTexto.Text) > maximo then
+			cajaTexto.Text = string.sub(cajaTexto.Text, 1, utf8.offset(cajaTexto.Text, maximo + 1) - 1)
+		end
+		textoEntrada = cajaTexto.Text
+	end)
+
+	local function mandar()
+		local texto = cajaTexto.Text
+		if #texto > 0 then
+			textoEntrada = ""
+			cajaTexto.Text = ""
+			enviar({ tipo = entrada.accion, valor = texto })
+		end
+	end
+	anadir.Activated:Connect(mandar)
+	cajaTexto.FocusLost:Connect(function(conEnter)
+		if conEnter then
+			mandar()
+		end
+	end)
+	if entradaConFoco then
+		cajaTexto:CaptureFocus()
+	end
 end
 
 ---------------------------------------------------------------------------
@@ -599,6 +736,9 @@ local function dibujarSala()
 			table.insert(ocultosHastaRuleta, t)
 		end
 	end
+	if vista.cuentaAtras then
+		dibujarCuentaAtras(vista.cuentaAtras)
+	end
 	if vista.medidor then
 		dibujarMedidor(vista.medidor, clave)
 	end
@@ -619,6 +759,9 @@ local function dibujarSala()
 			table.insert(ocultosHastaRuleta, d)
 		end
 	end
+	if vista.entrada then
+		dibujarEntrada(vista.entrada)
+	end
 	if vista.botones and #vista.botones > 0 then
 		local fila = dibujarBotones(vista.botones)
 		if vista.ruleta then
@@ -633,6 +776,9 @@ local function dibujarSala()
 end
 
 local function dibujar()
+	-- Recordar si se estaba escribiendo para devolver el foco tras redibujar
+	local enFoco = UserInputService:GetFocusedTextBox()
+	entradaConFoco = enFoco ~= nil and enFoco:IsDescendantOf(contenido)
 	for _, hijo in contenido:GetChildren() do
 		hijo:Destroy()
 	end

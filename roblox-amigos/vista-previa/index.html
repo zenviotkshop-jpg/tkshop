@@ -78,6 +78,24 @@ header p{margin:0;color:var(--soft);max-width:62ch}
 .jug .quitar{background:none;width:36px;min-height:44px;color:var(--soft);font-size:18px}
 .cara{width:28px;height:28px;border-radius:6px;display:inline-block;flex:none}
 .nota{color:var(--soft);font-size:14px;margin:0}
+.reloj{background:var(--card);border:3px solid #e6aa1e;border-radius:16px;height:96px;display:grid;place-items:center;font-family:Fredoka,system-ui,sans-serif;font-size:60px;color:#ffd25a;font-weight:700}
+.btn.pago{background:#e6aa1e;box-shadow:inset 0 0 0 2px #fff09a;color:#2a1a00;min-width:230px}
+.op.tach{background:#231c34;color:#786e96;text-decoration:line-through;cursor:default}
+.vip{background:#46340f;border:2px solid #ffc83c;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.vip div{flex:1;min-width:220px}.vip b{font-family:Fredoka,system-ui,sans-serif;font-size:20px;color:#ffdc6e;font-weight:600}
+.vip ul{margin:4px 0 0;padding-left:18px;font-size:14px}
+.vip .btn{background:#e6aa1e;color:#2a1a00}
+.entrada{background:var(--card);border-radius:14px;padding:12px;display:grid;gap:8px}
+.entrada label{font-weight:700;font-size:15px}
+.entrada div{display:flex;gap:8px}
+.entrada input{flex:1;font:16px Montserrat,system-ui,sans-serif;background:#1e1830;color:#fff;border:1px solid #4a3f70;border-radius:10px;padding:10px;min-height:46px}
+.compra{position:absolute;inset:0;z-index:6;background:#0009;display:grid;place-items:center;padding:16px}
+.compra[hidden]{display:none}
+.compra>div{background:#fff;color:#1b1b1f;border-radius:14px;width:min(380px,100%);padding:18px;display:grid;gap:10px;text-align:center;font-family:Montserrat,system-ui,sans-serif}
+.compra h3{margin:0;font-size:18px}.compra .icono{font-size:46px;line-height:1}
+.compra .precio{font-weight:700;font-size:22px}.compra small{color:#66666e;font-size:13px}
+.compra .fila{justify-content:center}.compra .btn{min-width:130px;color:#fff}
+.compra .si{background:#00a2ff}.compra .no{background:#c9c9d1;color:#1b1b1f}
 @media (max-width:600px){.escena{min-height:700px}.ops{grid-template-columns:minmax(0,1fr)}.avisos{width:calc(100% - 24px);top:72px}.tarjeta{flex-wrap:wrap}.tarjeta .btn{width:100%}}
 .llama{transform-origin:600px 520px;animation:fl 1.3s ease-in-out infinite alternate}
 .llama2{transform-origin:600px 520px;animation:fl 0.9s ease-in-out infinite alternate-reverse}
@@ -139,6 +157,12 @@ header p{margin:0;color:var(--soft);max-width:62ch}
   </svg>
   <button class="abrir" id="abrir">🎮 Juegos</button>
   <div class="avisos" id="avisos" aria-live="polite"></div>
+  <div class="compra" id="compra" hidden role="dialog" aria-label="Comprar"><div>
+    <h3>Comprar artículo</h3><div class="icono" id="compraIcono"></div>
+    <div id="compraNombre" style="font-weight:700"></div><div class="precio" id="compraPrecio"></div>
+    <small>Vista previa: no se cobra nada. En Roblox aquí sale la ventana oficial de compra.</small>
+    <div class="fila"><button class="btn no" id="compraNo">Cancelar</button><button class="btn si" id="compraSi">Comprar</button></div>
+  </div></div>
   <div class="panel" id="panel" role="dialog" aria-label="Panel del juego">
     <div class="cab"><h2 id="titulo"></h2><span class="prog" id="prog"></span><button class="x" id="cerrar" aria-label="Cerrar">✕</button></div>
     <div class="cont" id="cont"></div>
@@ -153,7 +177,7 @@ header p{margin:0;color:var(--soft);max-width:62ch}
     <button class="btn" id="todos">🙌 Meter a todos en la sala</button>
     <button class="btn gris" id="reiniciar">↺ Reiniciar</button>
   </div>
-  <p class="nota">Pulsa un nombre para ver lo que ve esa persona. Cuando alguien responde, la vista pasa sola a quien le toca. Puedes cambiar los nombres de ejemplo.</p>
+  <p class="nota">Pulsa un nombre para ver lo que ve esa persona. Cuando alguien responde, la vista pasa sola a quien le toca. Puedes cambiar los nombres de ejemplo. Las compras con Robux son simuladas: no se cobra nada.</p>
 </section>
 
 <script>
@@ -166,6 +190,15 @@ const JUEGOS = [
   {id:"probable",nombre:"¿Quién es más probable que…?",emoji:"👀",desc:"Votad quién del grupo es más probable que haga cada cosa. ¡Al final se reparten los títulos!",min:2,max:10,color:"#ffaa28"},
   {id:"verdadreto",nombre:"Verdad o reto",emoji:"🎲",desc:"La ruleta elige a quién le toca. ¿Verdad o reto? Perfecto para jugar en videollamada.",min:2,max:10,color:"#3cc88c"},
 ];
+const ESPERA = 150; // segundos (2:30), como Config.ESPERA_RESULTADOS
+const PROD = {
+  SaltarEspera:{n:"Saltar espera",e:"⏩",p:25},
+  CambiarRespuesta:{n:"Cambiar respuesta",e:"✏️",p:10},
+  Pista:{n:"Pista 50/50",e:"💡",p:15},
+  CartaExtra:{n:"Otra carta",e:"🔁",p:10},
+};
+const VIP = {p:199, ventajas:["Sin esperas de resultados para toda tu sala","Corona 👑 junto a tu nombre","Hasta 15 frases propias en «¿Quién es más probable…?» (en vez de 5)"]};
+const FRASES = {normal:5, vip:15, sala:30, min:4, max:80};
 const COLORES = ["#ff6b6b","#4dabf7","#ffd43b","#69db7c","#da77f2","#3bc9db"];
 const juego = id => JUEGOS.find(j => j.id === id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -174,9 +207,11 @@ const $ = id => document.getElementById(id);
 // ---------------- Estado (todo JSON para poder guardarlo) ----------------
 let S;
 function nuevoEstado(){
-  return {players:[{id:"p1",n:"Ana"},{id:"p2",n:"Luis"},{id:"p3",n:"Marta"}], sig:4, ver:"p1", salas:{}, salaDe:{}, abierto:true, destacado:null};
+  return {players:[{id:"p1",n:"Ana"},{id:"p2",n:"Luis"},{id:"p3",n:"Marta"}], sig:4, esperas:0, ver:"p1", salas:{}, salaDe:{}, abierto:true, destacado:null};
 }
 const nm = id => (S.players.find(p => p.id === id) || {n:"?"}).n;
+const esVip = id => !!(S.players.find(p => p.id === id) || {}).vip;
+const conCorona = id => (esVip(id) ? "👑 " : "") + nm(id);
 
 // ---------------- Utilidades (como Util.luau) ----------------
 const rnd = n => Math.floor(Math.random()*n);
@@ -191,18 +226,26 @@ const G = {};
 
 G.conoces = (() => {
   const nota = v => v>=1?"💯 ¡Le conoces mejor que nadie!":v>=.7?"🌟 ¡Le conoces muy bien!":v>=.4?"🙂 Le conoces bastante":"😅 ¡Tenéis que hablar más!";
-  function turno(s){const d=s.datos;d.prota=d.orden[d.t];d.q=tomar(B.conoces,6);d.i=0;d.fase="pregunta";d.resp={};d.puntos={};d.idT=(d.idT||0)+1}
+  function turno(s){const d=s.datos;d.prota=d.orden[d.t];d.q=tomar(B.conoces,6);d.i=0;d.fase="pregunta";d.resp={};d.pistas={};d.puntos={};d.idT=(d.idT||0)+1}
   function comprobar(s){const d=s.datos;if(d.fase==="pregunta"&&todos(s,d.resp)){d.fase="revelar";for(const m of s.miembros)if(m!==d.prota&&d.resp[m]===d.resp[d.prota])d.puntos[m]=(d.puntos[m]||0)+1}}
   return {
     iniciar(s){s.datos={orden:[...s.miembros],t:0};turno(s)},
     accion(s,p,tipo,v){const d=s.datos;
       if(tipo==="responder"&&d.fase==="pregunta"&&d.resp[p]===undefined){d.resp[p]=v;comprobar(s)}
-      else if(tipo==="siguiente"&&d.fase==="revelar"&&(p===d.prota||p===s.anfitrion)){d.i++;if(d.i>=d.q.length)d.fase="final";else{d.fase="pregunta";d.resp={}}}
+      else if(tipo==="siguiente"&&d.fase==="revelar"&&(p===d.prota||p===s.anfitrion)){d.i++;if(d.i>=d.q.length){d.fase="final";iniciarEspera(s)}else{d.fase="pregunta";d.resp={};d.pistas={}}}
       else if(tipo==="otroTurno"&&d.fase==="final"&&p===s.anfitrion){d.t=(d.t+1)%d.orden.length;turno(s)}},
     alSalir(s,p){const d=s.datos;const i=d.orden.indexOf(p);if(i>=0){d.orden.splice(i,1);if(i<d.t)d.t--}
       if(p===d.prota){if(d.t>=d.orden.length)d.t=0;turno(s)}else comprobar(s)},
+    puedeUsar(s,p,prod){const d=s.datos;if(d.fase!=="pregunta")return[false,"Solo mientras se responde una pregunta"];
+      if(prod==="CambiarRespuesta")return d.resp[p]===undefined?[false,"Todavía no has respondido"]:[true];
+      if(prod==="Pista"){if(p===d.prota)return[false,"¡No necesitas pista para responder sobre ti! 😄"];if(d.resp[p]!==undefined)return[false,"Ya has respondido"];
+        if(d.resp[d.prota]===undefined)return[false,`La pista se puede usar cuando ${nm(d.prota)} haya respondido`];if(d.pistas[p])return[false,"Ya has usado la pista"];return[true]}
+      return[false]},
+    usar(s,p,prod){const d=s.datos;if(prod==="CambiarRespuesta"){delete d.resp[p];return}
+      d.pistas[p]=tomar(d.q[d.i].op.map((_,i)=>i).filter(i=>i!==d.resp[d.prota]),2)},
     vista(s,p){const d=s.datos,n=nm(d.prota),yo=p===d.prota,q=d.q[d.i],clave=`c:${d.idT}:${d.i}:${d.fase}`,otro=q.otro.replace("{n}",n);
-      if(d.fase==="pregunta")return{clave,titulo:yo?"🧠 Responde sobre ti":`🧠 ¿Cuánto conoces a ${n}?`,progreso:`Pregunta ${d.i+1}/${d.q.length}`,texto:yo?q.yo:otro,opciones:q.op,elegida:d.resp[p],
+      if(d.fase==="pregunta")return{clave,titulo:yo?"🧠 Responde sobre ti":`🧠 ¿Cuánto conoces a ${n}?`,progreso:`Pregunta ${d.i+1}/${d.q.length}`,texto:yo?q.yo:otro,opciones:q.op,elegida:d.resp[p],descartadas:d.pistas[p],
+        botones:["Pista","CambiarRespuesta"].filter(x=>this.puedeUsar(s,p,x)[0]).map(x=>({accion:"comprar",valor:x})),
         detalle:d.resp[p]!==undefined?esperando(s,d.resp):yo?"¡Responde con sinceridad! Los demás intentan adivinarlo.":`Elige lo que crees que ha respondido ${n}.`};
       if(d.fase==="revelar"){const c=d.resp[d.prota];const lineas=s.miembros.filter(m=>m!==d.prota&&d.resp[m]!==undefined).map(m=>(d.resp[m]===c?"✅ ":"❌ ")+nm(m)+": "+q.op[d.resp[m]]);
         const puede=yo||p===s.anfitrion;
@@ -224,12 +267,15 @@ G.amistad = (() => {
     iniciar(s){s.datos={q:tomar(B.amistad,10),i:0,fase:"pregunta",resp:{},hist:[],partida:rnd(1e6)}},
     accion(s,p,tipo,v){const d=s.datos;
       if(tipo==="responder"&&d.fase==="pregunta"&&d.resp[p]===undefined){d.resp[p]=v;comprobar(s)}
-      else if(tipo==="siguiente"&&d.fase==="revelar"&&p===s.anfitrion){d.i++;if(d.i>=d.q.length)d.fase="final";else{d.fase="pregunta";d.resp={}}}
+      else if(tipo==="siguiente"&&d.fase==="revelar"&&p===s.anfitrion){d.i++;if(d.i>=d.q.length){d.fase="final";iniciarEspera(s)}else{d.fase="pregunta";d.resp={}}}
       else if(tipo==="repetir"&&d.fase==="final"&&p===s.anfitrion)this.iniciar(s)},
     alSalir(s){comprobar(s)},
+    puedeUsar(s,p,prod){const d=s.datos;if(prod!=="CambiarRespuesta")return[false];if(d.fase!=="pregunta")return[false,"Solo mientras se responde"];
+      return d.resp[p]===undefined?[false,"Todavía no has respondido"]:[true]},
+    usar(s,p){delete s.datos.resp[p]},
     vista(s,p){const d=s.datos,clave=`a:${d.partida}:${d.i}:${d.fase}`;
       if(d.fase!=="final"){const [preg,ops]=d.q[d.i];const v={clave,titulo:"🤝 Test de amistad",progreso:`Pregunta ${d.i+1}/${d.q.length}`,texto:preg,opciones:ops,elegida:d.resp[p]};
-        if(d.fase==="pregunta"){v.detalle=d.resp[p]!==undefined?esperando(s,d.resp):"Elige lo que prefieras tú.";return v}
+        if(d.fase==="pregunta"){v.detalle=d.resp[p]!==undefined?esperando(s,d.resp):"Elige lo que prefieras tú.";if(this.puedeUsar(s,p,"CambiarRespuesta")[0])v.botones=[{accion:"comprar",valor:"CambiarRespuesta"}];return v}
         v.bloqueado=true;v.lineas=[];let dist=0;
         ops.forEach((o,i)=>{const q=s.miembros.filter(m=>d.resp[m]===i).map(nm);if(q.length){dist++;v.lineas.push(o+": "+q.join(", "))}});
         if(dist===1)v.lineas.unshift("🎉 ¡Todos habéis elegido lo mismo!");
@@ -247,15 +293,34 @@ G.probable = (() => {
   function comprobar(s){const d=s.datos;if(d.fase==="votar"&&todos(s,d.votos)){d.fase="revelar";const c={};for(const v of Object.values(d.votos))c[v]=(c[v]||0)+1;
     const max=Math.max(...Object.values(c));d.gan=Object.keys(c).filter(k=>c[k]===max).map(Number).sort((a,b)=>a-b);for(const g of d.gan)d.titulos[d.cand[g]]=(d.titulos[d.cand[g]]||0)+1;d.cuenta=c}}
   return {
-    iniciar(s){s.datos={frases:tomar(B.frases,8),r:0,titulos:{},partida:rnd(1e6)};ronda(s)},
+    iniciar(s){const propias=mezclar(s.propias||[]).slice(0,15).map(f=>({texto:f.texto,autor:f.autor}));
+      const lista=propias.concat(tomar(B.frases,Math.max(8-propias.length,0)).map(t=>({texto:t})));
+      s.datos={frases:mezclar(lista),r:0,titulos:{},partida:rnd(1e6)};ronda(s)},
     accion(s,p,tipo,v){const d=s.datos;
       if(tipo==="responder"&&d.fase==="votar"&&d.votos[p]===undefined){d.votos[p]=v;comprobar(s)}
-      else if(tipo==="siguiente"&&d.fase==="revelar"&&p===s.anfitrion){d.r++;if(d.r>=d.frases.length)d.fase="final";else ronda(s)}
+      else if(tipo==="siguiente"&&d.fase==="revelar"&&p===s.anfitrion){d.r++;if(d.r>=d.frases.length){d.fase="final";iniciarEspera(s)}else ronda(s)}
       else if(tipo==="repetir"&&d.fase==="final"&&p===s.anfitrion)this.iniciar(s)},
     alSalir(s){comprobar(s)},
+    puedeUsar(s,p,prod){const d=s.datos;if(prod!=="CambiarRespuesta")return[false];if(d.fase!=="votar")return[false,"Solo mientras se vota"];
+      return d.votos[p]===undefined?[false,"Todavía no has votado"]:[true]},
+    usar(s,p){delete s.datos.votos[p]},
+    vistaEspera(s,p,v){const pr=s.propias||[],mias=pr.filter(f=>f.autorId===p).length,lim=esVip(p)?FRASES.vip:FRASES.normal;
+      v.lineas.push("✍️ Frases propias de la sala: "+pr.length);for(const f of pr.slice(-3))v.lineas.push(`«…${f.texto}?» — ${f.autor}`);
+      if(mias<lim&&pr.length<FRASES.sala)v.entrada={etiqueta:`✍️ Escribe tu frase (${mias}/${lim}): ¿Quién es más probable que…`,ejemplo:"…se coma una pizza entera",accion:"frase",max:FRASES.max};
+      else if(!esVip(p))v.lineas.push("👑 Con el pase VIP puedes escribir hasta "+FRASES.vip+" frases");
+      if(p===s.anfitrion&&pr.length)v.botones.push({texto:"🗑 Borrar frases",accion:"borrarFrases",color:"#6e6e7d"})},
+    accionEspera(s,p,tipo,val){s.propias=s.propias||[];
+      if(tipo==="borrarFrases"&&p===s.anfitrion){s.propias=[];return"🗑 Frases borradas"}
+      if(tipo!=="frase"||typeof val!=="string")return;
+      const lim=esVip(p)?FRASES.vip:FRASES.normal;if(s.propias.filter(f=>f.autorId===p).length>=lim||s.propias.length>=FRASES.sala)return"Ya no caben más frases";
+      let t=val.replace(/\s+/g," ").trim().replace(/^¿?qui[eé]n es m[aá]s probable que\s*/i,"").replace(/^(…|\.\.\.)\s*/,"").replace(/\?+$/,"").trim();
+      if([...t].length<FRASES.min)return"La frase es demasiado corta";if([...t].length>FRASES.max)return`La frase es demasiado larga (máximo ${FRASES.max} letras)`;
+      s.propias.push({texto:t,autor:nm(p),autorId:p});return"✍️ ¡Frase añadida! (En Roblox pasa antes por su filtro de texto)"},
     vista(s,p){const d=s.datos,clave=`p:${d.partida}:${d.r}:${d.fase}`;
-      if(d.fase!=="final"){const v={clave,titulo:"👀 ¿Quién es más probable que…",progreso:`Ronda ${d.r+1}/${d.frases.length}`,texto:"…"+d.frases[d.r]+"?",opciones:d.cand,elegida:d.votos[p]};
-        if(d.fase==="votar"){v.detalle=d.votos[p]!==undefined?esperando(s,d.votos):"Vota a alguien del grupo (¡también puedes votarte!)";return v}
+      if(d.fase!=="final"){const v={clave,titulo:"👀 ¿Quién es más probable que…",progreso:`Ronda ${d.r+1}/${d.frases.length}`,texto:"…"+d.frases[d.r].texto+"?",opciones:d.cand,elegida:d.votos[p]};
+        if(d.fase==="votar"){v.detalle=d.votos[p]!==undefined?esperando(s,d.votos):"Vota a alguien del grupo (¡también puedes votarte!)";
+          if(d.frases[d.r].autor)v.detalle="✍️ Frase de "+d.frases[d.r].autor+" · "+v.detalle;
+          if(this.puedeUsar(s,p,"CambiarRespuesta")[0])v.botones=[{accion:"comprar",valor:"CambiarRespuesta"}];return v}
         const tot=Object.values(d.cuenta).reduce((a,b)=>a+b,0);v.bloqueado=true;v.correcta=d.gan[0];
         v.barras=d.cand.map((c,i)=>{const n=d.cuenta[i]||0;return{etiqueta:c,valor:tot?n/tot:0,texto:n+(n===1?" voto":" votos")}});
         const ns=d.gan.map(i=>d.cand[i]);v.lineas=[ns.length===1?`🏅 ¡${ns[0]} se lleva este título!`:"🤝 Empate entre "+ns.join(" y ")];
@@ -276,13 +341,16 @@ G.verdadreto = (() => {
       else if(d.fase==="carta"&&tipo==="otra"&&ctl&&d.cambios<1){d.cambios++;carta(s)}
       else if((d.fase==="carta"&&tipo==="hecho"&&ctl)||(d.fase==="elegir"&&tipo==="saltar"&&p===s.anfitrion))turno(s)},
     alSalir(s,p){if(p===s.datos.elegido)turno(s)},
+    puedeUsar(s,p,prod){const d=s.datos;if(prod!=="CartaExtra")return[false];if(d.fase!=="carta")return[false,"Primero hay que elegir verdad o reto"];
+      if(p!==d.elegido&&p!==s.anfitrion)return[false,"Solo quien tiene el turno puede cambiar la carta"];if(d.cambios<1)return[false,"Todavía tienes un cambio gratis"];return[true]},
+    usar(s){carta(s)},
     vista(s,p){const d=s.datos,n=nm(d.elegido),yo=p===d.elegido,clave=`v:${d.partida}:${d.turno}:${d.fase}:${d.carta||""}`;
       if(d.fase==="elegir"){const v={clave,titulo:"🎲 Verdad o reto",progreso:"Turno "+d.turno,ruleta:{nombres:d.nombres,elegido:d.idx,id:d.partida+":"+d.turno},texto:yo?"¡Te toca! ¿Qué eliges?":"Le toca a "+n};
         if(yo)v.botones=[{texto:"💬 Verdad",accion:"verdad",color:"#508cff"},{texto:"🔥 Reto",accion:"reto",color:"#ff5a46"}];
         else{v.detalle=n+" está eligiendo…";if(p===s.anfitrion)v.botones=[{texto:"⏭ Saltar turno",accion:"saltar"}]}return v}
       const ver=d.tipo==="verdad",v={clave,titulo:(ver?"💬 VERDAD":"🔥 RETO")+" para "+n,progreso:"Turno "+d.turno,texto:d.carta,
         detalle:ver?(yo?"Responde en voz alta 🎙️":"¡Escuchad la respuesta!"):(yo?"¡A por ello! 💪":"¡Mirad cómo lo hace!")};
-      if(yo||p===s.anfitrion){v.botones=[{texto:"✅ ¡Hecho!",accion:"hecho",color:"#3cb45a"}];if(d.cambios<1)v.botones.push({texto:"🔁 Otra carta",accion:"otra"})}return v}
+      if(yo||p===s.anfitrion){v.botones=[{texto:"✅ ¡Hecho!",accion:"hecho",color:"#3cb45a"}];v.botones.push(d.cambios<1?{texto:"🔁 Otra carta (gratis)",accion:"otra"}:{accion:"comprar",valor:"CartaExtra"})}return v}
   };
 })();
 
@@ -302,33 +370,66 @@ function unirse(p,id){const s=S.salas[id];if(!s)return avisar(p,"Esa sala ya no 
   if(s.estado!=="espera")return avisar(p,"Esa sala ya está jugando. ¡Espera a que terminen!");
   if(s.miembros.length>=juego(s.juego).max)return avisar(p,"Esa sala está llena");
   salir(p);s.miembros.push(p);S.salaDe[p]=id;avisarSala(s,"🙌 "+nm(p)+" se ha unido",p)}
+function iniciarEspera(s){if(ESPERA<=0)return;const vip=s.miembros.find(esVip);
+  if(vip){avisarSala(s,"👑 Sin espera gracias al pase VIP de "+nm(vip));return}
+  s.espera={fin:Date.now()+ESPERA*1000,id:++S.esperas}}
+function puedeUsar(p,prod){const s=S.salas[S.salaDe[p]];if(!s||s.estado!=="jugando")return[false,"Solo se puede usar durante una partida"];
+  if(prod==="SaltarEspera")return s.espera?[true]:[false,"No hay ninguna espera ahora mismo"];
+  if(s.espera||!G[s.juego].puedeUsar)return[false,"Ahora mismo no se puede usar"];return G[s.juego].puedeUsar(s,p,prod)}
+function aplicar(p,prod){const s=S.salas[S.salaDe[p]];if(!s)return;
+  if(prod==="SaltarEspera"){s.espera=null;avisarSala(s,"⏩ "+nm(p)+" ha saltado la espera. ¡Resultados!")}else G[s.juego].usar(s,p,prod)}
+// Ventana de compra simulada (en Roblox: MarketplaceService)
+let compraPendiente=null;
+function pedirCompra(p,prod){
+  if(prod==="VIP"){if(esVip(p))return avisar(p,"Ya eres VIP 👑");compraPendiente={p,prod};$("compraIcono").textContent="👑";$("compraNombre").textContent="Pase VIP";$("compraPrecio").textContent="R$ "+VIP.p}
+  else{const[ok,motivo]=puedeUsar(p,prod);if(!ok)return avisar(p,motivo||"Ahora mismo no se puede usar");
+    const x=PROD[prod];compraPendiente={p,prod};$("compraIcono").textContent=x.e;$("compraNombre").textContent=x.n;$("compraPrecio").textContent="R$ "+x.p}
+  $("compra").hidden=false;$("compraSi").focus()}
+function confirmarCompra(){const c=compraPendiente;compraPendiente=null;$("compra").hidden=true;if(!c)return;
+  if(c.prod==="VIP"){const pl=S.players.find(x=>x.id===c.p);if(pl)pl.vip=true;avisar(c.p,"👑 ¡Ya eres VIP! (simulado)")}
+  else if(puedeUsar(c.p,c.prod)[0])aplicar(c.p,c.prod);else avisar(c.p,"💾 «"+PROD[c.prod].n+"» guardado para la próxima vez");
+  todo()}
 function accion(p,a){
+  if(a.tipo==="comprar")return pedirCompra(p,a.valor);
+  if(a.tipo==="comprarVIP")return pedirCompra(p,"VIP");
   if(a.tipo==="crear")crear(p,a.juego);else if(a.tipo==="unirse")unirse(p,a.id);else if(a.tipo==="salir")salir(p);
   else{const s=S.salas[S.salaDe[p]];if(!s)return;
-    if(a.tipo==="empezar"){if(p===s.anfitrion&&s.estado==="espera"&&s.miembros.length>=juego(s.juego).min){s.estado="jugando";G[s.juego].iniciar(s)}}
-    else if(a.tipo==="terminar"){if(p===s.anfitrion)s.estado="espera"}
-    else if(s.estado==="jugando")G[s.juego].accion(s,p,a.tipo,a.valor)}
+    if(a.tipo==="empezar"){if(p===s.anfitrion&&s.estado==="espera"&&s.miembros.length>=juego(s.juego).min){s.estado="jugando";s.espera=null;G[s.juego].iniciar(s)}}
+    else if(a.tipo==="terminar"){if(p===s.anfitrion){s.estado="espera";s.espera=null}}
+    else if(s.estado==="jugando"){if(!s.espera)G[s.juego].accion(s,p,a.tipo,a.valor)}
+    else if(G[s.juego].accionEspera){const m=G[s.juego].accionEspera(s,p,a.tipo,a.valor);if(m)avisar(p,m)}}
 }
 function vistaDe(p){const s=S.salas[S.salaDe[p]];if(!s)return null;const j=juego(s.juego);
-  if(s.estado==="jugando"){const v=G[s.juego].vista(s,p);if(p===s.anfitrion)(v.botones=v.botones||[]).push({texto:"🏠 Terminar",accion:"terminar",color:"#6e6e7d"});return v}
-  const falt=j.min-s.miembros.length,v={clave:"espera:"+s.id,titulo:j.emoji+" "+j.nombre,texto:j.desc,lineas:s.miembros.map(m=>(m===s.anfitrion?"👑 ":"🙂 ")+nm(m)),botones:[]};
+  if(s.espera&&Date.now()>=s.espera.fin)s.espera=null;
+  let v;
+  if(s.estado==="jugando"){
+    v=s.espera?{clave:"resultados:"+s.espera.id,titulo:j.emoji+" ¡Casi listo!",texto:"Los resultados salen en…",cuentaAtras:{fin:s.espera.fin},
+      lineas:["Mientras tanto: ¿quién creéis que ha ganado? ¡Apostad en la llamada! 😏"],detalle:"Si alguien de la sala tiene el 👑 pase VIP, no hay esperas.",botones:[{accion:"comprar",valor:"SaltarEspera"}]}
+      :G[s.juego].vista(s,p);
+    if(p===s.anfitrion)(v.botones=v.botones||[]).push({texto:"🏠 Terminar",accion:"terminar",color:"#6e6e7d"});
+    for(const b of v.botones||[])if(b.accion==="comprar"){const x=PROD[b.valor];b.texto=`${x.e} ${x.n} · R$ ${x.p}`;b.pago=true}
+    return v}
+  const falt=j.min-s.miembros.length;v={clave:"espera:"+s.id,titulo:j.emoji+" "+j.nombre,texto:j.desc,lineas:s.miembros.map(m=>(m===s.anfitrion?"🏠 ":"🙂 ")+conCorona(m)),botones:[]};
   if(falt>0)v.detalle=`Faltan ${falt} jugador(es). Dile a tus amigos que pulsen «Unirse» en tu sala.`;
   else if(p===s.anfitrion){v.detalle="¡Todo listo! Pulsa Empezar cuando estéis todos.";v.botones.push({texto:"▶ Empezar",accion:"empezar",color:"#3cb45a"})}
-  else v.detalle=`Esperando a que ${nm(s.anfitrion)} empiece…`;return v}
+  else v.detalle=`Esperando a que ${nm(s.anfitrion)} empiece…`;
+  if(G[s.juego].vistaEspera)G[s.juego].vistaEspera(s,p,v);return v}
 
 // ¿Tiene este jugador algo que hacer ahora mismo?
 function tieneQueHacer(p){const v=vistaDe(p);if(!v)return false;
   if(v.opciones&&!v.bloqueado&&v.elegida===undefined)return true;
-  return (v.botones||[]).some(b=>b.accion!=="terminar"&&b.accion!=="saltar")}
+  return (v.botones||[]).some(b=>!["terminar","saltar","comprar","borrarFrases"].includes(b.accion))}
 
 // ---------------- Dibujo ----------------
 const animado = {};
-function boton(t,a,color,extra=""){return `<button class="btn" ${extra} data-a='${esc(JSON.stringify(a))}' style="${color?"background:"+color:""}">${esc(t)}</button>`}
+function boton(t,a,color,extra=""){return `<button class="btn${a.tipo==="comprar"?" pago":""}" ${extra} data-a='${esc(JSON.stringify(a))}' style="${color?"background:"+color:""}">${esc(t)}</button>`}
 
 function dibujarMenu(){
   $("titulo").textContent="🎉 NOCHE DE AMIGOS";$("prog").textContent="";
   let h=`<p class="suave">Elige un juego y crea una sala. Tus amigos podrán unirse desde «Salas abiertas».</p>`;
   h+=JUEGOS.map(j=>`<div class="tarjeta ${S.destacado===j.id?"dest":""}" style="--c:${j.color}"><i style="background:${j.color}"></i><div><b>${j.emoji}  ${esc(j.nombre)}</b><small>${esc(j.desc)}</small><em style="color:${j.color}">👥 ${j.min}–${j.max} jugadores</em></div>${boton("➕ Crear sala",{tipo:"crear",juego:j.id},j.color)}</div>`).join("");
+  const yoVip=esVip(S.ver);
+  h+=`<div class="vip"><div><b>👑 Pase VIP</b><ul>${VIP.ventajas.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>${yoVip?`<button class="btn gris" disabled>✅ Ya eres VIP</button>`:boton("👑 R$ "+VIP.p,{tipo:"comprarVIP"})}</div>`;
   h+=`<p class="f" style="font-size:20px;font-weight:600">🚪 Salas abiertas</p>`;
   const ss=Object.values(S.salas);
   h+=ss.length?ss.map(s=>{const j=juego(s.juego),lleno=s.miembros.length>=j.max,juega=s.estado==="jugando";
@@ -340,19 +441,21 @@ function dibujarMenu(){
 function dibujarVista(v){
   const s=S.salas[S.salaDe[S.ver]];
   $("titulo").textContent=v.titulo||"";$("prog").textContent=v.progreso||"";
-  const clave=v.clave||"";let h=`<div class="infosala"><span>Sala de ${esc(nm(s.anfitrion))} · ${s.miembros.length} jugadores: ${esc(s.miembros.map(nm).join(", "))}</span>${boton("🚪 Salir",{tipo:"salir"})}</div>`;
+  const clave=v.clave||"";let h=`<div class="infosala"><span>Sala de ${esc(nm(s.anfitrion))} · ${s.miembros.length} jugadores: ${esc(s.miembros.map(conCorona).join(", "))}</span>${boton("🚪 Salir",{tipo:"salir"})}</div>`;
   const ruletaNueva=v.ruleta&&!animado["r"+v.ruleta.id];
   const oculto=ruletaNueva?' data-oculto hidden':'';
   if(v.ruleta)h+=`<div class="ruleta" id="ruleta">${ruletaNueva?"":"🎯 "+esc(v.ruleta.nombres[v.ruleta.elegido])}</div>`;
   if(v.texto)h+=`<p class="texto"${oculto}>${esc(v.texto).replace(/\n/g,"<br>")}</p>`;
+  if(v.cuentaAtras)h+=`<div class="reloj" id="reloj" data-fin="${v.cuentaAtras.fin}">${reloj(v.cuentaAtras.fin)}</div>`;
   if(v.medidor){const nuevo=!animado["m"+clave];h+=`<div class="medidor"><div class="num" id="num">${nuevo?0:v.medidor.valor}%</div><div class="pista"><i id="medi" style="width:${nuevo?0:v.medidor.valor}%"></i></div><div class="suave"><b>${esc(v.medidor.etiqueta)}</b></div></div>`}
   if(v.opciones){const bloq=v.bloqueado||v.elegida!==undefined;
-    h+=`<div class="ops">${v.opciones.map((o,i)=>{let c="op",pre="";if(v.correcta===i){c+=" bien";pre="⭐ "}else if(v.elegida===i){c+=" sel";pre="✔ "}else if(bloq)c+=" off";
-      return `<button class="${c}" ${bloq?"disabled":""} data-a='${esc(JSON.stringify({tipo:"responder",valor:i}))}'>${pre}${esc(o)}</button>`}).join("")}</div>`}
+    h+=`<div class="ops">${v.opciones.map((o,i)=>{let c="op",pre="";const tach=!bloq&&v.descartadas&&v.descartadas.includes(i);if(tach){c+=" tach";pre="✖ "}else if(v.correcta===i){c+=" bien";pre="⭐ "}else if(v.elegida===i){c+=" sel";pre="✔ "}else if(bloq)c+=" off";
+      return `<button class="${c}" ${bloq||tach?"disabled":""} data-a='${esc(JSON.stringify({tipo:"responder",valor:i}))}'>${pre}${esc(o)}</button>`}).join("")}</div>`}
   if(v.barras){const nuevo=!animado["b"+clave];h+=v.barras.map(b=>`<div class="barra"><span>${esc(b.etiqueta)}</span><div class="pista"><i data-w="${Math.min(b.valor,1)*100}" style="width:${nuevo?0:Math.min(b.valor,1)*100}%"></i></div><span>${esc(b.texto)}</span></div>`).join("")}
   if(v.lineas)h+=v.lineas.map(l=>`<p class="linea">${esc(l)}</p>`).join("");
   if(v.detalle)h+=`<p class="det"${oculto}>${esc(v.detalle)}</p>`;
-  if(v.botones&&v.botones.length)h+=`<div class="botones"${oculto}>${v.botones.map(b=>boton(b.texto,{tipo:b.accion},b.color)).join("")}</div>`;
+  if(v.entrada)h+=`<div class="entrada"><label for="frase">${esc(v.entrada.etiqueta)}</label><div><input id="frase" maxlength="${v.entrada.max}" placeholder="${esc(v.entrada.ejemplo)}" value="${esc(textoFrase)}" autocomplete="off">${boton("➕ Añadir",{tipo:v.entrada.accion,entrada:1},"#3cbe64")}</div></div>`;
+  if(v.botones&&v.botones.length)h+=`<div class="botones"${oculto}>${v.botones.map(b=>boton(b.texto,{tipo:b.accion,valor:b.valor},b.pago?"":b.color)).join("")}</div>`;
   $("cont").innerHTML=h;
 
   if(v.medidor&&!animado["m"+clave]){animado["m"+clave]=1;const obj=v.medidor.valor,t0=performance.now();
@@ -364,9 +467,16 @@ function dibujarVista(v){
       if(p<pasos)setTimeout(giro,40+((p/pasos)**3)*350);else{el.textContent="🎯 "+r.nombres[r.elegido];document.querySelectorAll("[data-oculto]").forEach(e=>e.hidden=false)}};giro()}
 }
 
+let textoFrase="";
+const reloj=fin=>{const q=Math.max(0,Math.ceil((fin-Date.now())/1000));return `⏳ ${Math.floor(q/60)}:${String(q%60).padStart(2,"0")}`};
+// La cuenta atrás avanza sola; al llegar a 0 salen los resultados
+setInterval(()=>{const r=$("reloj");if(r)r.textContent=reloj(+r.dataset.fin);
+  if(S&&Object.values(S.salas).some(s=>s.espera&&Date.now()>=s.espera.fin)){for(const s of Object.values(S.salas))if(s.espera&&Date.now()>=s.espera.fin)s.espera=null;todo()}},250);
 function dibujarPanel(){
+  const foco=document.activeElement&&document.activeElement.id==="frase";
   $("panel").hidden=!S.abierto;$("abrir").textContent=S.abierto?"✕ Cerrar":"🎮 Juegos";
   const v=vistaDe(S.ver);if(v)dibujarVista(v);else dibujarMenu();
+  if(foco&&$("frase"))$("frase").focus();
 }
 
 function dibujarAvisos(){
@@ -394,7 +504,8 @@ function dibujarEscena(){
       <rect x="-20" y="-138" width="40" height="40" rx="7" fill="#f2c79b"/><rect x="8" y="-138" width="12" height="40" rx="5" fill="#d9a477" opacity=".6"/>
       <circle cx="-8" cy="-122" r="3.5" fill="#222"/><circle cx="8" cy="-122" r="3.5" fill="#222"/><path d="M-8 -110 Q0 -103 8 -110" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>
       <rect x="-22" y="-142" width="44" height="12" rx="5" fill="#3a2416"/>
-      <g transform="translate(0 -160)"><rect x="${-(esc(p.n).length*5.4+22)}" y="-16" width="${esc(p.n).length*10.8+44}" height="28" rx="14" fill="${yo?"#ffd25a":"#1c162cdd"}"/>
+      ${p.vip?`<path d="M-16 -144 L-16 -160 L-8 -151 L0 -164 L8 -151 L16 -160 L16 -144Z" fill="#ffd23c" stroke="#b8860b" stroke-width="2"/>`:""}
+      <g transform="translate(0 ${p.vip?-182:-160})"><rect x="${-(esc(p.n).length*5.4+22)}" y="-16" width="${esc(p.n).length*10.8+44}" height="28" rx="14" fill="${yo?"#ffd25a":"#1c162cdd"}"/>
       <text text-anchor="middle" y="4" font-family="Fredoka, sans-serif" font-size="17" font-weight="600" fill="${yo?"#1c162c":"#fff"}">${tag}${esc(p.n)}</text></g></g>`}).join("");
 }
 
@@ -421,11 +532,17 @@ function todo(){dibujarPanel();dibujarJugadores();dibujarEscena();dibujarAvisos(
 
 // ---------------- Eventos ----------------
 $("cont").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;
-  const a=JSON.parse(b.dataset.a);accion(S.ver,a);
+  const a=JSON.parse(b.dataset.a);
+  if(a.entrada){a.valor=$("frase").value;textoFrase="";}
+  accion(S.ver,a);
   // Pasar la vista a quien le toque, como si le pasaras el móvil
   if(!tieneQueHacer(S.ver)&&S.salaDe[S.ver]){const s=S.salas[S.salaDe[S.ver]];
     const sig=s.miembros.find(m=>m!==S.ver&&tieneQueHacer(m));if(sig){S.ver=sig;avisosPend.push("👉 Ahora le toca a "+nm(sig))}}
   todo()});
+$("cont").addEventListener("input",e=>{if(e.target.id==="frase")textoFrase=e.target.value});
+$("cont").addEventListener("keydown",e=>{if(e.target.id==="frase"&&e.key==="Enter"){const b=e.target.parentElement.querySelector("[data-a]");if(b)b.click()}});
+$("compraSi").onclick=confirmarCompra;
+$("compraNo").onclick=()=>{compraPendiente=null;$("compra").hidden=true};
 $("abrir").onclick=()=>{S.abierto=!S.abierto;todo()};
 $("cerrar").onclick=()=>{S.abierto=false;todo()};
 $("jugadores").addEventListener("click",e=>{const v=e.target.closest("[data-ver]"),q=e.target.closest("[data-quitar]");
