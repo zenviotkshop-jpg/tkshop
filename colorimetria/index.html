@@ -495,11 +495,16 @@ function vision(){
   if(!VIS)VIS=import('./mp/vision_bundle.mjs').then(m=>({m,fs:{wasmLoaderPath:new URL('mp/vision_wasm_internal.js',location.href).href,wasmBinaryPath:new URL('mp/vision_wasm_internal.wasm',location.href).href}}));
   return VIS;
 }
+async function asset(name){
+  const r=await fetch('mp/'+name+'.b64.txt');if(!r.ok)throw new Error('modelo '+name);
+  const t=await r.text(),bin=atob(t.trim()),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;
+}
 async function model(kind){
-  if(!MODELS[kind])MODELS[kind]=vision().then(({m,fs})=>kind==='hair'
-    ?m.ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:'mp/hair_segmenter.tflite',delegate:'CPU'},runningMode:'IMAGE',outputCategoryMask:false,outputConfidenceMasks:true})
-    :kind==='face'?m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'mp/face_landmarker.task',delegate:'CPU'},runningMode:'IMAGE',numFaces:1})
-    :m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'mp/pose_landmarker_lite.task',delegate:'CPU'},runningMode:'IMAGE',numPoses:1,outputSegmentationMasks:true}));
+  const file={face:'face_landmarker',pose:'pose_landmarker_lite',hair:'hair_segmenter'}[kind];
+  if(!MODELS[kind])MODELS[kind]=Promise.all([vision(),asset(file)]).then(([{m,fs},buf])=>kind==='hair'
+    ?m.ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetBuffer:buf,delegate:'CPU'},runningMode:'IMAGE',outputCategoryMask:false,outputConfidenceMasks:true})
+    :kind==='face'?m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetBuffer:buf,delegate:'CPU'},runningMode:'IMAGE',numFaces:1})
+    :m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetBuffer:buf,delegate:'CPU'},runningMode:'IMAGE',numPoses:1,outputSegmentationMasks:true}));
   MODELS[kind].catch(()=>{delete MODELS[kind];VIS=null});
   return MODELS[kind];
 }
