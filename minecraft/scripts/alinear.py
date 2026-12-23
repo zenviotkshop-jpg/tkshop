@@ -71,3 +71,4 @@ if __name__=='__main__':
     o=wave.open(f'{ep}/voz.wav','wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(y/np.abs(y).max()*.9,-1,1)*32767).astype(np.int16).tobytes()); o.close()
     json.dump([[round(float(p),3),round(float(q),3)] for p,q in zip(na,nb)],open(f'{ep}/voz.json','w'))
     print(f'palabras {len(P)} | grabacion {len(x)/SR:.1f} s -> montada {len(y)/SR:.1f} s'); d=nb-na; r=[(P[k][1],round(float(na[k]),2),round(float(d[k]),2)) for k in range(len(P)) if d[k]<.06 or d[k]>1.3]; print('para revisar:',r)
+    hab=activa(y,SR); hab,h=hab[0]>-34,hab[1]; mudas=[P[k][1] for k in range(len(P)) if hab[int(na[k]/h):max(int(na[k]/h)+1,int(nb[k]/h))].mean()<.2]; print('OJO, PALABRAS QUE NO SUENAN (mira si la grabacion esta cortada):',mudas) if mudas else print('todas las palabras tienen sonido')

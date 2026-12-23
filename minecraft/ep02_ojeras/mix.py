@@ -73,7 +73,7 @@ def lento(a,b,neg=.46): # el tema de Tuga: el villancico, lentisimo, con tuba
     while a+k*neg*2<b-.2: pon(mus,a+k*neg*2+neg,pizz(55+(k%2)*4,.4),.34,.3); k+=1
 def cama_(a,b,ms,g=.05):
     if b-a>.3: pon(mus,a,colchon(ms,b-a),g)
-shchedryk(.02,ini('b1')-.1); shchedryk(ini('b1'),tC-.15,suave=.6,casc=0)
+shchedryk(.02+float(os.environ.get('ENTRA',0)),ini('b1')-.1); shchedryk(ini('b1'),tC-.15,suave=.6,casc=0)
 lento(tC,tT-.1)
 jingle(tT,ini('d2')-.05,.185); lento(ini('d2')+.05,tR-.45,.44)                  # Turbo a toda velocidad... y al paso de Tuga
 nana(tR-.2,tE-.15,.50,.42,.050,.12)                                             # la cena del ano pasado: Noche de paz, en caja de musica
