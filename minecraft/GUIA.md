@@ -22,6 +22,8 @@ Sacado de medir las 6 referencias (fotogramas, subtítulos, cortes y volumen), n
 6. **El defecto es la solución.** Es lo que da el final redondo.
 7. **Cierre:** giro emotivo, o decisión A/B, o pregunta. Nunca «dale a like» a secas.
 
+**Regla del canal: una historia por vídeo.** Empieza y acaba en el mismo vídeo, sin «parte 2». Mejor si va con la fecha en la que se publica.
+
 ### La estética
 - Un **elemento gigante con cara o con luz** en mitad de la plaza: es lo que para el dedo.
 - Plaza de pueblo: casas de colores, adoquín, banderines, farolas, tejados rojos.
@@ -29,7 +31,8 @@ Sacado de medir las 6 referencias (fotogramas, subtítulos, cortes y volumen), n
 - Color muy saturado con contraste de temperatura (noche azul + luz cálida). Cada mundo tiene su paleta; el pasado va en sepia.
 - Reparto fijo reconocible por el sombrero: chistera, gorro de cocina, moño.
 - Subtítulos de 1–2 palabras, blancos con borde negro, al 68 % de altura, palabra clave en color.
-- Volumen final entre −14 y −20 LUFS. El piloto va a unos −15.
+- Volumen final entre −14 y −20 LUFS. Los nuestros van a unos −15.
+- **Efectos de sonido bajos:** por debajo de la música siempre. En el piloto sobresalían hasta 11,7 dB y resultaban altos; desde «El Ojeras» el peor pico queda unos 4 dB por debajo de la música.
 
 ## 2. Nuestro canal
 - **Protagonista: Tuga**, una tortuga con gorro de fiesta. Es *lentísimo*, y en cada historia la lentitud es el problema y luego la solución.
@@ -42,7 +45,7 @@ Sacado de medir las 6 referencias (fotogramas, subtítulos, cortes y volumen), n
 | # | Gancho (primera frase) | Lo gigante | La regla | Giro: lo lento gana |
 |---|---|---|---|---|
 | **1** | En este pueblo, si no te comes las doce uvas a tiempo, te quedas en el año viejo. | Torre-reloj con cara | No dejes de masticar | En el año viejo el reloj va al revés: solo sale quien come despacio. **Caduca el 31 de diciembre** |
-| **2** | En este pueblo, el que está despierto la noche de Reyes… se convierte en juguete. | Camello del tamaño de la iglesia | No abras los ojos | Tuga tarda tanto en dormirse que ve la verdad: los juguetes de su estantería eran sus vecinos. **Para el 5 de enero** |
+| **2** | En este pueblo, si tu carta a los Reyes llega tarde… te toca ser el camello. | Camello del tamaño de la iglesia | Que no te oiga ningún niño | Los camellos rápidos despiertan a todo el mundo. Tuga es tan lento que no hace ni un ruido: es el mejor camello en mil años. **Para el 5 de enero** |
 | **3** | En este pueblo hay un pozo que contesta. Le preguntas algo y te responde tu yo de mañana. | Pozo sin fondo con ojos | Una pregunta al día | Un día el pozo no contesta a nadie. A Tuga sí: su respuesta venía con tres días de retraso |
 | **4** | En este pueblo no se paga con dinero. Se paga con recuerdos. | Tienda con millones de frascos | No vendas a tu familia | La abuela compró un piano y ya no me conoce. Tuga tarda tanto en olvidar que conserva el recuerdo que lo devuelve todo |
 | **5** | En este pueblo, a mediodía, tu sombra intenta quitarte el sitio. | Sombra que cubre la plaza | No la pises | La sombra de Tuga se aburre de esperarle y se va. Y descubre que el alcalde no tiene sombra: *es* la sombra |
@@ -52,24 +55,52 @@ Sacado de medir las 6 referencias (fotogramas, subtítulos, cortes y volumen), n
 | **9** | En este pueblo, si no te quitas la máscara antes de las doce, se te queda para siempre. | Máscara gigante en la iglesia | Doce en punto | Mi madre lleva la suya desde 1987 y nadie se había dado cuenta. **Para carnaval (9 de febrero de 2027)** |
 | **10** | En este pueblo, una vez al año, sacamos a los vivos a pasear en ataúd. | Procesión de cien ataúdes | No te duermas dentro | Tuga se duerme. **Base real:** romería de Santa Marta de Ribarteme (Pontevedra), 29 de julio |
 
+**Hecho:** «El Ojeras» (Nochebuena), en `ep02_ojeras/`.
+
 **Orden recomendado:** 1 → 2 → 3. Las dos primeras tienen fecha; la 3 es la mejor sin fecha.
 
-## 4. Guion completo del episodio 1 — «Las doce uvas» (~85 s)
+## 4. Guiones
 
-**Parte ya animada (piloto):**
+### «El Ojeras» (Nochebuena, ~80 s, animado entero)
 
-> En este pueblo, si no te comes las doce uvas a tiempo... te quedas en el año viejo. Doce campanadas. Doce uvas. Al panadero se le cayó una... y sigue en 2012, esperando el fin del mundo. Por eso el alcalde se las toma peladas... ¡y mi abuela, con embudo! Solo hay una regla: pase lo que pase... no dejes de masticar. Yo soy Tuga, y soy el más lento de todo el pueblo. Una vez tardé tres días en comerme un bocadillo. Y este año, justo antes de la primera campanada, miré mi plato... y solo había once. Alguien me había robado la última.
+> En este pueblo, en Nochebuena, si no estás dormido antes de las doce... viene a por ti el Ojeras. Es más alto que la iglesia, y lleva trescientos años sin dormir. Si ve una luz encendida, mete la mano por la ventana... ¡y al saco!
+>
+> Por eso aquí cada uno se duerme como puede. El alcalde cuenta ovejas. Ovejas de verdad. El panadero usa una barra de pan. Y mi abuela se duerme en tres, dos...
+>
+> Solo hay una regla: pase lo que pase... no abras los ojos.
+>
+> Yo soy Tuga, y soy el más lento de todo el pueblo. Hasta para dormirme.
+>
+> Dieron las doce... y yo iba por la oveja cuatro. Entonces, tembló el suelo. Y un ojo gigante se asomó a mi ventana. Intenté cerrar los míos. Pero también soy lento para eso. ¡Al saco!
+>
+> Dentro estaban todos los que se habían desvelado desde 1987. Jugando al parchís. Y entonces lo oí. El monstruo no estaba rugiendo... Estaba bostezando.
+>
+> No quería comernos. Llevaba trescientos años buscando a alguien que le contara un cuento. Todos lo habían intentado. Pero con el miedo, contaban demasiado rápido. Así que le conté uno yo. A mi velocidad. Había... una... Y antes de llegar a «vez», ya estaba roncando.
+>
+> Esa noche, todo el pueblo volvió a casa por Navidad. Y ahora, en Nochebuena, ya puedes quedarte despierto. Solo hay una regla: hablar bajito.
 
-**Parte 2:**
+**Para la voz:** leer 1987 como «mil novecientos ochenta y siete».
 
-> Era un señor en blanco y negro. Era mi abuelo. Se quedó en el año viejo la noche en que yo nací. Sonó la última campanada... y todo el pueblo desapareció. El año viejo es igual que mi pueblo, pero sin color. El panadero seguía con su cartel. «¿Ya se ha acabado el mundo?» «Todavía no». Había cuarenta y tres personas. Todas las que alguna vez llegaron tarde. «Te la robé yo», dijo mi abuelo. «Aquí el reloj va al revés: cuanto más rápido comes, más atrás te quedas. Necesitábamos a alguien que no supiera darse prisa». Así que les enseñé mi técnica secreta. La del bocadillo. Cuarenta y tres personas masticando... muy... despacito. Y la campana sonó al revés. Volvimos el uno de enero, a las doce y cuarto. Mi abuela llevaba once años poniendo un plato de más. Pero al contarnos... éramos cuarenta y cuatro.
+### «Las doce uvas» (Nochevieja, ~90 s, animados los primeros 36 s)
 
-**Pregunta final / comentario fijado:** «¿Quién es el número cuarenta y cuatro?»
+> En este pueblo, si no te comes las doce uvas a tiempo... te quedas en el año viejo. Doce campanadas. Doce uvas. Al panadero se le cayó una... y sigue en 2012, esperando el fin del mundo. Por eso el alcalde se las toma peladas... ¡y mi abuela, con embudo! Solo hay una regla: pase lo que pase... no dejes de masticar.
+>
+> Yo soy Tuga, y soy el más lento de todo el pueblo. Una vez tardé tres días en comerme un bocadillo. Y este año, justo antes de la primera campanada, miré mi plato... y solo había once. Alguien me había robado la última.
+>
+> Era mi abuelo. Se quedó en el año viejo la noche en que yo nací. Sonó la última campanada... y todo el pueblo se quedó sin color. Había cuarenta y tres personas. Todas las que alguna vez llegaron tarde.
+>
+> «Te la robé yo», me dijo. «Aquí el reloj va al revés: cuanto más rápido comes, más atrás te quedas. Necesitábamos a alguien que no supiera darse prisa». Así que les enseñé mi técnica secreta. La del bocadillo. Cuarenta y tres personas masticando... muy... despacito. Y la campana sonó al revés.
+>
+> Volvimos el uno de enero, a las doce y cuarto. Mi abuela llevaba años poniendo un plato de más. Esa noche, por fin, no sobró ninguno.
 
 ## 5. Cómo se hace un episodio
-1. Guion en `ep01_uvas/guion.js` (`*` = palabra en verde, `*!` = en rojo).
-2. Voz: con los tiempos por palabra en `ep01_uvas/voz.json` (`[[inicio, fin], …]`) todos los planos, efectos y subtítulos se recolocan solos. Sin voz usa tiempos estimados.
-3. Revisión rápida: `ep01_uvas/hoja.sh planos hoja.png` (todos los planos en segundos).
-4. Render: `ep01_uvas/render_final.sh <carpeta> <salida.mp4> [voz.wav]`.
+Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo:
+1. Guion en `ep02_ojeras/guion.js` (`*` = palabra en verde, `*!` = en rojo).
+2. Voz: con los tiempos por palabra en `ep02_ojeras/voz.json` (`[[inicio, fin], …]`) todos los planos, efectos y subtítulos se recolocan solos. Sin voz usa tiempos estimados.
+3. Revisión rápida: `scripts/hoja.sh ep02_ojeras planos hoja.png` (todos los planos en segundos).
+4. Fotogramas: `scripts/render_final.sh ep02_ojeras <carpeta>` (unos 15 minutos; si se corta, sigue donde iba).
+5. Vídeo: `scripts/montar.sh ep02_ojeras <carpeta> <salida> [voz.wav]`. Saca dos versiones: con música y sin música, esta última para ponerle encima un sonido de TikTok.
 
-`motor/` es reutilizable: `texturas.js`, `mundo.js` (bloques y luz), `pueblo.js` (plaza, reloj, día/noche), `personajes.js` (reparto y expresiones), `post.js` (cámara, color y sepia).
+`motor/` es común a todos los episodios: `texturas.js`, `mundo.js` (bloques), `luz.js`, `pueblo.js` (plaza, reloj, día/noche), `personajes.js` (reparto y expresiones), `ojeras.js` (el monstruo), `post.js` (cámara, color y sepia), `montaje.js` (tiempos y subtítulos) y `sonido.py` (instrumentos y efectos).
+
+El episodio 1 conserva sus propios `hoja.sh` y `render_final.sh`.

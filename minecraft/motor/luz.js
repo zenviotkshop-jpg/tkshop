@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 const V3=(x=0,y=0,z=0)=>({value:new THREE.Vector3(x,y,z)});
 export const G={uShM:{value:new THREE.Matrix4()},uSh:{value:null},uShK:{value:1},uSun:V3(.4,.7,.5),uSunC:V3(1,1,1),uSky:V3(.3,.4,.7),uGnd:V3(.2,.2,.3),uTorch:V3(1.6,.85,.36),
- uFogC:V3(.2,.2,.4),uFogD:{value:.01},uCam:V3(),uPL:{value:[0,1,2,3].map(()=>new THREE.Vector4(0,-99,0,1))},uPC:{value:[0,1,2,3].map(()=>new THREE.Vector3())},uT:{value:0}};
+ uFogC:V3(.2,.2,.4),uFogD:{value:.01},uCam:V3(),uPL:{value:[0,1,2,3].map(()=>new THREE.Vector4(0,-99,0,1))},uPC:{value:[0,1,2,3].map(()=>new THREE.Vector3())},uT:{value:0},uEmK:{value:1}};
 const COM=`precision highp float;
 uniform mat4 uShM;uniform sampler2D uSh;uniform float uShK;uniform vec3 uSun,uSunC,uSky,uGnd,uTorch,uFogC,uCam;uniform float uFogD;uniform vec4 uPL[4];uniform vec3 uPC[4];
 float sombra(vec3 wp,vec3 n){vec4 q=uShM*vec4(wp+n*.05,1.);vec3 c=q.xyz/q.w*.5+.5;if(c.x<.002||c.y<.002||c.x>.998||c.y>.998||c.z>1.)return 1.;float s=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)s+=step(c.z-.0011,texture2D(uSh,c.xy+vec2(i,j)*(1./2048.)).r);return mix(1.,s/9.,uShK);}
@@ -19,7 +19,7 @@ vec3 niebla(vec3 c,vec3 wp){float d=length(uCam-wp);float f=1.-exp(-pow(d*uFogD,
 const lin='pow(tx.rgb,vec3(2.2))';
 export const matMundo=arr=>new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,uniforms:{...G,uArr:{value:arr}},side:THREE.DoubleSide,
  vertexShader:`in float capa;in vec3 tinte;in vec3 luces;out vec3 vN,vW,vT,vL;out vec2 vU;flat out float vC;void main(){vN=normal;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vT=tinte;vL=luces;vU=uv;vC=capa;gl_Position=projectionMatrix*viewMatrix*w;}`,
- fragmentShader:`precision highp sampler2DArray;${COM.replaceAll('texture2D','texture')}uniform sampler2DArray uArr;in vec3 vN,vW,vT,vL;in vec2 vU;flat in float vC;out vec4 o;void main(){vec4 tx=texture(uArr,vec3(vU,vC));if(tx.a<.5)discard;vec3 a=${lin}*pow(vT,vec3(2.2));float lum=max(tx.r,max(tx.g,tx.b));float e=vL.z*smoothstep(.6,.95,lum);vec3 c=ilumina(a,normalize(vN),vW,vL.x,vL.y,e,vec3(0.),0.);o=vec4(niebla(c,vW),1.);}`});
+ fragmentShader:`precision highp sampler2DArray;${COM.replaceAll('texture2D','texture')}uniform sampler2DArray uArr;uniform float uEmK;in vec3 vN,vW,vT,vL;in vec2 vU;flat in float vC;out vec4 o;void main(){vec4 tx=texture(uArr,vec3(vU,vC));if(tx.a<.5)discard;vec3 a=${lin}*pow(vT,vec3(2.2));float lum=max(tx.r,max(tx.g,tx.b));float e=vL.z*uEmK*smoothstep(.6,.95,lum);vec3 c=ilumina(a,normalize(vN),vW,vL.x,vL.y,e,vec3(0.),0.);o=vec4(niebla(c,vW),1.);}`});
 export const matPieza=(map,o={})=>new THREE.ShaderMaterial({uniforms:{...G,uMap:{value:map},uBL:{value:o.bl??.3},uRim:{value:new THREE.Vector3(...(o.rim||[.25,.35,.7]))},uFill:{value:o.fill??.12},uEm:{value:o.em??0},uKeep:{value:o.keep??1},uCol:{value:new THREE.Vector3(...(o.col||[1,1,1]))},uGris:{value:o.gris??0}},side:THREE.DoubleSide,
  vertexShader:`varying vec3 vN,vW;varying vec2 vU;varying vec3 vI;
  #ifdef USE_INSTANCING_COLOR
