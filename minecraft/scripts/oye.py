@@ -16,7 +16,7 @@ def oye(tr):
 lim=lambda s:re.sub(r'[^a-z ]','',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode())
 if __name__=='__main__':
     import alinear as A
-    J=json.load(open(f'{EP}/voz.json')); k=0; T=[]
+    J=json.load(open(W[:-4]+'.json' if os.path.exists(W[:-4]+'.json') else f'{EP}/voz.json')); k=0; T=[]
     for l in A.guion(EP): n=len(l[1].split(' ')); T.append((l[0],l[1],J[k][0],J[k+n-1][1])); k+=n
     q=-(-len(T)//3)
     with ProcessPoolExecutor(3) as ex:

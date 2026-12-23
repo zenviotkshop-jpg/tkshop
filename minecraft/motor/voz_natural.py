@@ -1,7 +1,7 @@
 """Cambio de tono y de ritmo sin sonido metalico. El PSOLA normal repite pulsos identicos al subir el tono o alargar (en la version B, casi la mitad): eso suena a maquina.
 Aqui cada pulso nuevo se mezcla entre los dos reales mas cercanos, el soplo agudo se toma de pulsos vecinos al azar (nunca dos copias seguidas), las consonantes no se estiran
 y se conservan las irregularidades de la voz original (no se redibuja el tono: se multiplica)."""
-import numpy as np,parselmouth; from parselmouth.praat import call; from scipy.signal import butter,sosfiltfilt
+import numpy as np,parselmouth; from parselmouth.praat import call; from scipy.signal import butter,sosfiltfilt,savgol_filter
 def marcas(y,sr,fmin=80,fmax=400,metodo='praat'): # instantes de cada pulso de las cuerdas vocales -> lista de tramos sonoros
     if metodo=='reaper':
         import pyreaper; z=(np.clip(y/np.abs(y).max()*.9,-1,1)*32767).astype(np.int16); t,v,*_=pyreaper.reaper(z,sr,minf0=fmin,maxf0=fmax,do_high_pass=True,do_hilbert_transform=False); e=t[v==1]
@@ -20,7 +20,7 @@ def afina(y,sr,T): # corrige cada marca para que los pulsos encajen entre si (qu
     return R
 def _frac(z,c,a,b): # trozo de z alrededor de c (segundos*sr, con decimales) de -a a +b muestras
     i=int(np.floor(c)); f=c-i; j=np.arange(i-a,i+b+1); j=np.clip(j,0,len(z)-2); return z[j]*(1-f)+z[j+1]*f
-def cambia(y,sr,G,beta,T,corte=4000,semilla=3,mezcla=True,fija=None): # G=(tiempos de y, tiempos de salida) creciente; beta(t)=cuanto sube el tono; fija(t)=Hz exactos de salida (0 = no fijar)
+def cambia(y,sr,G,beta,T,corte=4000,semilla=3,mezcla=True,fija=None,vivo=1.): # G=(tiempos de y, tiempos de salida) creciente; beta(t)=cuanto sube el tono; fija(t)=Hz exactos de salida (0 = no fijar); vivo=cuanto se conserva del temblor natural de la garganta
     rng=np.random.default_rng(semilla); gx,gy=G; fw=lambda u:np.interp(u,gx,gy); bk=lambda t:np.interp(t,gy,gx); N=int(gy[-1]*sr)+sr//10; o=np.zeros(N); W=np.zeros(N)
     lo=sosfiltfilt(butter(4,corte,'lp',fs=sr,output='sos'),y); hi=y-lo; dup=[0,0]
     def pon(t,g,w,a):
@@ -36,12 +36,12 @@ def cambia(y,sr,G,beta,T,corte=4000,semilla=3,mezcla=True,fija=None): # G=(tiemp
         if son[min(len(son)-1,int(u*1000))]: continue
         e=(bk(t+.002)-bk(t-.002))/.004; j=0 if abs(e-1)<.02 else rng.uniform(-.002,.002); pon(t,_frac(y,(u+j)*sr,h-1,h-1)*w,w,h-1)
     for g in T:
-        P=np.diff(g); n=len(g); t=float(fw(g[0])); fin=float(fw(g[-1])); ult=-9
+        P=np.diff(g); n=len(g); t=float(fw(g[0])); fin=float(fw(g[-1])); k_=np.hanning(9)[1:-1]; Q=np.convolve(np.pad(P,3,'edge'),k_/k_.sum(),'valid') if n>6 else P; tem=(g-savgol_filter(g,7,2))*vivo if n>6 else g*0; ant=[] # Q: tono sin temblor; tem: cuanto se adelanta o se atrasa cada pulso de verdad
         while t<=fin+1e-4:
-            u=float(bk(t)); k=int(np.clip(np.searchsorted(g,u,'right')-1,0,n-2)); q=float(np.clip((u-g[k])/P[k],0,1)); p=float(np.interp(u,(g[1:]+g[:-1])/2,P)); a=b=int(min(p*1.02,.013)*sr); w=ventana(a,b)
+            u=float(bk(t)); k=int(np.clip(np.searchsorted(g,u,'right')-1,0,n-2)); q=float(np.clip((u-g[k])/P[k],0,1)); p=float(np.interp(u,(g[1:]+g[:-1])/2,Q)); a=b=int(min(p*1.02,.013)*sr); w=ventana(a,b)
             if mezcla: z=_frac(lo,g[k]*sr,a,b)*(1-q)+_frac(lo,g[k+1]*sr,a,b)*q
             else: z=_frac(lo,g[k+(q>.5)]*sr,a,b)
             c=k+(rng.random()<q); dup[0]+=1
-            if c==ult: V=[v for v in(c-1,c+1) if 0<=v<n]; c=V[rng.integers(len(V))]; dup[1]+=1
-            ult=c; z=z+_frac(hi,g[c]*sr,a,b); pon(t,z*w,w,a); hz=float(fija(u)) if fija else 0; t+=1/hz if hz>0 else p/float(beta(u))
+            if c in ant: V=[v for v in(k-1,k,k+1,k+2) if 0<=v<n and v not in ant] or [c]; c=V[rng.integers(len(V))]; dup[1]+=1 # ni el ultimo ni el penultimo: si van alternados, la voz sale aspera
+            ant=[*ant[-1:],c]; z=z+_frac(hi,g[c]*sr,a,b); pon(t+(tem[k]*(1-q)+tem[k+1]*q)/max(1,float(beta(u))),z*w,w,a); hz=float(fija(u)) if fija else 0; t+=1/hz if hz>0 else p/float(beta(u))
     r=np.where(W>.05,o/np.maximum(W,.05),0); return r[:int(gy[-1]*sr)],dup

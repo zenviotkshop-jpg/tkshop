@@ -125,18 +125,35 @@ El mundo puede ser absurdo, pero cumple sus propias reglas. Antes de animar nada
 ## 5. Cómo se hace un episodio
 Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo:
 1. Guion en `ep02_ojeras/guion.js` (`*` = palabra en verde, `*!` = en rojo).
-2. Voz: `python3 scripts/alinear.py ep02_ojeras grabacion.mp3 [velocidad]` crea `voz.wav` y `voz.json` (el segundo de cada palabra) y todos los planos, efectos y subtítulos se recolocan solos. Sirve para ElevenLabs o para una voz grabada con el móvil. Necesita `espeak-ng` instalado (`apt-get install espeak-ng`). Sin voz usa tiempos estimados. Vale también el audio de una grabación de pantalla. Ojo: el móvil puede empezar a grabar el sonido tarde y comerse las primeras palabras; mejor el mp3 descargado. `alinear.py` avisa de las palabras que no suenan y `scripts/oye.py` compara lo que se oye con el guion, frase a frase.
-   - En «El Ojeras» faltaba «En este pueblo» por eso. `ep02_ojeras/inicio.py` la monta con trozos enteros de la misma voz («en» de «en el saco», «este» de «este año», «pueblo» de «del pueblo») a partir de `voz_grabada.wav` y crea `voz_original.wav` y `tono_fijo.json`. La entonación copia la real: en la grabación la «o» llega a 191 Hz subiendo; con «pueblo» en una sola nota sonaba a robot. Con el mp3 original de ElevenLabs esto sobra: borrar `voz_original.*`, `voz_grabada.*` y `tono_fijo.json` y pasar `alinear.py`.
-   - Si una sílaba tiene que sonar cantada o muy lenta (en «El Ojeras», «Duér… me…»), `scripts/canta.py` la estira y la afina; necesita `pip install praat-parselmouth`. Lo que se le pasó: `ep02_ojeras 297 92.44,92.745,55,1.25,0.45 92.745,92.975,52,1.15,0,0.68`.
-   - Cómo es la voz de las referencias (medido): tono de 180 a 210 Hz en la mitad de los vídeos (narrador joven; Enzo está en 140-150), voz clara y brillante, 5-5,6 sílabas por segundo y pausas de unos 0,33 s (Enzo: 6,2 y 0,55 s).
-   - **La voz del canal**: `python3 ep02_ojeras/inicio.py && python3 scripts/timbre.py ep02_ojeras`. Parte siempre de `voz_original.wav` y aplica `ep02_ojeras/direccion.py`: tono +5 y garganta 1,12 (la versión B que eligió el canal) y, frase a frase, velocidad, tono, volumen y pausa. No gasta créditos y sale siempre igual.
-   - **Dirigir como a un narrador.** Enzo lo lee todo a 7–9 sílabas por segundo y con la misma pausa, y eso delata a la IA. Lo tierno va más lento, más grave y más bajo; los golpes, más rápidos y más altos; las frases que se encadenan, casi sin pausa, y antes de un remate, medio segundo. Los momentos con imagen propia necesitan su aire (`h2`, el abrazo: 1,15 s).
-   - **Por qué un tratamiento propio** (`motor/voz_natural.py`): al subir el tono, el PSOLA de Praat repite pulsos idénticos (casi la mitad en la B) y suena metálico. Aquí cada pulso se mezcla entre los dos reales más cercanos, el soplo agudo se toma de pulsos vecinos, las consonantes no se estiran y el tono se multiplica en vez de redibujarse.
-   - **Medido** (DNSMOS con `motor/nota_voz.py` sobre toda la narración, total / naturalidad): Enzo sin tocar 3,41 / 3,91 · B primera 3,14 / 3,87 · B pulida con Praat 3,28 / 3,89 · ahora 3,43 / 4,02. En la mezcla con efectos: 3,06 → 3,18 → 3,33.
-   - Qué la estropea: silencio digital pegado a las palabras, saturar o recomprimir en la mezcla, eses realzadas, exagerar la melodía y dejar sílabas por encima de 300 Hz (`techo` las frena).
-   - Medir siempre la narración entera y al mismo volumen: un trozo de 30 s dio por buena una cadena que en conjunto era peor.
-   - Si se cambia de voz en ElevenLabs: de las 34 muestras en español que se pudieron medir, ninguna masculina de España tiene de serie el tono de las referencias (180–190 Hz). «Ángel - Spanish (Spain) Storyteller» es la más natural (4,20), pero grave (137 Hz). «Efrayn» (joven, de España, para dibujos animados) no se pudo medir y es la primera que probaría.
-   - Volúmenes con voz (en `mix.py`, `NIVELES`): música unos 17 dB por debajo de la voz, algo más alta en las pausas largas, y efectos unos 20 dB por debajo. Total: −14 LUFS.
+2. Voz, en dos pasos. No gasta créditos y sale siempre igual:
+   - `python3 scripts/fonemas.py ep02_ojeras <mp3 o grabación de pantalla> <carpeta cmusphinx-es-5.2>` busca cada palabra y cada sonido. Crea `voz_original.wav` y `voz_fonemas.json`. Solo hace falta una vez por grabación.
+   - `python3 scripts/interpreta.py ep02_ojeras` la interpreta como un actor, siguiendo `ep02_ojeras/direccion.py` (4 segundos). Crea `voz.wav` y `voz.json` (el segundo de cada palabra), y todos los planos, efectos y subtítulos se recolocan solos. Con `-g a5,e4 -o prueba.wav` hace solo esas frases.
+   - `python3 scripts/oye.py ep02_ojeras <carpeta del modelo>` compara lo que se oye con el guion, frase a frase. **Pasarlo siempre**: avisa de palabras que faltan.
+   - Necesita `apt-get install espeak-ng` y `pip install praat-parselmouth pocketsphinx librosa`; el modelo está en SourceForge (lo explica `oye.py`). Para salir del paso sin interpretación: `scripts/alinear.py ep02_ojeras grabacion.mp3`.
+   - Si se graba la pantalla, esperar 3 segundos antes de darle al play: el móvil empieza a grabar el sonido tarde y se come las primeras palabras. Mejor el mp3 descargado.
+   - **Dirigir** (`direccion.py`): el guion va partido en grupos de respiración y cada uno lleva su velocidad, tono, volumen, esfuerzo (de susurro a grito), aire y pausa. En las palabras: `^` sube, `_` baja, `!` con fuerza, `~` alarga. Cada personaje tiene su voz en `VOCES` (Tuga, el Ojeras y Turbo salen todos de Enzo). `PARADAS` calla la música justo antes de un remate.
+   - Pausas que la imagen necesita: el abrazo (`h2`, 1,15 s) y el parpadeo del ojo tras «Llévame con mi hermano» (`e3`, 0,55 s).
+   - **Lo que hace que una voz suene a robot** (medido en «El Ojeras»; todo esto lo hacía yo, no Enzo):
+     1. *Limitador final lento.* Los gritos salían de la voz 7 dB más fuertes que lo normal y en el vídeo quedaban en 1 dB. Con uno de 1 ms (`mix.py`) quedan en 4 dB, y los susurros, casi 4 por debajo.
+     2. *Igualar cada frase por su volumen medio.* Un grito corto («¡Al saco!») acaba igual que una frase tranquila. Se iguala por la vocal más fuerte.
+     3. *Pasar deprisa por la palabra clave.* Enzo dice la «a» de «saco» en 8 centésimas. La sílaba fuerte de una palabra marcada dura entre 0,1 y 0,2 s, y lo demás va un 5 % más rápido.
+     4. *Vocales largas con el tono quieto.* Al alargarlas hay que darles un gesto: suben y caen, o suben si es una pregunta (`gesto`).
+     5. *Aplanar.* La versión anterior tenía menos melodía y menos contraste entre sílabas que el propio Enzo.
+     6. *Limpiar de más.* El temblor natural de cada latido de la voz y las respiraciones de la grabación se quedan.
+     7. *Pausas cortadas en seco* donde la grabación seguía. La última vocal se apaga poco a poco.
+   - **Una voz de personaje tiene que entenderse antes que impresionar.** El Ojeras, con garganta 0,88 y eco 0,18, perdía justo la frase que explica la historia («Los traigo porque no podían dormir»): el reconocedor pasó de 0,97 a 0,53. Con 0,93 y 0,07 sigue sonando enorme y sube a 0,87. Tras tocar una voz, pasar `oye.py` y compararla con la grabación sin tocar (media: 0,90; el vídeo, 0,83). Parte de la bajada es solo por ser una voz más aguda.
+   - Para cambiar una voz sin repetir el render, compensar las pausas `d` hasta que cada palabra caiga a menos de 33 ms (un fotograma) de donde estaba.
+
+   | | Referencias (con música) | Enzo sin tocar | Anterior | Ahora |
+   |---|---|---|---|---|
+   | Melodía dentro de cada frase (semitonos) | 14–19 | 12,3 | 11,0 | 13,1 |
+   | Recorrido del tono (semitonos) | 14–19 | 14–15 | 12–13 | 17–20 |
+   | Diferencia de volumen entre sílabas (dB) | 2,6–6,2 | 4,5 | 3,5–4,1 | 5,0 |
+   | Contraste de volumen del vídeo (LRA) | 2,3–4,8 | – | 2,4 | 4,3 |
+
+   - El medidor de naturalidad (`motor/nota_voz.py`, DNSMOS) **no sirve para decidir**: en naturalidad daba 4,02 a la versión plana que el canal rechazó por robótica y 3,85 a la expresiva. Vale para detectar daños (ruido, distorsión), no para medir expresión.
+   - Si se cambia de voz en ElevenLabs: de las 34 muestras en español que se pudieron medir, ninguna masculina de España tiene de serie el tono de las referencias (180–190 Hz). «Ángel - Spanish (Spain) Storyteller» es la más natural, pero grave (137 Hz). «Efrayn» (joven, de España, para dibujos animados) no se pudo medir y es la primera que probaría.
+   - Volúmenes (`mix.py`, `NIVELES`): música unos 17 dB por debajo de la voz, sube con la acción y baja en los susurros; efectos unos 20 dB por debajo. Total: −14,5 LUFS (las referencias van de −11 a −16).
 3. Revisión rápida: `scripts/hoja.sh ep02_ojeras planos hoja.png` (todos los planos en segundos).
 4. Fotogramas: `scripts/render_final.sh ep02_ojeras <carpeta>` (unos 15 minutos; si se corta, sigue donde iba).
 5. Vídeo: `scripts/montar.sh ep02_ojeras <carpeta> <salida> [ep02_ojeras/voz.wav]`. Saca dos versiones: con música y sin música, esta última para ponerle encima un sonido de TikTok.
