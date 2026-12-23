@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Hace la voz definitiva: <ep>/voz_original.wav + voz_fonemas.json (los crea fonemas.py) + direccion.py  ->  voz.wav y voz.json
-Uso: interpreta.py <episodio> [-o salida.wav] [-g a1,a2] [-f 1.4] [--videojuego]     (-g: solo esas frases, para probar; -f: otro tamano de voz, con los mismos tiempos; --videojuego: voz de consola antigua)
+Uso: interpreta.py <episodio> [-o salida.wav] [-g a1,a2] [-t voz.json] [-f 1.4] [--videojuego]     (-g: solo esas frases, para probar; -t: conserva los tiempos de esa voz, asi no hay que repetir el render; -f: otro tamano de voz, con los mismos tiempos; --videojuego: voz de consola antigua)
 La grabacion se parte solo donde el narrador calla de verdad; cada tramo pasa entero por la cinta (motor/cinta.py)."""
 import sys,json,os,re,wave,importlib.util,numpy as np; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../motor']; import voz as Z,cinta as C,alinear
 from concurrent.futures import ProcessPoolExecutor
 A=sys.argv[1:]; ep=A[0]; op=lambda k,d=None:A[A.index(k)+1] if k in A else d; sal=op('-o',f'{ep}/voz.wav'); solo=op('-g'); solo=solo.split(',') if solo else None
-sp=importlib.util.spec_from_file_location('d',os.environ.get('DIRECCION',f'{ep}/direccion.py')); D=importlib.util.module_from_spec(sp); sp.loader.exec_module(D); x,sr=Z.lee(f'{ep}/voz_original.wav'); S=json.load(open(f'{ep}/voz_fonemas.json')); GE=D.GENERAL; MEL=C.melodia(x,sr)
+sp=importlib.util.spec_from_file_location('d',os.environ.get('DIRECCION',f'{ep}/direccion.py')); D=importlib.util.module_from_spec(sp); sp.loader.exec_module(D); x,sr=Z.lee(f'{ep}/voz_original.wav'); S=json.load(open(f'{ep}/voz_fonemas.json')); GE=D.GENERAL; MEL=C.melodia(x,sr,colas=True)
 G=[]; k=0
 for l in alinear.guion(ep):
     ps=[re.sub(r'\*!?','',w) for w in l[1].split(' ')]; q=0
@@ -16,12 +16,15 @@ for l in alinear.guion(ep):
         G.append((l[0],W,{**dict(v=1,t=0,g=0,m=GE['m'],e=0,d=.26,voz='N'),**d}))
     assert q==len(ps),l[0]
 for (l,W,d),(l2,W2,_) in zip(G,G[1:]): assert W2[0]['a']-W[-1]['b']>.06 or 'nota' in d,f"{l}: pausa metida donde la grabacion sigue sin parar ({W[-1]['w']} {W2[0]['w']})" # partir ahi suena a corte
+REF=json.load(open(op('-t'))) if '-t' in A else None; K0=np.cumsum([0]+[len(g[1]) for g in G])
 hueco=lambda i:(G[i-1][1][-1]['b'] if i else 0,G[i+1][1][0]['a'] if i+1<len(G) else len(x)/sr)
 def uno(i):
     l,W,d=G[i]; V=D.VOCES[d['voz']]; F=float(op('-f',V['f'])) if d['voz']=='N' else V['f']; Ab,Bb=hueco(i)
-    d={**d,'v':d['v']*V.get('v',1)*(GE['v'] if d['voz']=='N' else 1)}
+    d={**d,'v':d['v']*V.get('v',1)*(GE['v'] if d['voz']=='N' else 1),'piso':V.get('piso')}
     if 'nota' in d: Ab,Bb=W[0]['a']-(.03 if i and G[i-1][2].get('nota') else .1),W[-1]['b']+(.02 if i+1<len(G) and G[i+1][2].get('nota') else .2)
-    z,pos=C.tramo(x,sr,W,Ab,Bb,d,F,GE,MEL); T=[(pos(w['a']),pos(w['b'])) for w in W]
+    for _ in range(3 if REF and 'nota' not in d else 1):
+        z,pos=C.tramo(x,sr,W,Ab,Bb,d,F,GE,MEL); T=[(pos(w['a']),pos(w['b'])) for w in W]
+        if REF: du=REF[K0[i+1]-1][1]-REF[K0[i]][0]; r=(T[-1][1]-T[0][0])/du; d['v']*=r if abs(r-1)*du>.0015 else 1
     for r,gd,ret,vv in d.get('coro',()): # el pueblo entero grita: la misma frase con gargantas de otros tamanos
         y,p2=C.tramo(x,sr,W,Ab,Bb,{**d,'v':d['v']*vv},F*r,GE,MEL); o=int((T[0][0]-p2(W[0]['a'])+ret)*sr); n=max(len(z),o+len(y)); z=np.pad(z,(0,n-len(z))); z[max(0,o):o+len(y)]+=y[max(0,-o):]*C.db(gd)
     m=int(.03*sr); z=np.pad(z,(m,m)); z=Z.acaba(z,sr,V['eq']+[(3000,2.2*d['e'],.7)],V['eses'],V.get('compresion',1.),rot=0)
@@ -36,12 +39,13 @@ if __name__=='__main__':
     N_=int(sr*(sum(len(r[0]) for r in R.values())/sr+sum(G[i][2]['d'] for i in ii)+3)); o=np.zeros(N_); cu=np.zeros(N_); pl=np.zeros(N_); pos=GE['entrada']; T=[]; nr=0; P=[]; pausa=lambda d:d['d']*(GE.get('aire',1) if .1<d['d']<.6 else 1)
     def pon(b,t,z): i=int(round(t*sr)); j=max(0,-i); b[i+j:i+len(z)]+=z[j:]
     for i in ii:
-        z,W=R[i]; l,ws,d=G[i]; t=pos-W[0][0]; pon(o,t,z); c=d.get('cueva',D.VOCES[d['voz']].get('cueva',0))
+        z,W=R[i]; l,ws,d=G[i]; pos=REF[K0[i]][0] if REF else pos; t=pos-W[0][0]; pon(o,t,z); c=d.get('cueva',D.VOCES[d['voz']].get('cueva',0))
         if c: pon(cu,t,z*c)
         if d.get('coro'): pon(pl,t,z*.16)
         if 'r' in d: q=aire(d['r'][0])*Z.db(-23+d['r'][1]); pon(o,pos-.05-len(q)/sr,q); nr+=1
         T+=[[round(t+a,3),round(t+b,3)] for a,b in W]; P.append(pausa(d)); pos=t+W[-1][1]+pausa(d)
         if '-v' in A: print(l,ws[0]['w'],round(t+W[0][0],2),f"dura {W[-1][1]-W[0][0]:.2f} (en la grabacion {ws[-1]['b']-ws[0]['a']:.2f})")
+    if REF: dv=np.abs(np.array(T)-np.array([REF[k] for i in ii for k in range(K0[i],K0[i+1])])); print(f'tiempos conservados: desvio mediano {np.median(dv)*1000:.0f} ms, maximo {dv.max()*1000:.0f} ms'); T=[REF[k] for i in ii for k in range(K0[i],K0[i+1])] if dv.max()<.045 else T
     if cu.any(): o+=Z.fftconvolve(cu,C.eco(sr))[:N_]
     if pl.any(): o+=Z.fftconvolve(pl,C.eco(sr,.7,300,5200,8))[:N_]
     o=Z.rotador(o[:int((pos-P[-1]+.55)*sr)],sr); o=C.videojuego(o,sr) if '--videojuego' in A else Z.limitador(o,sr,.94,.012); w=wave.open(sal,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(np.round(o*32767).astype(np.int16).tobytes()); w.close(); json.dump(T,open(sal[:-4]+'.json','w'))

@@ -1,13 +1,14 @@
 """Direccion de la voz. Cada linea es un tramo que Enzo dice de una vez: solo se puede partir donde el calla de verdad (si no, suena a corte; interpreta.py avisa).
 v velocidad (1 = la de la grabacion) | t semitonos: agudiza o agrava la cinta | g volumen en dB | e energia de -1 (susurro) a 1 (grito): color de la voz y volumen de la musica | d pausa despues (aire las acorta todas menos las largas) | r=(respiracion, dB) antes
 Trucos de cinta, la firma de Tuga: frena=(palabra, semitonos, cuanto alarga) se le acaban las pilas | corre=(palabra, semitonos) avance rapido | hondo=(palabra, semitonos) se hace enorme | coro: el pueblo entero lo grita | nota y dura: cantado
-En las palabras: ^sube el tono  _lo baja  !con fuerza"""
-GENERAL=dict(v=1.03,m=1.22,volumen=1.5,cresta=8.5,aire=.8,entrada=.12,baile=.16)
+En las palabras: ^sube el tono  _lo baja  !con fuerza
+Para que la voz no se vaya a grave (el personaje se convertia en un adulto al final de las frases): piso, los Hz por debajo de los que la voz baja solo una parte (blando) de lo que bajaria | grave, que parte se cumple de las ordenes de bajar el tono (t negativo y _)"""
+GENERAL=dict(v=1.03,m=1.22,grave=.2,blando=.42,volumen=1.5,cresta=8.5,aire=.8,entrada=.12,baile=.16)
 EQ=[(230,2.2,.9),(900,-1.2,1.),(3300,1.5,.8),(9500,-2)]
 VOCES=dict(
- N=dict(f=1.30,eq=EQ,eses=-13,compresion=1.4),                                                      # Tuga, que es quien lo cuenta: pequeno y vivo, voz de dibujo animado
+ N=dict(f=1.30,piso=165,eq=EQ,eses=-13,compresion=1.4),                                                      # Tuga, que es quien lo cuenta: pequeno y vivo, voz de dibujo animado
  O=dict(f=.90,v=.90,eq=[(420,-2.5,1),(2600,5,.8),(7000,5)],eses=-11,compresion=1.4,cueva=.04),       # el Ojeras: enorme y buenazo
- T=dict(f=1.45,v=1.04,eq=EQ,eses=-12,compresion=1.4,g=-.5,cueva=.05))                               # Turbo, recien despertado
+ T=dict(f=1.45,v=1.04,piso=184,eq=EQ,eses=-12,compresion=1.4,g=-.5,cueva=.05))                               # Turbo, recien despertado
 CORO=[(.80,-7,.012,.99),(.90,-6,.005,1.01),(1.13,-6,.009,1.0),(1.26,-8,.020,.985)] # (tamano respecto a Tuga, dB, retraso, velocidad)
 RESPIRA=[(11.33,11.61),(14.66,14.97),(29.04,29.24),(31.33,31.61),(68.10,68.27)] # respiraciones de verdad que hay en la grabacion
 FRASES=dict(
