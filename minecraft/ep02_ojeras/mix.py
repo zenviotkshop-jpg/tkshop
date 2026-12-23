@@ -9,10 +9,16 @@ def pon(b,t,x,g=1,pan=0):
     i=int(t*SR)
     if i>=N or i<0: return
     j=min(N,i+len(x)); b[i:j,0]+=x[:j-i]*g*np.cos((pan+1)*np.pi/4)*1.2; b[i:j,1]+=x[:j-i]*g*np.sin((pan+1)*np.pi/4)*1.2
-FX={'pasog':(zancada,-5),'clic':(lambda:tic(.6),-13),'tic':(tic,-12),'aparece':(aparece,-3),'golpe':(golpe,-6),'temblor':(temblor,-10),'crujido':(crujido,-13),'fuuh':(lambda:soplo(.32),-12),'grito':(caida,-12),'caida':(caida,-12),'ronq':(ronquido,-9),'boing':(boing,-9),'bee':(lambda:bee(rng.uniform(330,410)),-9),'bonk':(bonk,-4),'caer':(caer,-7),'pasos':(pasos,-13),'grillo':(grillo,-16),'dong':(lambda:campana(116.5,4),-4),'pisoton':(golpe,-1),'misterio':(misterio,-8),'chirr':(chirr,-13),'murmullo':(murmullo,-12),'dado':(dados,-11),'gruñido':(grunido,-3),'bostezo':(bostezo,-2),'suspiro':(suspiro,-6),'blabla':(blabla,-8),'pagina':(pagina,-13),'ronqg':(lambda:ronquido(.55,2.4),-4),'fiesta':(lambda:np.concatenate([cascabel()*(1-i/9) for i in range(8)]),-12),'shh':(shh,-11),'pizc':(lambda:pizz(79,.4),-9)}
+FX={'pasog':(zancada,-5),'clic':(lambda:tic(.6),-13),'tic':(tic,-12),'aparece':(aparece,-3),'golpe':(golpe,-6),'temblor':(temblor,-10),'crujido':(crujido,-13),'fuuh':(lambda:soplo(.32),-12),'grito':(caida,-12),'caida':(caida,-12),'ronq':(ronquido,-9),'boing':(boing,-9),'bee':(lambda:bee(rng.uniform(330,410)),-9),'bonk':(bonk,-4),'caer':(caer,-7),'pasos':(pasos,-13),'grillo':(grillo,-16),'dong':(lambda:campana(116.5,4),-4),'pisoton':(golpe,-1),'misterio':(misterio,-8),'chirr':(chirr,-13),'murmullo':(murmullo,-12),'dado':(dados,-11),'gruñido':(grunido,-3),'bostezo':(bostezo,-2),'suspiro':(suspiro,-6),'blabla':(blabla,-8),'pagina':(pagina,-13),'ronqg':(lambda:ronquido(.55,2.4),-4),'fiesta':(lambda:np.concatenate([cascabel()*(1-i/9) for i in range(8)]),-12),'shh':(shh,-11),'pizc':(lambda:pizz(79,.4),-9),'pop':(lambda:pop(520),-10),'viento':(lambda:soplo(1.5,250,1400),-12),'risas':(lambda:risa((330,260,410)),-10),'risatuga':(lambda:risa((300,)),-8)}
+def risa(tonos,d=1.1): # ja-ja-ja de uno o varios vecinos
+    y=np.zeros(int(SR*d))
+    for v,f in enumerate(tonos):
+        s=.03*v
+        while s<d-.16: c=garganta([f*1.08*(1-.25*s/d),f*.86*(1-.25*s/d)],[A_,A_],.12,.3)*np.hanning(int(SR*.12)); i=int(s*SR); y[i:i+len(c)]+=c; s+=.15+.012*v
+    return y
 # Mezcla intermedia (por defecto): solo suenan los efectos que cuentan la historia, sin pisarse, y todo mas suave. MEZCLA=completa: todos los efectos
 SUAVE=os.environ.get('MEZCLA','media')!='completa'
-PESO={'dong':9,'pisoton':9,'golpe':6,'gruñido':7,'ronqg':8,'bee':5,'bonk':6,'caer':4,'grito':4,'fuuh':3,'boing':4,'crujido':3,'temblor':4,'ronq':4,'misterio':3,'fiesta':3,'shh':6,'bostezo':8,'aparece':5,'caida':4}
+PESO={'dong':9,'pisoton':9,'golpe':6,'gruñido':7,'ronqg':8,'bee':5,'bonk':6,'caer':4,'grito':4,'fuuh':3,'boing':4,'crujido':3,'temblor':4,'ronq':4,'misterio':3,'fiesta':3,'shh':6,'bostezo':8,'aparece':5,'caida':4,'pasog':3,'pop':3,'viento':3,'risas':5,'risatuga':6,'suspiro':5,'grillo':5}
 if SUAVE:
     ok=[]
     for e in sorted((e for e in I['ev'] if e[1] in PESO),key=lambda e:-PESO[e[1]]*(.5+e[2]/2)):
@@ -57,32 +63,39 @@ def jingle(a,b,neg,ins=lambda m:pizz(m,.5),g=.45,tr=0,baj=1,casc=1):
         if baj: pon(mus,t,tuba(r-(0 if k%2==0 else 5),.4),.40); pon(mus,t+neg,pizz(r+16,.35),.25,.3); pon(mus,t+neg,pizz(r+19,.35),.22,.3)
         if casc: [pon(mus,t+q*neg,cascabel(),.09,.4) for q in(0,1)]
         k+=1
-tT=ini('d1'); tS=ini('d2'); tE1=ini('e1'); tE=ini('e2'); tF=ini('f1'); tO=ini('f3'); tL=[p[1] for p in P if p[3]=='f3'][6]; tB=ini('f5'); tG1=ini('g1'); tV=ini('g2'); tQ=ini('g4'); t4=ini('g5'); t5=ini('g6'); t6=ini('g7'); pz=EV('pisoton'); tc=pz[-1]; tH=ini('h1'); t3=ini('h3')
+pal=lambda i,n:[p[1] for p in P if p[3]==i][n]
 def nana(a,b,neg,g=.46,gc=.042,gp=.17):                                          # Noche de paz en caja de musica
     toca(a,b,NP*2,neg,caja,g,.1,0); k=0
     while a+k*neg*3<b-.3: c=ACN[k%24]; pon(mus,a+k*neg*3,colchon(c,min(neg*3+.5,b-a-k*neg*3)),gc); [pon(mus,a+(k*3+q)*neg,pizz(c[q]+12,.7),gp,-.3) for q in range(3) if a+(k*3+q)*neg<b-.05]; k+=1
-shchedryk(.02,ini('c1')-.1); shchedryk(ini('c1'),tT-.15,suave=.6,casc=0)
-jingle(tT,tS-.1,.185)                                                          # Turbo: el villancico, a toda velocidad
-nana(tS+.05,tE1-.15,.50,.42,.050,.12)                                           # el recuerdo de la bufanda
-jingle(tE1,tE-.1,.46,ins=lambda m:tuba(m-12,.6),g=.85,baj=0,casc=0)           # Tuga: el mismo villancico, lentisimo, con tuba
-k=0
-while tE1+k*.92<tE-.2: pon(mus,tE1+k*.92+.46,pizz(55+(k%2)*4,.4),.34,.3); k+=1
-shchedryk(tE,pz[0]-.05,.34,caj=0,casc=0); a=pz[0]+.2; pon(mus,a,colchon((31,38,43),tF-a-.5),.10)
-shchedryk(ini('e4'),tF-.55,.40,suave=.5,caj=1,bajos=0,casc=0)
-jingle(tF,tO-.08,.235)                                                         # fiesta dentro del saco
-shchedryk(tO,tL-.05,.36,suave=.6,caj=0,casc=0); nana(tL,tB-.03,.40)            # el Ojeras quiere su cuento... y ¡DONG!
-pon(mus,tB+.25,colchon((31,38,43),tG1-tB-.3),.09)
-shchedryk(tG1,tV-.1,.27)                                                       # carrera por el bosque
-jingle(tV,tQ-.1,.42,ins=lambda m:tuba(m-15,.6),g=.8,baj=0,casc=0); pon(mus,tV,colchon((34,41,45),tQ-tV-.1),.08)
-k=0
-while tV+k*.84<tQ-.2: pon(mus,tV+k*.84+.42,pizz(46+(k%2)*6,.5),.36,.3); k+=1
-jingle(tQ,t4-.08,.20)                                                          # le quitan el saco
-nana(t4,t5-.1,.42)
-for t,m in((t5,64),(t5+.5,60),(t6,59),(t6+.45,55)):
-    if t<tc-.1: pon(mus,t,caja(m,2.4),.44,.1)
-pon(mus,t5,colchon((36,43,52),max(1,tc-t5-.2)),.04); pon(mus,tc+.55,colchon((36,43,52),max(1.2,tH-tc-.4)),.05)
-jingle(tH,t3-.05,.25,ins=lambda m:pizz(m,.5)+np.pad(caja(m+12,.5)*.35,(0,0))[:int(SR*.5)],g=.5)
-toca(t3,D-.1,[(67,1.5),(69,.5),(67,1),(64,3),(67,1.5),(69,.5),(67,1),(64,4)],.36,caja,.34,.1)
+tC,tT,tR,tE,tDo=ini('c1'),ini('d1'),ini('d3'),ini('e1'),ini('e2'); tH=ini('f2'); tN=ini('f3'); tK=pal('f4',2); tG=ini('g1'); tQ=ini('g3'); tG5=ini('g5'); tH1=ini('h1'); tH2=ini('h2'); tB=fin('h2')+.16; tI=ini('i1'); tI3=ini('i3'); tD=ini('i5'); tZ=pal('i6',6); tJ=ini('j1'); tJ3=ini('j3'); tJ5=ini('j5'); tJ6=ini('j6')
+def lento(a,b,neg=.46): # el tema de Tuga: el villancico, lentisimo, con tuba
+    jingle(a,b,neg,ins=lambda m:tuba(m-12,.6),g=.85,baj=0,casc=0); k=0
+    while a+k*neg*2<b-.2: pon(mus,a+k*neg*2+neg,pizz(55+(k%2)*4,.4),.34,.3); k+=1
+def cama_(a,b,ms,g=.05):
+    if b-a>.3: pon(mus,a,colchon(ms,b-a),g)
+shchedryk(.02,ini('b1')-.1); shchedryk(ini('b1'),tC-.15,suave=.6,casc=0)
+lento(tC,tT-.1)
+jingle(tT,ini('d2')-.05,.185); lento(ini('d2')+.05,tR-.45,.44)                  # Turbo a toda velocidad... y al paso de Tuga
+nana(tR-.2,tE-.15,.50,.42,.050,.12)                                             # la cena del ano pasado: Noche de paz, en caja de musica
+shchedryk(tE,tDo-.08,.44,suave=.5,bajos=0,casc=0)
+cama_(tDo+.1,ini('e2')+2.6,(31,38,43),.10); shchedryk(ini('e3')-.1,ini('f1')-.1,.34,caj=0,casc=0)
+shchedryk(ini('f1'),tH-.1,.29)                                                  # el viaje
+nana(tH,tN-.08,.52,.40,.055,.10)                                                # las camitas
+nana(tN,tK+.35,.40)                                                             # la nana del Ojeras... que con Tuga no funciona
+cama_(tK+.5,tG-.1,(43,50,55),.03)
+nana(tG,tQ-.1,.55,.30,.060,.08); cama_(tQ,ini('g4')-.05,(43,50,53),.035)
+pon(mus,fin('g4')+.18,pizz(60,.5),.40,-.2); pon(mus,fin('g4')+.42,pizz(54,.6),.40,.2)
+jingle(tG5,tH1-.12,.44,ins=lambda m:tuba(m-12,.6),g=.8,baj=0,casc=0)
+nana(tH1,tH2-.1,.56,.40,.060,.10); cama_(tH2,tB-.05,(48,55,64),.05)             # casi silencio: "has tardado"
+jingle(tB,tI-.1,.235,g=.5)                                                      # abrazo y despertar de todos
+nana(tI,tI3-.1,.54,.34,.060,.10)
+jingle(tI3,pal('i3',10)-.05,.30,g=.42); cama_(pal('i3',10),tD-.05,(48,55,60),.05)
+for n,t in enumerate((tD,pal('i5',1))): pon(mus,t,caja((67,64)[n],2.4),.28,.1)
+cama_(tD,tZ-.05,(48,55,60),.045); cama_(tZ+.3,tJ-.05,(48,55,64),.05)
+jingle(tJ,tJ3-.08,.25,ins=lambda m:pizz(m,.5)+np.pad(caja(m+12,.5)*.35,(0,0))[:int(SR*.5)],g=.5)
+nana(tJ3,tJ5-.1,.46,.38,.050,.14)
+lento(tJ5,fin('j5')+.08,.46)
+toca(tJ6-.1,D-.1,[(67,1.5),(69,.5),(67,1),(64,3),(67,1.5),(69,.5),(67,1),(64,4)],.46,caja,.36,.1); cama_(tJ6-.1,D-.1,(48,55,64),.05)
 mus+=rev(mus,1.4,.24,N); fx+=rev(fx,1.5,.16,N)
 # ---- niveles ----
 rms=lambda x:np.sqrt((x**2).mean()); mus/=rms(mus[np.abs(mus).max(1)>1e-3]); mus=np.tanh(mus*.42)/.42

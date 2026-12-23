@@ -24,7 +24,16 @@ Sacado de medir las 6 referencias (fotogramas, subtítulos, cortes y volumen), n
 
 **Regla del canal: una historia por vídeo.** Empieza y acaba en el mismo vídeo, sin «parte 2». Mejor si va con la fecha en la que se publica.
 
-**Varios escenarios y varios personajes en cada vídeo.** Las referencias cambian de sitio cada pocos segundos (la de la sandía pasa por calle, muelle, fondo del mar, abismo, otro pueblo y espacio) y casi siempre hay un familiar en peligro y diálogos entre comillas. Mirando otros vídeos de «En este pueblo» en internet se repite lo mismo: regla imposible, vecinos que no son lo que parecen, un secreto del alcalde y un final que da la vuelta. Mínimo por episodio: **4 escenarios, un aliado, un enemigo falso (parece malo y no lo es) y un enemigo de verdad.**
+**Varios escenarios y varios personajes en cada vídeo.** Las referencias cambian de sitio cada pocos segundos (la de la sandía pasa por calle, muelle, fondo del mar, abismo, otro pueblo y espacio) y casi siempre hay un familiar en peligro y diálogos entre comillas. Mínimo por episodio: 4 escenarios y un aliado. **El malo es opcional:** a veces hay uno, a veces nadie lo es, y no siempre es el alcalde.
+
+### La historia tiene que aguantar preguntas
+El mundo puede ser absurdo, pero cumple sus propias reglas. Antes de animar nada, contestar a esto con el guion delante:
+1. **¿Qué se pierde de verdad?** Si el castigo da igual o dentro se está bien, no hay historia.
+2. **¿Por qué no se ha escapado nadie antes?** Si se puede salir, saldría todo el mundo.
+3. **¿Por qué el protagonista sí puede?** Por algo que ya se ha visto en los primeros 30 segundos, no por suerte.
+4. **¿Por qué hace lo que hace el monstruo (o el malo)?** Tiene que ser lógico desde su punto de vista.
+5. **¿Cómo ha llegado cada personaje a cada sitio?** Entre plano y plano nadie se teletransporta, y los objetos tampoco.
+6. **¿A quién se le coge cariño, y con qué gesto concreto?** Un detalle pequeño que se repite al final vale más que un discurso.
 
 ### La estética
 - Un **elemento gigante con cara o con luz** en mitad de la plaza: es lo que para el dedo.
@@ -34,14 +43,15 @@ Sacado de medir las 6 referencias (fotogramas, subtítulos, cortes y volumen), n
 - Reparto fijo reconocible por el sombrero: chistera, gorro de cocina, moño.
 - Subtítulos de 1–2 palabras, blancos con borde negro, al 68 % de altura, palabra clave en color.
 - Volumen final entre −14 y −20 LUFS. Los nuestros van a unos −15.
-- **Efectos de sonido bajos:** por debajo de la música siempre. En el piloto sobresalían hasta 11,7 dB y resultaban altos; desde «El Ojeras» el peor pico queda por debajo de la música. **Nivel de la casa: mezcla intermedia** (es la que hace `mix.py` por defecto): suenan solo los efectos que cuentan la historia (33 de 81 en «El Ojeras»), más bajos y con la música más suave. Con `MEZCLA=completa` vuelven todos.
+- **Efectos de sonido bajos:** por debajo de la música siempre. En el piloto sobresalían hasta 11,7 dB y resultaban altos; desde «El Ojeras» el peor pico queda por debajo de la música. **Nivel de la casa: mezcla intermedia** (es la que hace `mix.py` por defecto): suenan solo los efectos que cuentan la historia (37 de 77 en «El Ojeras»), más bajos y con la música más suave. Con `MEZCLA=completa` vuelven todos.
 
 ## 2. Nuestro canal
 - **Protagonista: Tuga**, una tortuga con gorro de fiesta. Es *lentísimo*, y en cada historia la lentitud es el problema y luego la solución.
-- **Aliados fijos:** **Turbo**, su hermano (tortuga naranja, cinta roja, gafas y dorsal 1): el más rápido, y por ir rápido se mete en líos. **Cuatro**, la oveja con el número 4 y cencerro: la montura de Tuga, se lo come todo.
-- **El malo fijo:** el **Alcalde** (chistera y banda). Pone la regla, y la regla le conviene a él.
+- **Aliado fijo:** **Turbo**, su hermano (tortuga naranja, cinta roja, gafas, dorsal 1 y bufanda azul): el más rápido del pueblo, pero a Tuga siempre lo espera. **Disponible:** Cuatro, la oveja con cencerro.
+- **El Ojeras:** el gigante azul. Ya es amigo del pueblo; puede volver a salir como vecino.
+- **El Alcalde** (chistera y banda): cuelga los carteles y las reglas. Personaje cómico, no el malo por defecto.
 - **Secundarios:** la Abuela (moño y gafas), el Panadero, el Pastor (sombrero de paja), el Abuelo (en blanco y negro).
-- **Escenarios ya hechos** (se pueden reutilizar): plaza con torre-reloj, habitaciones, balcón del ayuntamiento, bosque nevado, cueva con cama gigante, interior del saco y campanario.
+- **Escenarios ya hechos** (se pueden reutilizar): plaza con torre-reloj (de noche, al atardecer y de día), habitaciones, comedor, balcón del ayuntamiento, bosque nevado, montaña con la cueva arriba, cueva con 43 camitas y cama gigante, interior del saco y campanario.
 - **Truco propio:** en el «año viejo» todo es sepia menos el objeto importante, que conserva su color.
 - Todo es original: texturas, personajes, música y efectos se generan por código. No se usa ningún archivo, logo ni nombre de Minecraft. No poner «Minecraft» en el nombre del canal ni como marca.
 
@@ -66,27 +76,39 @@ Sacado de medir las 6 referencias (fotogramas, subtítulos, cortes y volumen), n
 
 ## 4. Guiones
 
-### «El Ojeras» (Nochebuena, ~92 s, animado entero, versión 2)
+### «El Ojeras» (Nochebuena, ~2 min, animado entero, versión 3)
 
-> En este pueblo, en Nochebuena, si no estás dormido antes de las doce... viene a por ti el Ojeras. Es más alto que la iglesia, y lleva trescientos años sin dormir. Si te ve despierto, mete la mano por la ventana... ¡y al saco!
+> En este pueblo, en Nochebuena, si no estás dormido antes de las doce... viene a por ti el Ojeras. Es más alto que la iglesia. Y no ha dormido nunca. Si te ve despierto, mete la mano por la ventana... ¡y al saco! Se ha llevado a cuarenta y tres vecinos. No ha vuelto ninguno.
 >
 > Por eso aquí cada uno se duerme como puede. El pastor cuenta ovejas. Ovejas de verdad. El panadero usa una barra de pan.
 >
-> Y el alcalde solo puso una regla: «Pase lo que pase... no abráis los ojos».
+> Yo soy Tuga, y todo me llega tarde. Me cuentan un chiste el jueves... y me río el domingo.
 >
-> Mi hermano Turbo es el más rápido del pueblo. El año pasado... los abrió el primero. Solo encontramos su bufanda.
+> Mi hermano Turbo es el más rápido del pueblo. Pero a mí... siempre me espera. El año pasado llegué tarde a cenar. Y se quedó despierto... esperándome. Cuando llegué, solo estaba su bufanda.
 >
-> Yo soy Tuga. Y soy el más lento. Dieron las doce... y yo iba por la oveja cuatro. Entonces, un ojo gigante se asomó a mi ventana. Intenté cerrar los míos. Pero soy lento hasta para eso. ¡Al saco! Con oveja y todo.
+> Así que este año... no me dormí. A las doce, un ojo gigante se asomó a mi ventana. Y le dije: «Llévame con mi hermano». ¡Al saco!
 >
-> Dentro estaban todos los desaparecidos. Jugando al parchís. Y mi hermano... iba ganando. «Tuga, el Ojeras no es malo. Solo quiere que le cuenten un cuento para dormir». Pero cada vez que cerraba los ojos... ¡DONG! Alguien tocaba la campana.
+> Cruzó el bosque, subió la montaña... y me sacó en su cueva. Allí estaban todos. Dormidos. Cada uno en su camita. Entonces me cantó una nana que duerme a cualquiera en un segundo. Pero a mí... todo me llega tarde.
 >
-> Mi hermano salió corriendo a buscarlo. Yo... fui en oveja. Y en el campanario estaba el alcalde. Con todos nuestros regalos. «Mientras haya monstruo, todos cerráis los ojos... ¡y yo me llevo los regalos!». Mi hermano le quitó el saco. La oveja se comió la cuerda. Y yo conté el cuento. A mi velocidad. Había... una... Y antes de llegar a «vez», el Ojeras ya estaba roncando.
+> «Los traigo porque no podían dormir», me dijo. «Pero los duermo... y se quedan así». «¿Y no los despiertas?» «¿Des... qué?» Claro. Como él nunca había dormido, no sabía que luego hay que despertarse.
 >
-> Esa noche, todos volvieron a casa por Navidad. Y el Ojeras por fin duerme... abrazado a su peluche. Ahora solo hay una regla: hablar bajito.
+> Me acerqué a mi hermano. «Turbo... ya he llegado». Abrió un ojo... «Has tardado». Despertamos a todos. Uno llevaba allí treinta años. Preguntó qué había de cenar.
+>
+> Y entonces vi la cama del Ojeras. Sin estrenar. Y es que una nana... no te la puedes cantar tú solo. Así que lo arropamos entre todos. Se taparon los oídos... y se la canté yo. A mi velocidad. «Duér... me...» Y antes de llegar al «te», ya estaba roncando.
+>
+> Por la mañana lo despertamos. Y nos llevó a casa a todos... en el saco. Ese día hubo cuarenta y tres platos más en la mesa. Y uno gigante.
+>
+> Ahora solo hay una regla: si no puedes dormir... deja la ventana abierta.
+>
+> ¿Y a mí? La nana me hizo efecto el domingo. Y Turbo... me esperó.
 
-**Reparto:** Tuga (narrador), Turbo (hermano), Cuatro (oveja), el Ojeras (enemigo falso) y el Alcalde (enemigo de verdad). **Escenarios:** plaza, habitaciones, ayuntamiento, saco, cueva, bosque y campanario.
+**La lógica, en cadena:** se lleva a los que no pueden dormir porque los entiende → su nana duerme a cualquiera en un segundo → como él no ha dormido nunca, no sabe que hay que despertarlos → por eso no vuelve nadie → a Tuga la nana no le hace efecto porque todo le llega tarde → por eso es el primero que puede despertar a los demás → y el Ojeras no puede dormirse solo porque una nana no te la puedes cantar tú solo. El chiste del jueves y el domingo (minuto 0:25) prepara el final.
+
+**A quién se le coge cariño:** a Turbo, que siempre espera a Tuga (se lo llevaron por esperarlo y la última frase es que lo volvió a esperar), y al Ojeras. **No hay malo.** **Objeto que cuenta la historia:** la bufanda de Turbo. **Escenarios:** plaza, habitaciones, comedor, bosque, montaña, cueva de las 43 camitas y mesa de Navidad.
 
 ### «Las doce uvas» (Nochevieja, ~90 s, animados los primeros 36 s)
+
+> **Pendiente antes de animarla:** pasarla por las seis preguntas del apartado 1. Además se parece demasiado a «El Ojeras»: gente atrapada, las mismas cuarenta y tres personas y el plato de más en la mesa. Hay que cambiar el centro de la historia.
 
 > En este pueblo, si no te comes las doce uvas a tiempo... te quedas en el año viejo. Doce campanadas. Doce uvas. Al panadero se le cayó una... y sigue en 2012, esperando el fin del mundo. Por eso el alcalde se las toma peladas... ¡y mi abuela, con embudo! Solo hay una regla: pase lo que pase... no dejes de masticar.
 >

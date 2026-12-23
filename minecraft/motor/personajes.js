@@ -56,13 +56,13 @@ export function gorroFiesta(P,K,y=8,c1='#ff4fa3',c2='#ffd84a'){const g=new THREE
 export const tortuga=(q={})=>{const C={p:'#46cf9b',h:'#6ceabb',o:'#1c6b4d',oo:'#12503a',l:'#38b585',z:'#2fae80',n:'#3fc391',c1:'#a4642f',c2:'#5f3417',c3:'#c98343',c4:'#e8ab66',b1:'#e8403a',b2:'#ffd24a',...q};return{escala:.92,atlas:512,piel:C.p,camisa:C.p,cab:[9.5,8.5,9],fill:.24,rim:[.35,.45,.9],zapatos:C.z,pantalon:C.n,antebrazo:C.p,
  pTorso:(c,w,h,f)=>{ruido(c,w,h,f==='f'?'#f6e3a4':C.p);if(f==='f')for(let y=5;y<h;y+=6)R(c,'#d9bd73',0,y,w,1)},
  pCara(c,o,P){const lx=o.lx||0,ly=o.ly||0,susto=o.susto||0,parp=o.parp??.35;for(const s of[-1,1]){const x=s<0?1:12,y=1,w=6,h=8;R(c,C.o,x-1,y-1,w+2,h+1);R(c,'#fff',x,y,w,h);R(c,'#cfe6ee',x,y+h-1,w,1);const pw=susto?2:4,ph=susto?3:6,px=x+Math.round((w-pw)/2+lx*(w-pw)/2),py=y+Math.round((h-ph)/2+ly*(h-ph)/2)+(susto?0:1);R(c,'#10131f',px,py,pw,ph);R(c,'#fff',px+(pw>2?1:0),py+(ph>4?1:0),pw>2?2:1,pw>2?2:1);
-   const k=Math.round((susto?0:parp)*h);if(k>0){R(c,C.l,x,y,w,k);R(c,C.o,x,y+k-1,w,1)}if(o.ceja!=null)for(let i=0;i<w;i++){const d=Math.round((s<0?i:w-1-i)/(w-1)*o.ceja);R(c,C.oo,x+i,Math.max(0,y-2+d-(o.cejaY||0)),1,1)}}
+   const k=Math.round((susto?0:Array.isArray(parp)?parp[s<0?0:1]:parp)*h);if(k>0){R(c,C.l,x,y,w,k);R(c,C.o,x,y+k-1,w,1)}if(o.ceja!=null)for(let i=0;i<w;i++){const d=Math.round((s<0?i:w-1-i)/(w-1)*o.ceja);R(c,C.oo,x+i,Math.max(0,y-2+d-(o.cejaY||0)),1,1)}}
   R(c,'rgba(255,120,130,.55)',0,12,3,2);R(c,'rgba(255,120,130,.55)',16,12,3,2);},
  luego(o,P){const h=P.hocico;if(!h)return;const[p,w,hh]=h.userData.reg.f;P.at.pinta(p,w,hh,c2=>{semilla=77;ruido(c2,w,hh,C.h,.04);R(c2,C.o,3,1,2,1);R(c2,C.o,w-5,1,2,1);pintaBoca(c2,o.boca||'linea',w/2|0,4,{labio:C.oo})})},
  extra(P,K){P.hocico=K([7,3.6,1.8],[-3.5,.1,4.4],C.h);P.cuello.add(P.hocico);
   const placa=(c,w,h,f)=>{ruido(c,w,h,C.c1,.1);const L=C.c2;if(f==='k'){for(const[x,y,a,b]of[[1,1,8,7],[11,1,8,7],[1,10,5,8],[8,10,5,8],[15,10,4,8],[1,20,8,5],[11,20,8,5]]){R(c,L,x-1,y-1,a+2,b+2);ruido2(c,x,y,a,b,C.c3);R(c,C.c4,x+1,y+1,2,1)}}else{for(let y=2;y<h;y+=7)R(c,L,0,y,w,1)}};
   const g=P.caparazon=new THREE.Group();g.add(K([12,14,1.6],[-6,-1.5,-3.4],'#f0dca0'),K([10.5,12.5,3.6],[-5.25,-.8,-7],placa),K([7.5,9,1.4],[-3.75,1,-8.3],placa));P.torso.add(g);P.torso.add(K([1.6,2,2.5],[-.8,-1.2,-5],C.p));
-  bufanda(C.b1,C.b2)(P,K);P.gf=gorroFiesta(P,K,8.4);q.extra?.(P,K)}}};
+  const nb=P.torso.children.length;bufanda(C.b1,C.b2)(P,K);P.buf=P.torso.children.slice(nb);P.gf=gorroFiesta(P,K,8.4);q.extra?.(P,K)}}};
 export const TUGA=tortuga();
 // Turbo: el hermano rapido. Naranja, cinta de correr y gafas de piloto
 export const TURBO=tortuga({p:'#f2a03c',h:'#ffc873',o:'#8a3f12',oo:'#6a2c0c',l:'#d9812a',z:'#d9812a',n:'#e8923a',c1:'#a8322a',c2:'#5c1512',c3:'#d8503f',c4:'#ff9a80',b1:'#2f7fe0',b2:'#ffffff',extra(P,K){
