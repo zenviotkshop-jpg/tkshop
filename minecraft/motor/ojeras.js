@@ -6,7 +6,7 @@ export class Ojeras{
  constructor(mt){const at=this.at=new Atlas(1024),mat=this.mat=matPieza(at.t,{fill:.16,rim:[.35,.42,.95],bl:.12}),eye=this.eye=matPieza(at.t,{fill:.1,rim:[0,0,0],em:.55,bl:.2});const K=(d,o,p,den=1,m=mat)=>caja(at,m,d,o,p,den);
   const g=this.g=new THREE.Group(),root=this.root=grp(g,0,0,0);this.pies=[-1,1].map(s=>{const p=grp(root,s*7.5,10,0);p.add(K([11,10,13],[-5.5,-10,-6],pelo()),K([12,3.4,17],[-6,-10.2,-7],CARA));for(let i=0;i<3;i++)p.add(K([2.4,1.8,1.6],[-4.8+i*3.6,-10,9.6],'#e9e2cf'));return p});
   const to=this.torso=grp(root,0,9,0);to.add(K([14,7,12],[-7,22,-5],pelo()),K([29,23,19],[-14.5,0,-9.5],pelo()),K([19,16,1.2],[-9.5,2,9.2],(c,w,h)=>{ruido(c,w,h,'#dbe6ff',.06,1);for(let y=3;y<h;y+=4)R(c,'#b6c6ea',3,y,w-6,1)}));const r=rng(8);
-  const mech=(p,n,fn)=>{for(let i=0;i<n;i++){const[x,y,z]=fn(i,r);const w=2+r()*2.4,h=2.4+r()*3.4;p.add(K([w,h,2],[x-w/2,y-h,z-1],i%3?PELO:PELO2))}};
+  const mech=(p,n,fn)=>{for(let i=0;i<n;i++){const[x,y,z]=fn(i,r);const w=2+r()*2.4,h=2.4+r()*3.4;p.add(K([w,h,2],[x-w/2,y-h,z-1+(i%5)*.07],i%3?PELO:PELO2))}};
   mech(to,20,(i,r)=>{const a=i/20*6.283;return[Math.cos(a)*14.6,1.5+r()*2,Math.sin(a)*9.8]});mech(to,18,(i,r)=>[(-1+2*(i%9)/8)*14,22.5+r()*1.5,i<9?9.8:-9.8]);
   const cu=this.cuello=grp(to,0,27.5,5);cu.add(K([27,15,18],[-13.5,0,-9],(c,w,h,f)=>{pelo(2)(c,w,h,f);if(f==='f'){ruido(c,0,0,CARA);c.save();c.translate(6,6);ruido(c,w-12,h,CARA,.06,1);c.restore();for(let x=6;x<w-6;x+=3)R(c,PELO,x,6,2,1+(x*7%3))}},2));
   mech(cu,18,(i,r)=>[(-1+2*(i%9)/8)*13,14.8+r()*2.4,i<9?8.6:-8.6]);mech(cu,12,(i,r)=>[(i%2?1:-1)*13.8,3+(i>>1)*2.4,-6+r()*12]);
@@ -14,10 +14,10 @@ export class Ojeras{
   // ojos: globo luminoso + parpado que baja + dos bolsas
   this.ojos=[-1,1].map(s=>{const e=K([9,8.4,1.2],[s*6.6-4.5,4.4,8.9],'#fff6c8',4,eye);cu.add(e);const top=grp(cu,s*6.6,13,9);const lid=K([9.8,1,2.6],[-4.9,-1,-.4],(c,w,h)=>{ruido(c,w,h,'#565c9c',.05,1);R(c,'#33305f',0,h-1,w,1)},2);top.add(lid);
    const b1=grp(cu,s*6.6,4.6,9);b1.add(K([9.4,3.3,2.9],[-4.7,-3.3,-.4],(c,w,h,f)=>{ruido(c,w,h,MOR,.10,1);if(f==='f'){R(c,'#7c4596',1,0,w-2,1);R(c,'#38184c',2,3,w-4,1);R(c,'#7c4596',3,4,w-6,1)}},2),K([7,1.7,2.1],[-3.5,-5,-.4],(c,w,h)=>{ruido(c,w,h,'#47205f',.1,1);R(c,'#2f123f',1,h-1,w-2,1)},2));
-   const ce=grp(cu,s*6.6,14.2,9.6);ce.add(K([10,2.3,2.6],[-5,-1.1,-1],pelo()));return{e,lid,b1,ce,s}});
+   const ce=grp(cu,s*6.6,14.2,9.6);ce.add(K([10,2.3,2.6],[-5,-1.1,-.85],pelo()));return{e,lid,b1,ce,s}});
   cu.add(K([4.6,3.4,3],[-2.3,1.8,8.8],(c,w,h)=>{ruido(c,w,h,'#3c3f7e',.08,1);R(c,'#8f98e0',1,1,3,1)},2));
   for(const s of[-1,1])cu.add(K([3.4,6,5],[s*15-1.7,4,-3],pelo()),K([1,3.6,3],[s*16.8-.5,5,-2],CARA));
-  const jw=this.jaw=grp(cu,0,0,-7);jw.add(K([24.6,6.6,16.4],[-12.3,-6.6,0],(c,w,h,f)=>{pelo(2)(c,w,h,f);if(f==='t')ruido(c,w,h,'#7a1f34',.1,1);if(f==='f'){c.save();c.translate(5,0);ruido(c,w-10,6,CARA,.06,1);c.restore();R(c,'#2c2450',5,0,w-10,1)}},2));for(const s of[-1,1])jw.add(K([2.7,4,1.6],[s*7-1.35,-.8,15.6],(c,w,h)=>{ruido(c,w,h,'#f3ecd2',.05,1)}));for(let i=0;i<4;i++)jw.add(K([2,1.7,1.4],[-4.6+i*2.4,-.3,14.6],'#e6dcbc'));
+  const jw=this.jaw=grp(cu,0,0,-7);jw.add(K([24.6,6.6,16.4],[-12.3,-6.6,0],(c,w,h,f)=>{pelo(2)(c,w,h,f);if(f==='t')ruido(c,w,h,'#7a1f34',.1,1);if(f==='f'){c.save();c.translate(5,0);ruido(c,w-10,6,CARA,.06,1);c.restore();R(c,'#2c2450',5,0,w-10,1)}},2));for(const s of[-1,1])jw.add(K([2.7,4,1.6],[s*7-1.35,-.8,15.6],(c,w,h)=>{ruido(c,w,h,'#f3ecd2',.05,1)}));for(let i=0;i<4;i++)jw.add(K([2,1.7,1.4],[-4.6+i*2.4,-.3,14.8],'#e6dcbc'));
   mech(jw,10,(i,r)=>[-11+i*2.4,-5.4,15.6]);jw.add(this.len=K([9,1.6,11],[-4.5,-.4,2.6],'#e2647e'));
   this.boca=grp(cu,0,.4,0);this.boca.add(K([22,1,14],[-11,-1,-6.6],'#3a0a18'));for(let i=0;i<7;i++)cu.add(K([2.5,2.2,1.4],[-9.6+i*2.8,-2.1,6.8],'#efe6c8'));
   // cuernos de rama con luces de navidad enredadas
