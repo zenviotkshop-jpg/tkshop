@@ -46,6 +46,7 @@ El mundo puede ser absurdo, pero cumple sus propias reglas. Antes de animar nada
 - **Efectos de sonido bajos:** por debajo de la música siempre. En el piloto sobresalían hasta 11,7 dB y resultaban altos; desde «El Ojeras» el peor pico queda por debajo de la música. **Nivel de la casa: mezcla intermedia** (es la que hace `mix.py` por defecto): suenan solo los efectos que cuentan la historia (37 de 77 en «El Ojeras»), más bajos y con la música más suave. Con `MEZCLA=completa` vuelven todos.
 
 ## 2. Nuestro canal
+- **Nombre del canal: Tuga.** Foto de perfil en `perfil/Tuga_perfil.png` (1080×1080, pensada para el recorte en círculo). Se regenera con `node perfil/render.cjs <carpeta>`; `perfil/circulo.sh` enseña cómo queda en círculo y en pequeño.
 - **Protagonista: Tuga**, una tortuga con gorro de fiesta. Es *lentísimo*, y en cada historia la lentitud es el problema y luego la solución.
 - **Aliado fijo:** **Turbo**, su hermano (tortuga naranja, cinta roja, gafas, dorsal 1 y bufanda azul): el más rápido del pueblo, pero a Tuga siempre lo espera. **Disponible:** Cuatro, la oveja con cencerro.
 - **El Ojeras:** el gigante azul. Ya es amigo del pueblo; puede volver a salir como vecino.

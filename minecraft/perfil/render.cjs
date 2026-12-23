@@ -1,0 +1,5 @@
+// node perfil/render.cjs <carpeta> ['{"nombre":{opciones}}']
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');const D=path.join(__dirname,'..');const out=process.argv[2],V=process.argv[3]?JSON.parse(process.argv[3]):{Tuga_perfil:{}};
+(async()=>{execFileSync('npx',['esbuild','perfil/main.js','--bundle','--format=iife','--outfile=build/perfil.js','--log-level=error'],{cwd:D,stdio:'inherit'});
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:400,height:400}});p.on('console',m=>{const t=m.text();if(!/Driver Message/.test(t))console.log(t.slice(0,800))});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.setContent('<canvas id=gl></canvas>');await p.addScriptTag({path:path.join(D,'build/perfil.js')});fs.mkdirSync(out,{recursive:true});for(const[n,o]of Object.entries(V))fs.writeFileSync(path.join(out,n+'.png'),Buffer.from((await p.evaluate(o=>foto(o),o)).split(',')[1],'base64'));await b.close()})();
