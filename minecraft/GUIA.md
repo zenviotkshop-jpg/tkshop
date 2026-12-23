@@ -24,6 +24,8 @@ Sacado de medir las 6 referencias (fotogramas, subtítulos, cortes y volumen), n
 
 **Regla del canal: una historia por vídeo.** Empieza y acaba en el mismo vídeo, sin «parte 2». Mejor si va con la fecha en la que se publica.
 
+**Varios escenarios y varios personajes en cada vídeo.** Las referencias cambian de sitio cada pocos segundos (la de la sandía pasa por calle, muelle, fondo del mar, abismo, otro pueblo y espacio) y casi siempre hay un familiar en peligro y diálogos entre comillas. Mirando otros vídeos de «En este pueblo» en internet se repite lo mismo: regla imposible, vecinos que no son lo que parecen, un secreto del alcalde y un final que da la vuelta. Mínimo por episodio: **4 escenarios, un aliado, un enemigo falso (parece malo y no lo es) y un enemigo de verdad.**
+
 ### La estética
 - Un **elemento gigante con cara o con luz** en mitad de la plaza: es lo que para el dedo.
 - Plaza de pueblo: casas de colores, adoquín, banderines, farolas, tejados rojos.
@@ -36,7 +38,10 @@ Sacado de medir las 6 referencias (fotogramas, subtítulos, cortes y volumen), n
 
 ## 2. Nuestro canal
 - **Protagonista: Tuga**, una tortuga con gorro de fiesta. Es *lentísimo*, y en cada historia la lentitud es el problema y luego la solución.
-- **Secundarios fijos:** el Alcalde (chistera y banda), la Abuela (moño y gafas), el Panadero, el Abuelo (en blanco y negro).
+- **Aliados fijos:** **Turbo**, su hermano (tortuga naranja, cinta roja, gafas y dorsal 1): el más rápido, y por ir rápido se mete en líos. **Cuatro**, la oveja con el número 4 y cencerro: la montura de Tuga, se lo come todo.
+- **El malo fijo:** el **Alcalde** (chistera y banda). Pone la regla, y la regla le conviene a él.
+- **Secundarios:** la Abuela (moño y gafas), el Panadero, el Pastor (sombrero de paja), el Abuelo (en blanco y negro).
+- **Escenarios ya hechos** (se pueden reutilizar): plaza con torre-reloj, habitaciones, balcón del ayuntamiento, bosque nevado, cueva con cama gigante, interior del saco y campanario.
 - **Truco propio:** en el «año viejo» todo es sepia menos el objeto importante, que conserva su color.
 - Todo es original: texturas, personajes, música y efectos se generan por código. No se usa ningún archivo, logo ni nombre de Minecraft. No poner «Minecraft» en el nombre del canal ni como marca.
 
@@ -61,25 +66,25 @@ Sacado de medir las 6 referencias (fotogramas, subtítulos, cortes y volumen), n
 
 ## 4. Guiones
 
-### «El Ojeras» (Nochebuena, ~80 s, animado entero)
+### «El Ojeras» (Nochebuena, ~92 s, animado entero, versión 2)
 
-> En este pueblo, en Nochebuena, si no estás dormido antes de las doce... viene a por ti el Ojeras. Es más alto que la iglesia, y lleva trescientos años sin dormir. Si ve una luz encendida, mete la mano por la ventana... ¡y al saco!
+> En este pueblo, en Nochebuena, si no estás dormido antes de las doce... viene a por ti el Ojeras. Es más alto que la iglesia, y lleva trescientos años sin dormir. Si te ve despierto, mete la mano por la ventana... ¡y al saco!
 >
-> Por eso aquí cada uno se duerme como puede. El alcalde cuenta ovejas. Ovejas de verdad. El panadero usa una barra de pan. Y mi abuela se duerme en tres, dos...
+> Por eso aquí cada uno se duerme como puede. El pastor cuenta ovejas. Ovejas de verdad. El panadero usa una barra de pan.
 >
-> Solo hay una regla: pase lo que pase... no abras los ojos.
+> Y el alcalde solo puso una regla: «Pase lo que pase... no abráis los ojos».
 >
-> Yo soy Tuga, y soy el más lento de todo el pueblo. Hasta para dormirme.
+> Mi hermano Turbo es el más rápido del pueblo. El año pasado... los abrió el primero. Solo encontramos su bufanda.
 >
-> Dieron las doce... y yo iba por la oveja cuatro. Entonces, tembló el suelo. Y un ojo gigante se asomó a mi ventana. Intenté cerrar los míos. Pero también soy lento para eso. ¡Al saco!
+> Yo soy Tuga. Y soy el más lento. Dieron las doce... y yo iba por la oveja cuatro. Entonces, un ojo gigante se asomó a mi ventana. Intenté cerrar los míos. Pero soy lento hasta para eso. ¡Al saco! Con oveja y todo.
 >
-> Dentro estaban todos los que se habían desvelado desde 1987. Jugando al parchís. Y entonces lo oí. El monstruo no estaba rugiendo... Estaba bostezando.
+> Dentro estaban todos los desaparecidos. Jugando al parchís. Y mi hermano... iba ganando. «Tuga, el Ojeras no es malo. Solo quiere que le cuenten un cuento para dormir». Pero cada vez que cerraba los ojos... ¡DONG! Alguien tocaba la campana.
 >
-> No quería comernos. Llevaba trescientos años buscando a alguien que le contara un cuento. Todos lo habían intentado. Pero con el miedo, contaban demasiado rápido. Así que le conté uno yo. A mi velocidad. Había... una... Y antes de llegar a «vez», ya estaba roncando.
+> Mi hermano salió corriendo a buscarlo. Yo... fui en oveja. Y en el campanario estaba el alcalde. Con todos nuestros regalos. «Mientras haya monstruo, todos cerráis los ojos... ¡y yo me llevo los regalos!». Mi hermano le quitó el saco. La oveja se comió la cuerda. Y yo conté el cuento. A mi velocidad. Había... una... Y antes de llegar a «vez», el Ojeras ya estaba roncando.
 >
-> Esa noche, todo el pueblo volvió a casa por Navidad. Y ahora, en Nochebuena, ya puedes quedarte despierto. Solo hay una regla: hablar bajito.
+> Esa noche, todos volvieron a casa por Navidad. Y el Ojeras por fin duerme... abrazado a su peluche. Ahora solo hay una regla: hablar bajito.
 
-**Para la voz:** leer 1987 como «mil novecientos ochenta y siete».
+**Reparto:** Tuga (narrador), Turbo (hermano), Cuatro (oveja), el Ojeras (enemigo falso) y el Alcalde (enemigo de verdad). **Escenarios:** plaza, habitaciones, ayuntamiento, saco, cueva, bosque y campanario.
 
 ### «Las doce uvas» (Nochevieja, ~90 s, animados los primeros 36 s)
 

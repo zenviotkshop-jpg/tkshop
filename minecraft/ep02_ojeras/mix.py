@@ -47,21 +47,30 @@ def jingle(a,b,neg,ins=lambda m:pizz(m,.5),g=.45,tr=0,baj=1,casc=1):
         if baj: pon(mus,t,tuba(r-(0 if k%2==0 else 5),.4),.40); pon(mus,t+neg,pizz(r+16,.35),.25,.3); pon(mus,t+neg,pizz(r+19,.35),.22,.3)
         if casc: [pon(mus,t+q*neg,cascabel(),.09,.4) for q in(0,1)]
         k+=1
-tA=0; tD=ini('d1'); tE=ini('e1'); tF=ini('f1'); tO=ini('f3'); tG=ini('g1'); t4=ini('g4'); t5=ini('g5'); t6=ini('g6'); tc=EV('pisoton')[-1]; tH=ini('h1'); t3=ini('h3')
-shchedryk(tA+.02,ini('c1')-.1); shchedryk(ini('c1'),tD-.15,suave=.6,casc=0)
-jingle(tD,tE-.1,.46,ins=lambda m:tuba(m-12,.6),g=.85,baj=0,casc=0)            # Tuga: el villancico, lentisimo, con tuba
+tT=ini('d1'); tS=ini('d2'); tE1=ini('e1'); tE=ini('e2'); tF=ini('f1'); tO=ini('f3'); tL=[p[1] for p in P if p[3]=='f3'][6]; tB=ini('f5'); tG1=ini('g1'); tV=ini('g2'); tQ=ini('g4'); t4=ini('g5'); t5=ini('g6'); t6=ini('g7'); pz=EV('pisoton'); tc=pz[-1]; tH=ini('h1'); t3=ini('h3')
+def nana(a,b,neg,g=.46,gc=.042,gp=.17):                                          # Noche de paz en caja de musica
+    toca(a,b,NP*2,neg,caja,g,.1,0); k=0
+    while a+k*neg*3<b-.3: c=ACN[k%24]; pon(mus,a+k*neg*3,colchon(c,min(neg*3+.5,b-a-k*neg*3)),gc); [pon(mus,a+(k*3+q)*neg,pizz(c[q]+12,.7),gp,-.3) for q in range(3) if a+(k*3+q)*neg<b-.05]; k+=1
+shchedryk(.02,ini('c1')-.1); shchedryk(ini('c1'),tT-.15,suave=.6,casc=0)
+jingle(tT,tS-.1,.185)                                                          # Turbo: el villancico, a toda velocidad
+nana(tS+.05,tE1-.15,.50,.42,.050,.12)                                           # el recuerdo de la bufanda
+jingle(tE1,tE-.1,.46,ins=lambda m:tuba(m-12,.6),g=.85,baj=0,casc=0)           # Tuga: el mismo villancico, lentisimo, con tuba
 k=0
-while tD+k*.92<tE-.2: pon(mus,tD+k*.92+.46,pizz(55+(k%2)*4,.4),.34,.3); k+=1
-shchedryk(tE,EV('pisoton')[0]-.05,.34,caj=0,casc=0); a=EV('pisoton')[0]+.2; pon(mus,a,colchon((31,38,43),tF-a-.5),.10)
-shchedryk(ini('e3'),tF-.55,.40,suave=.5,caj=1,bajos=0,casc=0)
+while tE1+k*.92<tE-.2: pon(mus,tE1+k*.92+.46,pizz(55+(k%2)*4,.4),.34,.3); k+=1
+shchedryk(tE,pz[0]-.05,.34,caj=0,casc=0); a=pz[0]+.2; pon(mus,a,colchon((31,38,43),tF-a-.5),.10)
+shchedryk(ini('e4'),tF-.55,.40,suave=.5,caj=1,bajos=0,casc=0)
 jingle(tF,tO-.08,.235)                                                         # fiesta dentro del saco
-pon(mus,tO+.3,colchon((38,45),max(1,tG-tO-.15)),.09)
-neg=.42; toca(tG,t4-.1,NP*2,neg,caja,.46,.1,0)                                  # Noche de paz en caja de musica
+shchedryk(tO,tL-.05,.36,suave=.6,caj=0,casc=0); nana(tL,tB-.03,.40)            # el Ojeras quiere su cuento... y ¡DONG!
+pon(mus,tB+.25,colchon((31,38,43),tG1-tB-.3),.09)
+shchedryk(tG1,tV-.1,.27)                                                       # carrera por el bosque
+jingle(tV,tQ-.1,.42,ins=lambda m:tuba(m-15,.6),g=.8,baj=0,casc=0); pon(mus,tV,colchon((34,41,45),tQ-tV-.1),.08)
 k=0
-while tG+k*neg*3<t4-.4: c=ACN[k%24]; pon(mus,tG+k*neg*3,colchon(c,neg*3+.5),.042); [pon(mus,tG+(k*3+q)*neg,pizz(c[q]+12,.7),.17,-.3) for q in range(3)]; k+=1
-for t,m in((t4,67),(t4+.42,69),(t4+.8,67),(t5,64),(t5+.5,60),(t6,59),(t6+.45,55)): 
+while tV+k*.84<tQ-.2: pon(mus,tV+k*.84+.42,pizz(46+(k%2)*6,.5),.36,.3); k+=1
+jingle(tQ,t4-.08,.20)                                                          # le quitan el saco
+nana(t4,t5-.1,.42)
+for t,m in((t5,64),(t5+.5,60),(t6,59),(t6+.45,55)):
     if t<tc-.1: pon(mus,t,caja(m,2.4),.44,.1)
-pon(mus,tc+.55,colchon((36,43,52),max(1.2,tH-tc-.4)),.05)
+pon(mus,t5,colchon((36,43,52),max(1,tc-t5-.2)),.04); pon(mus,tc+.55,colchon((36,43,52),max(1.2,tH-tc-.4)),.05)
 jingle(tH,t3-.05,.25,ins=lambda m:pizz(m,.5)+np.pad(caja(m+12,.5)*.35,(0,0))[:int(SR*.5)],g=.5)
 toca(t3,D-.1,[(67,1.5),(69,.5),(67,1),(64,3),(67,1.5),(69,.5),(67,1),(64,4)],.36,caja,.34,.1)
 mus+=rev(mus,1.4,.24,N); fx+=rev(fx,1.5,.16,N)
