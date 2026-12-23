@@ -103,8 +103,8 @@ REF=.10 # nivel eficaz de la musica sola
 if VOZ is not None:
     from scipy.signal import fftconvolve; env=lambda x,d:np.maximum(0,fftconvolve(x,np.hanning(int(SR*d))/np.hanning(int(SR*d)).sum(),'same'))
     act=env(np.abs(VOZ),.1); act/=act.max(); hab=act>.05
-    # la voz: cada frase al mismo volumen (corrige hasta 3 dB) y compresion suave
-    vz=VOZ/rms(VOZ[hab])*.135; niv=np.sqrt(env(vz**2,.9)/np.maximum(env(hab.astype(float),.9),.05)+1e-9); vz=vz*env(np.clip(.135/np.maximum(niv,.02),db(-3),db(3)),.4); pk=np.sqrt(env(vz**2,.03)+1e-9); vz=vz*np.minimum(1,(pk/.17+1e-9)**-.35); vz*=.135/rms(vz[hab]); vz[int((ini('i5')-.05)*SR):int((fin('i5')+.05)*SR)]*=db(-3) # la nana, cantada bajito
+    # la voz llega ya tratada (scripts/timbre.py): aqui solo se iguala cada frase (hasta 3 dB). Nada de saturar ni comprimir otra vez: bajaba su calidad de 3,4 a 2,95
+    vz=VOZ/rms(VOZ[hab])*.135; niv=np.sqrt(env(vz**2,.9)/np.maximum(env(hab.astype(float),.9),.05)+1e-9); vz=vz*env(np.clip(.135/np.maximum(niv,.02),db(-3),db(3)),.4); vz*=.135/rms(vz[hab]); vz[int((ini('i5')-.05)*SR):int((fin('i5')+.05)*SR)]*=db(-3) # la nana, cantada bajito
     # la musica se aparta con la voz y solo vuelve a subir en las pausas largas (mas de ~0,7 s), sin bombear entre frase y frase
     k=int(SR*.36); c=np.concatenate([[0],np.cumsum(hab)]); i=np.arange(N); cerca=(c[np.minimum(N,i+k)]-c[np.maximum(0,i-k)])>0; du=env(cerca.astype(float),.45)
     V_MU,V_PA,V_FX=[float(q) for q in os.environ.get('NIVELES','-15.5,-10.5,-17').split(',')] # dB respecto a la voz: musica con voz, musica en pausas, efectos
@@ -112,8 +112,11 @@ if VOZ is not None:
 else: gm=np.full(N,REF); gf=np.full(N,REF*db(-2.5)); voz2=np.zeros((N,2))
 M_,F_=mus*gm[:,None]*G_MU,fx*gf[:,None]*G_FX*G_MU; tt=np.arange(N)/SR; cola=np.clip((D-tt)/.25,0,1)[:,None]
 def sal(x,ruta,g=1.0):
-    y=np.tanh(x*cola*g*1.1)/1.1; y*=min(1,.88/np.abs(y).max()); o=wave.open(ruta,'wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((y*32767).astype(np.int16).tobytes())
-GS=1.3 if VOZ is not None else 1.5
+    if VOZ is not None: # limitador con anticipacion en vez de saturar
+        import voz as Z; y=x*cola*g; e=Z.limitador(np.abs(y).max(1),SR,.84)/np.maximum(np.abs(y).max(1),1e-9); y=y*np.minimum(e,1)[:,None]
+    else: y=np.tanh(x*cola*g*1.1)/1.1
+    y=y+0; y*=min(1,.88/np.abs(y).max()); o=wave.open(ruta,'wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((y*32767).astype(np.int16).tobytes())
+GS=1.2 if VOZ is not None else 1.5
 if VOZ is not None: # comprobacion: cuanto queda cada cosa por debajo de la voz
     dB=lambda x:20*np.log10(x+1e-9); v=rms(vz[hab]); m=np.sqrt((M_**2).mean(1)); f_=np.sqrt(env((F_**2).mean(1),.2)); lejos=du<.05
     print('musica con voz',round(dB(rms(m[hab])/v),1),'| en pausas largas',round(dB(rms(m[lejos])/v),1),f'({lejos.mean()*D:.1f} s) | efectos, el mas fuerte con voz',round(dB(f_[hab].max()/v),1),'y sin voz',round(dB(f_[~hab].max()/v),1))
