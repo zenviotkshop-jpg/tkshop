@@ -127,33 +127,23 @@ Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo:
 1. Guion en `ep02_ojeras/guion.js` (`*` = palabra en verde, `*!` = en rojo).
 2. Voz, en dos pasos. No gasta créditos y sale siempre igual:
    - `python3 scripts/fonemas.py ep02_ojeras <mp3 o grabación de pantalla> <carpeta cmusphinx-es-5.2>` busca cada palabra y cada sonido. Crea `voz_original.wav` y `voz_fonemas.json`. Solo hace falta una vez por grabación.
-   - `python3 scripts/interpreta.py ep02_ojeras` la interpreta como un actor, siguiendo `ep02_ojeras/direccion.py` (4 segundos). Crea `voz.wav` y `voz.json` (el segundo de cada palabra), y todos los planos, efectos y subtítulos se recolocan solos. Con `-g a5,e4 -o prueba.wav` hace solo esas frases.
-   - `python3 scripts/oye.py ep02_ojeras <carpeta del modelo>` compara lo que se oye con el guion, frase a frase. **Pasarlo siempre**: avisa de palabras que faltan.
-   - Necesita `apt-get install espeak-ng` y `pip install praat-parselmouth pocketsphinx librosa`; el modelo está en SourceForge (lo explica `oye.py`). Para salir del paso sin interpretación: `scripts/alinear.py ep02_ojeras grabacion.mp3`.
+   - `python3 scripts/interpreta.py ep02_ojeras` actúa con ella siguiendo `ep02_ojeras/direccion.py` (5 segundos). Crea `voz.wav` y `voz.json` (el segundo de cada palabra), y todos los planos, efectos y subtítulos se recolocan solos. `-f 1.5` cambia el tamaño de la voz sin mover los tiempos: no hay que repetir el render.
+   - `python3 scripts/oye.py ep02_ojeras <carpeta del modelo>` compara lo que se oye con el guion, frase a frase. **Pasarlo siempre**: avisa de palabras que faltan. Solo conoce voces de adulto: antes hay que devolver la voz al tamaño de Enzo (dividir por `f`).
+   - Necesita `apt-get install espeak-ng` y `pip install praat-parselmouth pocketsphinx librosa pedalboard`; el modelo está en SourceForge (lo explica `oye.py`).
    - Si se graba la pantalla, esperar 3 segundos antes de darle al play: el móvil empieza a grabar el sonido tarde y se come las primeras palabras. Mejor el mp3 descargado.
-   - **Dirigir** (`direccion.py`): el guion va partido en grupos de respiración y cada uno lleva su velocidad, tono, volumen, esfuerzo (de susurro a grito), aire y pausa. En las palabras: `^` sube, `_` baja, `!` con fuerza, `~` alarga. Cada personaje tiene su voz en `VOCES` (Tuga, el Ojeras y Turbo salen todos de Enzo). `PARADAS` calla la música justo antes de un remate.
-   - Pausas que la imagen necesita: el abrazo (`h2`, 1,15 s) y el parpadeo del ojo tras «Llévame con mi hermano» (`e3`, 0,55 s).
-   - **Lo que hace que una voz suene a robot** (medido en «El Ojeras»; todo esto lo hacía yo, no Enzo):
-     1. *Limitador final lento.* Los gritos salían de la voz 7 dB más fuertes que lo normal y en el vídeo quedaban en 1 dB. Con uno de 1 ms (`mix.py`) quedan en 4 dB, y los susurros, casi 4 por debajo.
-     2. *Igualar cada frase por su volumen medio.* Un grito corto («¡Al saco!») acaba igual que una frase tranquila. Se iguala por la vocal más fuerte.
-     3. *Pasar deprisa por la palabra clave.* Enzo dice la «a» de «saco» en 8 centésimas. La sílaba fuerte de una palabra marcada dura entre 0,1 y 0,2 s, y lo demás va un 5 % más rápido.
-     4. *Vocales largas con el tono quieto.* Al alargarlas hay que darles un gesto: suben y caen, o suben si es una pregunta (`gesto`).
-     5. *Aplanar.* La versión anterior tenía menos melodía y menos contraste entre sílabas que el propio Enzo.
-     6. *Limpiar de más.* El temblor natural de cada latido de la voz y las respiraciones de la grabación se quedan.
-     7. *Pausas cortadas en seco* donde la grabación seguía. La última vocal se apaga poco a poco.
-   - **Una voz de personaje tiene que entenderse antes que impresionar.** El Ojeras, con garganta 0,88 y eco 0,18, perdía justo la frase que explica la historia («Los traigo porque no podían dormir»): el reconocedor pasó de 0,97 a 0,53. Con 0,93 y 0,07 sigue sonando enorme y sube a 0,87. Tras tocar una voz, pasar `oye.py` y compararla con la grabación sin tocar (media: 0,90; el vídeo, 0,83). Parte de la bajada es solo por ser una voz más aguda.
-   - Para cambiar una voz sin repetir el render, compensar las pausas `d` hasta que cada palabra caiga a menos de 33 ms (un fotograma) de donde estaba.
-
-   | | Referencias (con música) | Enzo sin tocar | Anterior | Ahora |
-   |---|---|---|---|---|
-   | Melodía dentro de cada frase (semitonos) | 14–19 | 12,3 | 11,0 | 13,1 |
-   | Recorrido del tono (semitonos) | 14–19 | 14–15 | 12–13 | 17–20 |
-   | Diferencia de volumen entre sílabas (dB) | 2,6–6,2 | 4,5 | 3,5–4,1 | 5,0 |
-   | Contraste de volumen del vídeo (LRA) | 2,3–4,8 | – | 2,4 | 4,3 |
-
-   - El medidor de naturalidad (`motor/nota_voz.py`, DNSMOS) **no sirve para decidir**: en naturalidad daba 4,02 a la versión plana que el canal rechazó por robótica y 3,85 a la expresiva. Vale para detectar daños (ruido, distorsión), no para medir expresión.
+   - **La voz de Tuga es una cinta de casete** (`motor/cinta.py`). Se sube la voz entera, tono y garganta a la vez (×1,30), como en las referencias: medidas igual, sus voces son entre ×1,14 y ×1,45 respecto a Enzo. No intenta parecer un locutor; es un dibujo animado, y así no canta que es de IA.
+   - **Su firma: la cinta actúa.** Se queda sin pilas cuando Tuga llega tarde o se duerme (`frena`, y la música se frena con ella: `FRENOS`), avance rápido con Turbo (`corre`), se hace enorme en «gigante» (`hondo`) y el pueblo entero grita «¡al saco!» (`coro`, la misma frase con gargantas de cuatro tamaños). El Ojeras es la misma cinta, lenta (×0,90). Unas cinco veces por vídeo: si no, cansa.
+   - **Dirigir** (`direccion.py`): cada línea es un tramo que Enzo dice de una vez, con velocidad, tono, volumen, energía y pausa.
+   - **Lo que hacía que sonara a robot** (todo lo hacía yo, no Enzo):
+     1. *Retocar sílaba a sílaba.* Rehacer vocales para alargarlas o afinarlas repite latidos de la voz. `scripts/viveza.py` lo mide: en Enzo, el 28 % de los latidos son claramente distintos del anterior; en las versiones que el canal oyó robóticas, entre el 9 y el 17 %; con la cinta, el 28 %.
+     2. *Meter pausas donde el narrador no para.* Había 11 («todo me llega… tarde»): suenan a corte. `interpreta.py` ahora da error si se intenta.
+     3. *Pausas todas iguales.* Enzo calla siempre medio segundo. Aquí van de 0,1 a 1,25 s, según lo que se cuenta.
+     4. *Limitador final lento.* Dejaba los gritos al mismo volumen que el resto. Ahora es de 1 ms (`mix.py`): los gritos quedan casi 5 dB por encima y los susurros 2 por debajo.
+   - El medidor de naturalidad (`motor/nota_voz.py`, DNSMOS) **no sirve para decidir**: puntuaba mejor las versiones que el canal rechazó. Vale para detectar ruido o distorsión.
+   - Pausas que la imagen necesita: el abrazo (`h2`, 1,25 s) y el parpadeo del ojo tras «Llévame con mi hermano» (`e3`, 0,6 s).
+   - **Una voz de personaje tiene que entenderse antes que impresionar.** El Ojeras a ×0,84 y con eco de cueva perdía la frase que explica la historia («Los traigo porque no podían dormir»). Con ×0,90 y casi sin eco se entiende mejor.
    - Si se cambia de voz en ElevenLabs: de las 34 muestras en español que se pudieron medir, ninguna masculina de España tiene de serie el tono de las referencias (180–190 Hz). «Ángel - Spanish (Spain) Storyteller» es la más natural, pero grave (137 Hz). «Efrayn» (joven, de España, para dibujos animados) no se pudo medir y es la primera que probaría.
-   - Volúmenes (`mix.py`, `NIVELES`): música unos 17 dB por debajo de la voz, sube con la acción y baja en los susurros; efectos unos 20 dB por debajo. Total: −14,5 LUFS (las referencias van de −11 a −16).
+   - Volúmenes (`mix.py`, `NIVELES`): música unos 14 dB por debajo de la voz (las referencias la llevan alta: entre frases el sonido solo baja 12–21 dB), sube con la acción y baja en los susurros; efectos unos 20 dB por debajo. Total: −14,5 LUFS (las referencias van de −11 a −16).
 3. Revisión rápida: `scripts/hoja.sh ep02_ojeras planos hoja.png` (todos los planos en segundos).
 4. Fotogramas: `scripts/render_final.sh ep02_ojeras <carpeta>` (unos 15 minutos; si se corta, sigue donde iba).
 5. Vídeo: `scripts/montar.sh ep02_ojeras <carpeta> <salida> [ep02_ojeras/voz.wav]`. Saca dos versiones: con música y sin música, esta última para ponerle encima un sonido de TikTok.

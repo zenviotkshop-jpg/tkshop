@@ -97,6 +97,13 @@ nana(tJ3,tJ5-.1,.46,.38,.050,.14)
 lento(tJ5,fin('j5')+.08,.46)
 toca(tJ6-.1,D-.1,[(67,1.5),(69,.5),(67,1),(64,3),(67,1.5),(69,.5),(67,1),(64,4)],.46,caja,.36,.1); cama_(tJ6-.1,D-.1,(48,55,64),.05)
 mus+=rev(mus,1.4,.24,N); fx+=rev(fx,1.5,.16,N)
+import importlib.util as iu; sp=iu.spec_from_file_location('d',os.path.join(os.path.dirname(os.path.abspath(__file__)),'direccion.py')); DIR=iu.module_from_spec(sp); sp.loader.exec_module(DIR)
+for l in getattr(DIR,'FRENOS',()): # la cinta entera se queda sin pilas: la musica se frena con la voz y vuelve de golpe
+    n=0
+    for tx,d in DIR.FRASES[l]:
+        if 'frena' in d: k,s_,_=d['frena']; a,b=pal(l,n+k),fin_(l,n+len(tx.split(' '))-1)+.12
+        n+=len(tx.split(' '))
+    i,j=int(a*SR),int(b*SR); u=np.arange(j-i)/(j-i); ps=i+np.concatenate([[0],np.cumsum(2**(-(s_+7)*u[:-1]**1.1/12))]); z=np.stack([np.interp(ps,np.arange(i,j),mus[i:j,c]) for c in(0,1)],1); q=int(.05*SR); g=np.clip((1-u)/(q/(j-i)),0,1)[:,None]; mus[i:j]=z*g*(1-.35*u[:,None])+mus[i:j]*(1-g); print(f'freno {l}: {a:.2f}-{b:.2f}',end=' | ')
 # ---- niveles ----
 rms=lambda x:np.sqrt((x**2).mean()); mus/=rms(mus[np.abs(mus).max(1)>1e-3]); mus=np.tanh(mus*.42)/.42
 REF=.10 # nivel eficaz de la musica sola
@@ -107,9 +114,9 @@ if VOZ is not None:
     vz=VOZ/rms(VOZ[hab])*.135; vz[int((ini('i5')-.05)*SR):int((fin('i5')+.05)*SR)]*=db(-3) # la nana, cantada bajito
     # la musica se aparta con la voz y solo vuelve a subir en las pausas largas (mas de ~0,7 s), sin bombear entre frase y frase
     k=int(SR*.36); c=np.concatenate([[0],np.cumsum(hab)]); i=np.arange(N); cerca=(c[np.minimum(N,i+k)]-c[np.maximum(0,i-k)])>0; du=env(cerca.astype(float),.45)
-    V_MU,V_PA,V_FX=[float(q) for q in os.environ.get('NIVELES','-15.5,-10.5,-17').split(',')] # dB respecto a la voz: musica con voz, musica en pausas, efectos
+    V_MU,V_PA,V_FX=[float(q) for q in os.environ.get('NIVELES','-12.5,-9,-16.5').split(',')] # dB respecto a la voz: musica con voz, musica en pausas, efectos
     # la musica tambien interpreta (direccion.py): sube con la accion, se encoge con los susurros y se calla un instante antes de los gritos y los remates
-    import importlib.util as iu; sp=iu.spec_from_file_location('d',os.path.join(os.path.dirname(os.path.abspath(__file__)),'direccion.py')); DIR=iu.module_from_spec(sp); sp.loader.exec_module(DIR); k=0; X_=[]; Y_=[]
+    k=0; X_=[]; Y_=[]
     for l,gs in DIR.FRASES.items():
         for tx,d in gs: q=len(tx.split(' ')); assert P[k][3]==l; e=d.get('e',0); X_+=[P[k][1],P[k+q-1][2]]; Y_+=[e*(2.2 if e>0 else 3.5)]*2; k+=q
     aut=env(np.interp(np.arange(N)/SR,X_,Y_)+20,.4)-20; par=np.zeros(N)
