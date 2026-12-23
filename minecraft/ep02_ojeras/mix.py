@@ -103,8 +103,8 @@ REF=.10 # nivel eficaz de la musica sola
 if VOZ is not None:
     from scipy.signal import fftconvolve; env=lambda x,d:np.maximum(0,fftconvolve(x,np.hanning(int(SR*d))/np.hanning(int(SR*d)).sum(),'same'))
     act=env(np.abs(VOZ),.1); act/=act.max(); hab=act>.05
-    # la voz llega ya tratada (scripts/timbre.py): aqui solo se iguala cada frase (hasta 3 dB). Nada de saturar ni comprimir otra vez: bajaba su calidad de 3,4 a 2,95
-    vz=VOZ/rms(VOZ[hab])*.135; niv=np.sqrt(env(vz**2,.9)/np.maximum(env(hab.astype(float),.9),.05)+1e-9); vz=vz*env(np.clip(.135/np.maximum(niv,.02),db(-3),db(3)),.4); vz*=.135/rms(vz[hab]); vz[int((ini('i5')-.05)*SR):int((fin('i5')+.05)*SR)]*=db(-3) # la nana, cantada bajito
+    # la voz llega ya tratada y con el volumen de cada frase decidido (scripts/timbre.py, direccion.py): aqui no se toca. Saturar o comprimir otra vez la estropea
+    vz=VOZ/rms(VOZ[hab])*.135; vz[int((ini('i5')-.05)*SR):int((fin('i5')+.05)*SR)]*=db(-3) # la nana, cantada bajito
     # la musica se aparta con la voz y solo vuelve a subir en las pausas largas (mas de ~0,7 s), sin bombear entre frase y frase
     k=int(SR*.36); c=np.concatenate([[0],np.cumsum(hab)]); i=np.arange(N); cerca=(c[np.minimum(N,i+k)]-c[np.maximum(0,i-k)])>0; du=env(cerca.astype(float),.45)
     V_MU,V_PA,V_FX=[float(q) for q in os.environ.get('NIVELES','-15.5,-10.5,-17').split(',')] # dB respecto a la voz: musica con voz, musica en pausas, efectos

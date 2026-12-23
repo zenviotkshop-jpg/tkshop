@@ -1,73 +1,62 @@
 #!/usr/bin/env python3
-"""Cambia el timbre y el ritmo de la voz. Parte siempre de voz_original.wav/.json y escribe voz.wav/.json.
-Uso: timbre.py <episodio> <semitonos> <formantes> [velocidad=1] [pausas=1] [melodia=1] [linea_cantada ...] [linea=segundos ...] [-o salida.wav] [-encaja tiempos.json] [-tomas N]
-semitonos: cuanto sube el tono | formantes: 1.12 = garganta un 12 % mas pequena (mas joven) | velocidad: 0.92 = un 8 % mas despacio | pausas: 0.42 = silencios un 58 % mas cortos | melodia: >1 = mas expresiva
-linea=segundos: pausa minima despues de esa linea, para los momentos que necesitan aire (un abrazo, un golpe comico). Las lineas cantadas (p. ej. i5) conservan su nota para que casen con la musica.
--encaja: ajusta el silencio inicial para que los planos ya renderizados con esos tiempos solo se desplacen un numero entero de fotogramas.
--tomas: el PSOLA de Praat tiene una parte al azar (cada pasada sale algo mas limpia o mas sucia): hace N tomas y se queda con la mejor de cada grupo de frases, cortando en los silencios."""
-import sys,json,os,shutil,wave,numpy as np,parselmouth; from parselmouth.praat import call; D=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[D,D+'/../motor']; import voz as Z, alinear
-A=sys.argv[1:]; op={}
-for k in('-o','-encaja','-tomas'):
-    if k in A: i=A.index(k); op[k]=A[i+1]; del A[i:i+2]
-ep=A[0]; st,fo=float(A[1]),float(A[2]); N=[]; C=[]; R={}
-for a in A[3:]:
-    if '=' in a: R[a.split('=')[0]]=float(a.split('=')[1]); continue
-    try: N.append(float(a))
-    except ValueError: C.append(a)
-vel,pau,mel=(N+[1,1,1][len(N):])[:3]
+"""Interpreta la voz: parte siempre de <ep>/voz_original.wav/.json, aplica <ep>/direccion.py (tono, garganta, ritmo, pausas y volumen de cada frase) y escribe voz.wav/.json.
+Uso: timbre.py <episodio> [-o salida.wav] [-crudo]        (-crudo: sin acabado, para medir)
+Si existe <ep>/tono_fijo.json, los primeros segundos siguen esa entonacion (frase montada a mano)."""
+import sys,json,os,shutil,wave,importlib.util,numpy as np; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../motor']; import voz as Z,voz_natural as N,alinear
+A=sys.argv[1:]; ep=A[0]; sal=A[A.index('-o')+1] if '-o' in A else f'{ep}/voz.wav'; sp=importlib.util.spec_from_file_location('d',os.environ.get('DIRECCION',f'{ep}/direccion.py')); D=importlib.util.module_from_spec(sp); sp.loader.exec_module(D)
 for e in('wav','json'):
     if not os.path.exists(f'{ep}/voz_original.{e}'): shutil.copy(f'{ep}/voz.{e}',f'{ep}/voz_original.{e}')
-x,sr=Z.lee(f'{ep}/voz_original.wav'); V=json.load(open(f'{ep}/voz_original.json')); T={}; k=0
-for l in alinear.guion(ep): n=len(l[1].split(' ')); T[l[0]]=(V[k][0],V[k+n-1][1]); k+=n
-fij=json.load(open(f'{ep}/tono_fijo.json')) if os.path.exists(f'{ep}/tono_fijo.json') else {'tonos':[],'alarga':[0,1]}; ta,al=fij['alarga']; tf=fij['tonos'][-1][0] if fij['tonos'] else -1
-# 1) garganta: cinta acelerada (sin artefactos). 2) tono y duracion: PSOLA con un tono comprobado por dos metodos
-y=Z.cinta(x,fo); t,f,_=Z.tono(y,sr,85,370); m=np.median(f[f>0]); nuevo=Z.curva(t,f,st-12*np.log2(fo),mel)
-for c in C: q=(t*fo>T[c][0]-.05)&(t*fo<T[c][1]+.05); nuevo[q]=f[q]/fo                       # cantadas: su nota
-s=parselmouth.Sound(y,sr); M=call(s,'To Manipulation',.005,85,370); P=call('Create PitchTier','p',0,s.duration)
-for a,b in zip(t[nuevo>0],nuevo[nuevo>0]):
-    if a*fo>tf: call(P,'Add point',a,b)
-for a,b in fij['tonos']: call(P,'Add point',a/fo,b*2**(st/12))
-call([P,M],'Replace pitch tier'); Q=call('Create DurationTier','d',0,s.duration)
-for a,b in((0,al),(ta/fo,al),(ta/fo+.02,1)): call(Q,'Add point',a,b*fo/vel)
-call([Q,M],'Replace duration tier')
-def toma(n): parselmouth.praat.run(f'random_initializeWithSeedUnsafelyButPredictably: {n}'); return call(M,'Get resynthesis (overlap-add)').values[0]
-y=toma(1)
-g=np.linspace(0,len(x)/sr,int(len(x)/sr*1000)); d=np.where(g<ta,al,np.where(g<ta+.02*fo,al+(1-al)*(g-ta)/(.02*fo),1))/vel; G=np.concatenate([[0],np.cumsum(d[:-1]*np.diff(g))]); pos_=lambda u:np.interp(u,g,G)
-# 3) ritmo: acorta los silencios de mas de 0,16 s
-h=int(.005*sr); e=np.sqrt(np.convolve(x**2,np.ones(441)/441,'same')); son=e[::h]>.004; I=[]; i=0
-while i<len(son):
+x,sr=Z.lee(f'{ep}/voz_original.wav'); V=json.load(open(f'{ep}/voz_original.json')); L=[]; k=0; GE=D.GENERAL; fo=GE['garganta']
+for l in alinear.guion(ep): n=len(l[1].split(' ')); L.append((l[0],V[k][0],V[k+n-1][1],{**GE,**D.LINEAS.get(l[0],{})})); k+=n
+dur=len(x)/sr; g=np.arange(0,dur+.001,.001)
+def curva(c): # valor de cada frase a lo largo del tiempo, con cambios suaves en las pausas
+    p=[];q=[]
+    for _,a,b,d in L: p+=[a,b]; q+=[d[c]]*2
+    return np.interp(g,p,q)
+# 1) garganta: cinta acelerada
+y=Z.cinta(x,fo); T=N.marcas(y,sr); son=np.zeros(len(g))
+for m in T: son[int(m[0]*fo*1000):int(m[-1]*fo*1000)+1]=1
+son=np.convolve(son,np.hanning(27)[1:-1]/np.hanning(27).sum(),'same')
+# 2) ritmo: se estiran las vocales, casi nada las consonantes
+v=curva('v'); d=1+(1/v-1)*(.25+.95*son); fij=json.load(open(f'{ep}/tono_fijo.json')) if os.path.exists(f'{ep}/tono_fijo.json') else None
+if fij: d[g<fij['alarga'][0]]*=fij['alarga'][1]
+G=np.concatenate([[0],np.cumsum(d[:-1]*.001)]); pos=lambda u:np.interp(u,g,G)
+# 3) tono: se multiplica el de la voz real
+F=np.concatenate([1/np.diff(m) for m in T])/fo; Ft=np.concatenate([(m[1:]+m[:-1])/2 for m in T])*fo; med=np.median(F); loc=np.interp(g,Ft,np.convolve(np.pad(F,2,'edge'),np.ones(5)/5,'valid')); b=2**((GE['tono']+curva('t'))/12)*(loc/med)**(curva('m')-1)
+s_=loc*b; b=np.where(s_>GE['techo'],b*(GE['techo']/s_)**.55,b) # las silabas muy agudas se quedan a medio camino: si no, suena a dibujos animados
+for n_,a,c,_ in L:
+    if n_ in D.CANTADAS: b[(g>a-.06)&(g<c+.06)]=1
+if fij: ft,fv=map(np.array,zip(*fij['tonos'])); q=g<=ft[-1]; b[q]=np.interp(g[q],ft,fv)*2**(GE['tono']/12)/loc[q]
+b/=fo; y,_=N.cambia(y,sr,(g/fo,G),lambda u:np.interp(u*fo,g,b),T,fija=(lambda u:np.interp(u*fo,ft,fv)*2**(GE['tono']/12) if u*fo<=ft[-1] else 0) if fij else None)
+# 4) pausas: cada una con su sentido. Se quita el centro; los finales y principios de palabra quedan enteros
+h=int(.005*sr); e=np.sqrt(np.convolve(x**2,np.ones(441)/441,'same')); so=e[::h]>.004; J=[]; i=0
+while i<len(so):
     j=i
-    while j<len(son) and son[j]==son[i]: j+=1
-    I.append([bool(son[i]),i*h,min(len(x),j*h)]); i=j
-J=[]
-for a_,a,b in I:
-    if not a_ and (b-a)/sr<.16 and a>0: a_=True
-    if J and J[-1][0]==a_: J[-1][2]=b
-    else: J.append([a_,a,b])
-if int(op.get('-tomas',1))>1:
-    import multiprocessing as mp; B=[0.]
-    for a_,a,b in J:
-        c=float(pos_((a+b)/2/sr))
-        if not a_ and c-B[-1]>5 and len(y)/sr-c>4: B.append(c)
-    B.append(len(y)/sr); Bi=[int(q*sr) for q in B]; Bi[-1]=len(y)
-    def evalua(n):
-        import nota_voz as K; z=toma(n); return z,[float(K.nota(z[a:b],sr)[:,2:].mean(0)@[1,.5]) for a,b in zip(Bi,Bi[1:])]
-    with mp.get_context('fork').Pool(3) as pool: E=pool.map(evalua,range(1,int(op['-tomas'])+1),1)
-    N_=np.array([q[1] for q in E]); mejor=N_.argmax(0); y=np.concatenate([E[m][0][a:b] for m,a,b in zip(mejor,Bi,Bi[1:])]); print('mejor toma de cada grupo:',list(mejor+1),'| nota media de una toma',N_.mean().round(3),'-> con las mejores',N_.max(0).mean().round(3))
-def junta(ent): # acorta cada pausa quitando el centro: el final de una palabra y el principio de la siguiente se conservan enteros, con su fondo real
-    out=np.zeros(0); X=[0]; Y=[0]; Y_=lambda u:int(pos_(u)*sr)
-    for a_,a,b in J:
-        A_,B_=Y_(a/sr),Y_(b/sr)
-        if a_: z=y[A_:B_]; X+=list(np.linspace(a/sr,b/sr,50)); Y+=list(len(out)/sr+pos_(np.linspace(a/sr,b/sr,50))-pos_(a/sr)); out=np.concatenate([out,z]); continue
-        d=(B_-A_)/sr; d0=(b-a)/sr; gg=ent if a==0 else max([.16+(d0-.16)*pau]+[min(d0,R[l]) for l in R if a/sr-.12<T[l][1]<b/sr-.05]); n=int(gg*sr)
-        if n>=B_-A_: z=np.concatenate([np.zeros(n-(B_-A_)),y[A_:B_]]) if a==0 else np.concatenate([y[A_:A_+(B_-A_)//2],np.zeros(n-(B_-A_)),y[A_+(B_-A_)//2:B_]])
-        elif a==0: z=y[B_-n:B_].copy(); q=int(.01*sr); z[:q]*=np.linspace(0,1,q)
-        else:
-            q=min(int(.03*sr),n//3); c1=int((n+q)*.6); c2=n+q-c1; f=.5-.5*np.cos(np.linspace(0,np.pi,q)); u,w=y[A_:A_+c1].copy(),y[B_-c2:B_].copy(); z=np.concatenate([u[:-q],u[-q:]*(1-f)+w[:q]*f,w[q:]])
-        out=np.concatenate([out,z]); X.append(b/sr); Y.append(len(out)/sr)
-    return out,[[float(np.interp(a,X,Y)),float(np.interp(b,X,Y))] for a,b in V]
-ent=.1; r,W=junta(ent)
-if '-encaja' in op:
-    O=json.load(open(op['-encaja'])); D_=np.array([w[0]-o[0] for w,o in zip(W,O)][6:]); z=np.median(D_); n=np.ceil(z*30-.01); r,W=junta(ent+n/30-z); D_=np.array([w[0]-o[0] for w,o in zip(W,O)][6:]); print(f'desplazamiento: {int(n)} fotogramas; diferencia maxima en el resto {1000*np.abs(D_-n/30).max():.0f} ms')
-# 4) acabado: menos retumbe, mas presencia, eses controladas y volumen estable
-r=Z.acaba(r,sr,[(300,-1.5,1),(3000,3,.8),(9000,1)],-13,1.8); r*=.95/np.abs(r).max(); sal=op.get('-o',f'{ep}/voz.wav'); o=wave.open(sal,'wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(sr); o.writeframes((r*32767).astype(np.int16).tobytes()); o.close(); json.dump([[round(a,3),round(b,3)] for a,b in W],open(sal[:-4]+'.json','w')); print(f'duracion {len(x)/sr:.1f} -> {len(r)/sr:.1f} s; primeras palabras',[[round(q,2) for q in w] for w in W[:5]])
+    while j<len(so) and so[j]==so[i]: j+=1
+    q=bool(so[i]) or ((j-i)*h/sr<.10 and i>0); a,c=i*h,min(len(x),j*h)
+    if J and J[-1][0]==q: J[-1][2]=c
+    else: J.append([q,a,c])
+    i=j
+def meta(a,c): # cuanto debe durar el silencio [a,c]
+    for (n0,a0,b0,d0),(n1,a1,b1,_) in zip(L,L[1:]):
+        if abs((a+c)/2-(b0+a1)/2)<max(.16,(a1-b0)/2+.05): return d0['d']
+    for n0,a0,b0,d0 in L:
+        if a0<(a+c)/2<b0: return max(.09,(c-a)*d0['i'])
+    return .26
+o=np.zeros(0); X=[0.]; Y=[0.]; P=[]
+for q,a,c in J:
+    A_,B_=int(pos(a/sr)*sr),min(len(y),int(pos(c/sr)*sr))
+    if q: u=np.linspace(a/sr,c/sr,60); X+=list(u); Y+=list(len(o)/sr+pos(u)-pos(a/sr)); o=np.concatenate([o,y[A_:B_]]); continue
+    ini,fin=a==0,c>=len(x)-h; n=int((.10 if ini else .5 if fin else meta(a/sr,c/sr))*sr); t_=B_-A_; P.append(round(n/sr,2))
+    if n>=t_: z=np.concatenate([np.zeros(n-t_),y[A_:B_]]) if ini else np.concatenate([y[A_:A_+t_//2],np.zeros(n-t_),y[A_+t_//2:B_]])
+    elif ini: z=y[B_-n:B_].copy(); w=int(.01*sr); z[:w]*=np.linspace(0,1,w)
+    else: w=min(int(.03*sr),n//3); c1=int((n+w)*.6); c2=n+w-c1; f=.5-.5*np.cos(np.linspace(0,np.pi,w)); u,s=y[A_:A_+c1],y[B_-c2:B_]; z=np.concatenate([u[:-w],u[-w:]*(1-f)+s[:w]*f,s[w:]])
+    o=np.concatenate([o,z]); X.append(c/sr); Y.append(len(o)/sr)
+W=[[float(np.interp(a,X,Y)),float(np.interp(c,X,Y))] for a,c in V]
+# 5) volumen de cada frase y acabado
+r=o
+if '-crudo' not in A: E=D.ACABADO; r=Z.acaba(r,sr,E['eq'],E['eses'],E['compresion'])
+nv=[]; act=Z.suave(np.abs(r),sr,.1); act=act>act.max()*.06; k=0 # cada frase parte del mismo volumen y despues se aplica el de la direccion
+for l in alinear.guion(ep): n=len(l[1].split(' ')); a,c=int(W[k][0]*sr),int(W[k+n-1][1]*sr); k+=n; nv.append((a/sr,c/sr,20*np.log10(Z.rms(r[a:c][act[a:c]])/.135)))
+p_=[q for a,c,_ in nv for q in(a,c)]; ga=[q for (a,c,m),(_,_,_,d_) in zip(nv,L) for q in[d_['g']-np.clip(m,-4,6)]*2]; r=r*Z.db(np.interp(np.arange(len(r))/sr,p_,ga)); r=r*.95/np.abs(r).max(); w=wave.open(sal,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(np.round(r*32767).astype(np.int16).tobytes()); w.close(); json.dump([[round(a,3),round(c,3)] for a,c in W],open(sal[:-4]+'.json','w'))
+print(f'{dur:.1f} -> {len(r)/sr:.1f} s | pausas: {len(P)}, de {min(P)} a {max(P)} s, media {np.mean(P):.2f}, {100*sum(P)/(len(r)/sr):.0f} % del tiempo | primeras palabras',[[round(q,2) for q in w] for w in W[:5]])

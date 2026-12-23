@@ -1,14 +1,8 @@
 """Tratamiento de la voz: tono, garganta, ritmo y acabado. Cada paso se eligio midiendo la calidad con DNSMOS (ver GUIA.md)."""
-import wave,numpy as np,parselmouth,pyworld; from parselmouth.praat import call
+import wave,numpy as np
 def lee(f): w=wave.open(f); return np.frombuffer(w.readframes(w.getnframes()),np.int16).reshape(-1,w.getnchannels()).mean(1)/32768,w.getframerate()
-def tono(x,sr,lo=75,hi=330,paso=.005): # tono fiable: Praat y WORLD tienen que coincidir; sin saltos de octava
-    s=parselmouth.Sound(x,sr); p=s.to_pitch_ac(paso,lo,15,True,.03,.42,.015,.7,.18,hi); f=p.selected_array['frequency'].copy(); t=p.xs(); g,tt=pyworld.harvest(x,sr,f0_floor=70,f0_ceil=340,frame_period=paso*1000); g=pyworld.stonemask(x,g,tt,sr); g=np.interp(t,tt,g); 
-    r=np.where((f>0)&(g>0),f/np.maximum(g,1),1); mal=(np.abs(np.log2(r))>.35); f[mal&(g>0)]=g[mal&(g>0)]
-    return t,f,g
 def cinta(x,fo): # "cinta acelerada": sube tono y garganta a la vez sin artefactos
     from scipy.signal import resample_poly; from fractions import Fraction; q=Fraction(1/fo).limit_denominator(200); return resample_poly(x,q.numerator,q.denominator)
-def curva(t,f,st,mel,med=None): # contorno nuevo: transpuesto y un poco mas expresivo, suave
-    v=f>0; m=med or np.median(f[v]); return np.where(v,m*2**(st/12)*(np.maximum(f,1)/m)**mel,0)
 from scipy.signal import fftconvolve,sosfilt,sosfiltfilt,butter,lfilter; from scipy.ndimage import maximum_filter1d,uniform_filter1d
 db=lambda q:10**(q/20)
 def campana(sr,f,g,q): A=db(g/2); w=2*np.pi*f/sr; a=np.sin(w)/(2*q); b=np.array([1+a*A,-2*np.cos(w),1-a*A]); c=np.array([1+a/A,-2*np.cos(w),1-a/A]); return b/c[0],c/c[0]
