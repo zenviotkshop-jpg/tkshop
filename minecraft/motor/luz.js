@@ -1,0 +1,47 @@
+// Materiales con iluminacion comun: sol/luna con sombra, cielo, antorcha, focos y contraluz. Salida HDR lineal.
+import * as THREE from 'three';
+const V3=(x=0,y=0,z=0)=>({value:new THREE.Vector3(x,y,z)});
+export const G={uShM:{value:new THREE.Matrix4()},uSh:{value:null},uShK:{value:1},uSun:V3(.4,.7,.5),uSunC:V3(1,1,1),uSky:V3(.3,.4,.7),uGnd:V3(.2,.2,.3),uTorch:V3(1.6,.85,.36),
+ uFogC:V3(.2,.2,.4),uFogD:{value:.01},uCam:V3(),uPL:{value:[0,1,2,3].map(()=>new THREE.Vector4(0,-99,0,1))},uPC:{value:[0,1,2,3].map(()=>new THREE.Vector3())},uT:{value:0}};
+const COM=`precision highp float;
+uniform mat4 uShM;uniform sampler2D uSh;uniform float uShK;uniform vec3 uSun,uSunC,uSky,uGnd,uTorch,uFogC,uCam;uniform float uFogD;uniform vec4 uPL[4];uniform vec3 uPC[4];
+float sombra(vec3 wp,vec3 n){vec4 q=uShM*vec4(wp+n*.05,1.);vec3 c=q.xyz/q.w*.5+.5;if(c.x<.002||c.y<.002||c.x>.998||c.y>.998||c.z>1.)return 1.;float s=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)s+=step(c.z-.0011,texture2D(uSh,c.xy+vec2(i,j)*(1./2048.)).r);return mix(1.,s/9.,uShK);}
+vec3 ilumina(vec3 a,vec3 n,vec3 wp,float ao,float bl,float em,vec3 rim,float relleno){
+ float nl=max(dot(n,uSun),0.);float cara=n.y>.5?1.:n.y<-.5?.55:abs(n.z)>.5?.86:.72;
+ vec3 l=mix(uGnd,uSky,n.y*.5+.5)*ao*cara;l+=uSunC*nl*(nl>0.?sombra(wp,n):0.)*mix(.75,1.,ao);
+ l+=uTorch*(pow(bl,1.9)*1.05+bl*.10)*mix(.55,1.,ao)*mix(cara,1.,.5);
+ for(int i=0;i<4;i++){vec3 d=uPL[i].xyz-wp;float r=length(d);float at=max(0.,1.-r/uPL[i].w);l+=uPC[i]*at*at*(max(dot(n,d/max(r,.001)),0.)*.8+.2);}
+ vec3 v=normalize(uCam-wp);l+=relleno*(.35+.65*max(dot(n,v),0.));
+ vec3 c=a*l;c+=rim*pow(1.-max(dot(n,v),0.),2.5)*(a+.15);
+ return c+a*em;}
+vec3 niebla(vec3 c,vec3 wp){float d=length(uCam-wp);float f=1.-exp(-pow(d*uFogD,1.5));return mix(c,uFogC,f);}
+`;
+const lin='pow(tx.rgb,vec3(2.2))';
+export const matMundo=arr=>new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,uniforms:{...G,uArr:{value:arr}},side:THREE.DoubleSide,
+ vertexShader:`in float capa;in vec3 tinte;in vec3 luces;out vec3 vN,vW,vT,vL;out vec2 vU;flat out float vC;void main(){vN=normal;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vT=tinte;vL=luces;vU=uv;vC=capa;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`precision highp sampler2DArray;${COM.replaceAll('texture2D','texture')}uniform sampler2DArray uArr;in vec3 vN,vW,vT,vL;in vec2 vU;flat in float vC;out vec4 o;void main(){vec4 tx=texture(uArr,vec3(vU,vC));if(tx.a<.5)discard;vec3 a=${lin}*pow(vT,vec3(2.2));float lum=max(tx.r,max(tx.g,tx.b));float e=vL.z*smoothstep(.6,.95,lum);vec3 c=ilumina(a,normalize(vN),vW,vL.x,vL.y,e,vec3(0.),0.);o=vec4(niebla(c,vW),1.);}`});
+export const matPieza=(map,o={})=>new THREE.ShaderMaterial({uniforms:{...G,uMap:{value:map},uBL:{value:o.bl??.3},uRim:{value:new THREE.Vector3(...(o.rim||[.25,.35,.7]))},uFill:{value:o.fill??.12},uEm:{value:o.em??0},uKeep:{value:o.keep??1},uCol:{value:new THREE.Vector3(...(o.col||[1,1,1]))},uGris:{value:o.gris??0}},side:THREE.DoubleSide,
+ vertexShader:`varying vec3 vN,vW;varying vec2 vU;varying vec3 vI;
+ #ifdef USE_INSTANCING_COLOR
+ #endif
+ void main(){vU=uv;vI=vec3(1.);mat4 m=modelMatrix;
+ #ifdef USE_INSTANCING
+ m=m*instanceMatrix;
+ #endif
+ #ifdef USE_INSTANCING_COLOR
+ vI=instanceColor;
+ #endif
+ vN=normalize(mat3(m)*normal);vec4 w=m*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`${COM}uniform sampler2D uMap;uniform float uBL,uFill,uEm,uKeep,uGris;uniform vec3 uRim,uCol;varying vec3 vN,vW,vI;varying vec2 vU;void main(){vec4 tx=texture2D(uMap,vU);if(tx.a<.5)discard;vec3 a=${lin}*uCol*vI;if(uGris>0.)a=mix(a,vec3(dot(a,vec3(.3,.59,.11))),uGris);vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 c=ilumina(a,n,vW,1.,uBL,uEm,uRim,uFill);gl_FragColor=vec4(niebla(c,vW),uKeep);}`});
+export const matCielo=()=>new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{uA:V3(),uB:V3(),uC:V3(),uStar:{value:1},uGlow:V3(),uGDir:V3(0,.1,-1),uGP:{value:8}},
+ vertexShader:`varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}`,
+ fragmentShader:`precision highp float;uniform vec3 uA,uB,uC,uGlow,uGDir;uniform float uStar,uGP;varying vec3 vD;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ void main(){vec3 d=normalize(vD);float y=clamp(d.y,-.1,1.);vec3 c=mix(uC,uB,smoothstep(-.02,.28,y));c=mix(c,uA,smoothstep(.22,.75,y));
+ c+=uGlow*pow(max(dot(d,normalize(uGDir)),0.),uGP);
+ vec2 s=vec2(atan(d.x,-d.z)*46.,d.y*52.);vec2 g=floor(s),f=fract(s);float r=h(g);if(r>.972){float z=.12+.16*h(g+7.);vec2 q=abs(f-.5);if(max(q.x,q.y)<z*.5)c+=uStar*vec3(.9,.95,1.)*(.5+1.2*h(g+3.))*smoothstep(.02,.2,d.y);}
+ gl_FragColor=vec4(c,1.);}`});
+export const matSombra=new THREE.ShaderMaterial({side:THREE.DoubleSide,vertexShader:`void main(){mat4 m=modelMatrix;
+ #ifdef USE_INSTANCING
+ m=m*instanceMatrix;
+ #endif
+ gl_Position=projectionMatrix*viewMatrix*m*vec4(position,1.);}`,fragmentShader:`void main(){gl_FragColor=vec4(1.);}`});
