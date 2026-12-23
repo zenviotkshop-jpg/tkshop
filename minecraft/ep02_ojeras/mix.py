@@ -10,8 +10,18 @@ def pon(b,t,x,g=1,pan=0):
     if i>=N or i<0: return
     j=min(N,i+len(x)); b[i:j,0]+=x[:j-i]*g*np.cos((pan+1)*np.pi/4)*1.2; b[i:j,1]+=x[:j-i]*g*np.sin((pan+1)*np.pi/4)*1.2
 FX={'pasog':(zancada,-5),'clic':(lambda:tic(.6),-13),'tic':(tic,-12),'aparece':(aparece,-3),'golpe':(golpe,-6),'temblor':(temblor,-10),'crujido':(crujido,-13),'fuuh':(lambda:soplo(.32),-12),'grito':(caida,-12),'caida':(caida,-12),'ronq':(ronquido,-9),'boing':(boing,-9),'bee':(lambda:bee(rng.uniform(330,410)),-9),'bonk':(bonk,-4),'caer':(caer,-7),'pasos':(pasos,-13),'grillo':(grillo,-16),'dong':(lambda:campana(116.5,4),-4),'pisoton':(golpe,-1),'misterio':(misterio,-8),'chirr':(chirr,-13),'murmullo':(murmullo,-12),'dado':(dados,-11),'gruñido':(grunido,-3),'bostezo':(bostezo,-2),'suspiro':(suspiro,-6),'blabla':(blabla,-8),'pagina':(pagina,-13),'ronqg':(lambda:ronquido(.55,2.4),-4),'fiesta':(lambda:np.concatenate([cascabel()*(1-i/9) for i in range(8)]),-12),'shh':(shh,-11),'pizc':(lambda:pizz(79,.4),-9)}
+# Mezcla intermedia (por defecto): solo suenan los efectos que cuentan la historia, sin pisarse, y todo mas suave. MEZCLA=completa: todos los efectos
+SUAVE=os.environ.get('MEZCLA','media')!='completa'
+PESO={'dong':9,'pisoton':9,'golpe':6,'gruñido':7,'ronqg':8,'bee':5,'bonk':6,'caer':4,'grito':4,'fuuh':3,'boing':4,'crujido':3,'temblor':4,'ronq':4,'misterio':3,'fiesta':3,'shh':6,'bostezo':8,'aparece':5,'caida':4}
+if SUAVE:
+    ok=[]
+    for e in sorted((e for e in I['ev'] if e[1] in PESO),key=lambda e:-PESO[e[1]]*(.5+e[2]/2)):
+        if all(abs(e[0]-o[0])>=1.1 for o in ok): ok.append(e)
+    print('efectos:',len(ok),'de',len(I['ev'])); EVS=sorted(ok)
+else: EVS=I['ev']
+G_FX,G_MU=(db(-3.5),db(-3)) if SUAVE else (1,1)
 fx=np.zeros((N,2)); nivel=lambda x:np.sqrt(np.convolve(x**2,np.ones(2205)/2205,'same').max()+1e-12)
-for t,n,g in I['ev']: f,d=FX[n]; x=f(); pon(fx,t,x/nivel(x),db(d),0 if n in('dong','pisoton','aparece','bostezo','gruñido') else rng.uniform(-.2,.2))
+for t,n,g in EVS: f,d=FX[n]; x=f(); pon(fx,t,x/nivel(x),db(d),0 if n in('dong','pisoton','aparece','bostezo','gruñido') else rng.uniform(-.2,.2))
 # ---- musica (melodias de dominio publico, tocadas por este codigo) ----
 P=I['pal']; ini=lambda i:next(p[1] for p in P if p[3]==i); fin=lambda i:[p[2] for p in P if p[3]==i][-1]; EV=lambda n:[e[0] for e in I['ev'] if e[1]==n]
 mus=np.zeros((N,2))
@@ -79,10 +89,10 @@ rms=lambda x:np.sqrt((x**2).mean()); mus/=rms(mus[np.abs(mus).max(1)>1e-3]); mus
 REF=.10 # nivel eficaz de la musica sola
 if VOZ is not None:
     act=np.convolve(np.abs(VOZ),np.ones(4410)/4410,'same'); act=act/act.max(); vz=VOZ/rms(VOZ[act>.12])*.135; du=np.convolve((act>.05).astype(float),np.hanning(8820)/np.hanning(8820).sum(),'same')
-    gm=REF*db(-9.5)*(1-.35*du); gf=REF*db(-6.5)*(1-.25*du); voz2=np.stack([vz,vz],1)
+    gm=REF*db(-9.5)*(1-.35*du); gf=REF*db(-10)*(1-.25*du); voz2=np.stack([vz,vz],1)
 else: gm=np.full(N,REF); gf=np.full(N,REF*db(-2.5)); voz2=np.zeros((N,2))
-M_,F_=mus*gm[:,None],fx*gf[:,None]; tt=np.arange(N)/SR; cola=np.clip((D-tt)/.25,0,1)[:,None]
+M_,F_=mus*gm[:,None]*G_MU,fx*gf[:,None]*G_FX*G_MU; tt=np.arange(N)/SR; cola=np.clip((D-tt)/.25,0,1)[:,None]
 def sal(x,ruta,g=1.0):
     y=np.tanh(x*cola*g*1.1)/1.1; y*=min(1,.88/np.abs(y).max()); o=wave.open(ruta,'wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((y*32767).astype(np.int16).tobytes())
 sal(M_+F_+voz2,sys.argv[2],1.0 if VOZ is not None else 1.5); sal(F_+voz2,sys.argv[3],1.0 if VOZ is not None else 1.5)
-print('dur',round(D,2),'efectos frente a musica (dB):',round(20*np.log10(rms(F_)/rms(M_)),1),'| peor momento:',round(20*np.log10(max(rms(F_[int(t*SR):int(t*SR)+13230]) for t,_,_ in I['ev'])/rms(M_)),1))
+print('dur',round(D,2),'efectos frente a musica (dB):',round(20*np.log10(rms(F_)/rms(M_)),1),'| peor momento:',round(20*np.log10(max(rms(F_[int(t*SR):int(t*SR)+13230]) for t,_,_ in EVS)/rms(M_)),1))

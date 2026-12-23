@@ -34,7 +34,7 @@ Sacado de medir las 6 referencias (fotogramas, subtítulos, cortes y volumen), n
 - Reparto fijo reconocible por el sombrero: chistera, gorro de cocina, moño.
 - Subtítulos de 1–2 palabras, blancos con borde negro, al 68 % de altura, palabra clave en color.
 - Volumen final entre −14 y −20 LUFS. Los nuestros van a unos −15.
-- **Efectos de sonido bajos:** por debajo de la música siempre. En el piloto sobresalían hasta 11,7 dB y resultaban altos; desde «El Ojeras» el peor pico queda unos 4 dB por debajo de la música.
+- **Efectos de sonido bajos:** por debajo de la música siempre. En el piloto sobresalían hasta 11,7 dB y resultaban altos; desde «El Ojeras» el peor pico queda por debajo de la música. **Nivel de la casa: mezcla intermedia** (es la que hace `mix.py` por defecto): suenan solo los efectos que cuentan la historia (33 de 81 en «El Ojeras»), más bajos y con la música más suave. Con `MEZCLA=completa` vuelven todos.
 
 ## 2. Nuestro canal
 - **Protagonista: Tuga**, una tortuga con gorro de fiesta. Es *lentísimo*, y en cada historia la lentitud es el problema y luego la solución.
@@ -101,10 +101,10 @@ Sacado de medir las 6 referencias (fotogramas, subtítulos, cortes y volumen), n
 ## 5. Cómo se hace un episodio
 Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo:
 1. Guion en `ep02_ojeras/guion.js` (`*` = palabra en verde, `*!` = en rojo).
-2. Voz: con los tiempos por palabra en `ep02_ojeras/voz.json` (`[[inicio, fin], …]`) todos los planos, efectos y subtítulos se recolocan solos. Sin voz usa tiempos estimados.
+2. Voz: `python3 scripts/alinear.py ep02_ojeras grabacion.mp3 [velocidad]` crea `voz.wav` y `voz.json` (el segundo de cada palabra) y todos los planos, efectos y subtítulos se recolocan solos. Sirve para ElevenLabs o para una voz grabada con el móvil. Necesita `espeak-ng` instalado (`apt-get install espeak-ng`). Sin voz usa tiempos estimados.
 3. Revisión rápida: `scripts/hoja.sh ep02_ojeras planos hoja.png` (todos los planos en segundos).
 4. Fotogramas: `scripts/render_final.sh ep02_ojeras <carpeta>` (unos 15 minutos; si se corta, sigue donde iba).
-5. Vídeo: `scripts/montar.sh ep02_ojeras <carpeta> <salida> [voz.wav]`. Saca dos versiones: con música y sin música, esta última para ponerle encima un sonido de TikTok.
+5. Vídeo: `scripts/montar.sh ep02_ojeras <carpeta> <salida> [ep02_ojeras/voz.wav]`. Saca dos versiones: con música y sin música, esta última para ponerle encima un sonido de TikTok.
 
 `motor/` es común a todos los episodios: `texturas.js`, `mundo.js` (bloques), `luz.js`, `pueblo.js` (plaza, reloj, día/noche), `personajes.js` (reparto y expresiones), `ojeras.js` (el monstruo), `post.js` (cámara, color y sepia), `montaje.js` (tiempos y subtítulos) y `sonido.py` (instrumentos y efectos).
 
