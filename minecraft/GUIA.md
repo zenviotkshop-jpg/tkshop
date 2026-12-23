@@ -125,7 +125,9 @@ El mundo puede ser absurdo, pero cumple sus propias reglas. Antes de animar nada
 ## 5. Cómo se hace un episodio
 Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo:
 1. Guion en `ep02_ojeras/guion.js` (`*` = palabra en verde, `*!` = en rojo).
-2. Voz: `python3 scripts/alinear.py ep02_ojeras grabacion.mp3 [velocidad]` crea `voz.wav` y `voz.json` (el segundo de cada palabra) y todos los planos, efectos y subtítulos se recolocan solos. Sirve para ElevenLabs o para una voz grabada con el móvil. Necesita `espeak-ng` instalado (`apt-get install espeak-ng`). Sin voz usa tiempos estimados.
+2. Voz: `python3 scripts/alinear.py ep02_ojeras grabacion.mp3 [velocidad]` crea `voz.wav` y `voz.json` (el segundo de cada palabra) y todos los planos, efectos y subtítulos se recolocan solos. Sirve para ElevenLabs o para una voz grabada con el móvil. Necesita `espeak-ng` instalado (`apt-get install espeak-ng`). Sin voz usa tiempos estimados. Vale también el audio de una grabación de pantalla.
+   - Si una sílaba tiene que sonar cantada o muy lenta (en «El Ojeras», «Duér… me…»), `scripts/canta.py` la estira y la afina; necesita `pip install praat-parselmouth`. Lo que se le pasó: `ep02_ojeras 297 92.44,92.745,55,1.25,0.45 92.745,92.975,52,1.15,0,0.68`.
+   - Volúmenes con voz (en `mix.py`, `NIVELES`): música unos 17 dB por debajo de la voz, algo más alta en las pausas largas, y efectos unos 20 dB por debajo. Total: −14 LUFS.
 3. Revisión rápida: `scripts/hoja.sh ep02_ojeras planos hoja.png` (todos los planos en segundos).
 4. Fotogramas: `scripts/render_final.sh ep02_ojeras <carpeta>` (unos 15 minutos; si se corta, sigue donde iba).
 5. Vídeo: `scripts/montar.sh ep02_ojeras <carpeta> <salida> [ep02_ojeras/voz.wav]`. Saca dos versiones: con música y sin música, esta última para ponerle encima un sonido de TikTok.
