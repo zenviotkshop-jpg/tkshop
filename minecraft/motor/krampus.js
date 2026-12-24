@@ -1,6 +1,7 @@
 // KRAMPUS, como lo cuentan en los Alpes: pelo negro, cuernos enormes, ojos encendidos, colmillos, lengua larguisima, orejas y barba de chivo, cadenas rotas, cencerros, varas,
 // una pezuna y un pie con garras, y la cesta a la espalda. Da miedo, pero las cejas, los ojos y la lengua llevan expresion: tambien tiene que dar pena.
 import * as THREE from 'three';import {rng} from './texturas.js';import {matPieza} from './luz.js';import {Atlas,caja,ruido,R} from './personajes.js';
+const L_=(a,b,k)=>a+(b-a)*k;
 const U=1/16,PE='#40333f',PE2='#241a26',PE3='#6d5868',PU='#8f7788',CARA='#8f3329',CA2='#561a1c',CA3='#b9523e',CU='#ead7a8',CU2='#a98a5e',CU3='#4a3630',NE='#2a0f14',HU='#f6ead0';const grp=(p,x,y,z)=>{const g=new THREE.Group();g.position.set(x*U,y*U,z*U);p.add(g);return g};
 const pelo=(den=1,a=PE,b=PE2,d=PE3)=>(c,w,h,f)=>{ruido(c,w,h,f==='b'?b:a,.12,1);const r=rng(w*31+h*7+f.charCodeAt(0));for(let i=0;i<w*h/13;i++)R(c,r()<.62?b:d,r()*w|0,r()*h|0,1,2+(r()*4*den|0))};
 // piel de demonio: arrugas oscuras y cantos encendidos
@@ -65,6 +66,13 @@ export class Krampus{
   // las cadenas de las munecas cuelgan siempre hacia abajo, este como este el brazo
   this.cad.forEach((c,i)=>{const b=i?bd:bi;c.rotation.set(-inc-(b[0]||0)+(b[2]||0)+cen*.3,0,-(i?-1:1)*(b[1]||0)+cen*.4*Math.sin(i*2+1))});return this}
  andar(f,a=.5,o={}){const s=Math.sin(f),c=Math.cos(f);return this.pose({pi:[-s*a,Math.max(0,-c)*a*1.3],pd:[s*a,Math.max(0,c)*a*1.3],bi:[s*a*.8,.16,.35],bd:[-s*a*.8,.16,.35],alto:Math.abs(c)*1.6*a-.6,lad:s*.04,cen:.35*Math.sin(f*2),...o})}
+ // a cuatro patas, al galope: f, fase; k, zancada
+ galope(f,k=1,o={}){const s=Math.sin(f),c=Math.cos(f),q=1.22+.16*s*k;return this.pose({inc:q,cab:[-1.12-.14*s*k,0,0],alto:-3.5+5*k*Math.max(0,c),bi:[-q+.95*c*k,.10,.30+.35*Math.max(0,s)],bd:[-q+.95*Math.cos(f+.55)*k,.10,.30+.35*Math.max(0,Math.sin(f+.55))],pi:[-.35-1.05*s*k,.75+.45*Math.max(0,c)],pd:[-.35-1.05*Math.sin(f+.5)*k,.75+.45*Math.max(0,Math.cos(f+.5))],cen:.6*Math.sin(f*2),abre:.55,lengua:.55,lm:.5*Math.sin(f*1.3),ceja:-.6,parp:0,...o})}
+ // la lengua sube y barre los labios de lado a lado (k 0..1); se llama despues de pose, con la boca algo abierta
+ relame(k,am=1){const a=Math.sin(k*Math.PI*2),e=Math.sin(Math.min(1,k*5,(1-k)*5)*Math.PI/2)*am;this.le.forEach((q,i)=>{q.visible=true;q.rotation.x=L_([.05,.0,.0,.0,.0][i],[-.15,-.55,-.85,-.80,-.55][i],e);q.rotation.y=a*[.30,.30,.24,.12,.05][i]*e});this.le[0].position.z=(1+5*e)*U;return this}
+ // caramelo hasta la altura y (en el mundo); los ojos se apagan aparte (eye uEm)
+ // Los ojos se quedan en dos huecos oscuros, la lengua lleva rayas finas y el metal es caramelo de miel: asi la cara se sigue leyendo
+ dulce(y,A,B){const on=y>-900;for(const[m,k]of[[this.mat,.72],[this.hue,1.3],[this.len,2.4],[this.met,1.6]]){const u=m.uniforms;u.uDul.value=y;u.uDM.value=.34;u.uDW.value=1;u.uDK.value=k;if(m===this.met){u.uDA.value.set(.80,.36,.05);u.uDB.value.set(1,.74,.30)}else{if(A)u.uDA.value.set(...A);if(B)u.uDB.value.set(...B)}}const o=this.ojos[0].e;o.getWorldPosition(this._v||(this._v=new THREE.Vector3()));const t=on&&y>this._v.y;this.eye.uniforms.uCol.value.setScalar(t?.10:1);return this}
  en(x,y,z,s,ry=0){this.g.position.set(x,y,z);this.g.scale.setScalar(s);this.g.rotation.set(0,ry,0);this.g.visible=true;return this}
  // coloca a un personaje dentro de la cesta (medidas en pixeles de Krampus desde el fondo)
  mete(c,x,y,z,ry=0,o={}){this.g.updateWorldMatrix(true,true);const v=new THREE.Vector3(x*U,y*U,z*U);this.cesta.localToWorld(v);c.g.position.copy(v);const q=new THREE.Quaternion();this.cesta.getWorldQuaternion(q);c.g.quaternion.copy(q).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(o.rx||0,ry,o.rz||0)));c.g.visible=true;return c}

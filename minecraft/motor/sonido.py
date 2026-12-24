@@ -231,3 +231,21 @@ def suspiro(): return junta(1.4,[(0,soplo(.5,500,3000),.6),(.5,soplo(.9,180,1300
 def vagon(d=1.6): t=T(d); return ruido(d,70,460)*np.sin(np.pi*t/d)**.6+junta(d,[(s,tic(.6),.6) for s in np.arange(.05,d-.1,.21)])[:len(t)]
 def mordisco(): return junta(.7,[(0,crac(),1),(.10,crac(),.7),(.22,guija(1.5),.5),(.31,guija(1.8),.35)])
 def proyector(): return junta(.9,[(i*.052,tic(.5+.15*(i%2)),.7*(1-i/18)) for i in range(17)])
+# ---- «Krampus»: cadenas, caramelo y la gigacueva ----
+def eslabon(k=1): t=T(.24); return (np.sin(2*np.pi*2150*k*t)+.7*np.sin(2*np.pi*3480*k*t)+.4*np.sin(2*np.pi*5230*k*t))*np.exp(-t*26)*.5+ruido(.24,1800,8000)*np.exp(-t*60)*.8
+def cadenas(d=1.0,n=11): return junta(d+.3,[(s,eslabon(rng.uniform(.75,1.2)),rng.uniform(.4,1)*np.sin(np.pi*(s+.05)/(d+.1))**.5) for s in np.sort(rng.uniform(0,d,n))])
+def cadena_lejos(): return fft_filtro(cadenas(1.4,9),None,1500)
+def arrastra(): return junta(2.4,[(0,cadenas(2.0,22),.8),(0,ruido(2.2,120,900)*np.hanning(int(SR*2.2))*np.interp(T(2.2),np.arange(0,2.25,.05),rng.uniform(.3,1,45)),.9)]) # una cadena por el suelo
+def latigo(): return junta(.9,[(0,soplo(.20,900,7000),1),(.17,ruido(.05,1500,9000)*np.exp(-T(.05)*90),1.6),(.20,cadenas(.45,7),.9)])
+def galope(d=.95,k=.19): return junta(d+.5,[(i*k,zancada(),.9-.2*(i%2)) for i in range(int(d/k))]+[(i*k+.03,eslabon(.8),.25) for i in range(int(d/k))]) # cuatro patas y las cadenas detras
+def cristaliza(): return junta(1.3,[(i*.045,timbre(f)[:int(SR*.45)],.35+.05*i) for i,f in enumerate((1318,1480,1661,1865,2093,2349,2637,2960))]+[(.0,ruido(.42,3000,11000)*(T(.42)/.42)**2,.5),(.40,crac(),.35)]) # se va endureciendo
+def tictic3(): return junta(1.4,[(i*.42,tic(1.2),.9) for i in range(3)])
+def apaga(): t=T(.7); return np.sin(2*np.pi*np.cumsum(620*np.exp(-t*5)+40)/SR)*np.exp(-t*4)+np.sign(np.sin(2*np.pi*50*t))*np.exp(-t*9)*.12
+def gotea(): return junta(1.1,[(0,gota(),1),(.36,gota(),.7),(.80,gota(),.9)])
+def chapuzon(): return junta(.9,[(0,caer(),.7),(.02,ruido(.5,300,2600)*np.exp(-T(.5)*8),1),(.30,gota(),.6),(.48,gota(),.5)])
+def cascada(d=2.2): t=T(d); return ruido(d,120,1400)*np.sin(np.pi*t/d)**.7*(.8+.2*np.sin(2*np.pi*3*t))
+def maravilla(): return junta(2.6,[(0,platillo(2.2),.5)]+[(i*.05,celesta(m,1.6),.55-.02*i) for i,m in enumerate((67,71,74,79,83,86,91,95,98))])
+def tripa_toc(): return junta(.4,[(0,golpe()[:int(SR*.3)],.8),(0,bonk(),.35)]) # llaman desde dentro de una barriga
+def toctoc_r(): return junta(1.1,[(i*.062,tripa_toc()[:int(SR*.16)],.6+.4*(i%2)) for i in range(15)]) # Turbo, llamando
+def ronca(d=2.2): t=T(d); return garganta([46,58,66,50],[O_,A_,A_,M_],d,.55,.55)*np.sin(np.pi*np.minimum(1,t/(d*.62)))**.8*(t<d*.62)+.5*ruido(d,300,1800)*np.where(t>d*.66,np.sin(np.pi*(t-d*.66)/(d*.34)),0)
+def vitores(d=1.5): return junta(d+.2,[(0,gritos(1.1),1),(.15,aplauso(1.3),.6)])

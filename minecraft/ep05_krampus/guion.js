@@ -1,53 +1,33 @@
-// "Krampus" - el carbon de los Reyes. Una sola historia, con el final comun de todos los videos.
-// * verde, *! rojo. Tercer valor: pausa extra que necesita la imagen.
+// "Krampus" - tres dulces al dia; con el cuarto viene el, y su lameton te vuelve de caramelo. La norma tambien es para el.
+// Como se cuadra: lo que te convierte es el cuarto dulce del dia y un lametón. A la gente se lo da Krampus; el, con tres, puede relamerse sin peligro, asi que nunca se come cuatro.
+// Los polvorones de la abuela (c1) son lo unico que obliga a relamerse: por eso funciona. Los que se traga siguen vivos dentro (el caramelo se deshace, la gente no): de ahi el «toc, toc» del principio.
+// [id, texto, pausa]. *verde lima  *!rojo
 import {CIERRE} from '../motor/cierre_guion.js';
 export const LINEAS=[
- // la norma y el monstruo
- ['a1','En este *pueblo, en Navidad, solo puedes comer *tres dulces.',.50],
- ['a2','Si te comes el cuarto... viene *!Krampus.',.75],
- ['a3','Da igual dónde te *!escondas. Te huele la *barriga.',.35],
- ['a4','¿Cuatro dulces? *!¡A *!la *!cesta!',.45],
- ['a5','No ha vuelto *!nadie. En la almohada solo queda un trozo de *carbón.',.50],
- // los vecinos, y lo que no cuadra
- ['b1','El alcalde *chupa los turrones y los vuelve a dejar en su sitio.',.35],
- ['b2','Y por las noches se oyen *!golpes... debajo del suelo.',.50],
- // los polvorones de la abuela
- ['c1','Yo soy *Tuga. Y llevo tres días con el mismo *polvorón.',.35],
- ['c2','Los hace mi abuela. No hay quien se los *!trague.',.35],
- ['c3','Solo mi abuelo se los terminaba. Una Navidad se comió *!cuatro. Por no hacerle un *feo.',.65],
- ['c4','De eso hace treinta años. Y ella todavía le pone el *plato.',.80],
- // la pista
- ['d1','El año pasado, los Reyes me trajeron carbón. Del dulce. Lo partí... y dentro había un *botón.',.40],
- ['d2','Era del *abuelo.',.70],
- // el plan
- ['e1','Así que esta vez, Turbo se comió *!cuatro. A propósito.',.40],
- ['e2','A las doce sonó un *!cencerro. «*!Cuatro.» *!¡A *!la *!cesta!',.35],
- ['e3','Luego me olió a mí. *Nada. Yo seguía con el primero en la boca. Y masticar... no es *comer. Así que me subí yo solo.',.50],
- // debajo de la montana
- ['f1','Nos llevó debajo de la montaña. Y los golpes... eran *!picos.',.55],
- ['f2','¿Nunca te has preguntado quién hace el *carbón de los Reyes? Pues *!ellos.',.55],
- ['f3','Krampus se lleva a los golosos porque necesita gente que no pueda parar de *picar.',.55],
- // el abuelo
- ['g1','Al fondo había un señor sin *botones. Los fue escondiendo en el carbón, uno a *uno. Por si alguno llegaba a *casa.',.75],
- ['g2','Le di un polvorón. Lo mordió... y se echó a *llorar. «Siguen igual de *secos.»',.85],
- // por que no ha vuelto nadie
- ['h1','La puerta también *huele. Solo te deja salir si llevas un día *!entero sin *dulces. Y allí abajo solo hay carbón *dulce.',.45],
- ['h2','«*Mañana lo dejo», decían todos. Llevaban *!años diciéndolo.',.45],
- ['h3','A mí se me abrió *sola. Podía irme.',.65],
- // la idea
- ['i1','Pero me llegó una *idea. Mi abuela me llena el caparazón de *polvorones. Uno para cada uno.',.35],
- ['i2','Con eso en la boca no te cabe nada *más. Pasaron un día entero *callados. El que más sufrió fue mi abuelo. A él sí le *gustan.',.45],
- ['i3','Y la puerta... se *abrió.',.70],
- // las normas son las normas
- ['j1','Fuera esperaba *!Krampus. Nos olió uno a uno. Nada. Nada. *Nada. Y las normas... son las *normas.',.50],
- ['j2','Me dio pena. Toda la vida oliendo dulces... y nadie le había dado *uno. Le di un polvorón. Y otro. Y otro. Y *!otro.',.60],
- ['j3','Se olió la barriga. «*!Cuatro.» Y se metió él solo en la *cesta.',.80],
- // el plato
- ['k1','Mi abuela no dijo nada. Le cosió el *botón. Y le llenó el *plato.',.50],
- ['k2','Mi abuelo se comió tres. El cuarto se lo guardó en el *bolsillo. Por si acaso.',.80],
- // el carbon de este ano
- ['l1','Ahora el carbón lo hace Krampus. Así que si este año te toca... míralo bien. Viene *!mordido.',.45],
- ['l2','«Mañana lo *dejo», dice.',.55],
- ['l3','¿Y yo? Ya me he tragado el *primero. Me quedan *dos.',1.30],
- ...CIERRE
-];
+['a1','En este pueblo, en Navidad, solo puedes comer *tres dulces al día.',.25],
+['a2','Si te comes el *!cuarto... viene *!Krampus.',.40],
+['a3','Primero se apagan las luces. *!Todas. Luego oyes las *cadenas. Y luego... *!toc, *!toc.',.40],
+['a4','Pero no llama a la puerta. Suena *!dentro de él.',.45],
+['b1','El panadero se comió *cuatro. Cerró la puerta. Cerró las ventanas. Y Krampus le arrancó el *!tejado.',.55],
+['b2','Lo enganchó con la *!cadena. Le dio un *!lametón. Y en tres segundos... era de *caramelo. Todavía estaba *!gritando.',.40],
+['b3','Desde entonces, cuando se va la luz... aquí no *!respira nadie.',.45],
+['c1','Yo soy *Tuga. Llevo tres días con el mismo *polvorón. Los hace mi abuela. Están tan *secos que te pasas una hora relamiéndote.',.35],
+['c2','Mi abuelo se comió *!cuatro. Por no hacerle un feo. De eso hace *treinta años. Y ella todavía le pone el *plato.',.50],
+['d1','Y este año... *Turbo. Come tan rápido que no le da tiempo a contar. Uno, dos, tres... *!cuatro.',.40],
+['d2','Se apagaron las luces. Nos metimos debajo de la *cama. *!Toc. *!Toc. Silencio. Y la cama... salió *!volando.',.45],
+['e1','Turbo echó a correr. Es el más *rápido del pueblo. Krampus... es *!más rápido.',.35],
+['e2','Un *!lametón. Y mi hermano era de *caramelo. Yo llegué *tarde. Como siempre. Solo pude agarrarme a la *cadena.',.40],
+['f1','Subió la montaña. Y la montaña... estaba *hueca.',1.30],
+['f2','Había cascadas de *chocolate. Y del techo colgaba un árbol de *Navidad. Boca *abajo. Me acerqué a mirar los adornos... Eran *!vecinos.',.45],
+['g1','Entonces se *!giró. Así que me quedé *quieto. Es lo que mejor se me da. Me miró. Me olió. Creyó que era un *adorno. Y me colgó.',.45],
+['h1','Cada Navidad se come *tres. *!Enteros. Se comió uno. Se comió otro. Y el tercero... era mi *!hermano.',.45],
+['h2','Contó con los dedos. Y *paró. Nunca se come *cuatro. Se tumbó a dormir. Con la boca *abierta.',.35],
+['h3','Y sonó su barriga. *!Toc, *!toc, *!toc, *!toc, *!toc. Muy rápido. Era *Turbo. El caramelo se deshace. La gente, *no.',.40],
+['i1','Y ahí me llegó una *idea. ¿Por qué nunca se come *cuatro? Porque la norma... también es para *!él.',.30],
+['i2','Yo estaba colgado justo encima de su *boca. Y llevaba tres días con el mismo *polvorón. Lo *solté.',.90],
+['i3','*!Cuatro. Abrió los ojos. Tosió. Intentó no hacerlo. Pero es que están muy *secos. Y se *!relamió.',.40],
+['i4','Primero se apagaron sus *ojos. Luego callaron las *cadenas. Y en tres segundos... Krampus era de *caramelo.',.45],
+['j1','*Toc, *toc. *!¡Crac! Salieron *todos. A los del árbol los mojamos en chocolate. Como *churros.',.35],
+['j2','El último en salir fue mi *abuelo. Mi abuela no dijo nada. Le puso el *plato. Se comió *tres. Y por fin se atrevió a decírselo: *«Están *secos.»',.55],
+['k1','Ahora Krampus está en el parque. De *caramelo. Y hay una norma nueva: *!prohibido *!chuparlo. Porque el caramelo se *deshace... Y el alcalde ya lleva *!tres.',.90],
+...CIERRE];
