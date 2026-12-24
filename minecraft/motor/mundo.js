@@ -34,9 +34,10 @@ export class Mundo{
      let bl=0,bn=0;for(const m of[0,1,2,3]){if(m===3&&s1&&s2)continue;const q=cell(m);if(this.solid(...q))continue;const j=this.i(...q);if(j>=0){bl+=this.l[j];bn++}}
      aos.push(ao);push([X+c[0],Y+c[1],Z+c[2]],F.n,UV[k],d.f[f],d.t,[.42,.62,.82,1][ao],d.luz?1:bn?bl/bn/15:0,d.emis||0)}
     if(aos[0]+aos[2]>=aos[1]+aos[3])I.push(v,v+1,v+2,v,v+2,v+3);else I.push(v+1,v+2,v+3,v+1,v+3,v);v+=4}}
+  const nb=I.length/6; // hasta aqui, bloques; a partir de aqui, cajas sueltas
   for(const[x0,y0,z0,x1,y1,z1,d]of this.boxes)for(let f=0;f<6;f++){const F=FACES[f];for(let k=0;k<4;k++){const c=F.c[k],p=[c[0]?x1:x0,c[1]?y1:y0,c[2]?z1:z0];
     const uv=F.n[0]?[F.n[0]>0?-p[2]:p[2],p[1]]:F.n[1]?[p[0],-p[2]]:[F.n[2]>0?p[0]:-p[0],p[1]];
     const s=[p[0]+(c[0]?-.05:.05)+F.n[0]*.4,p[1]+(c[1]?-.05:.05)+F.n[1]*.4,p[2]+(c[2]?-.05:.05)+F.n[2]*.4];
     push(p,F.n,uv,d.f[f],d.t,1,d.luz?1:this.luzEn(...s),d.emis||0)}I.push(v,v+1,v+2,v,v+2,v+3);v+=4}
-  const g=new THREE.BufferGeometry();const at=(n,a,s)=>g.setAttribute(n,new THREE.Float32BufferAttribute(a,s));at('position',P,3);at('normal',NN,3);at('uv',U,2);at('capa',L,1);at('tinte',C,3);at('luces',A,3);g.setIndex(I);g.computeBoundingSphere();return g}
+  const g=new THREE.BufferGeometry();const at=(n,a,s)=>g.setAttribute(n,new THREE.Float32BufferAttribute(a,s));at('position',P,3);at('normal',NN,3);at('uv',U,2);at('capa',L,1);at('tinte',C,3);at('luces',A,3);g.setIndex(I);g.userData.mundo=nb;g.computeBoundingSphere();return g}
 }

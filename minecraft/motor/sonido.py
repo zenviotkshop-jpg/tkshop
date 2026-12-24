@@ -16,7 +16,7 @@ def pizz(m,d=.7,br=.5): # cuerda pulsada (Karplus-Strong)
     return y*np.exp(-T(d)[:n]*4.5)
 def celesta(m,d=1.3): f=hz(m);t=T(d); return (np.sin(2*np.pi*f*t+1.1*np.exp(-t*9)*np.sin(2*np.pi*f*4*t))+.25*np.sin(2*np.pi*f*3*t)*np.exp(-t*8))*np.exp(-t*3.6)*np.minimum(1,t*600)
 def bajo(m,d=.32): f=hz(m);t=T(d); return np.tanh(1.6*(np.sin(2*np.pi*f*t)+.35*np.sin(4*np.pi*f*t)))*np.exp(-t*5)*np.minimum(1,t*300)
-def tuba(m,d=.4): f=hz(m);t=T(d); return sum(np.sin(2*np.pi*f*k*t)/k**1.4 for k in range(1,7))*np.minimum(1,t*45)*np.exp(-t*4.5)*.6
+def tuba(m,d=.4): f=hz(m);t=T(d); return sum(np.sin(2*np.pi*f*k*t)/k**1.4 for k in range(1,7))*np.minimum(1,t*45)*np.exp(-t*4.5)*.6*np.clip((d-t)/.05,0,1)
 def campana(f,d=5): t=T(d); return sum(a*np.sin(2*np.pi*f*r*t+r)*np.exp(-t*k) for r,a,k in[(.5,.8,.55),(1,1,.8),(1.19,.7,1.1),(1.5,.45,1.4),(2,.75,1.6),(2.52,.35,2.4),(2.67,.3,2.7),(3.01,.3,3),(4.17,.22,4.2),(5.43,.14,6)])*np.minimum(1,t*900)+np.pad(ruido(.05,800,7000)*np.exp(-T(.05)*70),(0,len(t)-int(SR*.05)))*.7
 def golpe(): t=T(1.3); return np.sin(2*np.pi*np.cumsum(95*np.exp(-t*7)+38)/SR)*np.exp(-t*3.2)+ruido(1.3,None,220)*np.exp(-t*9)*1.6
 def pop(f): t=T(.16); return np.sin(2*np.pi*np.cumsum(f*(1+1.1*np.exp(-t*55)))/SR)*np.exp(-t*27)
@@ -174,3 +174,22 @@ def crac(): return junta(.6,[(0,ruido(.07,900,8000)*np.exp(-T(.07)*85),1.6),(.02
 def duro(): return junta(1.0,[(s,bonk(),1) for s in(0,.34,.68)]+[(s+.01,pico(),.6) for s in(0,.34,.68)])
 def matasuegras(d=.55): # el pito de cotillon que se desenrolla
     t=T(d); f=430+190*np.minimum(1,t/.12)-60*np.clip((t-d+.14)/.14,0,1); ph=np.cumsum(f)/SR; return fft_filtro((2*(ph%1)-1)*(.70+.30*np.sin(2*np.pi*38*t)),300,4200)*np.minimum(1,t*60)*np.clip((d-t)/.05,0,1)*.6
+# ---- «Los desaparecidos» ----
+def puf(): return junta(1.3,[(0,soplo(.34,300,4500),1.1),(0,pop(300),.45)]+[(.05+i*.05,celesta(m,.8),.17) for i,m in enumerate((88,93,96,100,105))]) # alguien se deshace en cubitos
+def reaparece(): x=puf(); return junta(1.7,[(0,(x[:int(SR*.6)])[::-1],.9),(.42,brillo(),.8),(.42,pop(420),.5)])
+def otrolado(): t=T(1.5); return junta(1.6,[(0,ruido(1.5,200,2600)*np.exp(-((t-.55)/.26)**2),.8),(.45,caer(),.5)]+[(.50+i*.06,celesta(m,1.0),.20) for i,m in enumerate((69,76,83,88))]) # abrir los ojos en el otro lado
+def cortina(): return junta(.7,[(0,soplo(.5,900,7000),.5)]+[(i*.030,tic(.55+.045*i),.5) for i in range(17)]) # la cortinilla de cubos
+def desliza(): return junta(.6,[(0,rasca(),.8),(.02,soplo(.5,500,3500),.6)])
+def estallido(): return junta(1.5,[(0,rompe(),1),(0,golpe(),.6)])
+def portazo(): return junta(.9,[(0,chirr(),.5),(.10,bonk(),1),(.10,golpe()[:int(SR*.7)],.7)])
+def remolino(d=2.3): t=T(d); return ruido(d,350,3200)*np.sin(np.pi*(t/d)**.8)*(.55+.45*np.sin(2*np.pi*3.4*t))
+def tiza(): return junta(.7,[(0,rasca(),1),(.34,rasca()[:int(SR*.2)],.7)])
+def barre(): return junta(1.2,[(0,soplo(.36,1800,7500),1),(.60,soplo(.36,1500,6500),.9)])
+def palma(k=1): return ruido(.09,700*k,5200)*np.exp(-T(.09)*55)
+def aplauso(d=1.4): return junta(d,[(s,palma(rng.uniform(.8,1.5)),rng.uniform(.4,1)*np.sin(np.pi*s/d)**.6) for s in np.sort(rng.uniform(.02,d-.1,46))])
+def palmada(): return junta(.5,[(s,palma(k),1) for s,k in((0,1),(.012,.7),(.022,1.3))]+[(0,bonk(),.35)]) # dieciocho manos a la frente
+def llama_(): return junta(1.2,[(0,soplo(.55,180,1800),.9),(.05,crepita(1.1),1.2)])
+def silbido(): return junta(1.1,[(0,silba(79,.20),1),(.24,silba(76,.20),1),(.48,silba(77,.42,74),1)]) # el que disimula
+def tiembla(d=.95): return junta(d,[(i*.068,loza(),rng.uniform(.3,.7)) for i in range(13)])
+def toc(): return junta(.3,[(0,tic(.5),.7),(0,bonk(),.55)])
+def pasitos(): return pasos()[:int(SR*.55)]

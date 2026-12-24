@@ -1,7 +1,7 @@
 # Banda sonora de "Las doce uvas". Uso: mix.py info.json salida.wav salida_sin_musica.wav [voz.wav]
 # Melodias de dominio publico tocadas por este codigo. Cada cosa tiene su tema: el Reloj, «En la gruta del rey de la montana» (Grieg); Turbo, el cancan de Offenbach a toda velocidad;
 # Tuga, ese mismo cancan lentisimo; la playa, la Gymnopedie n. 1 de Satie; la abuela, un cumpleanos feliz atascado que no termina hasta que cumple los ochenta
-import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../motor')); from mezcla import *
+import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../motor')); from mezcla import *; from temas import *
 M=Mezcla(__file__); pon,toca,ini,fin,cuando=M.pon,M.toca,M.ini,M.fin,M.cuando
 # ---- efectos: (sonido, tope en dB respecto a la musica) ----
 uva=lambda k:(lambda:pizz(72+[0,4,7,12][k],.4))
@@ -9,41 +9,7 @@ FX=dict(dong=(lambda:campana(116.5,4),-4),masca=(masca,-8),piedra=(piedra,-3),bo
 # lo que pesa cada efecto: con 0 o sin poner no suena. Mezcla intermedia: solo los que cuentan la historia, separados al menos 1,1 s
 PESO=dict(dong=9,piedra=9,rompe=8,sorbo=7,metra=7,gulp=3,bote=5,risas=5,fiesta=4,mascalento=6,olas=6,gaviota=2,bostezo=7,relame=7,caracol=3,bombilla=7,susto=6,oeste=4,miro=7,para=9,oeste2=6,soplo=8,lametazo=8,boing=5,lluvia=3,pico=4,viento=3,gota=5,respira=3,grito=4,corazon=6,parpadeo=8,cohete=6,tripas=7,crac=8,duro=3,soplido=5,ding=2,golpe=3,arena=3,rueda=2,uva1=2,masca=4)
 M.efectos(FX,PESO,centro=('dong','para','piedra','miro','soplo','corazon'))
-# ---- temas ----
-PZ=lambda m,d=.5:pizz(m,.5); TU=lambda m,d=.5:tuba(m,min(.6,d+.25)); CL=lambda m,d=.3:clarinete(m,max(.10,d*.82)); TR=lambda m,d=.3:trompeta(m,max(.12,d*.85)); CJ=lambda m,d=1:caja(m,1.6)
-GRUTA=[(47,.5),(49,.5),(50,.5),(52,.5),(54,.5),(50,.5),(54,1),(53,.5),(49,.5),(53,1),(52,.5),(48,.5),(52,1),(47,.5),(49,.5),(50,.5),(52,.5),(54,.5),(50,.5),(54,.5),(59,.5),(57,.5),(54,.5),(50,.5),(54,.5),(57,2)]
-def gruta(a,b,n0,n1=None,g=.52,tr=12,ins=PZ,caj=0,baj=1,chas=1,g2=.34,ton=0): # el tema del Reloj; de n0 a n1 segundos por negra: se va acelerando
-    if b-a<.3: return
-    n1=n1 or n0; neg=lambda t:n0+(n1-n0)*np.clip((t-a)/(b-a),0,1); toca(a,b,GRUTA,neg,ins,g,-.2,tr+ton,1)
-    if caj: toca(a,b,GRUTA,neg,CJ,caj,.3,tr+ton+12,1)
-    t,k=a,0
-    while t<b-.05:
-        n=neg(t)
-        c=((59,62),(59,62),(56,61),(55,60),(59,62),(59,62),(59,62),(57,62))[k%16//2]
-        if baj: pon(t,tuba((35,30)[k%2]+12+ton,min(.45,n)),.40)
-        if chas and t+n/2<b-.05: [pon(t+n/2,pizz(m+ton,.3),g2*.6,.33) for m in c]
-        t+=n; k+=1
-CANCAN=[(60,2),(62,.5),(65,.5),(64,.5),(62,.5),(67,1),(67,1),(67,.5),(69,.5),(64,.5),(65,.5),(62,1),(62,1),(62,.5),(65,.5),(64,.5),(62,.5),(60,.5),(72,.5),(71,.5),(69,.5),(67,.5),(65,.5),(64,.5),(62,.5),(60,2),(62,.5),(65,.5),(64,.5),(62,.5),(67,1),(67,1),(67,.5),(69,.5),(64,.5),(65,.5),(62,1),(62,1),(62,.5),(65,.5),(64,.5),(62,.5),(60,.5),(67,.5),(62,.5),(64,.5),(60,1),(60,1)]
-CAC=[(48,(64,67)),(43,(65,71)),(48,(64,67)),(48,(64,67)),(43,(65,71)),(43,(65,71)),(48,(64,67)),(43,(65,71)),(48,(64,67)),(43,(65,71)),(48,(64,67)),(48,(64,67)),(43,(65,71)),(43,(65,71)),(43,(65,71)),(48,(64,67))] # bajo y acorde de cada compas (2 negras)
-def cancan(a,b,neg,ins=CL,g=.5,tr=12,baj=.42,ac=.24,tam=0,cam=0,desde=0): # el tema de los hermanos: Turbo, rapidisimo; Tuga, el mismo a paso de tortuga
-    toca(a,b,CANCAN[desde:],neg,ins,g,-.15,tr,1); k=0
-    while a+k*neg*2<b-.05:
-        t=a+k*neg*2; r,c=CAC[8+k%8 if desde else k%16]
-        if baj: pon(t,tuba(r,min(.6,neg+.1)),baj)
-        if ac and t+neg<b-.05: [pon(t+neg,pizz(m,.35),ac,.3) for m in c]
-        if tam: [pon(t+q*neg,cascabel(),tam*(.6 if q%1 else 1),.35) for q in(0,.5,1,1.5) if t+q*neg<b-.05]
-        if cam: pon(t,colchon((r,)+tuple(m-12 for m in c),min(neg*2+.4,max(.3,b-t))),cam)
-        k+=1
-SATIE=[(0,1),(78,1),(81,1),(79,1),(78,1),(73,1),(71,1),(73,1),(74,1),(69,3),(66,6),(0,1),(78,1),(81,1),(79,1),(78,1),(73,1),(71,1),(73,1),(74,1),(69,3),(73,3),(78,3),(64,6)]
-def satie(a,b,neg,g=.40,gc=.055,gp=.16,tr=0): # el verano que Tuga no ha visto
-    toca(a,b,SATIE,neg,lambda m,d:caja(m,2.2),g,.1,tr); k=0
-    while a+k*neg*3<b-.3:
-        t=a+k*neg*3; r,c=((43,(59,62,66)),(38,(57,61,66)))[k%2]; pon(t,colchon((r+tr,)+tuple(m+tr for m in c),min(neg*3+.6,b-t)),gc)
-        if gp: pon(t,pizz(r+12+tr,1.1),gp*1.5,-.2); [pon(t+neg,pizz(m+tr,.9),gp*.55,-.3) for m in c if t+neg<b-.1]
-        k+=1
-CUMPLE=[(67,.75),(67,.25),(69,1),(67,1),(72,1),(71,2)]; CUMFIN=[(77,.75),(77,.25),(76,1),(72,1),(74,1),(72,2.6)]
-def cama(a,b,ms,g=.05):
-    if b-a>.3: pon(a,colchon(ms,b-a),g)
+usa(M)
 # ---- 1. La norma ----
 tA,tB,tC=ini('a3')-.12,ini('a4')-.10,ini('a5')-.10; tN=ini('b1')-.10; tB2=ini('b2')-.08; tCA=fin('b2')+.10
 gruta(.05,fin('a1')+.10,.40,.37,caj=.13)
@@ -102,14 +68,7 @@ for i,(p,q) in enumerate(zip(esc,esc[1:]+[ini('g5')-.04])): c=AC[i]; pon(p-.04,c
 cancan(ini('g5')-.02,ini('g6')-.10,.26,ins=PZ,g=.48,tr=12,ac=.22,desde=25,tam=.05); cancan(ini('g5')-.02,ini('g6')-.10,.26,ins=CL,g=.24,tr=12,baj=0,ac=0,desde=25)
 # ---- 9. La ultima... y feliz ano ----
 tK,tH=ini('g6')-.06,ini('h1')-.08; b=ini('g6',7)-.04; pon(tK,redoble(max(.4,b-tK)),.34); [pon(tK+k*.36,pizz((47,48)[k%2],.6),.46) for k in range(12) if tK+k*.36<b-.05]; cama(tK,b,(47,53,59),.05)
-TIEMPOS=[(60,1),(65,1.5),(65,.5),(65,1),(69,1),(67,1.5),(65,.5),(67,1),(69,1),(65,1.5),(65,.5),(69,1),(72,1),(74,3),(74,1),(72,1.5),(69,.5),(69,1),(65,1),(67,1.5),(65,.5),(67,1),(69,1),(65,1.5),(62,.5),(62,1),(60,1),(65,4)] # Auld Lang Syne, la de brindar en Nochevieja, a ritmo de polca
-tH3=ini('h3')-.10; n=.205; toca(tH,tH3-.12,TIEMPOS,n,TR,.46,-.15,0,1); toca(tH,tH3-.12,TIEMPOS,n,CL,.30,.2,12,1); pon(tH,platillo(),.22,.2)
-for k in range(200):
-    t=tH+n+k*n
-    if t>=tH3-.14: break
-    r,c=[(41,(57,60)),(48,(58,64)),(41,(57,60)),(46,(58,62)),(41,(57,60)),(48,(58,64)),(46,(58,62)),(41,(57,60))][k//4%8]
-    if k%2==0: pon(t,tuba(r if k%4==0 else r+7 if r<46 else r-5,.3),.44)
-    else: [pon(t,pizz(m,.3),.24,.3) for m in c]; pon(t,tambor(),.15,.2)
+tH3=ini('h3')-.10; polca(tH,tH3-.12) # Auld Lang Syne, la de brindar en Nochevieja
 # ---- 10. El Reloj sin cenar, y el turron ----
 tTu=ini('h3',6)-.08; tH4=ini('h4')-.10; tI=ini('i1')-.10
 gruta(tH3+.02,tTu-.08,.50,.52,tr=0,ins=TU,g=.66,baj=0,g2=.30); gruta(tTu,ini('h3',11)-.05,.27,.25,caj=.10); cama(ini('h3',11)-.02,tH4+.02,(35,42),.05)

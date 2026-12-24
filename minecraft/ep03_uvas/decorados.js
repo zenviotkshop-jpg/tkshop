@@ -3,7 +3,7 @@ import * as THREE from 'three';import {Mundo} from '../motor/mundo.js';import {m
 const cierra=(m,arr,ox)=>{m.propagar();const M=new THREE.Mesh(m.malla(),matMundo(arr));M.position.x=ox;return{M,ox,luzEn:(x,y,z)=>m.luzEn(x-ox,y,z)}};
 const COL=['#e9674f','#3f9fd8','#f2bb3f','#5fb768','#e77fb0','#8a78d8','#f08a3c','#49bdb4'];
 // el mismo pueblo sin nieve ni arbol, con flores: de enero a noviembre
-export function plazaDia(arr){const m=construye({sinNavidad:1});const M=new THREE.Mesh(m.malla(),matMundo(arr));return{M,ox:0,luzEn:(x,y,z)=>m.luzEn(x,y,z)}}
+export function plazaDia(arr,o={}){const m=construye({sinNavidad:1,...o});const M=new THREE.Mesh(m.malla(),matMundo(arr));return{M,ox:0,luzEn:(x,y,z)=>m.luzEn(x,y,z)}}
 // arbol de la plaza: cambia con la estacion (0 primavera, 1 verano, 2 otono, 3 invierno)
 export function arbol(arr,e){const m=new Mundo(13,13,13,-6,-1,-6),r=rng(70);const T=[['#ff8fc4','#ffb9da'],['#4fae3c','#74cc4c'],['#ee7a1e','#ffb02e'],null][e];
  m.box(-1.9,0,-1.9,1.9,.45,1.9,{all:'piedrac'});m.box(-1.6,.45,-1.6,1.6,.55,1.6,{all:e===3?'nieve':'cesped'});m.box(-.45,.4,-.45,.45,4.6,.45,{all:'tronco'});for(const[x,y,z,X,Y,Z]of[[-1.9,4,-.2,-.3,4.4,.2],[.3,4.4,-.2,2,4.8,.2],[-.2,4.2,.3,.2,4.6,1.8],[-.2,4.7,-1.9,.2,5.1,-.3],[-2.2,4.2,-.2,-1.8,6,.2],[1.7,4.6,-.2,2.1,6.4,.2],[-.2,4.6,-.2,.2,7,.2]])m.box(x,y,z,X,Y,Z,{all:'tronco'});

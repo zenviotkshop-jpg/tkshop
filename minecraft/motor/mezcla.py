@@ -2,17 +2,18 @@
 El mix.py de cada episodio solo elige los efectos y compone. Uso: mix.py info.json salida.wav salida_sin_musica.wav [voz.wav]"""
 import sys,os,json,wave,importlib.util as iu
 import numpy as np
-from scipy.signal import fftconvolve
+from scipy.signal import fftconvolve,lfilter
 from sonido import *
 db=lambda x:10**(x/20); dB=lambda x:20*np.log10(x+1e-9); rms=lambda x:np.sqrt((x**2).mean())
 def env(x,d): h=np.hanning(int(SR*d)); return np.maximum(0,fftconvolve(x,h/h.sum(),'same'))
+oido=lambda x:lfilter([1,-2,1],[1,-1.98917,.98919922],lfilter([1.53084,-2.65098,1.16907],[1,-1.66364,.71259],x)) # filtro K (el de los LUFS): el nivel como lo nota el oido
 class Mezcla:
     def __init__(s,ep):
         a=sys.argv; I=json.load(open(a[1])); s.D=I['dur']; s.N=int(SR*s.D); s.sal=a[2:4]; s.P=I['pal']; s.EV=I['ev']; s.VOZ=None
         if len(a)>4:
             v=wave.open(a[4]); assert v.getframerate()==SR; x=np.frombuffer(v.readframes(v.getnframes()),np.int16).reshape(-1,v.getnchannels()).mean(1)/32768; s.VOZ=np.zeros(s.N); n=min(s.N,len(x)); s.VOZ[:n]=x[:n]
         q=iu.spec_from_file_location('direccion',os.path.join(os.path.dirname(os.path.abspath(ep)),'direccion.py')); s.DIR=iu.module_from_spec(q); q.loader.exec_module(s.DIR)
-        s.mus=np.zeros((s.N,2)); s.fx=np.zeros((s.N,2)); s.par=np.zeros(s.N)
+        s.mus=np.zeros((s.N,2)); s.fx=np.zeros((s.N,2)); s.par=np.zeros(s.N); s.cintas=[]; s.flojas=[]; s.NIV=[]
     # tiempos: principio y final de una palabra (linea, numero), y cuando suena un efecto
     def ini(s,l,n=0): return [p[1] for p in s.P if p[3]==l][n]
     def fin(s,l,n=-1): return [p[2] for p in s.P if p[3]==l][n]
@@ -20,6 +21,7 @@ class Mezcla:
     def pon(s,t,x,g=1,pan=0,bus=None):
         i=int(t*SR); bus=s.mus if bus is None else bus
         if not 0<=i<s.N: return
+        x=np.array(x,float); k=min(len(x)//3,int(.006*SR)); x[len(x)-k:]*=np.linspace(1,0,k) # ningun sonido acaba de golpe: haria un chasquido
         j=min(s.N,i+len(x)); bus[i:j,0]+=x[:j-i]*g*np.cos((pan+1)*np.pi/4)*1.2; bus[i:j,1]+=x[:j-i]*g*np.sin((pan+1)*np.pi/4)*1.2
     def toca(s,a,b,notas,neg,ins,g,pan=0,tr=0,bucle=0): # notas=[(midi o 0, negras)]; neg = segundos por negra, o una funcion del tiempo; ins(m,dura)
         t=a; neg_=neg if callable(neg) else (lambda _:neg)
@@ -30,6 +32,9 @@ class Mezcla:
                 if m: s.pon(t,ins(m+tr,d),g,pan)
                 t+=d
             if not bucle: return t
+    def freno(s,a,b,st=9): s.cintas.append((a,b,st)) # la musica se queda sin pilas entre a y b, y ahi se calla
+    def floja(s,a,b): s.flojas.append((a,b)) # la cinta va un poco floja: la afinacion se mece
+    def niveles(s,L): s.NIV=sorted(L) # [(segundo, dB)]: cuanto tiene que sonar cada tramo de musica respecto a los demas; manda sobre lo que haya salido al componer
     def silencio(s,a,b): s.par[max(0,int(a*SR)):int(b*SR)]=1
     def efectos(s,FX,PESO,sep=1.1,centro=()): # solo los que cuentan la historia, sin pisarse; ninguno pasa de su tope (dB respecto a la musica)
         ok=[]
@@ -39,13 +44,23 @@ class Mezcla:
         for t,n,g in s.ok: f,d=FX[n]; x=f(); s.pon(t,x/nivel(x),db(d),0 if n in centro else rng.uniform(-.2,.2),s.fx)
         print('efectos:',len(s.ok),'de',len(s.EV),'| sin sonido:',sorted({e[1] for e in s.EV}-set(FX)))
     def termina(s,G_FX=db(-3.5),G_MU=db(-3)):
-        N,D,P,DIR=s.N,s.D,s.P,s.DIR; mus=s.mus+rev(s.mus,1.4,.24,N); fx=s.fx+rev(s.fx,1.5,.16,N)
+        N,D,P,DIR=s.N,s.D,s.P,s.DIR
+        if s.NIV:
+            y=oido(s.mus.mean(1))**2; g=np.zeros(N)
+            for (a,o),(b,_) in zip(s.NIV,s.NIV[1:]+[(D,0)]):
+                i,j=max(0,int(a*SR)),min(N,int(b*SR)); q=y[i:j][:(j-i)//2205*2205].reshape(-1,2205).mean(1) if j-i>=2205 else np.zeros(1); q=q[q>q.max()*.01]; g[i:j]=np.clip(o-16-10*np.log10(q.mean()+1e-9),-16,12) if len(q) and q.max()>1e-7 else 0
+            s.mus*=db(env(g+40,.12)-40)[:,None]
+        mus=s.mus+rev(s.mus,1.4,.24,N); fx=s.fx+rev(s.fx,1.5,.16,N)
         for l in getattr(DIR,'FRENOS',()): # la cinta entera se queda sin pilas: la musica se frena con la voz
             n=0
             for tx,d in DIR.FRASES[l]:
                 q=len(tx.split(' '))
                 if 'frena' in d: k,st,_=d['frena']; a,b=s.ini(l,n+k),s.fin(l,n+q-1)+.12
                 n+=q
+            s.cintas.append((a,b,st))
+        for a,b in s.flojas:
+            i,j=max(0,int(a*SR)),min(N,int(b*SR)); u=np.arange(j-i)/SR; v=np.minimum(1,np.minimum(u,u[::-1])/.4); ps=np.clip(np.arange(i,j)+SR*.0018*v*np.sin(2*np.pi*.85*u),0,N-1); q=np.arange(max(0,i-400),min(N,j+400)); mus[i:j]=np.stack([np.interp(ps,q,mus[q,c]) for c in(0,1)],1)
+        for a,b,st in s.cintas:
             i,j=int(a*SR),int(b*SR); u=np.arange(j-i)/(j-i); ps=i+np.concatenate([[0],np.cumsum(2**(-(st+7)*u[:-1]**1.1/12))]); z=np.stack([np.interp(ps,np.arange(i,j),mus[i:j,c]) for c in(0,1)],1); q=int(.05*SR); g=np.clip((1-u)/(q/(j-i)),0,1)[:,None]; mus[i:j]=z*g*(1-.35*u[:,None])+mus[i:j]*(1-g)
         mus/=rms(mus[np.abs(mus).max(1)>1e-3]); mus=np.tanh(mus*.42)/.42
         for (l0,n0),(l1,n1) in getattr(DIR,'PARADAS',()): s.silencio(s.fin(l0,n0)+.02,s.ini(l1,n1)+.07)

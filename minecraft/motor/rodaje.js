@@ -2,10 +2,10 @@
 import * as THREE from 'three';import {Escena} from './pueblo.js';import {Post} from './post.js';import {G,matSombra} from './luz.js';import * as P from './personajes.js';import {rng} from './texturas.js';
 import {cl,L,V,S,tiempos,subtitulos,rotulo} from './montaje.js';
 export const U=1/16,PI=Math.PI;
-export function rodaje(LINEAS,{propios=[],vel=.92}={}){
+export function rodaje(LINEAS,{propios=[],vel=.92,pueblo}={}){
  const Q=window.ESC||1,W=1080*Q|0,H=1920*Q|0;const gl=document.getElementById('gl'),out=document.getElementById('out').getContext('2d');
  const r=new THREE.WebGLRenderer({canvas:gl,preserveDrawingBuffer:true});r.setSize(W,H,false);r.autoClear=false;r.outputColorSpace=THREE.LinearSRGBColorSpace;
- const E=new Escena(),post=new Post(r,W,H),sc=new THREE.OrthographicCamera(),cam=new THREE.PerspectiveCamera(50,W/H,.1,220),F=post.mFin.uniforms;post.D.fr.value=220;
+ const E=new Escena(pueblo),post=new Post(r,W,H),sc=new THREE.OrthographicCamera(),cam=new THREE.PerspectiveCamera(50,W/H,.1,220),F=post.mFin.uniforms;post.D.fr.value=220;
  // ---- palabras ----
  const PAL=tiempos(LINEAS,window.VOZ,vel),subt=subtitulos(PAL,propios);const w=(id,n=0)=>{const q=PAL.filter(p=>p.id===id);return q[n<0?q.length+n:n]},ini=(id,n)=>w(id,n).a-.05,fin=(id,n=-1)=>w(id,n).b;
  // estan sonando las palabras i0..i1 de esa linea (T = principio del plano); dilo: boca de quien las dice
@@ -30,7 +30,12 @@ export function rodaje(LINEAS,{propios=[],vel=.92}={}){
  // ---- planos y sonidos ----
  const PL=[],EV=[];const plano=(t0,fn,o={})=>PL.push({t0,fn,...o});const ev=(t,n,g=1)=>EV.push([+t.toFixed(3),n,g]);
  const arranca=(mia,antes=async()=>{},encima=()=>{})=>{PL.sort((a,b)=>a.t0-b.t0);PL.forEach((p,i)=>p.t1=PL[i+1]?.t0??window.DUR);window.PLANOS=PL.map(p=>[p.t0,p.t1]);window.EVENTOS=EV.sort((a,b)=>a[0]-b[0]);window.PALABRAS=PAL.map(p=>[p.w,p.a,p.b,p.id]);
-  window.pinta=t=>{limpia();mia(t);const p=PL.find(p=>t>=p.t0&&t<p.t1)||PL.at(-1);const lt=t-p.t0,d=p.t1-p.t0;p.fn(lt,cl(lt/d),d);cam.updateProjectionMatrix();cam.updateMatrixWorld();{const q=cam.position;Z.fx=Z.fx.filter(p=>Math.hypot(p[0]-q.x,p[1]-q.y,p[2]-q.z)>(p[3]<.056?.8:1.7))}E.chispas(Z.fx);if(Z.nieva){const f=new THREE.Vector3();cam.getWorldDirection(f);E.nieve(t*Z.nieva+4,cam.position.x+f.x*9,cam.position.y+f.y*9,cam.position.z+f.z*9,1,cam.position,Z.foco<4.6?Z.foco*1.05:2.4)}else E.nieve(0,0,0,0,0);
-   G.uCam.value.copy(cam.position);E.sombra(sc,...Z.shC,Z.shK);G.uSh.value=post.sh.depthTexture;Object.values(pers).forEach(c=>{if(c.g.visible)c.luz(Z.act)});post.D.foc.value=Z.foco;post.D.ap.value=Z.ap;F.T.value=t;post.render(E.s,cam,sc,matSombra);out.drawImage(gl,0,0,1080,1920);const R0=Z.rot||(p.rot&&t>=(p.rotT||0)?[p.rot,235]:null);if(R0)rotulo(out,...R0);encima(out,t,p);subt(out,t)};
+  // un fotograma de un plano: limpia, coloca y pinta en gl
+  const cuadro=(t,p,fn)=>{limpia();mia(t);const lt=t-p.t0,d=p.t1-p.t0;fn(lt,cl(lt/d),d);cam.updateProjectionMatrix();cam.updateMatrixWorld();{const q=cam.position;Z.fx=Z.fx.filter(p=>Math.hypot(p[0]-q.x,p[1]-q.y,p[2]-q.z)>(p[3]<.056?.8:1.7))}E.chispas(Z.fx);if(Z.nieva){const f=new THREE.Vector3();cam.getWorldDirection(f);E.nieve(t*Z.nieva+4,cam.position.x+f.x*9,cam.position.y+f.y*9,cam.position.z+f.z*9,1,cam.position,Z.foco<4.6?Z.foco*1.05:2.4)}else E.nieve(0,0,0,0,0);
+   G.uCam.value.copy(cam.position);E.sombra(sc,...Z.shC,Z.shK);G.uSh.value=post.sh.depthTexture;Object.values(pers).forEach(c=>{if(c.g.visible)c.luz(Z.act)});post.D.foc.value=Z.foco;post.D.ap.value=Z.ap;F.T.value=t;post.render(E.s,cam,sc,matSombra)};
+  // plano(t0,fn,{otra,corte}): la misma imagen vista desde los dos lados. corte(camino,t,u,d) dibuja en un Path2D la parte que ensena "otra"; devuelve false si no se ve, o una funcion que pinta el borde
+  window.pinta=t=>{const p=PL.find(p=>t>=p.t0&&t<p.t1)||PL.at(-1),lt=t-p.t0,d=p.t1-p.t0;let ca=null,bo=null;if(p.otra){ca=new Path2D();bo=p.corte(ca,lt,cl(lt/d),d);if(bo===false)ca=null}cuadro(t,p,p.fn);out.drawImage(gl,0,0,1080,1920);
+   if(ca){const z={...Z};cuadro(t,p,p.otra);out.save();out.clip(ca);out.drawImage(gl,0,0,1080,1920);out.restore();bo?.(out);Object.assign(Z,z)}
+   const R0=Z.rot||(p.rot&&t>=(p.rotT||0)?[p.rot,235]:null);if(R0)rotulo(out,...R0);encima(out,t,p);subt(out,t)};
   window.listo=(async()=>{await document.fonts.load('900 40px Mont');await antes();E.s.traverse(o=>o.updateMatrix());pinta(0);return true})()};
  return{Q,E,post,cam,F,G,PAL,w,ini,fin,suena,dilo,pers,add,extra,suelto,G3,wp,Z,camara,foc,ver,pon,parpadeo,polvo,trozos,estela,estre,corazones,confeti,lagri,plano,ev,arranca}}
