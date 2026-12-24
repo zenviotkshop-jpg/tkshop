@@ -16,13 +16,8 @@ function casa(m,lado,a0,len,o){const r=rng(o.s*131+7),H=o.pisos*4;
  const ch=a0+1+r()*(len-3);box(1.6,H+1.5,ch,2.6,H+5,ch+1,{all:'piedra'});box(1.5,H+5,ch-.1,2.7,H+5.3,ch+1.1,{all:'nieve'});
  if(o.toldo){for(let i=0;i<len-2;i++)box(-1.5,2.55,a0+1+i,0,2.75,a0+2+i,{all:'lana',tint:i%2?'#f4f0e6':o.toldo})}
 }
-export function construye(o={}){const m=new Mundo(72,50,92,-36,-2,-56);if(o.sinNavidad){const b=m.box.bind(m);m.box=(...a)=>a[6]?.all==='nieve'?0:b(...a)} // sinNavidad: el mismo pueblo sin nieve ni arbol, para lo que tiene que durar todo el ano
- m.fill(-36,-1,-56,35,-1,35,{all:'adoquin'});for(let z=-27;z<35;z++){for(const x of[-9,8])m.set(x,-1,z,{all:'losa'});if((z+100)%8===0)for(let x=-8;x<8;x++)m.set(x,-1,z,{all:'losa'})}
- for(let x=-9;x<9;x++)for(let z=-18;z<2;z++){const d=Math.hypot(x+.5,z+8);if(d<7.4&&d>6.2)m.set(x,-1,z,{all:'losa'});else if(d<6.2&&d>5)m.set(x,-1,z,{all:'mosaico'});else if(d<=5)m.set(x,-1,z,{all:(x+z)&1?'losa':'adoquin'});if(d<1.6)m.set(x,-1,z,{all:'mosaico'})}
- const C=['#e9674f','#3f9fd8','#f2bb3f','#5fb768','#e77fb0','#8a78d8','#f08a3c','#49bdb4'],V=['#2f6fd0','#d8432f','#1f8a5a','#f0c040','#7a3fc0'];let s=1;
- for(const[l,z,n,p,b]of[['W',9,7,2,1],['W',1,8,3,0],['W',-7,8,2,1],['W',-15,8,3,1],['W',-23,8,2,0],['E',8,8,3,1],['E',1,7,2,0],['E',-7,8,3,1],['E',-14,7,2,0],['E',-23,9,3,1],['W',16,8,3,0],['E',16,8,2,0]]){casa(m,l,z,n,{s,pisos:p,col:C[(s*3)%8],cont:V[s%5],balcon:b,teja:['#ffffff','#ffd0b0','#e0b0ff'][s%3],toldo:s%3===1?V[(s+1)%5]:0});s++}
- for(const[a,n,p]of[[-22,8,3],[-14,8,2],[6,8,2],[14,8,3]]){casa(m,'N',a,n,{s,pisos:p,col:C[(s*3)%8],cont:V[s%5],balcon:s&1});s++}
- // torre
+// la torre del Reloj; sola sirve para verla de lejos desde otros decorados
+function torre(m){
  m.fill(-5,0,-38,4,25,-28,{all:'piedra'});m.fill(-4,1,-37,3,24,-29,0);for(const x of[-5,4])for(const z of[-38,-28])m.fill(x,0,z,x,25,z,{all:'piedrac'});
  for(const y of[8,21,25]){m.box(-5.4,y,-38.4,5.4,y+.6,-26.6,{all:'piedrac'});m.box(-5.45,y+.6,-38.45,5.45,y+.74,-26.55,{all:'nieve'})}
  m.box(-6,-0.01,-28,6,.5,-25.6,{all:'piedrac'});m.box(-5,.5,-28,5,1,-26.3,{all:'piedrac'});m.fill(-1,1,-28,0,3,-28,{all:'tablas'});m.box(-1.4,1,-27.1,1.4,4.6,-26.92,{all:'oro'});m.box(-1.05,1,-27.05,1.05,4.2,-26.86,{all:'puertab'});
@@ -30,7 +25,15 @@ export function construye(o={}){const m=new Mundo(72,50,92,-36,-2,-56);if(o.sinN
  for(const x of[-3,2])for(const y of[5]){m.set(x,y,-28,{all:'ventana',emis:1.5});m.set(x,y+1,-28,{all:'ventana',emis:1.5});m.luz(x,y,-26.5,9)}
  for(let i=0;i<32;i++){const a=i/32*Math.PI*2;const x=Math.cos(a)*4.75,y=15.2+Math.sin(a)*4.75;m.box(x-.42,y-.42,-27.1,x+.42,y+.42,-26.35,{all:'oro',emis:.15})}for(let x=-4;x<5;x+=2)for(let y=11;y<20;y+=2)m.luz(x,y,-25.5,13);
  for(const x of[-5,4])for(const z of[-38,-28])m.fill(x,26,z,x,31,z,{all:'piedrac'});m.box(-5,25.6,-38,5,26.1,-27,{all:'piedrac'});m.box(-5.5,31.8,-38.5,5.5,32.5,-26.5,{all:'piedrac'});m.luz(0,28,-32,14);
- for(let i=0;i<13;i++){const w=6-i*.47;m.box(-w,32.5+i,-32.5-w,w,33.5+i,-32.5+w,{all:'teja',tint:'#5a86ff'});m.box(-w-.05,33.5+i,-32.5-w-.05,w+.05,33.62+i,-32.5+w+.05,{all:'nieve'})}m.box(-.25,45.5,-32.75,.25,47.4,-32.25,{all:'oro'});m.box(-.8,47.4,-32.8,.8,49,-32.2,{all:'bombilla',tint:'#ffb02a',emis:3});m.box(-1.3,47.9,-32.8,1.3,48.5,-32.2,{all:'bombilla',tint:'#ffb02a',emis:3});
+ for(let i=0;i<13;i++){const w=6-i*.47;m.box(-w,32.5+i,-32.5-w,w,33.5+i,-32.5+w,{all:'teja',tint:'#5a86ff'});m.box(-w-.05,33.5+i,-32.5-w-.05,w+.05,33.62+i,-32.5+w+.05,{all:'nieve'})}m.box(-.25,45.5,-32.75,.25,47.4,-32.25,{all:'oro'});m.box(-.8,47.4,-32.8,.8,49,-32.2,{all:'bombilla',tint:'#ffb02a',emis:3});m.box(-1.3,47.9,-32.8,1.3,48.5,-32.2,{all:'bombilla',tint:'#ffb02a',emis:3});}
+export function torreSola(arr){const m=new Mundo(18,54,18,-9,-2,-41);torre(m);m.propagar();return new THREE.Mesh(m.malla(),matMundo(arr))}
+export function construye(o={}){const m=new Mundo(72,50,92,-36,-2,-56);if(o.sinNavidad){const b=m.box.bind(m);m.box=(...a)=>a[6]?.all==='nieve'?0:b(...a)} // sinNavidad: el mismo pueblo sin nieve ni arbol, para lo que tiene que durar todo el ano
+ m.fill(-36,-1,-56,35,-1,35,{all:'adoquin'});for(let z=-27;z<35;z++){for(const x of[-9,8])m.set(x,-1,z,{all:'losa'});if((z+100)%8===0)for(let x=-8;x<8;x++)m.set(x,-1,z,{all:'losa'})}
+ for(let x=-9;x<9;x++)for(let z=-18;z<2;z++){const d=Math.hypot(x+.5,z+8);if(d<7.4&&d>6.2)m.set(x,-1,z,{all:'losa'});else if(d<6.2&&d>5)m.set(x,-1,z,{all:'mosaico'});else if(d<=5)m.set(x,-1,z,{all:(x+z)&1?'losa':'adoquin'});if(d<1.6)m.set(x,-1,z,{all:'mosaico'})}
+ const C=['#e9674f','#3f9fd8','#f2bb3f','#5fb768','#e77fb0','#8a78d8','#f08a3c','#49bdb4'],V=['#2f6fd0','#d8432f','#1f8a5a','#f0c040','#7a3fc0'];let s=1;
+ for(const[l,z,n,p,b]of[['W',9,7,2,1],['W',1,8,3,0],['W',-7,8,2,1],['W',-15,8,3,1],['W',-23,8,2,0],['E',8,8,3,1],['E',1,7,2,0],['E',-7,8,3,1],['E',-14,7,2,0],['E',-23,9,3,1],['W',16,8,3,0],['E',16,8,2,0]]){casa(m,l,z,n,{s,pisos:p,col:C[(s*3)%8],cont:V[s%5],balcon:b,teja:['#ffffff','#ffd0b0','#e0b0ff'][s%3],toldo:s%3===1?V[(s+1)%5]:0});s++}
+ for(const[a,n,p]of[[-22,8,3],[-14,8,2],[6,8,2],[14,8,3]]){casa(m,'N',a,n,{s,pisos:p,col:C[(s*3)%8],cont:V[s%5],balcon:s&1});s++}
+ torre(m);
  // arbol de navidad
  const r=rng(5);const tx=-6,tz=-20;if(!o.sinNavidad){m.fill(tx,0,tz,tx,1,tz,LOG);for(let y=0;y<9;y++){const R0=3.3-(y%3)*.75-(y/3|0)*.75;for(let x=-4;x<=4;x++)for(let z=-4;z<=4;z++){const d=Math.hypot(x,z);if(d<=R0)m.set(tx+x,y+2,tz+z,{all:'hojasn',cut:1})}for(let k=0;k<8;k++){const a=k/8*6.28+y,c=['#ff4b4b','#ffd84a','#4ad0ff','#ff7ad0','#8aff6a'][(k+y)%5],x=tx+.5+Math.cos(a)*(R0+.45),z=tz+.5+Math.sin(a)*(R0+.45);m.box(x-.17,y+2.2,z-.17,x+.17,y+2.54,z+.17,{all:'bombilla',tint:c,emis:3})}m.luz(tx+3,y+2,tz+2,8)}m.box(tx+.1,11,tz+.1,tx+.9,11.8,tz+.9,{all:'bombilla',tint:'#ffb02a',emis:4})}
  // farolas

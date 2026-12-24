@@ -2,7 +2,7 @@
 import * as THREE from 'three';import {rng,hex} from './texturas.js';import {matPieza} from './luz.js';
 const S=2,U=1/16;const css=(c,k=1)=>`rgb(${c.map(v=>Math.max(0,Math.min(255,v*k|0))).join()})`;
 let semilla=1;
-export const ruido=(c,w,h,col,a=.07,cell=2)=>{const C=typeof col==='string'?hex(col):col,r=rng(semilla++*7919);for(let y=0;y<h;y+=cell)for(let x=0;x<w;x+=cell){c.fillStyle=css(C,1+(r()*2-1)*a);c.fillRect(x,y,cell,cell)}};
+export const ruido=(c,w,h,col,a=.07,cell=2,sem)=>{/* sem: grano fijo, para lo que se repinta fotograma a fotograma */const C=typeof col==='string'?hex(col):col,r=rng((sem??semilla++)*7919);for(let y=0;y<h;y+=cell)for(let x=0;x<w;x+=cell){c.fillStyle=css(C,1+(r()*2-1)*a);c.fillRect(x,y,cell,cell)}};
 export const R=(c,col,x,y,w,h)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 export class Atlas{constructor(n=256){this.cv=document.createElement('canvas');this.cv.width=this.cv.height=n;this.c=this.cv.getContext('2d',{willReadFrequently:true});this.n=n;this.x=1;this.y=1;this.rh=0;const t=this.t=new THREE.CanvasTexture(this.cv);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.flipY=true}
  sitio(w,h){if(this.x+w+2>this.n){this.x=1;this.y+=this.rh+2;this.rh=0}const p=[this.x,this.y];this.x+=w+2;this.rh=Math.max(this.rh,h);if(this.y+h>this.n&&!this.lleno){this.lleno=1;console.log('ERR atlas lleno',this.n)}return p}
