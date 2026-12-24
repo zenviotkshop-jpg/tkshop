@@ -210,3 +210,24 @@ def clac(): return junta(.8,[(0,bonk(),.8),(0,tic(.5),.8),(.02,np.sign(np.sin(2*
 def motores(d=2.4): t=T(d); f=np.interp(t,[0,.5,d],[46,74,70]); ph=2*np.pi*np.cumsum(f)/SR; return (sum(np.sin(ph*k)/k for k in range(1,9))*(.8+.2*np.sin(2*np.pi*7*t))+ruido(d,200,1500)*.5+.18*np.sin(ph*6.02)*np.sin(2*np.pi*3*t))*np.minimum(1,t/.35)*np.clip((d-t)/.7,0,1)
 def tela(): return junta(.7,[(0,soplo(.42,500,4200),1),(.05,ruido(.35,1500,6500)*np.hanning(int(SR*.35))*np.interp(T(.35),np.arange(0,.37,.02),rng.uniform(.2,1,19)),.6)])
 def subida(d=1.4): t=T(d); return ruido(d,900,11000)*(t/d)**3.2*.9+np.sin(2*np.pi*np.cumsum(180+1500*(t/d)**2.4)/SR)*(t/d)**2.5*.28 # platillo al reves: lleva otra vez al principio
+# ---- Krampus y la mina ----
+def cencerro(): # cencerro grande, de bestia: dos golpes
+    def g(k): t=T(.75); return (np.sign(np.sin(2*np.pi*398*k*t))*.30+np.sin(2*np.pi*398*k*t)*.6+np.sin(2*np.pi*587*k*t)*.75+np.sin(2*np.pi*1190*k*t)*.22*np.exp(-t*9))*np.exp(-t*6.5)*np.minimum(1,t*900)
+    return fft_filtro(junta(1.1,[(0,g(1),1),(.21,g(1.012),.7)]),180,4200)
+def picada(): t=T(.42); return junta(.6,[(0,(np.sin(2*np.pi*1870*t)+.7*np.sin(2*np.pi*2790*t)*np.exp(-t*6)+.4*np.sin(2*np.pi*4170*t)*np.exp(-t*14))*np.exp(-t*11)*np.minimum(1,t*900),.8),(0,caer(),.6),(.03,guija(1.3),.5),(.09,guija(1.7),.35)])
+def picada_lejos(): return fft_filtro(junta(.7,[(0,picada(),1),(0,golpe()[:int(SR*.5)],.35)]),None,780)
+def olfatea(): return junta(.62,[(s,ruido(.13,700+130*i,5200)*np.sin(np.pi*T(.13)/.13)**1.4,g) for i,(s,g) in enumerate(((0,.8),(.17,.9),(.34,1.1)))])
+def olfatea_g(): return junta(1.2,[(s,ruido(d,140,1500)*np.sin(np.pi*(T(d)/d)**1.5)**1.2,g) for s,d,g in((0,.38,1),(.46,.55,1.2))]) # la puerta: una nariz de tres metros
+def ruge(d=1.5): t=T(d); return garganta([62,96,84,52],[O_,A_,A_,O_],d,.25,.45)*np.sin(np.pi*(t/d)**.6)**.7+ruido(d,40,300)*np.sin(np.pi*t/d)*.5
+def grune(d=.6): t=T(d); return garganta([88,72,58],[O_,M_,M_],d,.15,.40)*np.sin(np.pi*t/d)**.6
+def cesta(): return junta(1.0,[(0,caer(),1),(0,bonk(),.5)]+[(.05+i*.055,rasca()[:int(SR*.06)],.7-.08*i) for i in range(6)]) # mimbre
+def tose(): return junta(.7,[(s,ruido(.16,380,2600)*np.exp(-T(.16)*20)*np.minimum(1,T(.16)*300)+garganta([210,150],[A_,E_],.16,.3,.2)*np.exp(-T(.16)*16)*.5,g) for s,g in((0,1),(.24,.8),(.42,.5))])
+def poff(): return junta(.6,[(0,soplo(.42,220,2400),1),(0,pop(150),.8)])
+def llueven(): return junta(1.6,[(s,pop(rng.uniform(170,300)),rng.uniform(.4,.9)) for s in np.sort(rng.uniform(0,1.35,22))]) # polvorones rebotando en el suelo
+def rayas(): return junta(1.2,[(i*.17,rasca()[:int(SR*.13)],1) for i in range(6)])
+def puerta_no(): return junta(1.0,[(s,sum(sierra(m,.26) for m in(38,39,44)),1) for s in(0,.34)]+[(0,bonk(),.4)])
+def puerta_si(): t=T(1.5); return junta(1.9,[(0,ruido(1.5,50,520)*np.sin(np.pi*(t/1.5)**.7)*np.interp(t,np.arange(0,1.55,.05),rng.uniform(.5,1,31)),1.3),(0,bonk(),.5),(.12,chirr(),.4),(1.2,golpe()[:int(SR*.6)],.5)])
+def suspiro(): return junta(1.4,[(0,soplo(.5,500,3000),.6),(.5,soplo(.9,180,1300),1)])
+def vagon(d=1.6): t=T(d); return ruido(d,70,460)*np.sin(np.pi*t/d)**.6+junta(d,[(s,tic(.6),.6) for s in np.arange(.05,d-.1,.21)])[:len(t)]
+def mordisco(): return junta(.7,[(0,crac(),1),(.10,crac(),.7),(.22,guija(1.5),.5),(.31,guija(1.8),.35)])
+def proyector(): return junta(.9,[(i*.052,tic(.5+.15*(i%2)),.7*(1-i/18)) for i in range(17)])

@@ -75,6 +75,7 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
 - **El Alcalde** (chistera y banda): cuelga los carteles y las reglas. Personaje cómico, no el malo por defecto.
 - **Secundarios:** la Abuela (moño y gafas), el Panadero, el Pastor (sombrero de paja), el Abuelo (en blanco y negro).
 - **Escenarios ya hechos** (se pueden reutilizar): plaza con torre-reloj (de noche, al atardecer y de día), habitaciones, comedor, balcón del ayuntamiento, bosque nevado, montaña con la cueva arriba, cueva con 43 camitas y cama gigante, interior del saco, campanario, plaza en primavera, verano, otoño e invierno (`plaza(estacion)` en `ep03_uvas/main.js`), comedor de la abuela, clase y playa. En `ep04_desaparecidos/`: calle y obrador de la panadería, mesas largas en la plaza, la Luna y Benidorm. **Y en `ep04_desaparecidos/lugares.js`, los de fuera de la plaza:** casa de Tuga y Turbo (chimenea y tele), su puerta por fuera, colina de los columpios en las cuatro estaciones con el pueblo abajo, lago (helado o en primavera, con embarcadero y barca), callejón con escaleras, despacho del alcalde (corcho, chimenea y su retrato), parada del autobús con muro de carteles, campo de girasoles y viñas con lagar.
+- **De «Krampus» se pueden reutilizar:** el propio Krampus (`motor/krampus.js`: cabeza, mandíbula, lengua, nariz que olfatea, cadena, cencerros y cesta donde caben personajes; vale para otro vídeo como vecino, porque acaba trabajando en la mina), la mina con la puerta que huele, el rincón del abuelo y la boca de la mina al amanecer (`ep05_krampus/decorados.js`), y dulces, polvorones, carbón, picos, cascos y vagonetas (`ep05_krampus/atrezo.js`). **El abuelo ya está en casa:** desde este vídeo sale en color, sentado con la abuela.
 - **Truco propio:** en el «año viejo» todo es sepia menos el objeto importante, que conserva su color.
 - Todo es original: texturas, personajes, música y efectos se generan por código. No se usa ningún archivo, logo ni nombre de Minecraft. No poner «Minecraft» en el nombre del canal ni como marca.
 
@@ -82,7 +83,8 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
 
 | # | Gancho (primera frase) | Lo gigante | La regla | Giro: lo lento gana |
 |---|---|---|---|---|
-| **1** | En este pueblo, si no te comes las doce uvas… desapareces. | Torre-reloj con cara, que mira a sitios donde no hay nadie | Cómete las doce, aunque ya hayas desaparecido | A Tuga solo le da tiempo a tres. Por eso es el primero que se atreve a no comérselas… y descubre cómo se vuelve. **Animada; falta la voz.** Hay que publicarla antes del 31 de diciembre |
+| **1** | En este pueblo, si no te comes las doce uvas… desapareces. | Torre-reloj con cara, que mira a sitios donde no hay nadie | Cómete las doce, aunque ya hayas desaparecido | A Tuga solo le da tiempo a tres. Por eso es el primero que se atreve a no comérselas… y descubre cómo se vuelve. **Hecha.** Publicarla entre el 28 y el 30 de diciembre |
+| **1b** | En este pueblo, en Navidad, solo puedes comer tres dulces. Si te comes el cuarto… viene Krampus. | Krampus, ciego y con una nariz enorme; una puerta que huele | Un día entero sin dulces para salir | Tuga sigue masticando el primero: es el único que no ha comido nada. **Animada; falta la voz.** Para el 26 o 27 de diciembre |
 | **2** | En este pueblo, si tu carta a los Reyes llega tarde… te toca ser el camello. | Camello del tamaño de la iglesia | Que no te oiga ningún niño | Los camellos rápidos despiertan a todo el mundo. Tuga es tan lento que no hace ni un ruido: es el mejor camello en mil años. **Para el 5 de enero** |
 | **3** | En este pueblo hay un pozo que contesta. Le preguntas algo y te responde tu yo de mañana. | Pozo sin fondo con ojos | Una pregunta al día | Un día el pozo no contesta a nadie. A Tuga sí: su respuesta venía con tres días de retraso |
 | **4** | En este pueblo no se paga con dinero. Se paga con recuerdos. | Tienda con millones de frascos | No vendas a tu familia | La abuela compró un piano y ya no me conoce. Tuga tarda tanto en olvidar que conserva el recuerdo que lo devuelve todo |
@@ -93,7 +95,7 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
 | **9** | En este pueblo, si no te quitas la máscara antes de las doce, se te queda para siempre. | Máscara gigante en la iglesia | Doce en punto | Mi madre lleva la suya desde 1987 y nadie se había dado cuenta. **Para carnaval (9 de febrero de 2027)** |
 | **10** | En este pueblo, una vez al año, sacamos a los vivos a pasear en ataúd. | Procesión de cien ataúdes | No te duermas dentro | Tuga se duerme. **Base real:** romería de Santa Marta de Ribarteme (Pontevedra), 29 de julio |
 
-**Hecho:** «El Ojeras» (Nochebuena), en `ep02_ojeras/`. **Animada, a falta de la voz:** «Las doce uvas» (Nochevieja), en `ep04_desaparecidos/`. **Descartada:** la primera versión de las uvas, en la que te quedabas de piedra un mes (`ep03_uvas/`); al canal le faltaba misterio y el castigo le parecía poco. Se aprovechan sus piezas: el duelo de miradas con el Reloj, la clase y la playa siguen libres para otra historia.
+**Hecho:** «El Ojeras» (Nochebuena), en `ep02_ojeras/`. «Las doce uvas» (Nochevieja), en `ep04_desaparecidos/`. **Animada, a falta de la voz:** «Krampus» (Navidad), en `ep05_krampus/`. **Descartada:** la primera versión de las uvas, en la que te quedabas de piedra un mes (`ep03_uvas/`); al canal le faltaba misterio y el castigo le parecía poco. Se aprovechan sus piezas: el duelo de miradas con el Reloj, la clase y la playa siguen libres para otra historia.
 
 **Cuando se llegue a los 1.000:** el siguiente vídeo es el de destapar el pueblo nuevo, y tiene que ser una historia, no solo un paseo. Idea: «En este pueblo tapamos una cosa con una lona y nadie se acuerda de cómo se quita»; el candado se abre con la suscripción número 1.000 y el último en soltar la cuerda es Tuga, que se queda colgando y es el primero que lo ve desde arriba. A partir de ahí, las historias pasan en el pueblo nuevo.
 
@@ -172,6 +174,45 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
 
 **Texto para publicarlo:** «¿A dónde crees que van los que se dejan una uva? 🍇👀 #nochevieja #uvas #historias #animacion»
 
+### «Krampus» (Navidad, ~2 min y medio, animado entero)
+
+> En este pueblo, en Navidad, solo puedes comer tres dulces. Si te comes el cuarto... viene Krampus. Es ciego. Pero te huele la barriga. ¿Cuatro dulces? ¡A la cesta! No ha vuelto nadie. En la almohada solo queda un trozo de carbón.
+>
+> El alcalde chupa los turrones y los vuelve a dejar en su sitio. Y por las noches se oyen golpes... debajo del suelo.
+>
+> Yo soy Tuga. Y llevo tres días con el mismo polvorón. Los hace mi abuela. No hay quien se los trague. Solo mi abuelo se los terminaba. Una Navidad se comió cuatro. Por no hacerle un feo. De eso hace treinta años. Y ella todavía le pone el plato.
+>
+> El año pasado, los Reyes me trajeron carbón. Del dulce. Lo partí... y dentro había un botón. Era del abuelo.
+>
+> Así que esta vez, Turbo se comió cuatro. A propósito. A las doce sonó un cencerro. «Cuatro.» ¡A la cesta! Luego me olió a mí. Nada. Yo seguía con el primero en la boca. Y masticar... no es comer. Así que me subí yo solo.
+>
+> Nos llevó debajo de la montaña. Y los golpes... eran picos. ¿Nunca te has preguntado quién hace el carbón de los Reyes? Pues ellos. Krampus se lleva a los golosos porque necesita gente que no pueda parar de picar.
+>
+> Al fondo había un señor sin botones. Los fue escondiendo en el carbón, uno a uno. Por si alguno llegaba a casa. Le di un polvorón. Lo mordió... y se echó a llorar. «Siguen igual de secos.»
+>
+> La puerta también huele. Solo te deja salir si llevas un día entero sin dulces. Y allí abajo solo hay carbón dulce. «Mañana lo dejo», decían todos. Llevaban años diciéndolo. A mí se me abrió sola. Podía irme.
+>
+> Pero me llegó una idea. Mi abuela me llena el caparazón de polvorones. Uno para cada uno. Con eso en la boca no te cabe nada más. Pasaron un día entero callados. El que más sufrió fue mi abuelo. A él sí le gustan. Y la puerta... se abrió.
+>
+> Fuera esperaba Krampus. Nos olió uno a uno. Nada. Nada. Nada. Y las normas... son las normas. Me dio pena. Toda la vida oliendo dulces... y nadie le había dado uno. Le di un polvorón. Y otro. Y otro. Y otro. Se olió la barriga. «Cuatro.» Y se metió él solo en la cesta.
+>
+> Mi abuela no dijo nada. Le cosió el botón. Y le llenó el plato. Mi abuelo se comió tres. El cuarto se lo guardó en el bolsillo. Por si acaso.
+>
+> Ahora el carbón lo hace Krampus. Así que si este año te toca... míralo bien. Viene mordido. «Mañana lo dejo», dice. ¿Y yo? Ya me he tragado el primero. Me quedan dos.
+
+Y después, el final común.
+
+**Por qué cuadra** (las preguntas que haría un espectador):
+- *¿Por qué no vuelve nadie?* La puerta de la mina solo se abre a quien lleva un día sin dulces, y allí abajo solo hay carbón dulce.
+- *¿Por qué entra Tuga?* Krampus no lo elige: no huele a nada, porque «masticar no es comer». Se sube él solo a la cesta, a buscar al abuelo.
+- *¿Por qué no se había ido nadie antes?* Todos lo iban a dejar mañana. Los polvorones de la abuela no se tragan: con uno en la boca no cabe nada más.
+- *¿Por qué los deja pasar Krampus?* Cumple sus propias normas. Por eso, cuando se come cuatro, se mete él solo en la cesta.
+- *¿Quién da cariño?* El abuelo, que se comió cuatro por no hacerle un feo a la abuela y mandaba sus botones a casa dentro del carbón; y Krampus, que nunca había probado un dulce.
+
+**De dónde sale:** Krampus es de las leyendas de los Alpes, el que acompaña a San Nicolás la noche del 5 al 6 de diciembre, con cuernos, cadenas, cencerros y una cesta para llevarse a los niños. Lo de los dulces, el carbón, la nariz y la mina es nuestro.
+
+**Texto para publicarlo:** «¿Cuántos dulces llevas hoy? Yo que tú no me comía el cuarto 👃🎄 #krampus #navidad #historias #animacion»
+
 ## 5. Cómo se hace un episodio
 Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio nuevo, copiar la forma de `ep04_desaparecidos`**, que usa las piezas comunes: `motor/rodaje.js` (cámara, focos, partículas, reparto, bucle de pintado y planos con dos mundos a la vez: `plano(t, fn, {otra, corte})`), `motor/temas.py` (las melodías que vuelven de un vídeo a otro) y `motor/mezcla.py` (tope de los efectos, cuánto suena cada tramo de música con `niveles`, música que se aparta con la voz, silencios, frenos y cinta floja). Así cada episodio solo escribe guion, atrezo, planos y música. `scripts/repasa_musica.py <ep>` mide la mezcla frase a frase, porque aquí no se puede oír.
 1. Guion en `ep02_ojeras/guion.js` (`*` = palabra en verde, `*!` = en rojo, `~no|ria` = censurada desde la barra: se oye y se lee «no», y encima van un pitido y una tira negra). `scripts/texto_voz.sh <ep>` saca el texto limpio para ElevenLabs (`texto_para_la_voz.txt`) y cuenta los caracteres.
@@ -213,6 +254,6 @@ Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio 
 - **La voz ya está guardada** en `motor/voz_cierre/` (sale de la grabación de «Las doce uvas», con `python3 scripts/cierre_voz.py guarda ep04_desaparecidos`). `texto_voz.sh` pide solo la historia y la frase del número, y `fonemas.py` pega lo guardado sin tener que decirle nada. Una frase se reutiliza si dice exactamente lo mismo que la guardada; si cambia una palabra, se vuelve a pedir esa. Para repetir `fonemas.py` con «Las doce uvas», que sí lleva el final entero en su grabación, poner delante `VOZ_CIERRE=/nada`.
 - Se guarda la grabación de Enzo sin tocar y pasa por la cinta con el resto, así que suena igual que la historia. Hay que seguir usando la misma voz (Enzo) y el mismo modelo (Multilingual v2). La guardada es de una grabación de pantalla del móvil, así que sirve igual otra grabación de pantalla o el mp3 descargado: `pega` iguala el volumen.
 
-`motor/` es común a todos los episodios: `texturas.js`, `mundo.js` (bloques), `luz.js`, `pueblo.js` (plaza, reloj, día/noche), `personajes.js` (reparto y expresiones), `ojeras.js` (el monstruo), `post.js` (cámara, color y sepia), `contador.js` (el marcador), `pueblo_nuevo.js` (el pueblo de la meta, su lona, la raja y el cartel), `censura.js` (cubos, cinta y rayos de luz), `cierre_guion.js`, `cierre.js` y `cierre.py` (el final común), `montaje.js` (tiempos y subtítulos) y `sonido.py` (instrumentos y efectos).
+`motor/` es común a todos los episodios: `texturas.js`, `mundo.js` (bloques), `luz.js`, `pueblo.js` (plaza, reloj, día/noche), `personajes.js` (reparto y expresiones), `ojeras.js` y `krampus.js` (los monstruos), `post.js` (cámara, color y sepia), `contador.js` (el marcador), `pueblo_nuevo.js` (el pueblo de la meta, su lona, la raja y el cartel), `censura.js` (cubos, cinta y rayos de luz), `cierre_guion.js`, `cierre.js` y `cierre.py` (el final común), `montaje.js` (tiempos y subtítulos) y `sonido.py` (instrumentos y efectos).
 
 El episodio 1 conserva sus propios `hoja.sh` y `render_final.sh`.
