@@ -49,11 +49,12 @@ def tramo(x,sr,W,A,B,D,F,GE,mel): # W: palabras con fonemas y marcas; [A,B] huec
     n0,n1=int((q-.002)*sr),len(y)-int((q-.002)*sr); w=np.zeros(len(y)); w[n0:n1]=1; h=np.hanning(int(.008*sr)); y*=np.convolve(w,h/h.sum(),'same') # fuera de la isla, silencio
     gr=GE.get('grave',1) if D.get('piso') else 1; base=F*2**(D['t']*(gr if D['t']<0 else 1)/12); st=np.clip(base/D['v'],.6,3.); tr=x0+np.arange(len(y))/sr # tiempo en la grabacion de cada muestra
     if 'frena' in D: k,s,al=D['frena']; st=st*(1+(al-1)*np.clip((tr-W[k]['a'])/max(.05,(b-W[k]['a'])*.6),0,1))
+    if 'alarga' in D: k,al=D['alarga']; p=W[k]['f'][W[k]['t']][1] if W[k]['t'] is not None else W[k]['a']; st=st*(1+(al-1)*loma(tr,p,W[k]['b'],.03,.03)) # se recrea en la palabra, desde la vocal fuerte
     if 'nota' in D: # cantado: se alargan las vocales, no las consonantes
         v=np.zeros(len(y)); [v.__setitem__((tr>=f[1])&(tr<f[2]),1) for w in W for f in w['f'] if f[0] in VOC]; h=np.hanning(int(.03*sr)); v=np.convolve(v,h/h.sum(),'same'); st=1.25+v*max(0,(D['dura']*1.28-1.25*(b-a))/max(.02,v.sum()/sr))
     tm,c,_=mel; i=(tm>=a)&(tm<=b); c0=np.median(c[i]) if i.any() else 0; acento=lambda w:(w['f'][w['t']][1],w['f'][w['t']][2]) if w['t'] is not None else (w['a'],w['b'])
     def cinta(t): # velocidad de la cinta en semitonos, sin contar los trucos
-        T=np.full(len(t),12*np.log2(base))+np.interp(t,tm,np.clip((c-c0)*(D['m']-1),-2.2*gr,2.6)) # la melodia de Enzo, un poco mas exagerada hacia arriba
+        T=np.full(len(t),12*np.log2(base))+np.interp(t,tm,np.clip((c-c0)*(D['m']-1),-2.2*gr,GE.get('techo',2.6))) # la melodia de Enzo, un poco mas exagerada hacia arriba
         for w in W: T+=1.5*w['m']['sube']*loma(t,*acento(w),.10,.12)-1.4*gr*w['m']['baja']*loma(t,w['a'],w['b'],.06,.10)
         return T
     L=None
@@ -61,14 +62,15 @@ def tramo(x,sr,W,A,B,D,F,GE,mel): # W: palabras con fonemas y marcas; [A,B] huec
         L=suelo(np.interp(tr,tm,c)+cinta(tr),12*np.log2(D['piso']/130),GE['blando'])
         for e in('frena','hondo','corre'):
             if e in D: k=D[e][0]; L*=1-loma(tr,W[k]['a'],W[k]['b'] if e=='hondo' else b+.2,.08,.08)
-        L=None if np.ndim(st) or L.max()<.25 else L; st=st if L is None else st*2**(L/12) # la cinta corre mas para subir el tono: ese trozo se alarga antes, para que dure lo mismo
-    y,mp=estira(y,sr,st,L is not None); t=np.interp(np.arange(len(y)),mp,tr); T=cinta(t); g=np.zeros(len(y))
+        L=None if 'frena' in D or L.max()<.25 else L; st=st if L is None else st*2**(L/12) # la cinta corre mas para subir el tono: ese trozo se alarga antes, para que dure lo mismo
+    y,mp=estira(y,sr,st,L is not None or 'alarga' in D); t=np.interp(np.arange(len(y)),mp,tr); T=cinta(t); g=np.zeros(len(y))
     if L is not None: T+=np.interp(t,tr,L)
     for w in W:
         if w['m']['fuerte']: g+=1.6*w['m']['fuerte']*rampa(t,w['a'],w['b'],.05)
     if 'frena' in D: k,s,al=D['frena']; p=W[k]['a']; u=np.clip((t-p)/max(.05,W[-1]['b']-p),0,1); T-=s*u**1.25 # se le acaban las pilas: cada vez mas lento y mas grave
     if 'corre' in D: k,s=D['corre']; T+=s*np.clip((t-W[k]['a'])/(b-W[k]['a']),0,1)**.9 # le da al boton de avance rapido
     if 'hondo' in D: k,s=D['hondo']; T-=s*loma(t,W[k]['a'],W[k]['b'],.05,.05)
+    if 'tiembla' in D: k,s,hz=D['tiembla']; T+=s*(.6+np.sin(2*np.pi*hz*np.arange(len(y))/sr/base))*np.clip((t-W[k]['a'])/.06,0,1)*np.clip((b+.03-t)/.05,0,1) # la cinta patina, mas hacia arriba que hacia abajo: miedo, o una boca que mueve otro
     if 'crece' in D: g+=np.interp(t,[a,b],D['crece'])
     if 'nota' in D: # cantado: la cinta corrige el tono hasta la nota, llega desde abajo y vibra un poco al final
         r=np.clip((t-a)/(b-a),0,1); T=(D['nota']-69)*1.+12*np.log2(440/130)-np.interp(t,tm,c); o_=np.arange(len(y))/sr/base-np.interp(a,tr,mp)/sr/base; T=np.clip(T,-9,12)
@@ -78,7 +80,8 @@ def tramo(x,sr,W,A,B,D,F,GE,mel): # W: palabras con fonemas y marcas; [A,B] huec
             z,pos=lee_a(y,sr,2**(T/12)); tm2,c2,ok=melodia(z,sr); ob=(D['nota']-69)+12*np.log2(440/130)-1.6*np.clip(1-(tm2-pos[int(np.interp(a,tr,mp))]/sr)/.16,0,1)**2; er=np.interp(pos/sr,tm2[ok],(ob-c2)[ok]); h=np.hanning(int(.05*sr)); T+=np.convolve(np.pad(er,len(h)//2,'edge'),h/h.sum(),'valid')[:len(T)]
         o_=np.arange(len(y))/sr; T+=.22*np.sin(2*np.pi*6.*o_)*np.clip((o_-np.interp(a,tr,mp)/sr)/.5-.6,0,1)
     z,pos=lee_a(y*db(g),sr,2**(T/12))
-    if L is not None: z=garganta(z,sr,np.interp(np.interp(np.arange(len(z)),pos,t),tr,L)) # y la garganta vuelve a su tamano: sube el tono, no cambia el personaje
+    ga=GE.get('garganta',0)*np.maximum(0,cinta(tr)-12*np.log2(F)) if 'coro' not in D and 'nota' not in D else 0*tr # en una persona la melodia mueve el tono, no la garganta: con GE['garganta'], esa parte se devuelve (se entiende mejor)
+    if L is not None or ga.max()>.25: z=garganta(z,sr,np.interp(np.interp(np.arange(len(z)),pos,t),tr,ga+(0 if L is None else L))) # y la garganta vuelve a su tamano: sube el tono, no cambia el personaje
     f=lambda q:float(np.interp(np.interp(q,tr,mp),np.arange(len(pos)),pos))/sr; i=max(0,int((f(a)-.004)*sr)); j=min(len(z),int((f(b)+.008)*sr)); z=z[i:j].copy(); k=int((.30 if 'nota' in D else .003)*sr); h=int(.012*sr) if 'nota' in D else k; z[:h]*=np.linspace(0,1,h); z[-k:]*=np.linspace(1,0,k)**(1.6 if 'nota' in D else 1); # lo cantado se apaga poco a poco
     return z,(lambda q:f(q)-i/sr)
 def eco(sr,rt=1.15,lo=260,hi=3600,semilla=5): # cueva o plaza: paredes cercanas y una cola oscura

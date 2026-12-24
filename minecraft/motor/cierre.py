@@ -4,17 +4,18 @@ import os,subprocess
 def numero(): # la frase del numero, sacada del guion: «Tenemos ^cuatro suscriptores.»
     f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'cierre_guion.js'); w=subprocess.check_output(['node','--input-type=module','-e',f"import {{CIERRE,NUMERO}} from 'file://{f}';console.log(CIERRE.find(l=>l[0]===NUMERO)[1])"],text=True).split()
     k=max(i for i,p in enumerate(w) if '*' in p); return ' '.join(('^' if i==k else '')+p.replace('*!','') for i,p in enumerate(w))
+CORO=[(.80,-7,.012,.99),(.90,-6,.005,1.01),(1.13,-6,.009,1.0),(1.26,-8,.020,.985)]
 FRASES_CIERRE=dict(
  # la meta: vuelve el misterio, ahora con el que mira; y el secreto que se le escapa
- z1=[('¿Y el ^número de la torre?',dict(v=1.02,t=.5,g=.2,e=.1,d=.36)),('Sois ^vosotros.',dict(v=.92,g=-.5,e=-.2,cueva=.10,d=.44))],
- z2=[('El Reloj también os !ve.',dict(v=.90,g=-.8,e=-.3,cueva=.10,d=.52))],
- z3=[(numero(),dict(v=.94,t=.1,g=-.4,e=-.2,d=.40))],
- z4=[('Una es mi ^abuela.',dict(v=1.05,t=.7,g=.4,e=.2,d=.42))],
- z5=[('Y hace falta llegar a ^mil.',dict(v=1.0,t=.4,g=.5,e=.3,crece=(-1,1.5),d=.34))],
- z6=[('Cuando ^lleguemos...',dict(v=.98,t=.3,g=.1,e=.1,crece=(-1,1),d=.36)),('el pueblo !entero va a ^cambiar.',dict(v=1.0,t=.4,g=1.0,e=.5,d=.46))],
- z7=[('Ya está ^hecho.',dict(v=1.0,t=.3,g=-.5,e=-.2,d=.30)),('Pero el alcalde no me deja ^enseñarlo.',dict(v=1.06,t=.5,g=.5,e=.3,d=.40))],
- z8=[('Solo digo que hay una noria gigante...',dict(v=1.0,t=.3,g=-.5,e=-.2,d=.30)),('y que ^vuela.',dict(v=.96,t=.6,g=.4,e=.3,d=.48))],
- z9=[('^Suscríbete...',dict(v=1.0,t=.6,g=.7,e=.4,d=.34)),('y lo ^destapamos.',dict(v=1.0,t=.6,g=1.1,e=.6,crece=(0,2),d=1.1))])
+ z1=[('¿Y el ^^número de la torre?',dict(v=1.06,t=1.3,g=.7,e=.4,m=1.5,d=.42)),('Sois ^vosotros.',dict(v=.84,t=.5,g=-.4,e=-.2,cueva=.12,alarga=(1,1.3),d=.52))],
+ z2=[('El Reloj también os !!ve.',dict(v=.92,t=.3,g=-.8,e=-.3,cueva=.12,alarga=(4,1.25),d=.60))],
+ z3=[(numero(),dict(v=.96,t=.9,g=.3,e=.1,d=.40))],
+ z4=[('^Una es mi ^^abuela.',dict(v=1.06,t=1.5,g=.6,e=.3,d=.46))],
+ z5=[('Y hace falta llegar a ^^mil.',dict(v=1.06,t=1.6,g=1.3,e=.5,m=1.9,crece=(-1.5,2),d=.38))],
+ z6=[('Cuando ^lleguemos...',dict(v=1.0,t=.9,g=.3,e=.3,crece=(-1.5,1.5),d=.40)),('el pueblo !!entero va a ^^cambiar.',dict(v=1.02,t=1.3,g=1.8,e=.8,m=1.5,d=.50))],
+ z7=[('Ya está ^hecho.',dict(v=.92,t=1.0,g=-1.2,e=-.4,d=.34,m=2.2)),('Pero el alcalde no me ^deja ^^enseñarlo.',dict(v=1.12,t=1.4,g=1.1,e=.6,m=1.5,d=.44))],
+ z8=[('Solo digo que hay una noria gigante...',dict(v=1.02,t=.7,g=-1.0,e=-.3,d=.34)),('y que ^^vuela.',dict(v=.94,t=1.6,g=.9,e=.5,alarga=(2,1.35),d=.52,m=1.6))],
+ z9=[('^^Suscríbete...',dict(v=1.0,t=1.3,g=1.2,e=.6,d=.34)),('y lo ^destapamos.',dict(v=1.02,t=1.4,g=2.4,e=1,coro=CORO,d=1.1))])
 CENTRO=('pitido','motores','final')
 def prepara(M_,FX,PESO): # efectos del cierre; el pitido tapa «ria gigante»
     global M,pon,toca,ini,fin,cuando,tPi,dPi,cen; import mezcla,temas

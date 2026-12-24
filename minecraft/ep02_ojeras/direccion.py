@@ -1,7 +1,8 @@
 """Direccion de la voz. Cada linea es un tramo que Enzo dice de una vez: solo se puede partir donde el calla de verdad (si no, suena a corte; interpreta.py avisa).
 v velocidad (1 = la de la grabacion) | t semitonos: agudiza o agrava la cinta | g volumen en dB | e energia de -1 (susurro) a 1 (grito): color de la voz y volumen de la musica | d pausa despues (aire las acorta todas menos las largas) | r=(respiracion, dB) antes
-Trucos de cinta, la firma de Tuga: frena=(palabra, semitonos, cuanto alarga) se le acaban las pilas | corre=(palabra, semitonos) avance rapido | hondo=(palabra, semitonos) se hace enorme | coro: el pueblo entero lo grita | nota y dura: cantado
-En las palabras: ^sube el tono  _lo baja  !con fuerza
+Trucos de cinta, la firma de Tuga: frena=(palabra, semitonos, cuanto alarga) se le acaban las pilas | corre=(palabra, semitonos) avance rapido | hondo=(palabra, semitonos) se hace enorme | coro: el pueblo entero lo grita | tiembla=(palabra, semitonos, veces por segundo) la cinta patina desde ahi | nota y dura: cantado
+Y sin truco: alarga=(palabra, cuanto) se recrea en ella | m cuanto se exagera la melodia de Enzo (1.22 si no se dice) | crece=(dB, dB) volumen al empezar y al acabar
+En las palabras: ^sube el tono (^^ el doble)  _lo baja  !con fuerza (!! el doble)
 Para que la voz no se vaya a grave (el personaje se convertia en un adulto al final de las frases): piso, los Hz por debajo de los que la voz baja solo una parte (blando) de lo que bajaria | grave, que parte se cumple de las ordenes de bajar el tono (t negativo y _)"""
 GENERAL=dict(v=1.03,m=1.22,grave=.2,blando=.42,volumen=1.5,cresta=8.5,aire=.8,entrada=.12,baile=.16)
 EQ=[(230,2.2,.9),(900,-1.2,1.),(3300,1.5,.8),(9500,-2)]
