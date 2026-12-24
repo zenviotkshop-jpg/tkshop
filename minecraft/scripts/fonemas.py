@@ -2,7 +2,7 @@
 """Prepara una grabacion nueva para interpreta.py: busca cada palabra y cada sonido del guion.
 Uso: fonemas.py <episodio> <audio o grabacion de pantalla> <carpeta del modelo cmusphinx-es-5.2>   -> <ep>/voz_original.wav y <ep>/voz_fonemas.json
 Primero coloca las palabras (alinear.py) y despues los fonemas con el modelo de voz en espanol de CMU Sphinx (SourceForge, gratis; pip install pocketsphinx)."""
-import sys,re,json,subprocess,os,wave,numpy as np; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import alinear
+import sys,re,json,subprocess,os,wave,numpy as np; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import alinear,cierre_voz # las frases del final comun que ya estan guardadas no vienen en la grabacion: se pegan al acabar
 from concurrent.futures import ProcessPoolExecutor
 V='aeiou'
 def limpia(w): return re.sub(r'[^a-záéíóúüñ]','',w.lower())
@@ -52,7 +52,7 @@ def por_silencios(ps,ini,fin,act,T): # reparte las frases de una linea entre los
         C=N
     v=min(C.values())[1]; return [(i,j,p,q) for (i,j),(p,q) in zip(F,v)]
 if __name__=='__main__':
-    ep,au,M=sys.argv[1:4]; L=alinear.guion(ep); SR=44100; x=alinear.abre(au,SR); x=x/np.abs(x).max()*.9; h=int(.005*SR); e=np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1)); ref=np.percentile(e[e>0],92); k=np.flatnonzero(e>ref*.02); a0,b0=max(0,k[0]*h-int(.15*SR)),min(len(x),k[-1]*h+int(.4*SR)); x=x[a0:b0]; sal=f'{ep}/voz_original.wav'
+    ep,au,M=sys.argv[1:4]; L0=alinear.guion(ep); L=cierre_voz.faltan(L0); SR=44100; x=alinear.abre(au,SR); x=x/np.abs(x).max()*.9; h=int(.005*SR); e=np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1)); ref=np.percentile(e[e>0],92); k=np.flatnonzero(e>ref*.02); a0,b0=max(0,k[0]*h-int(.15*SR)),min(len(x),k[-1]*h+int(.4*SR)); x=x[a0:b0]; sal=f'{ep}/voz_original.wav'
     w=wave.open(sal,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(np.round(np.clip(x,-1,1)*32767).astype(np.int16).tobytes()); w.close()
     _,P,a,b,_=alinear.hace(sal,L); J=[]; n=0
     for l in L: ps=[re.sub(r'\*!?|[~|]','',q) for q in l[1].split(' ')]; J.append((sal,ps,round(max(0,a[n]-.12),2),round(float(b[n+len(ps)-1])+.12,2),M)); n+=len(ps)
@@ -76,4 +76,5 @@ if __name__=='__main__':
         if sig-f[-1][2]>.03:
             i=int((f[-1][1]+.02)/T); j=int(min(sig,f[-1][2]+.25)/T); z=np.flatnonzero(~act[i:j]); f[-1][2]=round(max(f[-1][1]+.02,(i+(z[0] if len(z) else j-i))*T),3)
         s['a'],s['b']=f[0][1],f[-1][2]
+    if len(L)<len(L0): x,S=cierre_voz.pega(L0,cierre_voz.lee(sal),S); cierre_voz.escribe(sal,x)
     json.dump(S,open(f'{ep}/voz_fonemas.json','w'),ensure_ascii=False); print(f'{len(S)} palabras y {sum(len(s["f"]) for s in S)} sonidos en {len(x)/SR:.1f} s'); print('pausas de mas de 0,1 s:',' '.join(f"{p['w']}[{q['a']-p['b']:.2f}]" for p,q in zip(S,S[1:]) if q['a']-p['b']>.1))

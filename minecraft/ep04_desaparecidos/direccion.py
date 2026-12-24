@@ -6,6 +6,7 @@ VOCES=dict(
  N=dict(f=1.30,piso=165,eq=EQ,eses=-13,compresion=1.4),                                              # Tuga
  P=dict(f=1.04,v=1.02,eq=[(260,-1.5,1),(2600,2.5,.8),(7000,1.5)],eses=-12,compresion=1.4,cueva=.05)) # el panadero: senor grande, dentro de su obrador
 CORO=[(.80,-7,.012,.99),(.90,-6,.005,1.01),(1.13,-6,.009,1.0),(1.26,-8,.020,.985)]
+import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../motor')); from cierre import FRASES_CIERRE
 RESPIRA=[]
 FRENOS=('c2','f4') # ahi la musica se queda sin pilas con la voz
 FRASES=dict(
@@ -57,12 +58,4 @@ FRASES=dict(
  h3=[('Esa Nochevieja, la boca me la movió mi ^abuela.',dict(v=1.05,t=.6,g=.4,e=.2,d=.46))],
  h4=[('Y a las doce y un ^segundo...',dict(v=.98,t=.2,crece=(-1,1),d=.46)),('apareció.',dict(v=.94,t=.8,g=1.4,e=.5,d=.85))],
  h5=[('Y por una vez, se lo dije ^yo:',dict(v=.96,g=-.4,e=-.1,d=.40)),('«Has ^tardado.»',dict(v=.90,g=-.8,e=-.4,d=1.50))],
- # la meta: vuelve el misterio, ahora con el que mira; y el secreto que se le escapa
- i1=[('¿Y el ^número de la torre?',dict(v=1.02,t=.5,g=.2,e=.1,d=.36)),('Sois ^vosotros.',dict(v=.92,g=-.5,e=-.2,cueva=.10,d=.44))],
- i2=[('El Reloj también os !ve.',dict(v=.90,g=-.8,e=-.3,cueva=.10,d=.52))],
- i3=[('Tenemos ^cuatro suscriptores.',dict(v=.94,t=.1,g=-.4,e=-.2,d=.40)),('Una es mi ^abuela.',dict(v=1.05,t=.7,g=.4,e=.2,d=.42))],
- i4=[('Y hace falta llegar a ^mil.',dict(v=1.0,t=.4,g=.5,e=.3,crece=(-1,1.5),d=.34))],
- i5=[('Cuando ^lleguemos...',dict(v=.98,t=.3,g=.1,e=.1,crece=(-1,1),d=.36)),('el pueblo !entero va a ^cambiar.',dict(v=1.0,t=.4,g=1.0,e=.5,d=.46))],
- i6=[('Ya está ^hecho.',dict(v=1.0,t=.3,g=-.5,e=-.2,d=.30)),('Pero el alcalde no me deja ^enseñarlo.',dict(v=1.06,t=.5,g=.5,e=.3,d=.40))],
- i7=[('Solo digo que hay una noria gigante...',dict(v=1.0,t=.3,g=-.5,e=-.2,d=.30)),('y que ^vuela.',dict(v=.96,t=.6,g=.4,e=.3,d=.48))],
- i8=[('^Suscríbete...',dict(v=1.0,t=.6,g=.7,e=.4,d=.34)),('y lo ^destapamos.',dict(v=1.0,t=.6,g=1.1,e=.6,crece=(0,2),d=1.1))])
+ **FRASES_CIERRE)

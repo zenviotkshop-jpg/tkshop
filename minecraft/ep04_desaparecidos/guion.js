@@ -3,6 +3,7 @@
 // -> cada lado cree que el desaparecido es el otro -> en el otro lado siguen comiendose las doce por miedo a desaparecer, y por eso no vuelven -> dejarse una alli es la forma de volver
 // -> Tuga no pasa de tres sin Turbo, por eso es quien cae en la cuenta -> Turbo se deja la suya a proposito esa misma noche para ir a buscarlo y se cruzan -> hay que esperar a la Nochevieja siguiente.
 // Pistas del principio y donde se explican: plato con una uva (g3) - pan (e2) - columpio (h2) - Reloj (e5) - nota quemada (e6, f2, h1) - Luna y Benidorm (g1).
+import {CIERRE} from '../motor/cierre_guion.js';
 export const LINEAS=[
  ['a1','En este pueblo, si no te comes las *doce uvas... *!desapareces.',.30],
  ['a2','Suena la última campanada y... *!¡puf! Solo queda tu *plato. Con *una uva.',.42],
@@ -44,13 +45,5 @@ export const LINEAS=[
  ['h3','Esa Nochevieja, la boca me la movió mi *abuela.',.45],
  ['h4','Y a las doce y un segundo... *apareció.',.80],
  ['h5','Y por una vez, se lo dije yo: «Has *tardado.»',1.75],
- // cierre, con la historia ya acabada: el Reloj es el unico que ve a los que no ve nadie... y tambien ve a los espectadores. La meta y el pueblo nuevo (motor/pueblo_nuevo.js), tapado y censurado; ~ = lo que tapa el pitido
- ['i1','¿Y el *número de la torre? Sois *vosotros.',.42],
- ['i2','El Reloj también os *!ve.',.50],
- ['i3','Tenemos *!cuatro suscriptores. Una es mi *abuela.',.42], // el numero tiene que ser el de motor/canal.json
- ['i4','Y hace falta llegar a *mil.',.30],
- ['i5','Cuando lleguemos... el pueblo entero va a *cambiar.',.50],
- ['i6','Ya está hecho. Pero el alcalde no me deja *!enseñarlo.',.40],
- ['i7','Solo digo que hay una ~no|ria ~|gigante... y que *vuela.',.50],
- ['i8','*Suscríbete... y lo *destapamos.',1.2],
+ ...CIERRE
 ];
