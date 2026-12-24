@@ -60,7 +60,9 @@ FRASES=dict(
  # la meta: vuelve el misterio, ahora con el que mira; y el secreto que se le escapa
  i1=[('¿Y el ^número de la torre?',dict(v=1.02,t=.5,g=.2,e=.1,d=.36)),('Sois ^vosotros.',dict(v=.92,g=-.5,e=-.2,cueva=.10,d=.44))],
  i2=[('El Reloj también os !ve.',dict(v=.90,g=-.8,e=-.3,cueva=.10,d=.52))],
- i3=[('Cuando seáis ^mil...',dict(v=1.0,t=.3,g=.2,e=.1,crece=(-1,1),d=.38)),('el pueblo !entero va a ^cambiar.',dict(v=1.0,t=.4,g=1.0,e=.5,d=.46))],
- i4=[('Ya está ^hecho.',dict(v=1.0,t=.3,g=-.5,e=-.2,d=.30)),('Pero el alcalde no me deja ^enseñarlo.',dict(v=1.06,t=.5,g=.5,e=.3,d=.40))],
- i5=[('Solo digo que hay una noria gigante...',dict(v=1.0,t=.3,g=-.5,e=-.2,d=.30)),('y que ^vuela.',dict(v=.96,t=.6,g=.4,e=.3,d=.48))],
- i6=[('^Suscríbete...',dict(v=1.0,t=.6,g=.7,e=.4,d=.34)),('y lo ^destapamos.',dict(v=1.0,t=.6,g=1.1,e=.6,crece=(0,2),d=1.1))])
+ i3=[('Tenemos ^cuatro suscriptores.',dict(v=.94,t=.1,g=-.4,e=-.2,d=.40)),('Una es mi ^abuela.',dict(v=1.05,t=.7,g=.4,e=.2,d=.42))],
+ i4=[('Y hace falta llegar a ^mil.',dict(v=1.0,t=.4,g=.5,e=.3,crece=(-1,1.5),d=.34))],
+ i5=[('Cuando ^lleguemos...',dict(v=.98,t=.3,g=.1,e=.1,crece=(-1,1),d=.36)),('el pueblo !entero va a ^cambiar.',dict(v=1.0,t=.4,g=1.0,e=.5,d=.46))],
+ i6=[('Ya está ^hecho.',dict(v=1.0,t=.3,g=-.5,e=-.2,d=.30)),('Pero el alcalde no me deja ^enseñarlo.',dict(v=1.06,t=.5,g=.5,e=.3,d=.40))],
+ i7=[('Solo digo que hay una noria gigante...',dict(v=1.0,t=.3,g=-.5,e=-.2,d=.30)),('y que ^vuela.',dict(v=.96,t=.6,g=.4,e=.3,d=.48))],
+ i8=[('^Suscríbete...',dict(v=1.0,t=.6,g=.7,e=.4,d=.34)),('y lo ^destapamos.',dict(v=1.0,t=.6,g=1.1,e=.6,crece=(0,2),d=1.1))])

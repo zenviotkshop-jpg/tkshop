@@ -9,7 +9,7 @@ FX=dict(dong=(lambda:campana(116.5,4),-4),puf=(puf,-6),bote=(bote,-9),pasitos=(p
  gira=(gira,-12),giran=(giran,-8),clac=(clac,-9),motores=(motores,-9),tela=(tela,-10),pitido=(lambda:pitido(dPi),-7),final=(subida,-7))
 # lo que pesa cada efecto: con 0 o sin poner no suena. Mezcla intermedia: solo los que cuentan la historia y sin pisarse
 PESO=dict(dong=9,puf=8,otrolado=9,estallido=9,aparece=9,palmada=9,llama=7,cortina=8,remolino=7,metra=6,gulp=2,portazo=7,golpe=3,latido=6,bombilla=7,caracol=4,silba=7,chirria=6,tictac=6,masca=3,mascalento=5,fiesta=4,bote=4,boing=6,desliza=3,viento=4,brillo=4,olas=5,tiembla=6,tiza=5,barre=5,cohete=5,aplauso=5,soplido=7,ding=2,toc=2,giran=6,clac=3,motores=8,tela=4,pitido=12,final=9)
-tPi=cuando('pitido')[0]; dPi=fin('i5',6)-tPi                                                                   # tapa «ria gigante»
+tPi=cuando('pitido')[0]; dPi=fin('i7',6)-tPi                                                                   # tapa «ria gigante»
 if M.VOZ is not None: x=np.abs(M.VOZ); q=pitido(dPi); i=int(tPi*SR); M.VOZ[i:i+len(q)]+=q*rms(M.VOZ[x>x.max()*.08])*.62; PESO['pitido']=0 # con voz, el pitido va en la pista de la voz: la musica se aparta igual
 M.efectos(FX,PESO,sep=1.5,centro=('dong','puf','otrolado','estallido','aparece','latido','pitido','motores','final'))
 primero=lambda ef,a,b,si:(cuando(ef,a,b) or [si])[0]
@@ -111,18 +111,20 @@ for i,g,r in((TR,.46,0),(CL,.32,12),(CE,.26,12)): toca(tFn,tI1-.02,FIN,nf,i,g,-.
 for k,(b,c) in enumerate(((43,(59,62,65)),(43,(59,62,65)),(48,(60,64,67)),(43,(59,62,65)))): pon(tFn+k*nf,tuba(b,.3),.46); [pon(tFn+(k+.5)*nf,pizz(m,.3),.26,.3) for m in c]
 tu=tFn+4*nf; pon(tu,platillo(),.26,.2); pon(tu,tuba(36,.9),.55); pon(tu,colchon((48,55,64,72),max(.5,tI1-tu+.10)),.044); cen(tu,(84,88,91,96),.07,.34,CE)
 # ---- 9. El marcador: vuelve el tema del Reloj; y cuando se ve el bulto, el cancan de los hermanos con sintetizadores, sonando debajo de la lona ----
-tVs=ini('i1',6)-.10; tI2=ini('i2')-.10; tI3=ini('i3')-.08; tBu=ini('i3',3)-.08; tI4=ini('i4')-.10; tMy=ini('i4',3)-.06; tI5=ini('i5')-.08; tVl=ini('i5',7)-.08; tI6=ini('i6')-.10; tDs=ini('i6',1)-.06; fPi=tPi+dPi
+tVs=ini('i1',6)-.10; tI2=ini('i2')-.10; tI3=ini('i3')-.08; tAu=ini('i3',3)-.06; tI4=ini('i4')-.08; tI5=ini('i5')-.08; tBu=ini('i5',2)-.08; tI6=ini('i6')-.10; tMy=ini('i6',3)-.06; tI7=ini('i7')-.08; tVl=ini('i7',7)-.08; tI8=ini('i8')-.10; tDs=ini('i8',1)-.06; fPi=tPi+dPi
 gruta(tI1,tVs-.03,.30,.27,g=.50,caj=.14); M.silencio(tVs-.02,tVs+.34); cama(tVs+.34,tI2+.05,(33,45,51,57),.040); pon(tVs+.36,caja(88,1.4),.26,.2)
 gruta(tI2,tI3-.05,.40,.38,tr=0,ins=TU,g=.66,baj=0,g2=.34,caj=.12)
-q=tI3; pon(q,redoble(max(.4,tBu-.03-q)),.30); cama(q,tBu,(43,50,55,59,65),.036); [pon(q+k*(tBu-q)/7,pizz(m,.4),.40,-.2+.07*k) for k,m in enumerate((55,59,62,65,67,71,74))]
+n=(tAu-.06-tI3)/4; [(pon(tI3+k*n,tuba(b,.4),.50),pon(tI3+k*n,clarinete(b+24,n*.8),.26,-.2)) for k,b in enumerate((48,47,46,45))]                  # cuatro notas, que bajan: somos cuatro
+chiringuito(tAu,tI4-.05)                                                                                       # la abuela trae su musica, la de Benidorm
+q=tI4; pon(tI5,redoble(max(.4,tBu-.03-tI5)),.30); cama(q,tBu,(43,50,55,59,65),.036); [pon(q+k*(tBu-q)/7,pizz(m,.4),.40,-.2+.07*k) for k,m in enumerate((55,59,62,65,67,71,74))]
 FU=np.zeros((M.N,2)); futuro(tBu,M.D,.236,FU); pon(tBu,platillo(),.24,.2); pon(tBu,tuba(36,1.0),.55)
-M.tapada(FU,[(0,.16),(tI4,.16),(tI4+.40,.72),(tMy-.02,.80),(tMy+.20,.10),(tI5,.16),(tPi-.05,.66),(tPi,.02),(fPi,.02),(fPi+.15,.30),(tVl+.4,.40),(tI6,.34),(tDs,.45),(M.D-.45,1),(M.D,1)])
-solemne(tMy+.12,tI5-.06,.24,g=.34); M.silencio(tPi-.01,fPi-.02); cen(tI6+.28,(76,79,84,88),.06,.34,CE)
+M.tapada(FU,[(0,.16),(tI6,.16),(tI6+.40,.72),(tMy-.02,.80),(tMy+.20,.10),(tI7,.16),(tPi-.05,.66),(tPi,.02),(fPi,.02),(fPi+.15,.30),(tVl+.4,.40),(tI8,.34),(tDs,.45),(M.D-.45,1),(M.D,1)])
+solemne(tMy+.12,tI7-.06,.24,g=.34); M.silencio(tPi-.01,fPi-.02); cen(tI8+.28,(76,79,84,88),.06,.34,CE)
 # el otro lado, con la cinta un poco floja
 for a,b in((tSo,tA3),(tB2,tPn),(tB3,tB4),(tB5,tQu),(tOt,tE3-.1),(tE5,tRe),(tE6,tAr),(tE7,tRm),(tG3,tG4),(df+.3,tH1)): M.floja(a,b)
 # cuanto tiene que sonar cada tramo (dB): lo de dar miedo, bajito; la accion y las fiestas, arriba
 M.niveles([(0,-1.5),(tDe,-4),(tA2,0),(tSo,-4.5),(tA3,-1),(tAl,.5),(tLu,-2.5),(tAb,0),(tBe,1.5),(tA4,-3),(tB1,-2.5),(tB2,-4),(tPn,-2),(tB3,-4),(tB4,-1.5),(tB5,-3),(tQu,0),(tC1,1.5),(tC2,.5),(tC3,1),(tCa,0),(tD2,2),(tD3,-6),(tYo,-4.5),
  (tD4,-2),(tE1,-3.5),(tNa,-7),(tOl,-2.5),(tE3,2),(tE4,-3),(tSi,1),(tE5,-2.5),(tAq,0),(tRe,-.5),(tE6,-2.5),(tAr,.5),(tE7,-2.5),(tNs,-.5),(tF1,-1),(tRm,0),(tEr,-2.5),(tF2,0),(tDo,1),(tF3,0),(tCo,-3),(tF4,-.5),(tQp,1),(tMi,-3),(tVo,1.5),(tF8,1),(tNd,2.5),
  (tG1,3),(tG2,1),(tUn,-5.5),(tG3,-4.5),(tG4,-1),(tSe,-4.5),(tPr,-3.5),(tH1,-1.5),(tH2,-2),(tWi,0),(tH3,1),(tH4,0),(tAp,3),(tH5,-2.5),(tHa,-5.5),(tFn,3),
- (tI1,-.5),(tVs,-5),(tI2,-2.5),(tI3,0),(tBu,2),(tI4,1.5),(tMy,.5),(tI5,.5),(tVl,1.5),(tI6,1),(tDs,3)])
+ (tI1,-.5),(tVs,-5),(tI2,-2.5),(tI3,-2.5),(tAu,.5),(tI4,-1),(tI5,.5),(tBu,2),(tI6,1.5),(tMy,.5),(tI7,.5),(tVl,1.5),(tI8,1),(tDs,3)])
 M.termina()

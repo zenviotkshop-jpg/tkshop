@@ -47,8 +47,10 @@ export const LINEAS=[
  // cierre, con la historia ya acabada: el Reloj es el unico que ve a los que no ve nadie... y tambien ve a los espectadores. La meta y el pueblo nuevo (motor/pueblo_nuevo.js), tapado y censurado; ~ = lo que tapa el pitido
  ['i1','¿Y el *número de la torre? Sois *vosotros.',.42],
  ['i2','El Reloj también os *!ve.',.50],
- ['i3','Cuando seáis *mil... el pueblo entero va a *cambiar.',.50],
- ['i4','Ya está hecho. Pero el alcalde no me deja *!enseñarlo.',.40],
- ['i5','Solo digo que hay una ~no|ria ~|gigante... y que *vuela.',.50],
- ['i6','*Suscríbete... y lo *destapamos.',1.2],
+ ['i3','Tenemos *!cuatro suscriptores. Una es mi *abuela.',.42], // el numero tiene que ser el de motor/canal.json
+ ['i4','Y hace falta llegar a *mil.',.30],
+ ['i5','Cuando lleguemos... el pueblo entero va a *cambiar.',.50],
+ ['i6','Ya está hecho. Pero el alcalde no me deja *!enseñarlo.',.40],
+ ['i7','Solo digo que hay una ~no|ria ~|gigante... y que *vuela.',.50],
+ ['i8','*Suscríbete... y lo *destapamos.',1.2],
 ];
