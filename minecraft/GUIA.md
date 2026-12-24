@@ -188,7 +188,7 @@ Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio 
 3. Poner los suscriptores del día en `motor/canal.json` (ver «El contador» en el apartado 2).
 4. Revisión rápida: `scripts/hoja.sh ep02_ojeras planos hoja.png` (todos los planos en segundos). También planos sueltos y en qué momento de cada uno: `"planos:9-20"`, `"planos:13:.1;18-20:.3,.8"`.
 5. Fotogramas: `scripts/render_final.sh ep02_ojeras <carpeta>` (de 10 a 20 minutos; si se corta, sigue donde iba, y si cambia algo del guion basta con borrar los fotogramas desde ese momento). Si solo se retocan planos sueltos, `scripts/cambian.py ep02_ojeras <carpeta> -q` busca cuáles han cambiado y quita sus fotogramas; al volver a lanzar el render se hacen solo esos. El motor no pinta lo que no se ve: las caras de los bloques van de cerca a lejos, el cielo al final, la sombra de los decorados se guarda mientras no cambie y el desenfoque solo lee las muestras que cuentan. Es el doble de rápido con la misma imagen.
-6. Vídeo: `scripts/montar.sh ep02_ojeras <carpeta> <salida> [ep02_ojeras/voz.wav]`. Saca dos versiones: con música y sin música, esta última para ponerle encima un sonido de TikTok.
+6. Vídeo: `scripts/montar.sh ep02_ojeras <carpeta> <salida> [ep02_ojeras/voz.wav]`. Saca dos versiones: con música y sin música, esta última para ponerle encima un sonido de TikTok. Después, `scripts/revisa.sh <vídeo>`: formato, volumen, cortes en negro y fotogramas congelados.
 
 `motor/` es común a todos los episodios: `texturas.js`, `mundo.js` (bloques), `luz.js`, `pueblo.js` (plaza, reloj, día/noche), `personajes.js` (reparto y expresiones), `ojeras.js` (el monstruo), `post.js` (cámara, color y sepia), `montaje.js` (tiempos y subtítulos) y `sonido.py` (instrumentos y efectos).
 
