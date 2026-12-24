@@ -16,7 +16,7 @@ export class Post{
   this.mFin=M(`uniform sampler2D sc,bk,b0,b1,b2;uniform float viejo,onda,expo,sat,cont,vin,T,blo,neg,flash;uniform vec3 tin;uniform vec2 cen;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
   void main(){vec4 s=texture2D(sc,v),k=texture2D(bk,v);vec3 c=mix(s.rgb,k.rgb,smoothstep(.06,.22,k.a));c+=(texture2D(b0,v).rgb*.5+texture2D(b1,v).rgb*.6+texture2D(b2,v).rgb*.7)*blo;
   c*=expo;c=c*(1.+c*.12)/(1.+c*.62);c=pow(max(c,0.),vec3(1./2.2));float l=dot(c,vec3(.299,.587,.114));
-  c=mix(vec3(l),c,sat);c=mix(c,c*c*(3.-2.*c),cont);c*=tin;
+  c=clamp(mix(vec3(l),c,sat),0.,1.);c=mix(c,c*c*(3.-2.*c),cont);c*=tin;
   vec2 q=(v-cen)*vec2(.5625,1.);float w=viejo*(1.-smoothstep(onda-.06,onda,length(q)));float keep=1.-clamp(s.a,0.,1.);w*=1.-smoothstep(.2,.6,keep);
   l=dot(c,vec3(.33,.55,.12));vec3 sp=pow(l,1.05)*vec3(1.05,.94,.76)+vec3(.035,.022,.0);sp+=(h(floor(v*vec2(540.,960.))+floor(T*12.))-.5)*.09;float ry=h(vec2(floor(T*8.),floor(v.x*180.)));sp+=step(.9965,ry)*.10;sp*=1.-.35*pow(length((v-.5)*vec2(1.,1.1))*1.35,3.);c=mix(c,sp,w);
   if(viejo>0.&&onda<1.4){float e=smoothstep(.05,0.,abs(length(q)-onda+.02));c+=e*vec3(1.,.85,.5)*.8;}

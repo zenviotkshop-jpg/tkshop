@@ -51,9 +51,10 @@ El mundo puede ser absurdo, pero cumple sus propias reglas. Antes de animar nada
 - **Protagonista: Tuga**, una tortuga con gorro de fiesta. Es *lentísimo*, y en cada historia la lentitud es el problema y luego la solución.
 - **Aliado fijo:** **Turbo**, su hermano (tortuga naranja, cinta roja, gafas, dorsal 1 y bufanda azul): el más rápido del pueblo, pero a Tuga siempre lo espera. **Disponible:** Cuatro, la oveja con cencerro.
 - **El Ojeras:** el gigante azul. Ya es amigo del pueblo; puede volver a salir como vecino.
+- **El Reloj** (`motor/reloj.js`): la torre de la plaza, con ojos, cejas, boca y lengua. Come uvas y es tramposo, pero acaba alimentado con turrón; puede volver a salir.
 - **El Alcalde** (chistera y banda): cuelga los carteles y las reglas. Personaje cómico, no el malo por defecto.
 - **Secundarios:** la Abuela (moño y gafas), el Panadero, el Pastor (sombrero de paja), el Abuelo (en blanco y negro).
-- **Escenarios ya hechos** (se pueden reutilizar): plaza con torre-reloj (de noche, al atardecer y de día), habitaciones, comedor, balcón del ayuntamiento, bosque nevado, montaña con la cueva arriba, cueva con 43 camitas y cama gigante, interior del saco y campanario.
+- **Escenarios ya hechos** (se pueden reutilizar): plaza con torre-reloj (de noche, al atardecer y de día), habitaciones, comedor, balcón del ayuntamiento, bosque nevado, montaña con la cueva arriba, cueva con 43 camitas y cama gigante, interior del saco, campanario, plaza en primavera, verano, otoño e invierno (`plaza(estacion)` en `ep03_uvas/main.js`), comedor de la abuela, clase y playa.
 - **Truco propio:** en el «año viejo» todo es sepia menos el objeto importante, que conserva su color.
 - Todo es original: texturas, personajes, música y efectos se generan por código. No se usa ningún archivo, logo ni nombre de Minecraft. No poner «Minecraft» en el nombre del canal ni como marca.
 
@@ -61,7 +62,7 @@ El mundo puede ser absurdo, pero cumple sus propias reglas. Antes de animar nada
 
 | # | Gancho (primera frase) | Lo gigante | La regla | Giro: lo lento gana |
 |---|---|---|---|---|
-| **1** | En este pueblo, si no te comes las doce uvas a tiempo, te quedas en el año viejo. | Torre-reloj con cara | No dejes de masticar | En el año viejo el reloj va al revés: solo sale quien come despacio. **Caduca el 31 de diciembre** |
+| **1** | En este pueblo, si en Nochevieja te dejas una uva, te quedas de piedra. Un mes entero. | Torre-reloj con cara, que se come las uvas que sobran | El primero que parpadea, pierde | Tuga se pasa nueve meses al año de estatua: es el único que sabe no parpadear, y gana al Reloj a miradas. **Animada; falta la voz.** Hay que publicarla antes del 31 de diciembre |
 | **2** | En este pueblo, si tu carta a los Reyes llega tarde… te toca ser el camello. | Camello del tamaño de la iglesia | Que no te oiga ningún niño | Los camellos rápidos despiertan a todo el mundo. Tuga es tan lento que no hace ni un ruido: es el mejor camello en mil años. **Para el 5 de enero** |
 | **3** | En este pueblo hay un pozo que contesta. Le preguntas algo y te responde tu yo de mañana. | Pozo sin fondo con ojos | Una pregunta al día | Un día el pozo no contesta a nadie. A Tuga sí: su respuesta venía con tres días de retraso |
 | **4** | En este pueblo no se paga con dinero. Se paga con recuerdos. | Tienda con millones de frascos | No vendas a tu familia | La abuela compró un piano y ya no me conoce. Tuga tarda tanto en olvidar que conserva el recuerdo que lo devuelve todo |
@@ -72,9 +73,9 @@ El mundo puede ser absurdo, pero cumple sus propias reglas. Antes de animar nada
 | **9** | En este pueblo, si no te quitas la máscara antes de las doce, se te queda para siempre. | Máscara gigante en la iglesia | Doce en punto | Mi madre lleva la suya desde 1987 y nadie se había dado cuenta. **Para carnaval (9 de febrero de 2027)** |
 | **10** | En este pueblo, una vez al año, sacamos a los vivos a pasear en ataúd. | Procesión de cien ataúdes | No te duermas dentro | Tuga se duerme. **Base real:** romería de Santa Marta de Ribarteme (Pontevedra), 29 de julio |
 
-**Hecho:** «El Ojeras» (Nochebuena), en `ep02_ojeras/`.
+**Hecho:** «El Ojeras» (Nochebuena), en `ep02_ojeras/`. **Animada, a falta de la voz:** «Las doce uvas» (Nochevieja), en `ep03_uvas/`.
 
-**Orden recomendado:** 1 → 2 → 3. Las dos primeras tienen fecha; la 3 es la mejor sin fecha.
+**Orden recomendado:** 2 (tiene fecha: 5 de enero) → 3, que es la mejor sin fecha.
 
 ## 4. Guiones
 
@@ -108,22 +109,38 @@ El mundo puede ser absurdo, pero cumple sus propias reglas. Antes de animar nada
 
 **A quién se le coge cariño:** a Turbo, que siempre espera a Tuga (se lo llevaron por esperarlo y la última frase es que lo volvió a esperar), y al Ojeras. **No hay malo.** **Objeto que cuenta la historia:** la bufanda de Turbo. **Escenarios:** plaza, habitaciones, comedor, bosque, montaña, cueva de las 43 camitas y mesa de Navidad.
 
-### «Las doce uvas» (Nochevieja, ~90 s, animados los primeros 36 s)
+### «Las doce uvas» (Nochevieja, ~2 min, animado entero)
 
-> **Pendiente antes de animarla:** pasarla por las seis preguntas del apartado 1. Además se parece demasiado a «El Ojeras»: gente atrapada, las mismas cuarenta y tres personas y el plato de más en la mesa. Hay que cambiar el centro de la historia.
+> En este pueblo, si en Nochevieja te dejas una uva... te quedas de piedra. Un mes entero. Porque cada uva es un mes.
+>
+> Al alcalde se le cayó la de abril. Y en abril... lo usamos de perchero. Mi abuela se deja la de marzo a propósito. Es su cumpleaños. Lleva diez años teniendo setenta y nueve. ¿Y los niños? Se dejan la de septiembre. Todos.
+>
+> Las uvas que sobran se las come el Reloj. Por eso toca tan rápido: con prisas... siempre se cae alguna.
+>
+> Mi hermano Turbo se come las doce en dos segundos. Yo soy Tuga. Y mastico despacio. En doce campanadas... me da tiempo a tres. Enero, febrero y marzo. Y el uno de abril... me quedo de piedra. Nueve meses. Sin moverme. Sin parpadear. Nunca he visto el verano.
+>
+> Pero cada Nochevieja me despierto con arena en los pies. Es Turbo. Todos los agostos me lleva a la playa... por si me despierto.
+>
+> Así que este año solo quería una cosa: llegar a la octava uva. Agosto. Primera campanada: me desperté. Segunda: bostecé. Tercera: terminé de bostezar. Y el Reloj ya se estaba relamiendo.
+>
+> Entonces me llegó una idea. La tuve hace seis años. ¿Sabes cuando en clase miras el reloj... y el tiempo no pasa? Es que el reloj te está mirando a ti. Lo miré fijamente. Me miró. Y se paró. El primero que parpadea, pierde. Nadie había aguantado ni un minuto. Yo... llevo años entrenando.
+>
+> Me sopló. Me sacó la lengua. Se puso bizco. Y yo... nada. Pero no podía mirar las uvas. Me las fue dando Turbo. Una a una. El más rápido del pueblo... esperando a que yo masticara. Abril. Mayo. Junio. Nunca había llegado tan lejos. Con tanto esperar, los niños se comieron hasta la de septiembre. Y con la última en la boca... parpadeé.
+>
+> ¡Feliz año! Ese año empezó a la una y media. Y no sobró ni una uva. El Reloj se quedó sin cenar. Así que le dimos turrón. Del duro. Todavía está masticando.
+>
+> En marzo, mi abuela cumplió ochenta. Y en agosto... vi el mar. Turbo me preguntó si me gustaba. Le contesté en octubre.
 
-> En este pueblo, si no te comes las doce uvas a tiempo... te quedas en el año viejo. Doce campanadas. Doce uvas. Al panadero se le cayó una... y sigue en 2012, esperando el fin del mundo. Por eso el alcalde se las toma peladas... ¡y mi abuela, con embudo! Solo hay una regla: pase lo que pase... no dejes de masticar.
->
-> Yo soy Tuga, y soy el más lento de todo el pueblo. Una vez tardé tres días en comerme un bocadillo. Y este año, justo antes de la primera campanada, miré mi plato... y solo había once. Alguien me había robado la última.
->
-> Era mi abuelo. Se quedó en el año viejo la noche en que yo nací. Sonó la última campanada... y todo el pueblo se quedó sin color. Había cuarenta y tres personas. Todas las que alguna vez llegaron tarde.
->
-> «Te la robé yo», me dijo. «Aquí el reloj va al revés: cuanto más rápido comes, más atrás te quedas. Necesitábamos a alguien que no supiera darse prisa». Así que les enseñé mi técnica secreta. La del bocadillo. Cuarenta y tres personas masticando... muy... despacito. Y la campana sonó al revés.
->
-> Volvimos el uno de enero, a las doce y cuarto. Mi abuela llevaba años poniendo un plato de más. Esa noche, por fin, no sobró ninguno.
+**La lógica, en cadena:** cada uva es un mes → la que te dejas, ese mes eres una estatua → el Reloj vive de las que sobran, y por eso toca con prisas → Tuga mastica tan despacio que solo le da tiempo a tres: es estatua de abril a diciembre y nunca ha visto el verano → por eso es el único entrenado para no parpadear → un reloj al que miras te mira a ti, y mientras te mira se le olvida tocar: es un duelo de miradas → como Tuga no puede apartar los ojos, las uvas se las da Turbo → con el Reloj parado nadie tiene prisa y no sobra ninguna → al Reloj, que se queda sin cenar, le dan turrón.
+
+**A quién se le coge cariño:** a Turbo, que lleva cada agosto la estatua de su hermano a la playa «por si se despierta». **El malo:** el Reloj, pero no se le castiga: se le da de cenar. **Objetos que cuentan la historia:** la arena en los pies, el girasol de la maceta (crece y se seca con Tuga de estatua) y los cromos de la pared de la abuela. **Escenarios:** plaza en las cuatro estaciones, comedor de la abuela, clase, playa y fachada del Reloj.
+
+**La música cuenta la historia** (`ep03_uvas/mix.py`, todo de dominio público): Turbo tiene el cancán de Offenbach a toda velocidad y Tuga *el mismo* lentísimo, con tuba; cuando Turbo le da las uvas una a una, su tema va por fin al paso de Tuga. El Reloj es «En la gruta del rey de la montaña» (Grieg), que se acelera. El verano es la Gymnopédie n.º 1 de Satie. El cumpleaños feliz de la abuela se atasca cada año en el mismo compás y solo termina cuando cumple ochenta. La octava uva suena en la octava nota.
+
+**Texto para publicarlo:** «¿Qué mes te saltarías tú? 🍇 #nochevieja #uvas #historias #animacion»
 
 ## 5. Cómo se hace un episodio
-Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo:
+Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio nuevo, copiar la forma de `ep03_uvas`**, que usa las piezas comunes: `motor/rodaje.js` (cámara, focos, partículas, reparto y bucle de pintado) y `motor/mezcla.py` (tope de los efectos, música que se aparta con la voz, silencios y frenos). Así cada episodio solo escribe guion, atrezo, planos y música. `scripts/repasa_musica.py <ep>` mide la mezcla frase a frase, porque aquí no se puede oír.
 1. Guion en `ep02_ojeras/guion.js` (`*` = palabra en verde, `*!` = en rojo).
 2. Voz, en dos pasos. No gasta créditos y sale siempre igual:
    - `python3 scripts/fonemas.py ep02_ojeras <mp3 o grabación de pantalla> <carpeta cmusphinx-es-5.2>` busca cada palabra y cada sonido. Crea `voz_original.wav` y `voz_fonemas.json`. Solo hace falta una vez por grabación.

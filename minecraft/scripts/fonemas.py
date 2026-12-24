@@ -37,6 +37,20 @@ def linea(a):
         d.start_utt(); d.process_raw(raw,full_utt=True); d.end_utt()
         if q==0: d.set_alignment()
     return [(int(w.name[1:-1]),[(p.name,ini+p.start*.01,ini+(p.start+p.duration)*.01) for p in w]) for w in d.get_alignment() if re.fullmatch(r'p\d+q',w.name)]
+def por_silencios(ps,ini,fin,act,T): # reparte las frases de una linea entre los trozos hablados: (primera palabra, ultima, desde, hasta). None si no hay bastantes silencios
+    cor=[i+1 for i,w in enumerate(ps[:-1]) if re.search(r'[.:!?…]["»]?$',w)]; F=list(zip([0]+cor,cor+[len(ps)])); m=len(F)
+    if m<2: return None
+    z=~act[int(ini/T):int(fin/T)]; b=np.flatnonzero(np.diff(np.concatenate([[0],z.astype(int),[0]]))).reshape(-1,2)*T+ini; H=[(p,q) for p,q in b if p>ini+.2 and q<fin-.16 and q-p>=.14]
+    if len(H)<m-1: return None
+    n=np.array([sum(len(sonidos(limpia(w))) for w in ps[i:j]) for i,j in F],float); habla=lambda p,q:float(act[int(p/T):int(q/T)].sum())*T; r=habla(ini,fin)/n.sum(); C={(0,-1):(0.,())} # programacion dinamica: que m-1 silencios separan las frases
+    for k in range(m):
+        N={}
+        for (kk,h),(c,v) in C.items():
+            for g in (range(h+1,len(H)) if k<m-1 else [len(H)]):
+                p=H[h][1] if h>=0 else ini; q=H[g][0] if g<len(H) else fin; e=n[k]*r; co=c+(habla(p,q)-e)**2/e-(.25*min(H[g][1]-H[g][0],.6) if g<len(H) else 0)
+                if co<N.get((k+1,g),(1e9,))[0]: N[(k+1,g)]=(co,v+((p,q),))
+        C=N
+    v=min(C.values())[1]; return [(i,j,p,q) for (i,j),(p,q) in zip(F,v)]
 if __name__=='__main__':
     ep,au,M=sys.argv[1:4]; L=alinear.guion(ep); SR=44100; x=alinear.abre(au,SR); x=x/np.abs(x).max()*.9; h=int(.005*SR); e=np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1)); ref=np.percentile(e[e>0],92); k=np.flatnonzero(e>ref*.02); a0,b0=max(0,k[0]*h-int(.15*SR)),min(len(x),k[-1]*h+int(.4*SR)); x=x[a0:b0]; sal=f'{ep}/voz_original.wav'
     w=wave.open(sal,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(np.round(np.clip(x,-1,1)*32767).astype(np.int16).tobytes()); w.close()
@@ -44,6 +58,13 @@ if __name__=='__main__':
     for l in L: ps=[re.sub(r'\*!?','',q) for q in l[1].split(' ')]; J.append((sal,ps,round(max(0,a[n]-.12),2),round(float(b[n+len(ps)-1])+.12,2),M)); n+=len(ps)
     with ProcessPoolExecutor(4) as ex: R=list(ex.map(linea,J))
     e=np.sqrt(np.convolve(x**2,np.ones(221)/221,'same'))[::44]; T=44/SR; act=e>ref*.035; S=[]
+    # segunda pasada: cada frase por separado, entre silencio y silencio (con la linea entera, a veces una palabra se cuela al otro lado de la pausa)
+    K=[(n,t) for n,j in enumerate(J) for t in (por_silencios(j[1],j[2],j[3],act,T) or [])]
+    with ProcessPoolExecutor(4) as ex: R2=list(ex.map(linea,[(sal,J[n][1][i:j],round(max(0,p-.08),2),round(q+.10,2),M) for n,(i,j,p,q) in K]))
+    for n in dict.fromkeys(n for n,_ in K):
+        z=[(t,r) for (k,t),r in zip(K,R2) if k==n]
+        if all(len(r)==t[1]-t[0] for t,r in z): R[n]=[(t[0]+i,f) for t,r in z for i,f in r]
+        else: print('segunda pasada sin exito:',L[n][0])
     for l,(_,ps,*_r),r in zip(L,J,R):
         assert len(r)==len(ps),(l[0],'no se ha podido colocar')
         for i,f in r: F=[q[0] for q in f]; S.append(dict(l=l[0],w=ps[i],f=[[n,round(p,3),round(q,3)] for n,p,q in f],t=tonica(limpia(ps[i]),F)))

@@ -20,7 +20,7 @@ const lin='pow(tx.rgb,vec3(2.2))';
 export const matMundo=arr=>new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,uniforms:{...G,uArr:{value:arr}},side:THREE.DoubleSide,
  vertexShader:`in float capa;in vec3 tinte;in vec3 luces;out vec3 vN,vW,vT,vL;out vec2 vU;flat out float vC;void main(){vN=normal;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vT=tinte;vL=luces;vU=uv;vC=capa;gl_Position=projectionMatrix*viewMatrix*w;}`,
  fragmentShader:`precision highp sampler2DArray;${COM.replaceAll('texture2D','texture')}uniform sampler2DArray uArr;uniform float uEmK;in vec3 vN,vW,vT,vL;in vec2 vU;flat in float vC;out vec4 o;void main(){vec4 tx=texture(uArr,vec3(vU,vC));if(tx.a<.5)discard;vec3 a=${lin}*pow(vT,vec3(2.2));float lum=max(tx.r,max(tx.g,tx.b));float e=vL.z*uEmK*smoothstep(.6,.95,lum);vec3 c=ilumina(a,normalize(vN),vW,vL.x,vL.y,e,vec3(0.),0.);o=vec4(niebla(c,vW),1.);}`});
-export const matPieza=(map,o={})=>new THREE.ShaderMaterial({uniforms:{...G,uMap:{value:map},uBL:{value:o.bl??.3},uRim:{value:new THREE.Vector3(...(o.rim||[.25,.35,.7]))},uFill:{value:o.fill??.12},uEm:{value:o.em??0},uKeep:{value:o.keep??1},uCol:{value:new THREE.Vector3(...(o.col||[1,1,1]))},uGris:{value:o.gris??0}},side:THREE.DoubleSide,
+export const matPieza=(map,o={})=>new THREE.ShaderMaterial({uniforms:{...G,uMap:{value:map},uBL:{value:o.bl??.3},uRim:{value:new THREE.Vector3(...(o.rim||[.25,.35,.7]))},uFill:{value:o.fill??.12},uEm:{value:o.em??0},uKeep:{value:o.keep??1},uCol:{value:new THREE.Vector3(...(o.col||[1,1,1]))},uGris:{value:o.gris??0},uPie:{value:-999}},side:THREE.DoubleSide,
  vertexShader:`varying vec3 vN,vW;varying vec2 vU;varying vec3 vI;
  #ifdef USE_INSTANCING_COLOR
  #endif
@@ -32,7 +32,11 @@ export const matPieza=(map,o={})=>new THREE.ShaderMaterial({uniforms:{...G,uMap:
  vI=instanceColor;
  #endif
  vN=normalize(mat3(m)*normal);vec4 w=m*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
- fragmentShader:`${COM}uniform sampler2D uMap;uniform float uBL,uFill,uEm,uKeep,uGris;uniform vec3 uRim,uCol;varying vec3 vN,vW,vI;varying vec2 vU;void main(){vec4 tx=texture2D(uMap,vU);if(tx.a<.5)discard;vec3 a=${lin}*uCol*vI;if(uGris>0.)a=mix(a,vec3(dot(a,vec3(.3,.59,.11))),uGris);vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 c=ilumina(a,n,vW,1.,uBL,uEm,uRim,uFill);gl_FragColor=vec4(niebla(c,vW),uKeep);}`});
+ fragmentShader:`${COM}uniform sampler2D uMap;uniform float uBL,uFill,uEm,uKeep,uGris,uPie;uniform vec3 uRim,uCol;varying vec3 vN,vW,vI;varying vec2 vU;
+ float hh(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+ void main(){vec4 tx=texture2D(uMap,vU);if(tx.a<.5)discard;vec3 a=${lin}*uCol*vI;if(uGris>0.)a=mix(a,vec3(dot(a,vec3(.3,.59,.11))),uGris);vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;float em=uEm;vec3 rim=uRim;
+ if(uPie>-900.){vec2 uvPx=vec2(textureSize(uMap,0));vec2 q=floor(vU*uvPx/2.);float g=hh(vec3(q,3.)),d=vW.y-uPie-(hh(vec3(q,9.))-.5)*.16;if(d<0.){float l=smoothstep(.10,.92,pow(dot(a,vec3(.3,.59,.11)),.42));vec2 b=floor(vU*uvPx/5.);float gr=step(.90,hh(vec3(b,1.)))*step(.35,hh(vec3(q,5.)));a=mix(vec3(.095,.100,.125),vec3(.40,.415,.455),l)*(.88+.20*g)*(1.-.34*gr);rim*=.45;em=0.;}else if(d<.055){a=vec3(1.,.93,.7);em=1.1;}}
+ vec3 c=ilumina(a,n,vW,1.,uBL,em,rim,uFill);gl_FragColor=vec4(niebla(c,vW),uKeep);}`});
 export const matCielo=()=>new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{uA:V3(),uB:V3(),uC:V3(),uStar:{value:1},uGlow:V3(),uGDir:V3(0,.1,-1),uGP:{value:8}},
  vertexShader:`varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}`,
  fragmentShader:`precision highp float;uniform vec3 uA,uB,uC,uGlow,uGDir;uniform float uStar,uGP;varying vec3 vD;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}

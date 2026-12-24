@@ -104,3 +104,73 @@ def aparece(): t=T(1.5); return ruido(1.5,40,260)*np.minimum(1,t/.5)*np.exp(-np.
 def caja(m,d=1.9): f=hz(m);t=T(d); return (np.sin(2*np.pi*f*t)+.30*np.sin(2*np.pi*f*3.0*t)*np.exp(-t*7)+.14*np.sin(2*np.pi*f*5.4*t)*np.exp(-t*16))*np.exp(-t*2.6)*np.minimum(1,t*900)
 def colchon(ms,d): # acorde suave de cuerda
     t=T(d); return sum(sum(np.sin(2*np.pi*hz(m)*k*(1+.0016*np.sin(2*np.pi*(4.7+.3*j)*t))*t+j)/k**1.9 for k in range(1,6)) for j,m in enumerate(ms))*np.minimum(1,t/.35)*np.minimum(1,(d-t)/.35)
+# ---- mas instrumentos ----
+def junta(d,cosas): # varios sonidos en un mismo trozo: [(segundo, sonido, volumen)]
+    y=np.zeros(int(SR*d))
+    for s,x,g in cosas:
+        i=int(s*SR); k=min(len(x),len(y)-i)
+        if k>0: y[i:i+k]+=x[:k]*g
+    return y
+def silba(m,d,desde=None): # silbido humano, con su vibrato y un poco de aire
+    t=T(d); s=m+(0 if desde is None else (desde-m)*np.exp(-t*26)); f=hz(s)*(1+.0065*np.sin(2*np.pi*5.4*t)*np.clip((t-.16)/.25,0,1)); e=np.minimum(1,t/.05)*np.clip((d-t)/.10,0,1); return (np.sin(2*np.pi*np.cumsum(f)/SR)+.05*np.sin(4*np.pi*np.cumsum(f)/SR)+ruido(d,hz(m)*.8,hz(m)*1.3)*.10)*e*.6
+def guitarra(m,d=1.6): # guitarra electrica con palanca de vibrato y eco corto
+    x=pizz(m,d+.1,.25)+.5*pizz(m+12,d+.1,.2); t=T(d); x=np.interp(np.arange(len(t))+np.sin(2*np.pi*5.2*t)*SR*.00022*np.clip(t/.2,0,1),np.arange(len(x)),x); x=np.tanh(x*1.6)*np.exp(-t*.4); e=int(.13*SR); y=x.copy(); y[e:]+=x[:-e]*.30; y[2*e:]+=x[:-2*e]*.12; return y
+def clarinete(m,d=.25): f=hz(m);t=T(d); return sum(np.sin(2*np.pi*f*k*t)*a for k,a in((1,1),(2,.12),(3,.42),(5,.20),(7,.09)))*np.minimum(1,t/.018)*np.clip((d-t)/.03,0,1)*.45
+def trompeta(m,d=.3): f=hz(m)*(1-.012*np.exp(-T(d)*40));t=T(d);ph=2*np.pi*np.cumsum(f)/SR; e=np.minimum(1,t/.03)*np.clip((d-t)/.04,0,1)*(.75+.25*np.exp(-t*8)); return sum(np.sin(ph*k)*(e**(1+k*.22))/k**.95 for k in range(1,9))*.34
+def tambor(): t=T(.16); return ruido(.16,900,7500)*np.exp(-t*30)+.8*np.sin(2*np.pi*np.cumsum(190+90*np.exp(-t*40))/SR)*np.exp(-t*26)
+def redoble(d,sube=1): # redoble de tambor que va creciendo
+    y=np.zeros(int(SR*d)+4000); s=0
+    while s<d-.03: c=ruido(.05,900,7000)*np.exp(-T(.05)*70)*rng.uniform(.75,1); i=int(s*SR); y[i:i+len(c)]+=c*(.25+.75*(s/d)**1.4 if sube else 1); s+=.036
+    return y[:int(SR*d)]
+def platillo(d=1.6): t=T(d); return ruido(d,5200,15000)*np.exp(-t*3.2)*np.minimum(1,t*400)
+# ---- mas efectos ----
+def risa(tonos,d=1.1): # ja-ja-ja de uno o varios
+    y=np.zeros(int(SR*d))
+    for v,f in enumerate(tonos):
+        s=.03*v
+        while s<d-.16: c=garganta([f*1.08*(1-.25*s/d),f*.86*(1-.25*s/d)],[A_,A_],.12,.3)*np.hanning(int(SR*.12)); i=int(s*SR); y[i:i+len(c)]+=c; s+=.15+.012*v
+    return y
+def guija(k=1): return pop(rng.uniform(420,900)*k)*.6+ruido(.16,900,4200)*np.exp(-T(.16)*70)*.7
+def piedra(): # se va volviendo de piedra: crujidos cada vez mas juntos y un golpe sordo
+    y=junta(1.5,[(s,guija(.7),.25+.75*s/.7) for s in .72*np.sort(rng.random(22))**.7]); return y+junta(1.5,[(.72,zancada(),1.1),(.72,bonk(),.55)])
+def rompe(): return junta(1.4,[(0,golpe(),.8),(0,ruido(.5,250,4200)*np.exp(-T(.5)*11),1.5)]+[(s,guija(),.9*(1-s/1.3)) for s in .1+1.1*rng.random(20)**1.6])
+def arena(): t=T(.7); return ruido(.7,2200,9000)*np.interp(t,np.arange(0,.72,.012),rng.uniform(.1,1,60))*np.sin(np.pi*t/.7)
+def rueda(): return junta(1.0,[(s,chirr(),.7) for s in(0,.30,.60)]+[(0,ruido(1.0,60,260)*np.sin(np.pi*T(1.0)),1.2)])
+def olas(d=2.6): t=T(d); e=np.sin(np.pi*(t/d)**.7)**1.6; return ruido(d,150,900)*e+ruido(d,1200,6000)*e**2.2*.55
+def gaviota():
+    def g(d,f): t=T(d); f0=f*(1+.22*np.sin(np.pi*np.minimum(1,t/d*1.5))); ph=2*np.pi*np.cumsum(f0)/SR; return (np.sin(ph)+.7*np.sin(2*ph)+.35*np.sin(3*ph))*np.sin(np.pi*t/d)**.7*(.75+.25*np.sin(2*np.pi*34*t))
+    return junta(1.35,[(0,g(.42,820),1),(.47,g(.30,900),.8),(.80,g(.26,880),.6),(1.08,g(.22,840),.4)])
+def humedo(d,a,b,vib=17): # lenguetazo o sorbo: ruido que sube de tono, con babas
+    t=T(d); n=ruido(d,80,9000); f=a*(b/a)**(t/d); ph=2*np.pi*np.cumsum(f)/SR; return fft_filtro((n*np.sin(ph)*2.2+np.sin(ph)*.25)*(.55+.45*np.sin(2*np.pi*vib*t)),180,5200)*np.sin(np.pi*(t/d)**.8)
+def relame(): return junta(.75,[(0,humedo(.42,420,1500),1),(.44,humedo(.26,900,420,24),.7)])
+def sorbo(): return junta(.8,[(0,humedo(.6,500,2600,30),1),(.62,pop(300),.9)])
+def lametazo(): return junta(.7,[(0,humedo(.55,260,980,11),1.1),(.52,pop(420),.7)])
+def gulp(): t=T(.24); return np.sin(2*np.pi*np.cumsum(420*np.exp(-t*9)+95)/SR)*np.sin(np.pi*t/.24)**.6+np.pad(pop(210)*.6,(0,len(t)))[:len(t)]
+def mascalento(): return junta(1.5,[(s,masca(),1) for s in(0,.48,.96)]+[(s+.02,bonk(),.10) for s in(0,.48,.96)])
+def metralla(): return junta(1.1,[(i*.075,masca(),.7+.03*i) for i in range(12)])
+def timbre(f=2093): t=T(1.0); return (np.sin(2*np.pi*f*t)+.5*np.sin(2*np.pi*f*2.76*t)*np.exp(-t*6)+.3*np.sin(2*np.pi*f*5.4*t)*np.exp(-t*14))*np.exp(-t*4.5)*np.minimum(1,t*900)
+def brillo(): return junta(1.1,[(i*.055,celesta(m,.9),1-.08*i) for i,m in enumerate((84,88,91,96,100))])
+def loza(): t=T(.22); f=rng.uniform(.95,1.06); return (np.sin(2*np.pi*2350*f*t)+.7*np.sin(2*np.pi*3710*f*t)+.4*np.sin(2*np.pi*6100*f*t))*np.exp(-t*30)
+def bombilla(): return junta(1.0,[(0,tic(1.3),.8),(.03,timbre(1760),1),(.03,np.sign(np.sin(2*np.pi*100*T(.22)))*np.exp(-T(.22)*9),.10)])
+def susto(): return junta(1.7,[(0,golpe(),1),(0,colchon((38,39,45,46),1.6)*np.exp(-T(1.6)*1.6),.35)])
+def ventisca(d=1.7): t=T(d); n=ruido(d,300,2200); f=620+190*np.sin(2*np.pi*.7*t+1); return n*np.sin(np.pi*t/d)*.8+fft_filtro(ruido(d,None,60)*30*np.sin(2*np.pi*np.cumsum(f)/SR),400,1100)*np.sin(np.pi*t/d)**2*.10
+def engranaje(ss): return junta(ss[-1]+.4,[(s,tic(.42),1) for s in ss])
+def miro(): return junta(.8,[(0,engranaje([i*.045 for i in range(9)]),.8),(.40,caer(),.9)])
+def frenazo(): return junta(1.5,[(0,engranaje([0,.06,.13,.22,.34,.50,.70]),1),(.72,golpe(),.8),(.72,bonk(),.5)])
+def lluvia(d=.75): t=T(d); return ruido(d,1400,8500)*np.sin(np.pi*t/d)**.5*np.interp(t,np.arange(0,d+.02,.01),rng.uniform(.5,1,len(np.arange(0,d+.02,.01))))
+def pico(): t=T(.10); return (np.sin(2*np.pi*930*t)+.6*np.sin(2*np.pi*1720*t))*np.exp(-t*70)+ruido(.10,1500,6000)*np.exp(-t*160)*.6
+def soplido_g(d=1.1): t=T(d); return ruido(d,120,900)*np.sin(np.pi*(t/d)**.5)*1.3+ruido(d,900,5000)*np.sin(np.pi*(t/d)**.5)**2*.5
+def gota(): t=T(.13); return np.sin(2*np.pi*np.cumsum(700+1500*(t/.13)**2)/SR)*np.sin(np.pi*t/.13)**1.5
+def tictac(): return junta(1.1,[(i*.27,tic(1.0 if i%2==0 else .74),1) for i in range(4)])
+def respira(): return junta(1.3,[(0,soplo(.6,500,3500),1),(.68,soplo(.55,300,2200),.7)])
+def gritos(d=1.1): # el pueblo entero: eeeh
+    return sum(np.pad(garganta([f,f*1.28,f*1.12],[E_,A_,E_],d-.06*k%.3,.22,.02),(int(SR*(.02*k)),0))[:int(SR*(d-.35))]*1.0 for k,f in enumerate((170,205,240,310,365,420)))*np.sin(np.pi*T(d-.35)/(d-.35))**.6
+def corazon(): return junta(.6,[(s,np.sin(2*np.pi*np.cumsum(70*np.exp(-T(.25)*12)+42)/SR)*np.exp(-T(.25)*14),g) for s,g in((0,1),(.20,.8))])
+def parpadeo(): return junta(.4,[(0,pop(880),.8),(.075,pop(520),1)])
+def cohete(): 
+    t=T(.42); s=np.sin(2*np.pi*np.cumsum(620+1500*(t/.42)**1.6)/SR)*np.sin(np.pi*t/.42)**.7*.35; return junta(1.9,[(0,s,1),(.42,golpe(),.9),(.42,ruido(.6,700,7000)*np.exp(-T(.6)*8),1.0)]+[(x,ruido(.03,2500,9000)*np.exp(-T(.03)*150),.55*(1-(x-.5)/1.4)) for x in .5+1.2*rng.random(34)**1.4])
+def tripas(d=1.1): t=T(d); return garganta([58,92,70,110,64],[O_,M_,O_,A_,M_],d,.10,.16)*np.sin(np.pi*t/d)**.7*(.6+.4*np.sin(2*np.pi*11*t))
+def crac(): return junta(.6,[(0,ruido(.07,900,8000)*np.exp(-T(.07)*85),1.6),(.02,bonk(),.9),(.09,ruido(.06,1200,8000)*np.exp(-T(.06)*110),1.0),(.12,guija(1.4),.6)])
+def duro(): return junta(1.0,[(s,bonk(),1) for s in(0,.34,.68)]+[(s+.01,pico(),.6) for s in(0,.34,.68)])
+def matasuegras(d=.55): # el pito de cotillon que se desenrolla
+    t=T(d); f=430+190*np.minimum(1,t/.12)-60*np.clip((t-d+.14)/.14,0,1); ph=np.cumsum(f)/SR; return fft_filtro((2*(ph%1)-1)*(.70+.30*np.sin(2*np.pi*38*t)),300,4200)*np.minimum(1,t*60)*np.clip((d-t)/.05,0,1)*.6

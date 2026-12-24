@@ -5,7 +5,7 @@ let semilla=1;
 export const ruido=(c,w,h,col,a=.07,cell=2)=>{const C=typeof col==='string'?hex(col):col,r=rng(semilla++*7919);for(let y=0;y<h;y+=cell)for(let x=0;x<w;x+=cell){c.fillStyle=css(C,1+(r()*2-1)*a);c.fillRect(x,y,cell,cell)}};
 export const R=(c,col,x,y,w,h)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 export class Atlas{constructor(n=256){this.cv=document.createElement('canvas');this.cv.width=this.cv.height=n;this.c=this.cv.getContext('2d',{willReadFrequently:true});this.n=n;this.x=1;this.y=1;this.rh=0;const t=this.t=new THREE.CanvasTexture(this.cv);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.flipY=true}
- sitio(w,h){if(this.x+w+2>this.n){this.x=1;this.y+=this.rh+2;this.rh=0}const p=[this.x,this.y];this.x+=w+2;this.rh=Math.max(this.rh,h);if(this.y+h>this.n)console.log('ERR atlas lleno');return p}
+ sitio(w,h){if(this.x+w+2>this.n){this.x=1;this.y+=this.rh+2;this.rh=0}const p=[this.x,this.y];this.x+=w+2;this.rh=Math.max(this.rh,h);if(this.y+h>this.n&&!this.lleno){this.lleno=1;console.log('ERR atlas lleno',this.n)}return p}
  pinta(p,w,h,fn){const c=this.c;c.save();c.translate(...p);c.beginPath();c.rect(0,0,w,h);c.clip();fn(c,w,h);c.restore();this.t.needsUpdate=true}}
 // caja en unidades de pixel de personaje; o = esquina inferior relativa al pivote
 export function caja(at,mat,[w,h,d],[ox,oy,oz],paint,den=S){
@@ -15,10 +15,10 @@ export function caja(at,mat,[w,h,d],[ox,oy,oz],paint,den=S){
  const m=new THREE.Mesh(g,mat);m.userData.reg=reg;return m}
 const grp=(p,x,y,z)=>{const g=new THREE.Group();g.position.set(x*U,y*U,z*U);p.add(g);return g};
 export function pintaOjos(c,o){ // sobre 16x16
- const{ojo='#2b1c14',lx=0,ly=0,parp=0,susto=0,ceja=null,cejaY=0,piel='#e8b48c',tam=0}=o;const P=hex(piel);
- for(const s of[-1,1]){const x=s<0?2:10,y=5,w=4,h=5;const X=susto?x-(s<0?1:0):x,W=susto?5:w,Hh=susto?6:h,Y=susto?y-1:y;R(c,'#fff',X,Y,W,Hh);R(c,'#cfd8ee',X,Y+Hh-1,W,1);
+ const{ojo='#2b1c14',lx=0,ly=0,parp=0,susto=0,ceja=null,cejaY=0,piel='#e8b48c',tam=0,rojo=0}=o;const P=hex(piel);
+ for(const s of[-1,1]){const x=s<0?2:10,y=5,w=4,h=5;const X=susto?x-(s<0?1:0):x,W=susto?5:w,Hh=susto?6:h,Y=susto?y-1:y;R(c,'#fff',X,Y,W,Hh);R(c,'#cfd8ee',X,Y+Hh-1,W,1);if(rojo){R(c,'#ffd9d2',X,Y,W,Hh);R(c,'#e8483a',X,Y+1,1,1);R(c,'#e8483a',X+W-1,Y+2,1,1);R(c,'#e8483a',X,Y+Hh-2,1,1);R(c,'#ff9a8a',X,Y+Hh-1,W,1)}
   const pw=susto?2:3,ph=susto?2:4;const px=X+Math.round((W-pw)/2+lx*(W-pw)/2),py=Y+Math.round((Hh-ph)/2+ly*(Hh-ph)/2);R(c,ojo,px,py,pw,ph);if(!susto){R(c,'#0d0a12',px+(pw>2?1:0),py+1,pw>2?2:1,ph-2);}R(c,'#fff',px,py,1,1);
-  const k=Math.round(parp*Hh);if(k>0){R(c,css(P,.84),X,Y,W,k);R(c,css(P,.55),X,Y+k-1,W,1)}
+  const k=Math.round((Array.isArray(parp)?parp[s<0?0:1]:parp)*Hh);if(k>0){R(c,css(P,.84),X,Y,W,k);R(c,css(P,.55),X,Y+k-1,W,1)}
   if(ceja!==null){const cy=Y-2-cejaY-(susto?1:0);for(let i=0;i<W;i++){const dd=Math.round((s<0?i:W-1-i)/(W-1)*ceja);R(c,o.cejaCol||'#3a2418',X+i,cy+dd,1,o.cejaG||1)}}}}
 export function pintaBoca(c,b,cx,cy,o={}){const L=o.labio||'#6b2326';const m={linea:()=>R(c,L,cx-2,cy,4,1),larga:()=>R(c,L,cx-3,cy,6,1),sonrisa:()=>{R(c,L,cx-2,cy+1,4,1);R(c,L,cx-3,cy,1,1);R(c,L,cx+2,cy,1,1)},triste:()=>{R(c,L,cx-2,cy,4,1);R(c,L,cx-3,cy+1,1,1);R(c,L,cx+2,cy+1,1,1)},
   o:()=>{R(c,'#3a0d14',cx-1,cy-1,3,3)},grito:()=>{R(c,'#3a0d14',cx-3,cy-1,6,4);R(c,'#fff',cx-3,cy-1,6,1);R(c,'#e2566a',cx-1,cy+2,3,1)},risa:()=>{R(c,'#3a0d14',cx-3,cy-1,6,3);R(c,'#fff',cx-3,cy-1,6,1);R(c,'#e2566a',cx-1,cy+1,3,1)},
@@ -55,7 +55,7 @@ export function gorroFiesta(P,K,y=8,c1='#ff4fa3',c2='#ffd84a'){const g=new THREE
 // ---------- TUGA: protagonista del canal ----------
 export const tortuga=(q={})=>{const C={p:'#46cf9b',h:'#6ceabb',o:'#1c6b4d',oo:'#12503a',l:'#38b585',z:'#2fae80',n:'#3fc391',c1:'#a4642f',c2:'#5f3417',c3:'#c98343',c4:'#e8ab66',b1:'#e8403a',b2:'#ffd24a',...q};return{escala:.92,atlas:512,piel:C.p,camisa:C.p,cab:[9.5,8.5,9],fill:.24,rim:[.35,.45,.9],zapatos:C.z,pantalon:C.n,antebrazo:C.p,
  pTorso:(c,w,h,f)=>{ruido(c,w,h,f==='f'?'#f6e3a4':C.p);if(f==='f')for(let y=5;y<h;y+=6)R(c,'#d9bd73',0,y,w,1)},
- pCara(c,o,P){const lx=o.lx||0,ly=o.ly||0,susto=o.susto||0,parp=o.parp??.35;for(const s of[-1,1]){const x=s<0?1:12,y=1,w=6,h=8;R(c,C.o,x-1,y-1,w+2,h+1);R(c,'#fff',x,y,w,h);R(c,'#cfe6ee',x,y+h-1,w,1);const pw=susto?2:4,ph=susto?3:6,px=x+Math.round((w-pw)/2+lx*(w-pw)/2),py=y+Math.round((h-ph)/2+ly*(h-ph)/2)+(susto?0:1);R(c,'#10131f',px,py,pw,ph);R(c,'#fff',px+(pw>2?1:0),py+(ph>4?1:0),pw>2?2:1,pw>2?2:1);
+ pCara(c,o,P){const lx=o.lx||0,ly=o.ly||0,susto=o.susto||0,parp=o.parp??.35;for(const s of[-1,1]){const x=s<0?1:12,y=1,w=6,h=8;R(c,C.o,x-1,y-1,w+2,h+1);R(c,'#fff',x,y,w,h);R(c,'#cfe6ee',x,y+h-1,w,1);if(o.rojo){R(c,'#ffd9d2',x,y,w,h);for(const[a,b,l]of[[0,1,2],[0,4,1],[w-1,2,1],[w-2,5,2],[2,h-1,3]])R(c,'#e8483a',x+a,y+b,l,1)}const pw=susto?2:4,ph=susto?3:6,px=x+Math.round((w-pw)/2+lx*(w-pw)/2),py=y+Math.round((h-ph)/2+ly*(h-ph)/2)+(susto?0:1);R(c,'#10131f',px,py,pw,ph);if(o.mar){const k=(o.mar*3|0)%2;R(c,'#a9e8ff',px+k,py+3,pw-1,1);R(c,'#2f9be0',px,py+4,pw,ph-4);R(c,'#7fd0ff',px+1-k,py+5,2,1)}R(c,'#fff',px+(pw>2?1:0),py+(ph>4?1:0),pw>2?2:1,pw>2?2:1);
    const k=Math.round((susto?0:Array.isArray(parp)?parp[s<0?0:1]:parp)*h);if(k>0){R(c,C.l,x,y,w,k);R(c,C.o,x,y+k-1,w,1)}if(o.ceja!=null)for(let i=0;i<w;i++){const d=Math.round((s<0?i:w-1-i)/(w-1)*o.ceja);R(c,C.oo,x+i,Math.max(0,y-2+d-(o.cejaY||0)),1,1)}}
   R(c,'rgba(255,120,130,.55)',0,12,3,2);R(c,'rgba(255,120,130,.55)',16,12,3,2);},
  luego(o,P){const h=P.hocico;if(!h)return;const[p,w,hh]=h.userData.reg.f;P.at.pinta(p,w,hh,c2=>{semilla=77;ruido(c2,w,hh,C.h,.04);R(c2,C.o,3,1,2,1);R(c2,C.o,w-5,1,2,1);pintaBoca(c2,o.boca||'linea',w/2|0,4,{labio:C.oo})})},

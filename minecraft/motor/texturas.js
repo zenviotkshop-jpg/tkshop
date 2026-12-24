@@ -35,5 +35,10 @@ T('farol',(p,r)=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++){const e=Math.max(Ma
 T('bombilla',(p,r)=>fill(p,r,[255,255,255],.02));
 T('agua',(p,r)=>fill(p,r,[60,120,210],.12,2));
 T('corcho',(p,r)=>fill(p,r,[184,128,78],.14));
+T('arena',(p,r)=>{fill(p,r,[240,216,164],.045,1);for(let i=0;i<16;i++)p(r()*16|0,r()*16|0,r()<.5?[214,186,132]:[255,240,204])});
+T('follaje',(p,r)=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++){const k=.70+r()*.42;p(x,y,sh([232,232,232],k),r()<.12?0:255)}});
+T('cesped',(p,r)=>{fill(p,r,[112,178,78],.13,1);for(let i=0;i<7;i++)p(r()*16|0,r()*16|0,[164,214,104])});
+T('pizarra',(p,r)=>{fill(p,r,[40,84,66],.05,2);for(let i=0;i<5;i++){const x=r()*10|0,y=r()*16|0;for(let k=0;k<5;k++)p(x+k,y,[62,106,88])}});
+T('papel',(p,r)=>{fill(p,r,[238,238,238],.02,2);for(const[x,y]of[[3,3],[11,11]]){for(const[a,b]of[[0,0],[1,0],[-1,0],[0,1],[0,-1]])p(x+a,y+b,[206,206,206]);p(x,y,[250,250,250])}});
 export function makeArray(){const n=list.length,data=new Uint8Array(n*N*N*4);list.forEach((d,i)=>data.set(d,i*N*N*4));
  const t=new THREE.DataArrayTexture(data,N,N,n);t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestMipmapLinearFilter;t.generateMipmaps=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.needsUpdate=true;return t}
