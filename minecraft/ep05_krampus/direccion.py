@@ -14,7 +14,7 @@ FRASES=dict(
  # la norma: alegre, hasta el cuarto
  a1=[('En este ^pueblo, en Navidad,',dict(v=1.02,t=1.0,g=.8,e=.3,m=1.45,d=.24)),('solo puedes comer !tres ^^dulces.',dict(v=1.06,t=1.2,g=.9,e=.4,m=1.5,d=.34))],
  a2=[('Si te comes el ^cuarto...',dict(v=1.0,t=.8,g=.2,e=.2,crece=(-1,1.5),d=.50)),('viene !!Krampus.',dict(v=.86,t=.4,g=1.8,e=.5,hondo=(1,4),cueva=.16,alarga=(1,1.3),d=.46))],
- a3=[('Es ^ciego.',dict(v=.96,t=1.0,g=-.6,e=-.2,d=.40)),('Pero te huele la ^^barriga.',dict(v=1.0,t=1.4,g=.2,e=.2,m=1.6,alarga=(4,1.25),d=.44))],
+ a3=[('Da igual dónde te !^escondas.',dict(v=1.02,t=1.1,g=-.8,e=0,m=1.4,d=.36)),('Pero te huele la ^^barriga.',dict(v=1.0,t=1.4,g=.2,e=.2,m=1.6,alarga=(4,1.25),d=.44))],
  a4=[('¿Cuatro ^^dulces?',dict(v=.94,t=1.6,g=-.4,e=.1,d=.36)),('¡A la !!cesta!',dict(v=1.0,t=1.6,g=3.4,e=1,coro=CORO,d=.46))],
  a5=[('No ha vuelto !nadie.',dict(r=(0,-28),v=.88,g=-1.4,e=-.5,cueva=.08,alarga=(3,1.35),d=.44)),('En la almohada solo queda un trozo de ^carbón.',dict(v=.94,t=.5,g=-1.0,e=-.3,m=1.6,d=.60))],
  # el pueblo: chismorreo... y el secreto

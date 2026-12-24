@@ -15,7 +15,7 @@ cen=lambda t,ms,n=.13,g=.26,ins=celesta: [pon(t+k*n,ins(m,1.3),g,-.2+.1*(k%5)) f
 baja=lambda t,ms,n=.17,ins=PI_,g=.42: [pon(t+k*n,ins(m),g,-.1) for k,m in enumerate(ms)]
 I=lambda l,n=0,q=.08: ini(l,n)-q
 # ---- 1. La norma ----
-tA2=I('a2'); tCu=I('a2',5); tKr=I('a2',6); tA3=I('a3'); tHu=I('a3',2); tA4=I('a4'); tCe=I('a4',2); tA5=I('a5'); tAl=I('a5',4); tB1=I('b1')
+tA2=I('a2'); tCu=I('a2',5); tKr=I('a2',6); tA3=I('a3'); tHu=I('a3',5); tA4=I('a4'); tCe=I('a4',2); tA5=I('a5'); tAl=I('a5',4); tB1=I('b1')
 turrones(.05,tA2,.205,ins=CL,g=.50,ins2=CE,g2=.24); turrones(tA2,tKr-.10,.205,ins=PZ,g=.46,desde=4); M.freno(tCu,tKr-.10,10)         # el cuarto dulce: la musica se atraganta
 pon(tKr,platillo(),.26,.2); pon(tKr,tuba(31,1.2),.6); krampus(tKr,tA3-.04,.20,ins=TR,g=.42,tr=-12,baj=.5,cam=.040); krampus(tKr,tA3-.04,.20,ins=CE,g=.30,tr=12,baj=0)
 krampus(tA3,tHu-.03,.27,g=.46,baj=.30); krampus(tHu,tA4-.05,(.27,.22),g=.46,baj=.40,arp=.16,desde=2)

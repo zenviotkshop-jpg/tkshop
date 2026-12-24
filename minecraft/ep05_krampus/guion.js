@@ -3,9 +3,9 @@
 import {CIERRE} from '../motor/cierre_guion.js';
 export const LINEAS=[
  // la norma y el monstruo
- ['a1','En este *pueblo, en Navidad, solo puedes comer *tres dulces.',.25],
- ['a2','Si te comes el cuarto... viene *!Krampus.',.50],
- ['a3','Es *!ciego. Pero te huele la *barriga.',.35],
+ ['a1','En este *pueblo, en Navidad, solo puedes comer *tres dulces.',.50],
+ ['a2','Si te comes el cuarto... viene *!Krampus.',.75],
+ ['a3','Da igual dónde te *!escondas. Te huele la *barriga.',.35],
  ['a4','¿Cuatro dulces? *!¡A *!la *!cesta!',.45],
  ['a5','No ha vuelto *!nadie. En la almohada solo queda un trozo de *carbón.',.50],
  // los vecinos, y lo que no cuadra
