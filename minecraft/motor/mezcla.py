@@ -23,17 +23,22 @@ class Mezcla:
         if not 0<=i<s.N: return
         x=np.array(x,float); k=min(len(x)//3,int(.006*SR)); x[len(x)-k:]*=np.linspace(1,0,k) # ningun sonido acaba de golpe: haria un chasquido
         j=min(s.N,i+len(x)); bus[i:j,0]+=x[:j-i]*g*np.cos((pan+1)*np.pi/4)*1.2; bus[i:j,1]+=x[:j-i]*g*np.sin((pan+1)*np.pi/4)*1.2
-    def toca(s,a,b,notas,neg,ins,g,pan=0,tr=0,bucle=0): # notas=[(midi o 0, negras)]; neg = segundos por negra, o una funcion del tiempo; ins(m,dura)
+    def toca(s,a,b,notas,neg,ins,g,pan=0,tr=0,bucle=0,bus=None): # notas=[(midi o 0, negras)]; neg = segundos por negra, o una funcion del tiempo; ins(m,dura)
         t=a; neg_=neg if callable(neg) else (lambda _:neg)
         while 1:
             for m,l in notas:
                 if t>=b-.03: return t
                 d=l*neg_(t)
-                if m: s.pon(t,ins(m+tr,d),g,pan)
+                if m: s.pon(t,ins(m+tr,d),g,pan,bus)
                 t+=d
             if not bucle: return t
     def freno(s,a,b,st=9): s.cintas.append((a,b,st)) # la musica se queda sin pilas entre a y b, y ahi se calla
     def floja(s,a,b): s.flojas.append((a,b)) # la cinta va un poco floja: la afinacion se mece
+    def tapada(s,bus,P): # suma a la musica una pista que suena detras de algo: P=[(segundo, 0..1)], 0 = como detras de una pared (620 Hz; menos no se oiria en un movil), 1 = sin nada delante
+        F=[620,860,1250,1900,2900,4600,8000,None]; i0=max(0,int(P[0][0]*SR)-SR//4); x=bus[i0:]; k=np.interp(np.arange(len(x))/SR+i0/SR,*zip(*P))*(len(F)-1)
+        for j,f in enumerate(F):
+            g=np.clip(1-np.abs(k-j),0,1)
+            if g.any(): s.mus[i0:]+=np.stack([fft_filtro(x[:,c],None,f) if f else x[:,c] for c in(0,1)],1)*g[:,None]
     def niveles(s,L): s.NIV=sorted(L) # [(segundo, dB)]: cuanto tiene que sonar cada tramo de musica respecto a los demas; manda sobre lo que haya salido al componer
     def silencio(s,a,b): s.par[max(0,int(a*SR)):int(b*SR)]=1
     def efectos(s,FX,PESO,sep=1.1,centro=()): # solo los que cuentan la historia, sin pisarse; ninguno pasa de su tope (dB respecto a la musica)

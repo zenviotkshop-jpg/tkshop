@@ -1,13 +1,14 @@
 # Instrumentos y efectos sintetizados (numpy), comunes a todos los episodios
 import numpy as np
+from scipy.fft import rfft,irfft,next_fast_len
 SR=44100; rng=np.random.default_rng(7)
 T=lambda d: np.arange(int(SR*d))/SR
 hz=lambda m: 440*2**((m-69)/12)
 def fft_filtro(x,lo=None,hi=None,o=2):
-    X=np.fft.rfft(x,axis=0); f=np.fft.rfftfreq(len(x),1/SR); g=np.ones_like(f)
+    n=next_fast_len(len(x),True); X=rfft(x,n,axis=0); f=np.arange(n//2+1)*SR/n; g=np.ones_like(f) # con una longitud comoda, cinco veces mas rapido
     if hi: g*=1/np.sqrt(1+(f/hi)**(2*o))
     if lo: g*=1/np.sqrt(1+(lo/np.maximum(f,1e-3))**(2*o))
-    return np.fft.irfft(X*(g if x.ndim==1 else g[:,None]),len(x),axis=0)
+    return irfft(X*(g if x.ndim==1 else g[:,None]),n,axis=0)[:len(x)]
 def ruido(d,lo=None,hi=None): return fft_filtro(rng.standard_normal(int(SR*d)),lo,hi)
 def pizz(m,d=.7,br=.5): # cuerda pulsada (Karplus-Strong)
     p=int(SR/hz(m)); b=rng.uniform(-1,1,p); b=np.convolve(b,np.ones(3)/3,'same')*br+b*(1-br)*.4; n=int(SR*d); y=np.empty(n); 
@@ -60,7 +61,7 @@ def misterio():
     for s,m in[(0,74),(.3,77),(.6,81),(.9,80),(1.5,73)]: c=celesta(m,1.5)*.5; i=int(s*SR); y[i:i+len(c)]+=c[:len(y)-i]
     return y
 def rev(x,d,g,N): # reverberacion estereo de plaza
-    n=int(SR*d); ir=np.stack([rng.standard_normal(n),rng.standard_normal(n)],1)*np.exp(-np.arange(n)/SR*4.6/d)[:,None]; ir=fft_filtro(ir,200,5200); ir/=np.sqrt((ir**2).sum(0)); m=N+n; return np.fft.irfft(np.fft.rfft(x,m,axis=0)*np.fft.rfft(ir,m,axis=0),m,axis=0)[:N]*g
+    n=int(SR*d); ir=np.stack([rng.standard_normal(n),rng.standard_normal(n)],1)*np.exp(-np.arange(n)/SR*4.6/d)[:,None]; ir=fft_filtro(ir,200,5200); ir/=np.sqrt((ir**2).sum(0)); m=next_fast_len(N+n,True); return irfft(rfft(x,m,axis=0)*rfft(ir,m,axis=0),m,axis=0)[:N]*g
 # ---- voces y bichos ----
 def garganta(f0,forms,d,aire=.05,rough=0): # sierra + formantes que se mueven; f0 y forms son listas de puntos
     t=T(d); k=np.linspace(0,1,len(t)); f=np.interp(k,np.linspace(0,1,len(f0)),f0); f=f*(1+rough*np.interp(t,np.arange(0,d+.03,.03),rng.uniform(-1,1,len(np.arange(0,d+.03,.03)))))
@@ -193,3 +194,19 @@ def silbido(): return junta(1.1,[(0,silba(79,.20),1),(.24,silba(76,.20),1),(.48,
 def tiembla(d=.95): return junta(d,[(i*.068,loza(),rng.uniform(.3,.7)) for i in range(13)])
 def toc(): return junta(.3,[(0,tic(.5),.7),(0,bonk(),.55)])
 def pasitos(): return pasos()[:int(SR*.55)]
+# ---- el pueblo nuevo ----
+def sierra(m,d=.3): # sintetizador: tres sierras un pelo desafinadas; los agudos se apagan antes, como un filtro que se cierra
+    t=T(max(.12,d)); o=0
+    for c,a in((-7,.8),(0,1),(8,.8)):
+        f=hz(m)*2**(c/1200)
+        for k in range(1,int(min(18,9500/f))+1): o=o+a*np.sin(2*np.pi*f*k*t+c*k)/k*np.exp(-t*(1.2+.75*k))
+    return o*.30*np.minimum(1,t/.004)*np.clip((t[-1]-t)/.03,0,1)
+def bombo(): t=T(.30); return np.sin(2*np.pi*np.cumsum(46+130*np.exp(-t*38))/SR)*np.exp(-t*11)*1.2+ruido(.30,1800,6000)*np.exp(-t*320)*.25
+def charles(): t=T(.07); return ruido(.07,7000,15000)*np.exp(-t*62)
+def pitido(d=.6): t=T(d); return (np.sin(2*np.pi*1000*t)+.10*np.sin(2*np.pi*2000*t))*np.minimum(1,t/.006)*np.clip((d-t)/.008,0,1) # el de tapar palabras
+def gira(): return junta(1.1,[(s,tic(.8+.3*(i%3)/2),.5+.4*(i%2)) for i,s in enumerate(np.cumsum(np.linspace(.030,.085,16)))])
+def giran(): return junta(1.0,[(0,soplo(.34,250,2600),1),(.27,caer(),.7),(.27,palma(.6),.35)]) # todo el pueblo se da la vuelta a la vez
+def clac(): return junta(.8,[(0,bonk(),.8),(0,tic(.5),.8),(.02,np.sign(np.sin(2*np.pi*100*T(.3)))*np.exp(-T(.3)*9),.09),(.03,timbre(1318),.35)]) # interruptor grande
+def motores(d=2.4): t=T(d); f=np.interp(t,[0,.5,d],[46,74,70]); ph=2*np.pi*np.cumsum(f)/SR; return (sum(np.sin(ph*k)/k for k in range(1,9))*(.8+.2*np.sin(2*np.pi*7*t))+ruido(d,200,1500)*.5+.18*np.sin(ph*6.02)*np.sin(2*np.pi*3*t))*np.minimum(1,t/.35)*np.clip((d-t)/.7,0,1)
+def tela(): return junta(.7,[(0,soplo(.42,500,4200),1),(.05,ruido(.35,1500,6500)*np.hanning(int(SR*.35))*np.interp(T(.35),np.arange(0,.37,.02),rng.uniform(.2,1,19)),.6)])
+def subida(d=1.4): t=T(d); return ruido(d,900,11000)*(t/d)**3.2*.9+np.sin(2*np.pi*np.cumsum(180+1500*(t/d)**2.4)/SR)*(t/d)**2.5*.28 # platillo al reves: lleva otra vez al principio

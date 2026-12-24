@@ -77,3 +77,14 @@ def chiringuito(a,b,n=.21): # Benidorm (melodia propia)
         if k%4==2: [pon(t,pizz(m,.3),.24,.3) for m in(64,67,72)]
         if k%8>5: pon(t,tambor(),.15,.2)
         k+=1
+def futuro(a,b,neg,bus,g=.66,desde=0): # el cancan de los hermanos en el pueblo nuevo: sintetizadores, bombo y bajo a corcheas
+    SI=lambda m,d=.3:sierra(m,d*.95); toca(a,b,CANCAN[desde:],neg,SI,g,-.12,12,1,bus); toca(a,b,CANCAN[desde:],neg,SI,g*.40,.35,24,1,bus); k=0
+    while a+k*neg*2<b-.05:
+        t=a+k*neg*2; r,c=CAC[8+k%8 if desde else k%16]; pon(t,bombo(),.50,0,bus)
+        for q in range(4):
+            if t+q*neg/2<b-.05: pon(t+q*neg/2,sierra(r-12+(12 if q==3 else 0),neg*.5),(.20,.40,.46,.40)[q],0,bus)
+        for q in(.5,1,1.5):
+            if t+q*neg<b-.05: pon(t+q*neg,charles(),.20 if q==1 else .11,.3,bus)
+        if k%2 and t<b-.1: pon(t,palma(.9),.42,.1,bus)
+        if t+neg*.3<b-.1: [pon(t+neg*.3,sierra(m,min(neg*1.6,b-t)),.15,p,bus) for m,p in zip(c+(c[0]+12,),(-.6,.6,.1))]
+        k+=1

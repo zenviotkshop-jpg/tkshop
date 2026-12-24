@@ -2,13 +2,16 @@
 """Hace la voz definitiva: <ep>/voz_original.wav + voz_fonemas.json (los crea fonemas.py) + direccion.py  ->  voz.wav y voz.json
 Uso: interpreta.py <episodio> [-o salida.wav] [-g a1,a2] [-t voz.json] [-f 1.4] [--videojuego]     (-g: solo esas frases, para probar; -t: conserva los tiempos de esa voz, asi no hay que repetir el render; -f: otro tamano de voz, con los mismos tiempos; --videojuego: voz de consola antigua)
 La grabacion se parte solo donde el narrador calla de verdad; cada tramo pasa entero por la cinta (motor/cinta.py)."""
-import sys,json,os,re,wave,importlib.util,numpy as np; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../motor']; import voz as Z,cinta as C,alinear
+import sys,json,os,re,wave,importlib.util,numpy as np; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../motor']; import voz as Z,cinta as C,alinear; from fonemas import sonidos,limpia
 from concurrent.futures import ProcessPoolExecutor
 A=sys.argv[1:]; ep=A[0]; op=lambda k,d=None:A[A.index(k)+1] if k in A else d; sal=op('-o',f'{ep}/voz.wav'); solo=op('-g'); solo=solo.split(',') if solo else None
 sp=importlib.util.spec_from_file_location('d',os.environ.get('DIRECCION',f'{ep}/direccion.py')); D=importlib.util.module_from_spec(sp); sp.loader.exec_module(D); x,sr=Z.lee(f'{ep}/voz_original.wav'); S=json.load(open(f'{ep}/voz_fonemas.json')); GE=D.GENERAL; MEL=C.melodia(x,sr,colas=True)
 G=[]; k=0
 for l in alinear.guion(ep):
-    ps=[re.sub(r'\*!?','',w) for w in l[1].split(' ')]; q=0
+    ps=[re.sub(r'\*!?|[~|]','',w) for w in l[1].split(' ')]; q=0
+    for j,w in enumerate(l[1].split(' ')): # ~no|ria: censurada desde la barra; se oye solo «no»
+        w=re.sub(r'\*!?','',w)
+        if w[0]=='~': u=w[1:].split('|')[0]; S[k+j]['cen']=len(sonidos(limpia(u))) if u else 0
     for t,d in D.FRASES[l[0]]:
         W=[]
         for m in t.split(' '):
@@ -30,7 +33,11 @@ def uno(i):
     m=int(.03*sr); z=np.pad(z,(m,m)); z=Z.acaba(z,sr,V['eq']+[(3000,2.2*d['e'],.7)],V['eses'],V.get('compresion',1.),rot=0)
     z=Z.limitador(z,sr,np.sqrt(Z.suave(z**2,sr,.08).max())*Z.db(GE['cresta']-(1.5 if d['e']>=.9 else 0)),.001) # solo las puntas, para que un grito suene fuerte sin que el limitador final lo aplaste
     kz=Z.lfilter(*Z.estante(sr,1600,4),z); e=Z.suave(kz**2,sr,.08); media=10*np.log10((kz[e>e.max()*.04]**2).mean()); vocal=10*np.log10(e.max()); z*=Z.db(-23-(.4*media+.6*(vocal-5))+d['g']*GE['volumen']+V.get('g',0))
-    return z,[(m/sr+a,m/sr+b) for a,b in T]
+    T=[(m/sr+a,m/sr+b) for a,b in T]
+    for j,w in enumerate(W):
+        if 'cen' in w: # callada desde ahi hasta el final de la palabra (o hasta donde empieza la siguiente, si no hay silencio en medio)
+            c=m/sr+pos(w['f'][w['cen']][1]) if w['cen'] else T[j][0]; f=T[j+1][0] if j+1<len(W) else T[j][1]+.12; u=np.arange(len(z))/sr; z=z*np.clip(np.maximum((c-u)/.012,(u-f)/.012),0,1); T[j]=(*T[j],c)
+    return z,T
 def aire(j): # una respiracion de verdad de la grabacion, a la misma velocidad que la voz
     a,b=D.RESPIRA[j]; z=Z.cinta(x[int(a*sr):int(b*sr)],D.VOCES['N']['f']); n=len(z); u=np.linspace(0,1,n); z=z*np.sin(np.pi/2*np.clip(np.minimum(u/.35,(1-u)/.3),0,1))**2; return z/np.sqrt((z**2).mean())
 if __name__=='__main__':
@@ -43,9 +50,9 @@ if __name__=='__main__':
         if c: pon(cu,t,z*c)
         if d.get('coro'): pon(pl,t,z*.16)
         if 'r' in d: q=aire(d['r'][0])*Z.db(-23+d['r'][1]); pon(o,pos-.05-len(q)/sr,q); nr+=1
-        T+=[[round(t+a,3),round(t+b,3)] for a,b in W]; P.append(pausa(d)); pos=t+W[-1][1]+pausa(d)
+        T+=[[round(t+v,3) for v in w] for w in W]; P.append(pausa(d)); pos=t+W[-1][1]+pausa(d)
         if '-v' in A: print(l,ws[0]['w'],round(t+W[0][0],2),f"dura {W[-1][1]-W[0][0]:.2f} (en la grabacion {ws[-1]['b']-ws[0]['a']:.2f})")
-    if REF: dv=np.abs(np.array(T)-np.array([REF[k] for i in ii for k in range(K0[i],K0[i+1])])); print(f'tiempos conservados: desvio mediano {np.median(dv)*1000:.0f} ms, maximo {dv.max()*1000:.0f} ms'); T=[REF[k] for i in ii for k in range(K0[i],K0[i+1])] if dv.max()<.045 else T
+    if REF: dv=np.abs(np.array([w[:2] for w in T])-np.array([REF[k][:2] for i in ii for k in range(K0[i],K0[i+1])])); print(f'tiempos conservados: desvio mediano {np.median(dv)*1000:.0f} ms, maximo {dv.max()*1000:.0f} ms'); T=[REF[k] for i in ii for k in range(K0[i],K0[i+1])] if dv.max()<.045 else T
     if cu.any(): o+=Z.fftconvolve(cu,C.eco(sr))[:N_]
     if pl.any(): o+=Z.fftconvolve(pl,C.eco(sr,.7,300,5200,8))[:N_]
     o=Z.rotador(o[:int((pos-P[-1]+.55)*sr)],sr); o=C.videojuego(o,sr) if '--videojuego' in A else Z.limitador(o,sr,.94,.012); w=wave.open(sal,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(np.round(o*32767).astype(np.int16).tobytes()); w.close(); json.dump(T,open(sal[:-4]+'.json','w'))

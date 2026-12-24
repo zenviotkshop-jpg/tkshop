@@ -3,7 +3,7 @@ import * as THREE from 'three';import {R} from './personajes.js';
 const M='#3a1810',cx=47.5;
 // min,hor,seg: agujas | ojos 0..1 abiertos | mira [x,y] | pup tamano del iris | bizco 0..1 | ceja -1 triste..1 enfadado | boca 0..1 abierta | curva -1 triste..1 sonrisa
 // cara 0: un reloj normal | soplo 0..1 boquita redonda y mofletes | lengua 0..1 colgando | relame [x -1..1] lengua por el labio | turron 0..1 | masca -1..1 | rojo venas | lagrima 0..1 | sudor 0..1 | feliz ojos cerrados en arco
-export function caraReloj(c,o={}){const n=96,{min=60,hor=12,seg=null,ojos=1,mira=[0,0],pup=1,bizco=0,ceja=0,cejaY=0,boca=0,curva=0,soplo=0,lengua=0,lenX=0,relame=null,turron=0,masca=0,rojo=0,lagrima=0,sudor=0,feliz=0,tiembla=0,moflete=0,cara=1}=o;c.clearRect(0,0,n,n);
+export function caraReloj(c,o={}){const n=96,{min=60,hor=12,seg=null,ojos=1,mira=[0,0],pup=1,bizco=0,ceja=0,cejaY=0,boca=0,curva=0,soplo=0,lengua=0,lenX=0,relame=null,turron=0,masca=0,rojo=0,lagrima=0,sudor=0,feliz=0,guino=0,tiembla=0,moflete=0,cara=1}=o;c.clearRect(0,0,n,n);
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const d=Math.hypot(x-cx,y-cx);if(d>47)continue;const e=((x>>1)*7+(y>>1)*13)%5;c.fillStyle=d>44?'#c98a2c':d>41?'#fff3cf':['#ffe7ae','#ffe2a2','#ffeab8','#ffdf9a','#ffe6aa'][e];c.fillRect(x,y,1,1)}
  for(let i=0;i<12;i++){const a=i/12*6.283,big=i%3===0,w=big?6:4;R(c,'#5a2a1c',Math.round(cx+Math.sin(a)*36-w/2),Math.round(cx-Math.cos(a)*36-w/2),w,w)}
  const tx=Math.round(tiembla);if(cara){
@@ -11,7 +11,7 @@ export function caraReloj(c,o={}){const n=96,{min=60,hor=12,seg=null,ojos=1,mira
  const mo=Math.max(moflete,soplo*.9);if(mo>.02)for(const s of[-1,1]){const w=Math.round(8+mo*8),h=Math.round(7+mo*8);R(c,'#f0a060',(s<0?20:76)-w/2|0,60-h/2+masca*2|0,w,h);R(c,'#ff9a7a',(s<0?20:76)-w/2+2|0,60-h/2+2+masca*2|0,w-4,h-5)}
  // ojos
  for(const s of[-1,1]){const x=(s<0?22:56)+tx,y=30,w=18,h=18;R(c,M,x-2,y-2,w+4,h+4);
-  if(feliz){R(c,'#ffe2a2',x,y,w,h);for(let i=0;i<w;i++){const k=(i-8.5)/8.5;R(c,M,x+i,Math.round(y+6+k*k*7),1,4)}}
+  if(feliz||(guino&&s>0)){R(c,'#ffe2a2',x,y,w,h);for(let i=0;i<w;i++){const k=(i-8.5)/8.5;R(c,M,x+i,Math.round(y+6+k*k*7),1,4)}}
   else{R(c,rojo>.4?'#ffe6d8':'#fffdf0',x,y,w,h);if(rojo>0){const q=[[0,3,5],[0,9,4],[0,14,6],[17,2,-5],[17,8,-4],[17,13,-6],[4,0,3],[13,17,-3]];q.forEach(([a,b,l],i)=>{if(i/q.length<rojo)for(let k=0;k<Math.abs(l)+rojo*2;k++)R(c,'#e0483a',x+a+Math.sign(l)*k,y+cl(b+(k%2),0,17),1,1)})}
    const mx=mira[0]*(1-bizco)-s*bizco*1.05,my=mira[1]*(1-bizco*.4)+bizco*.25,iw=Math.max(4,Math.round(10*pup)),ih=Math.max(5,Math.round(12*pup)),px=x+Math.round((w-iw)/2+mx*(w-iw)/2),py=y+Math.round((h-ih)/2+my*(h-ih)/2);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();R(c,'#b02412',px-1,py-1,iw+2,ih+2);R(c,'#e23a1c',px,py,iw,ih);const q=pup<.6?1:2;R(c,'#1a0808',px+q,py+q-1,Math.max(2,iw-2*q),Math.max(3,ih-2*q+2));R(c,'#fff',px+q,py+q,2,2);
    const k=Math.round((1-ojos)*h);if(k>0){R(c,'#e8b45a',x,y,w,k);R(c,'#c98a2c',x,y+k-2,w,2);R(c,M,x,y+k-1,w,1)}c.restore();

@@ -24,7 +24,7 @@ def rasgos(x):
 def activa(x,sr): # energia suavizada en dB respecto al nivel de la voz, cada 5 ms
     h=int(sr*.005); n=len(x)//h; e=np.sqrt((x[:n*h].reshape(n,h)**2).mean(1)+1e-12); e=uniform_filter1d(e,3); return 20*np.log10(e/np.percentile(e,90)),h/sr
 def alinea(x,L):
-    P=[(i,re.sub(r'\*!?','',w)) for i,l in enumerate(L) for w in l[1].split(' ')]
+    P=[(i,re.sub(r'\*!?|[~|]','',w)) for i,l in enumerate(L) for w in l[1].split(' ')]
     with ThreadPoolExecutor(8) as ex: S=list(ex.map(lambda p:dice(re.sub(r'[«»¡!¿?.,:]','',p[1])),P))
     ref=[np.zeros(int(R*.1))]; M=[]; t=.1
     for k,((i,w),s) in enumerate(zip(P,S)):

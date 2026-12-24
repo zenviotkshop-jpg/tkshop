@@ -40,5 +40,12 @@ T('follaje',(p,r)=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++){const k=.70+r()*.
 T('cesped',(p,r)=>{fill(p,r,[112,178,78],.13,1);for(let i=0;i<7;i++)p(r()*16|0,r()*16|0,[164,214,104])});
 T('pizarra',(p,r)=>{fill(p,r,[40,84,66],.05,2);for(let i=0;i<5;i++){const x=r()*10|0,y=r()*16|0;for(let k=0;k<5;k++)p(x+k,y,[62,106,88])}});
 T('papel',(p,r)=>{fill(p,r,[238,238,238],.02,2);for(const[x,y]of[[3,3],[11,11]]){for(const[a,b]of[[0,0],[1,0],[-1,0],[0,1],[0,-1]])p(x+a,y+b,[206,206,206]);p(x,y,[250,250,250])}});
+// ---- materiales del pueblo nuevo (van al final: el orden de las demas no cambia) ----
+const hojas4=(p,r,f)=>{for(const[x,y]of[[1,1],[9,1],[1,9],[9,9]])for(let j=0;j<6;j++)for(let i=0;i<6;i++)p(x+i,y+j,f(i,j,r))};
+T('cristal',(p,r)=>{rect(p,0,0,16,16,[44,54,92],r,.06);hojas4(p,r,(i,j)=>sh([66,108,178],(i+j===4||i+j===5?1.7:1-j*.03)*(.93+r()*.10)))});
+T('cristalz',(p,r)=>{rect(p,0,0,16,16,[58,56,92],r,.06);hojas4(p,r,(i,j)=>sh([255,248,232],(j>3?.93:1)*(.96+r()*.04)))});
+T('chapa',(p,r)=>{fill(p,r,[232,236,244],.03,4);for(let i=0;i<16;i++){p(i,15,[168,176,196]);p(15,i,[176,184,204]);p(i,0,[250,252,255]);p(0,i,[246,248,255])}for(const[x,y]of[[2,2],[12,2],[2,12],[12,12]])p(x,y,[150,158,180])});
+T('lona',(p,r)=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++)p(x,y,sh([228,228,228],(.90+.10*Math.cos(x/16*6.283))*((x+y)&1?1:.95)*(.97+r()*.05)));for(let y=1;y<16;y+=3)p(15,y,[150,150,150])});
+T('lonap',(p,r)=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++)p(x,y,sh([236,236,236],((x+y*2)%5<2?.90:1)*(.96+r()*.06)));for(let i=0;i<16;i+=3)for(const q of[1,14]){p(i,q,[90,84,90]);p(q,i,[90,84,90])}});
 export function makeArray(){const n=list.length,data=new Uint8Array(n*N*N*4);list.forEach((d,i)=>data.set(d,i*N*N*4));
  const t=new THREE.DataArrayTexture(data,N,N,n);t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestMipmapLinearFilter;t.generateMipmaps=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.needsUpdate=true;return t}

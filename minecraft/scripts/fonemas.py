@@ -55,7 +55,7 @@ if __name__=='__main__':
     ep,au,M=sys.argv[1:4]; L=alinear.guion(ep); SR=44100; x=alinear.abre(au,SR); x=x/np.abs(x).max()*.9; h=int(.005*SR); e=np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1)); ref=np.percentile(e[e>0],92); k=np.flatnonzero(e>ref*.02); a0,b0=max(0,k[0]*h-int(.15*SR)),min(len(x),k[-1]*h+int(.4*SR)); x=x[a0:b0]; sal=f'{ep}/voz_original.wav'
     w=wave.open(sal,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(np.round(np.clip(x,-1,1)*32767).astype(np.int16).tobytes()); w.close()
     _,P,a,b,_=alinear.hace(sal,L); J=[]; n=0
-    for l in L: ps=[re.sub(r'\*!?','',q) for q in l[1].split(' ')]; J.append((sal,ps,round(max(0,a[n]-.12),2),round(float(b[n+len(ps)-1])+.12,2),M)); n+=len(ps)
+    for l in L: ps=[re.sub(r'\*!?|[~|]','',q) for q in l[1].split(' ')]; J.append((sal,ps,round(max(0,a[n]-.12),2),round(float(b[n+len(ps)-1])+.12,2),M)); n+=len(ps)
     with ProcessPoolExecutor(4) as ex: R=list(ex.map(linea,J))
     e=np.sqrt(np.convolve(x**2,np.ones(221)/221,'same'))[::44]; T=44/SR; act=e>ref*.035; S=[]
     # segunda pasada: cada frase por separado, entre silencio y silencio (con la linea entera, a veces una palabra se cuela al otro lado de la pausa)

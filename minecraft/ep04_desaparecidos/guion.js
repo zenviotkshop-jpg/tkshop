@@ -43,5 +43,12 @@ export const LINEAS=[
  ['h2','Y le esperé un *año entero, en el columpio. El de al lado... se movía *solo.',1.0],
  ['h3','Esa Nochevieja, la boca me la movió mi *abuela.',.45],
  ['h4','Y a las doce y un segundo... *apareció.',.80],
- ['h5','Y por una vez, se lo dije yo: «Has *tardado.»',1.9],
+ ['h5','Y por una vez, se lo dije yo: «Has *tardado.»',1.75],
+ // cierre, con la historia ya acabada: el Reloj es el unico que ve a los que no ve nadie... y tambien ve a los espectadores. La meta y el pueblo nuevo (motor/pueblo_nuevo.js), tapado y censurado; ~ = lo que tapa el pitido
+ ['i1','¿Y el *número de la torre? Sois *vosotros.',.42],
+ ['i2','El Reloj también os *!ve.',.50],
+ ['i3','Cuando seáis *mil... el pueblo entero va a *cambiar.',.50],
+ ['i4','Ya está hecho. Pero el alcalde no me deja *!enseñarlo.',.40],
+ ['i5','Solo digo que hay una ~no|ria ~|gigante... y que *vuela.',.50],
+ ['i6','*Suscríbete... y lo *destapamos.',1.2],
 ];
