@@ -30,7 +30,7 @@ def remate(W,d): # como acaba Tuga las frases, si la grabacion no lo hace ya: lo
     if len(V)<3: return {}
     a,b=V[-1]; m=(tm>=a)&(tm<=b); q=(tm>=W[0]['a'])&(tm<=a); o={}; s=MN.signo(W[-1]['w']); du=(b-a)/np.median([y-x_ for x_,y in V[:-1]])
     if GE.get('cola') and 'alarga' not in d: o['cola']=(a,b,float(np.clip(2**GE['cola']/du,1,1.5)))
-    if GE.get('alto') and s in('...',',') and m.sum()>2: k=float(np.clip(GE['alto']*(1 if s=='...' else .4)-(np.median(c[m])-np.median(c[q])),0,5)); o.update({'alza':(V[-2][0],a+.3*(b-a),k)} if k>.4 else {})
+    if GE.get('alto') and MN.arriba(' '.join(w['w'] for w in W),d)>0 and m.sum()>2: k=float(np.clip(GE['alto']*(1 if s=='...' else .4)-(np.median(c[m])-np.median(c[q])),0,5)); o.update({'alza':(V[-2][0],a+.3*(b-a),k)} if k>.4 else {})
     return o
 def uno(i):
     l,W,d=G[i]; V=D.VOCES[d['voz']]; F=float(op('-f',V['f'])) if d['voz']=='N' else V['f']; Ab,Bb=hueco(i)

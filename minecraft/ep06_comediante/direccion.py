@@ -1,10 +1,10 @@
 """Direccion de la voz de «El Comediante». Como se escribe: ver ep02_ojeras/direccion.py. La voz de Tuga es la misma de los otros videos.
 Va a chiste por frase: rapido y con ganas hasta el «clac», que siempre corta en seco. Solo se para tres veces: en «nunca se ha reído», al ver que lloraba de risa y al llegar arriba del hilo.
 Escrita antes de tener la grabacion: al llegar, repasar los cortes (solo donde el narrador calla de verdad) y las respiraciones."""
-GENERAL=dict(v=1.06,m=1.36,alto=6,cola=1.0,techo=3.4,garganta=.5,grave=.2,blando=.42,volumen=1.5,cresta=8.5,aire=.8,entrada=.12,baile=.16) # como «Krampus»
+GENERAL=dict(v=1.06,m=1.36,alto=5,cola=1.0,techo=3.4,garganta=.5,grave=.2,blando=.42,volumen=1.5,cresta=8.5,aire=.8,entrada=.12,baile=.16) # como «Krampus»
 EQ=[(230,2.2,.9),(900,-1.2,1.),(3300,1.5,.8),(9500,-2)]
 # La voz es la libre (scripts/voz_libre.py), igual que en «Krampus»: Tuga es una mezcla de tres voces de serie, y el Comediante tiene la suya
-LIBRE=dict(mezcla={'M1':4,'M4':1,'F3':1},vel=1.27,voces={'P':{'M3':1}})
+LIBRE=dict(mezcla={'M1':4,'M4':1,'F3':1},vel=1.27,dice={'Suscríbete...':'¡Suscríbete!'},voces={'P':{'M3':1}})
 LIB=[(150,-.7,.9),(1000,-.9,1.),(4500,-1.2,1.2),(10500,2.1,1.1)]
 VOCES=dict(
  N=dict(f=1.30,piso=165,eq=EQ+LIB,eses=-13,compresion=1.4),                                              # Tuga

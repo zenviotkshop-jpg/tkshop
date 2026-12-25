@@ -1,10 +1,12 @@
 """La manera de hablar de Tuga: que hace con el tono, el ritmo y el volumen en cada silaba segun el sitio de la frase y el signo que la cierra (en «...» sube, en el punto cae, la ultima silaba dura el doble).
 Se aprende de lo que ya ha grabado (manera_tuga.npz; se rehace con: python3 motor/manera.py) y sirve para dos cosas: voz_libre.py elige con ella la toma que habla como Tuga, e interpreta.py pone lo que falte en los finales (GENERAL['alto'] y GENERAL['cola']). Solo son numeros de melodia y ritmo: no lleva sonido ni nada de la garganta de quien grabo."""
-import sys,os,re,json,numpy as np; os.environ.setdefault('OPENBLAS_NUM_THREADS','1'); H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H+'/../scripts',H]
+import sys,os,re,json,zlib,numpy as np; os.environ.setdefault('OPENBLAS_NUM_THREADS','1'); H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H+'/../scripts',H]
 import librosa,parselmouth
 VOC='aeiou'; SG=['...','.',',','!','?',':',';','-']
 ATONAS=set('el la los las un una unos unas de del al a en y e o u que se me te le lo nos os su sus mi mis tu tus con por para sin si no ni ya es más pero como cuando donde porque entre hasta desde'.split())
 def signo(w): m=re.search(r'([.,:;!?…]+)["»]?[.,]*$',w); s=m.group(1) if m else ''; return '...' if '...' in s or '…' in s else '?' if '?' in s else '!' if '!' in s else s[:1]
+def arriba(t,d={}): # como acaba un tramo con suspensivos o coma: 1 en alto, -1 abajo, 0 si acaba de otra forma. Tuga deja en alto seis de cada diez; si van todos igual, suena a cantinela. En direccion.py se elige con fin=1 o fin=-1; si no, a suertes (siempre la misma para la misma frase)
+    return 0 if signo(t.split(' ')[-1]) not in('...',',') else d.get('fin') or (1 if zlib.crc32(t.encode())%10<6 else -1)
 def tono(y,sr,lo=60,hi=420): # semitonos sobre 100 Hz cada 5 ms, sin huecos; y donde habia tono de verdad
     p=parselmouth.Sound(y.astype(float),sr).to_pitch_ac(time_step=.005,pitch_floor=lo,pitch_ceiling=hi,silence_threshold=.03,voicing_threshold=.42,octave_cost=.015,octave_jump_cost=.55); q=p.selected_array['frequency']; t=p.xs(); v=q>0
     return (t,np.zeros(len(q)),v) if v.sum()<5 else (t,np.interp(t,t[v],12*np.log2(q[v]/100)),v)

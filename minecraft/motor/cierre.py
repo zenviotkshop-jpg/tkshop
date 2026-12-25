@@ -12,10 +12,10 @@ FRASES_CIERRE=dict(
  z3=[(numero(),dict(v=.96,t=.9,g=.3,e=.1,d=.40))],
  z4=[('^Una es mi ^^abuela.',dict(v=1.06,t=1.5,g=.6,e=.3,d=.46))],
  z5=[('Y hace falta llegar a ^^mil.',dict(v=1.06,t=1.6,g=1.3,e=.5,m=1.9,crece=(-1.5,2),d=.38))],
- z6=[('Cuando ^lleguemos...',dict(v=1.0,t=.9,g=.3,e=.3,crece=(-1.5,1.5),d=.40)),('el pueblo !!entero va a ^^cambiar.',dict(v=1.02,t=1.3,g=1.8,e=.8,m=1.5,d=.50))],
+ z6=[('Cuando ^lleguemos...',dict(fin=1,v=1.0,t=.9,g=.3,e=.3,crece=(-1.5,1.5),d=.40)),('el pueblo !!entero va a ^^cambiar.',dict(v=1.02,t=1.3,g=1.8,e=.8,m=1.5,d=.50))],
  z7=[('Ya está ^hecho.',dict(v=.92,t=1.0,g=-1.2,e=-.4,d=.34,m=2.2)),('Pero el alcalde no me ^deja ^^enseñarlo.',dict(v=1.12,t=1.4,g=1.1,e=.6,m=1.5,d=.44))],
  z8=[('Solo digo que hay una noria gigante...',dict(v=1.02,t=.7,g=-1.0,e=-.3,d=.34)),('y que ^^vuela.',dict(v=.94,t=1.6,g=.9,e=.5,alarga=(2,1.35),d=.52,m=1.6))],
- z9=[('^^Suscríbete...',dict(v=1.0,t=1.3,g=1.2,e=.6,d=.34)),('y lo ^destapamos.',dict(v=1.02,t=1.4,g=2.4,e=1,coro=CORO,d=1.1))])
+ z9=[('^^Suscríbete...',dict(fin=-1,v=1.0,t=1.3,g=1.2,e=.6,d=.34)),('y lo ^destapamos.',dict(v=1.02,t=1.4,g=2.4,e=1,coro=CORO,d=1.1))])
 FRASES_CORTO={k:FRASES_CIERRE[k] for k in('z3','z4','z5','z6','z9')} # para CIERRE_CORTO
 CENTRO=('pitido','motores','final')
 def prepara(M_,FX,PESO): # efectos del cierre; el pitido tapa «ria gigante» (en el corto no hay)
