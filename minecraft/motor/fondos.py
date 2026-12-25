@@ -127,8 +127,8 @@ def campanas(D,nivel,calla,q=.46):
         if k%8==0 and t>3: W.pon('soplo',t-2.2,traga((67,70,74)),.4)
         t+=3*q; k+=1
     W.pon('aire',0,viento(D,24*q),.1); return W.suma(dict(tema=0,fondo=0,aire=0,linea=.5,soplo=.6,bajo=1.1,cristal=1.0,cama=1.6,eco=1.8,coro=2.2),dict(tema=0,fondo=-13,aire=-23,linea=-7,soplo=-9,bajo=-9,cristal=-17,cama=-11,eco=-9,coro=-12),nivel,calla,(3.2,.42),7600)
-# ---- 2. Montana: «En la gruta del rey de la montana» (Grieg, 1875), de puntillas y con un golpe grave en cada compas de 2,3 s ----
-def montana(D,nivel,calla,c=2.308):
+# ---- 2. Montana: «En la gruta del rey de la montana» (Grieg, 1875), de puntillas y con un golpe grave en cada compas de 2 s ----
+def montana(D,nivel,calla,c=2.0):
     W=Telar(D); e=c/8; o=None
     A=[(59,61,62,64,66,62,66,o),(65,61,65,o,64,60,64,o),(59,61,62,64,66,62,66,71),(69,66,62,66,69,o,o,o)]; B=[(66,68,70,71,73,70,73,o),(74,70,74,o,73,70,73,o),(66,68,70,71,73,70,73,o),(74,70,74,o,73,o,o,o)]
     HA=[(59,62,66),((61,65,68),(60,64,67)),(59,62,66),(57,62,66)]; HB=[(58,61,66),((58,62,66),(58,61,66)),(58,61,66),((58,62,66),(58,61,66))]; t=.02; k=0

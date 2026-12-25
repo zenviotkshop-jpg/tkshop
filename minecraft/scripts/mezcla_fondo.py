@@ -3,7 +3,7 @@
 Uso: mezcla_fondo.py <episodio> <campanas|montana|luna|campanitas|cuerdas|piano> <salida.wav> <salida_sin_musica.wav> [voz.wav]     Lo llama montar.sh si el episodio tiene fondo.py; la musica del canal es «montana». Con ep04_corto («Las doce uvas» recortada) mezcla ya sobre los tiempos del video final: asi la musica no se corta en las uniones
 Cada episodio dice en su fondo.py cuando sube y cuando se calla la musica (guion_musical) y que efectos se quedan (EFECTOS y suenan)."""
 import sys,os,json,wave,types,importlib.util as iu,numpy as np
-R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); EP,NOM,SAL,SIN=sys.argv[1:5]; VOZ=sys.argv[5] if len(sys.argv)>5 else f'{R}/{EP}/voz.wav' if os.path.exists(f'{R}/{EP}/voz.wav') else None; CORTO=EP=='ep04_corto'; os.environ.setdefault('NIVELES','-14,-11.5,-15.5'); sys.path.insert(0,R+'/motor')
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); EP,NOM,SAL,SIN=sys.argv[1:5]; VOZ=sys.argv[5] if len(sys.argv)>5 else f'{R}/{EP}/voz.wav' if os.path.exists(f'{R}/{EP}/voz.wav') else None; CORTO=EP=='ep04_corto'; os.environ.setdefault('NIVELES','-11,-8.5,-15.5'); sys.path.insert(0,R+'/motor')
 def modulo(f,n): q=iu.spec_from_file_location(n,f); m=iu.module_from_spec(q); q.loader.exec_module(m); return m
 I=json.load(open(f'{R}/build/{EP}.json')); TMP=f'{R}/build/{EP}_fondo'; DIR=modulo(f'{R}/{EP}/direccion.py','dir')
 e=[d.get('e',0) for gs in DIR.FRASES.values() for tx,d in gs for _ in tx.split(' ')]; assert len(e)==len(I['pal']),(len(e),len(I['pal'])); P=[[*p,x] for p,x in zip(I['pal'],e)]; EV=I['ev']; D=I['dur']

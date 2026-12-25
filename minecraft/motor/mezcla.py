@@ -70,7 +70,7 @@ class Mezcla:
         mus/=rms(mus[np.abs(mus).max(1)>1e-3]); mus=np.tanh(mus*.42)/.42
         for (l0,n0),(l1,n1) in getattr(DIR,'PARADAS',()): s.silencio(s.fin(l0,n0)+.02,s.ini(l1,n1)+.07)
         aut=-26*env(s.par,.05); VOZ=s.VOZ; tt=np.arange(N)/SR; cola=np.clip((D-tt)/.25,0,1)[:,None]
-        if VOZ is None: gm=.10*db(aut); gf=np.full(N,.10*db(-2.5)); vz=np.zeros(N); GS=2.6 # borrador sin voz: que se oiga bien solo con la musica
+        if VOZ is None: gm=.135*db(aut); gf=np.full(N,.10*db(-2.5)); vz=np.zeros(N); GS=2.6 # borrador sin voz: que se oiga bien solo con la musica
         else: # la voz llega ya tratada (scripts/interpreta.py): aqui no se satura ni se comprime, que la vuelve robotica
             act=env(np.abs(VOZ),.1); act/=act.max(); hab=act>.05; vz=VOZ/rms(VOZ[hab])*.135
             for l,g in getattr(DIR,'VOLUMEN',{}).items(): vz[int((s.ini(l)-.05)*SR):int((s.fin(l)+.05)*SR)]*=db(g)
