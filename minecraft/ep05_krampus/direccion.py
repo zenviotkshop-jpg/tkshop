@@ -1,12 +1,15 @@
 """Direccion de la voz de «Krampus». Como se escribe: ver ep02_ojeras/direccion.py. La voz de Tuga es la misma de los otros videos.
 El miedo, cerca del oido y despacio; la persecucion, sin aliento; y siempre un chiste justo despues del susto.
 Escrita antes de tener la grabacion: al llegar, repasar los cortes (solo donde el narrador calla de verdad) y las respiraciones."""
-GENERAL=dict(v=1.06,m=1.36,techo=3.4,garganta=.5,grave=.2,blando=.42,volumen=1.5,cresta=8.5,aire=.8,entrada=.12,baile=.16) # como en «Las doce uvas», un pelo mas viva: el video tiene que caber en minuto y medio
+GENERAL=dict(v=1.08,m=1.36,techo=3.4,garganta=.5,grave=.2,blando=.42,volumen=1.5,cresta=8.5,aire=.72,entrada=.12,baile=.16) # como en «Las doce uvas», un pelo mas viva: el video tiene que caber en minuto y medio
 EQ=[(230,2.2,.9),(900,-1.2,1.),(3300,1.5,.8),(9500,-2)]
+# La voz es la libre (scripts/voz_libre.py): Tuga es una mezcla de tres voces de serie, y el abuelo y la abuela tienen cada uno la suya
+LIBRE=dict(mezcla={'M1':1,'M4':1,'F3':1},vel=1.27,voces={'A':{'M5':1},'B':{'F2':1}})
+LIB=[(160,-1.0,.9),(650,.9,.9),(2600,.9,.9),(4200,2.8,.9),(6500,2.4,.9),(10000,-2.8,.9)] # lo que le falta a esa mezcla para tener el color de la Tuga de siempre
 VOCES=dict(
- N=dict(f=1.30,piso=165,eq=EQ,eses=-13,compresion=1.4),                                              # Tuga
- A=dict(f=1.10,v=.98,eq=[(260,-1.5,1),(2600,3,.8),(7000,1.5)],eses=-12,compresion=1.4),              # el abuelo, a la mesa
- B=dict(f=1.52,v=1.0,piso=195,eq=[(300,-1.5,1),(2600,2,.8),(9500,-2)],eses=-12,compresion=1.4))      # la abuela, como en «Las doce uvas»
+ N=dict(f=1.32,piso=165,eq=EQ+LIB,eses=-13,compresion=1.4),                                              # Tuga
+ A=dict(f=1.06,v=.98,eq=[(260,-1.5,1),(2600,3,.8),(7000,1.5)],eses=-12,compresion=1.4),              # el abuelo, a la mesa
+ B=dict(f=1.16,v=1.0,piso=195,eq=[(300,-1.5,1),(2600,2,.8),(9500,-2)],eses=-12,compresion=1.4))      # la abuela, como en «Las doce uvas»
 CORO=[(.80,-7,.012,.99),(.90,-6,.005,1.01),(1.13,-6,.009,1.0),(1.26,-8,.020,.985)]
 import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../motor')); from cierre import FRASES_CORTO
 RESPIRA=[] # respiraciones de verdad de la grabacion (segundos): se buscan al llegar
@@ -30,7 +33,7 @@ FRASES=dict(
  g1=[('Como soy tan ^lento,',dict(v=.94,t=.6,g=-1.2,e=-.4,m=1.5,frena=(3,9,1.4),d=.22)),('me tomó por ^^uno y me ^colgó.',dict(v=1.04,t=1.6,g=.5,e=.3,m=1.7,d=.48))],
  # tres
  h1=[('Se cenó a ^^tres.',dict(r=(0,-28),v=.98,t=.8,g=.6,e=.2,m=1.5,d=.34)),('El último, mi ^hermano.',dict(v=.86,t=.3,g=-1.6,e=-.7,alarga=(3,1.3),tiembla=(3,.8,6),d=.52)),('Contó con los ^dedos...',dict(v=1.0,t=1.2,g=.0,e=.1,m=1.6,d=.36)),('y ^^paró.',dict(v=.96,t=1.0,g=.2,d=1.10))],
- h2=[('Y en su ^barriga sonó:',dict(v=.94,t=.6,g=-1.0,e=-.4,d=.30)),('^toc, ^toc, ^toc.',dict(v=1.08,t=1.0,g=-.4,e=-.1,m=1.5,cueva=.10,d=.32)),('Muy ^^rápido.',dict(v=1.10,t=1.6,g=.8,e=.4,d=.34)),('El caramelo se ^deshace.',dict(v=1.02,t=1.2,g=.6,e=.3,d=.28)),('Turbo, ^^no.',dict(v=1.0,t=1.9,g=1.4,e=.6,m=1.7,alarga=(1,1.2),d=.46))],
+ h2=[('Y en su ^barriga sonó:',dict(v=.92,t=1.2,g=-.3,e=-.4,d=.30)),('^toc, ^toc, ^toc.',dict(v=1.0,t=1.2,g=.2,e=-.1,m=1.5,cueva=.10,d=.32)),('Muy ^^rápido.',dict(v=1.10,t=1.6,g=.8,e=.4,d=.34)),('El caramelo se ^deshace.',dict(v=1.02,t=1.2,g=.6,e=.3,d=.28)),('Turbo, ^^no.',dict(v=1.0,t=1.9,g=1.4,e=.6,m=1.7,alarga=(1,1.2),d=.46))],
  # la idea
  i1=[('¿Y por qué nunca se come ^^cuatro?',dict(r=(1,-28),v=1.04,t=1.6,g=.5,e=.3,m=1.7,crece=(-1,1),d=.42)),('Porque la norma ^también es para !!él.',dict(v=.98,t=1.0,g=1.4,e=.6,alarga=(6,1.35),d=.46))],
  i2=[('Y yo colgaba ^justo encima de su ^^boca,',dict(v=1.06,t=1.4,g=.6,e=.3,m=1.6,d=.20)),('con mi polvorón de tres ^días.',dict(v=1.02,t=1.2,g=.4,e=.2,m=1.5,d=.44)),('Lo ^solté.',dict(v=.88,t=.6,g=-1.0,e=-.3,alarga=(1,1.3),d=.80))],

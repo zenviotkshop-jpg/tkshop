@@ -49,7 +49,7 @@ if __name__=='__main__':
         z,W=R[i]; l,ws,d=G[i]; pos=REF[K0[i]][0] if REF else pos; t=pos-W[0][0]; pon(o,t,z); c=d.get('cueva',D.VOCES[d['voz']].get('cueva',0))
         if c: pon(cu,t,z*c)
         if d.get('coro'): pon(pl,t,z*.16)
-        if 'r' in d: q=aire(d['r'][0])*Z.db(-23+d['r'][1]); pon(o,pos-.05-len(q)/sr,q); nr+=1
+        if 'r' in d and D.RESPIRA: q=aire(d['r'][0])*Z.db(-23+d['r'][1]); pon(o,pos-.05-len(q)/sr,q); nr+=1
         T+=[[round(t+v,3) for v in w] for w in W]; P.append(pausa(d)); pos=t+W[-1][1]+pausa(d)
         if '-v' in A: print(l,ws[0]['w'],round(t+W[0][0],2),f"dura {W[-1][1]-W[0][0]:.2f} (en la grabacion {ws[-1]['b']-ws[0]['a']:.2f})")
     if REF: dv=np.abs(np.array([w[:2] for w in T])-np.array([REF[k][:2] for i in ii for k in range(K0[i],K0[i+1])])); print(f'tiempos conservados: desvio mediano {np.median(dv)*1000:.0f} ms, maximo {dv.max()*1000:.0f} ms'); T=[REF[k] for i in ii for k in range(K0[i],K0[i+1])] if dv.max()<.045 else T
