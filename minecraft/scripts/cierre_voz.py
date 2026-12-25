@@ -21,9 +21,10 @@ def pega(L,x,S): # L: el guion entero; x,S: la grabacion nueva y sus sonidos, si
     G=guardadas(); viejas=[l[0] for l in L if G.get(l[0])==pal(l[1])]
     if not viejas: return x,S
     vx=lee(D+'/voz.wav'); VS=json.load(open(D+'/fonemas.json')); vx=vx*fuerza(x,S)/fuerza(vx,VS); X=[]; O=[]; t=0; k=0
+    orden=list(G); sigue=lambda p,q: orden.index(q)==orden.index(p)+1 # el final corto se salta frases de la grabacion guardada
     while k<len(L): # por tandas de lineas seguidas de la misma grabacion
-        v=L[k][0] in viejas; n=k
-        while n<len(L) and (L[n][0] in viejas)==v: n+=1
+        v=L[k][0] in viejas; n=k+1
+        while n<len(L) and (L[n][0] in viejas)==v and (not v or sigue(L[n-1][0],L[n][0])): n+=1
         ids={l[0] for l in L[k:n]}; z,Z=(vx,VS) if v else (x,S); q=[i for i,s in enumerate(Z) if s['l'] in ids]; assert q==list(range(q[0],q[-1]+1)),('no van seguidas',ids)
         if k==0: y,a=x[:int(min(len(x)/SR,Z[q[-1]]['b']+AIRE if n==len(L) or q[-1]+1==len(Z) else (Z[q[-1]]['b']+Z[q[-1]+1]['a'])/2)*SR)],0. # la historia empieza donde siempre: RESPIRA no se mueve
         else: y,a=trozo(z,Z,q[0],q[-1]+1)

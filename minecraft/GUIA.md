@@ -42,6 +42,17 @@ El mundo puede ser absurdo, pero cumple sus propias reglas. Antes de animar nada
 5. **¿Cómo ha llegado cada personaje a cada sitio?** Entre plano y plano nadie se teletransporta, y los objetos tampoco.
 6. **¿A quién se le coge cariño, y con qué gesto concreto?** Un detalle pequeño que se repite al final vale más que un discurso.
 
+### Minuto y medio como mucho, y la historia bien trabada
+Petición del canal al ver el tercer borrador de «Krampus» (2:31): los vídeos eran demasiado largos y las historias, menos elaboradas que las de sus referencias. Releídas las seis palabra por palabra, lo que hacen es esto:
+1. **Una sola idea por vídeo,** y todo sale de ella. Si una escena se puede quitar sin que se note, sobra. Mejor pocas cosas que se explican unas a otras que muchas sueltas.
+2. **Frases enteras y encadenadas:** «porque», «así que», «entonces». No una lista de frases de tres palabras: cada una empuja a la siguiente, y con menos palabras se cuenta más.
+3. **El pueblo ya se ha acostumbrado a la norma,** y se nota en detalles concretos («hace treinta años, y ella aún le pone el plato»).
+4. **La solución se ve al principio,** disfrazada de chiste (el polvorón que dura tres días).
+5. **Un descubrimiento que le da la vuelta a la norma** («¿y por qué nunca se come cuatro? Porque la norma también es para él»). Uno, no tres.
+6. **La última frase es de un personaje,** y contesta a algo del principio.
+- **Medidas:** historia de 75-80 segundos (unas 280 palabras, 1.450 caracteres) y 10 de final. Total, 90. Cuesta unos 1.450 créditos, en vez de 2.500.
+- Un plano cada segundo más o menos: a la mitad de tiempo, la misma cantidad de sitios.
+
 ### El misterio es lo que retiene
 Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas de piedra un mes): más misterio y un castigo serio.
 1. **El castigo, para siempre y sin explicar:** «desapareces», y nadie sabe a dónde vas. Lo que se pasa en un mes no da miedo.
@@ -69,7 +80,7 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
 - **El Reloj** (`motor/reloj.js`): la torre de la plaza, con ojos, cejas, boca y lengua. No es malo: es el único que ve los dos lados del pueblo, y por eso mira a sitios donde no hay nadie.
 - **El marcador de suscriptores** (`motor/contador.js`): un panel de láminas colgado en la torre, debajo de la cara del Reloj. **Solo de YouTube**, con su **meta de 1.000**, una barra que se va llenando y un candado (decisión del canal, 24 de diciembre de 2026). Sale en el primer plano, girando hasta pararse, y se ve cada vez que se ve la torre. **Antes de cada render, poner el número del día en `motor/canal.json`** (`{"youtube": 1234, "meta": 1000}`); con `null` salen rayas y la barra vacía. Nunca inventarlo: lo dice el canal. **Si la voz dice el número** (en «Las doce uvas», «Tenemos cuatro suscriptores»), el marcador tiene que poner ese mismo, aunque haya subido entretanto: si se quiere el nuevo, hay que cambiar la palabra del guion antes de generar la voz. Un vídeo ya publicado no se puede actualizar: el número es el del día en que se hizo, y sube de un vídeo a otro. Al llegar a la meta se pone verde y el candado se abre solo. En el otro lado está apagado.
 - **La meta: el pueblo nuevo** (`motor/pueblo_nuevo.js`). A los 1.000 suscriptores el pueblo cambia de verdad: es una nueva etapa del canal. Ya está hecho: una isla que flota, con rascacielos de colores, una noria gigante, un tren colgante, coches voladores, cascadas y una torre nueva para el Reloj. **Hasta entonces solo se enseña tapado** (`lona`, con el candado «1.000») **o censurado** (`motor/censura.js`: cubos gordos y cinta de «CENSURADO · HASTA LOS 1.000»). Nunca publicar una imagen suya sin tapar. Para sacar fotos sin censura, solo para el canal: `ESC=1 AN=1080 scripts/hoja.sh pueblo_nuevo "1.9" foto_NO_PUBLICAR.png 1 1` (cuatro vistas en `pueblo_nuevo/main.js`, que es también el punto de partida del vídeo de destaparlo). Lo que lleva `NO_PUBLICAR` en el nombre no se sube: el repositorio es público.
-- **Cómo pedir la suscripción:** al final, con la historia ya cerrada, y con la lógica del pueblo. Se dice cuántos somos y que hace falta llegar a mil (petición del canal, 24 de diciembre de 2026); con números pequeños, con humor: «Tenemos cuatro suscriptores. Una es mi abuela». El Reloj es el único que ve a los que no ve nadie, así que también ve a los espectadores: el número de la torre *son ellos*. Y se escapa un detalle de lo que hay debajo de la lona («una no—¡PIII!… y que vuela»), para que lo adivinen en los comentarios. Dura unos 20 segundos.
+- **Cómo pedir la suscripción:** al final, con la historia ya cerrada, y con la lógica del pueblo. Se dice cuántos somos y que hace falta llegar a mil (petición del canal, 24 de diciembre de 2026); con números pequeños, con humor: «Tenemos cuatro suscriptores. Una es mi abuela». El Reloj es el único que ve a los que no ve nadie, así que también ve a los espectadores: el número de la torre *son ellos*. Y se escapa un detalle de lo que hay debajo de la lona («una no—¡PIII!… y que vuela»), para que lo adivinen en los comentarios. Dura unos 20 segundos; **desde «Krampus» se usa el corto, de 10** (`CIERRE_CORTO`), para que el vídeo entero quepa en minuto y medio: «Tenemos cuatro suscriptores. Una es mi abuela. Y hace falta llegar a mil. Cuando lleguemos... el pueblo entero va a cambiar. Suscríbete... y lo destapamos.» Son las mismas frases ya grabadas, así que no gasta créditos.
 - **El final es el mismo en todos los vídeos y su voz se graba una sola vez** (decisión del canal, 24 de diciembre de 2026, para ahorrar créditos). Lo único que se genera en cada vídeo es la frase del número, «Tenemos … suscriptores.»: unos 30 créditos en vez de 325. Cómo funciona, en «El final común» (apartado 5). Si un día cansa, se puede cambiar una sola frase (el detalle censurado, por ejemplo) y se pide solo esa.
 - **El otro lado:** el mismo pueblo en tonos verdes y azules, donde están los que se dejaron una uva. `otro()` en `ep04_desaparecidos/main.js`; con una cortinilla de cubos se ven los dos lados a la vez en el mismo plano.
 - **El Alcalde** (chistera y banda): cuelga los carteles y las reglas. Personaje cómico, no el malo por defecto.
@@ -88,25 +99,71 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
 
 ## 3. Ideas
 
-| # | Gancho (primera frase) | Lo gigante | La regla | Giro: lo lento gana |
-|---|---|---|---|---|
-| **1** | En este pueblo, si no te comes las doce uvas… desapareces. | Torre-reloj con cara, que mira a sitios donde no hay nadie | Cómete las doce, aunque ya hayas desaparecido | A Tuga solo le da tiempo a tres. Por eso es el primero que se atreve a no comérselas… y descubre cómo se vuelve. **Hecha.** Publicarla entre el 28 y el 30 de diciembre |
-| **1b** | En este pueblo, en Navidad, solo puedes comer tres dulces al día. Si te comes el cuarto… viene Krampus. | Krampus, el de la leyenda, que te vuelve de caramelo de un lametón; una gigacueva dentro de la montaña | La norma también es para él: por eso nunca se come cuatro | Tuga lleva tres días con el mismo polvorón: es el cuarto dulce. **Animada; falta la voz.** Para el 26 o 27 de diciembre |
-| **2** | En este pueblo, si tu carta a los Reyes llega tarde… te toca ser el camello. | Camello del tamaño de la iglesia | Que no te oiga ningún niño | Los camellos rápidos despiertan a todo el mundo. Tuga es tan lento que no hace ni un ruido: es el mejor camello en mil años. **Para el 5 de enero** |
-| **3** | En este pueblo hay un pozo que contesta. Le preguntas algo y te responde tu yo de mañana. | Pozo sin fondo con ojos | Una pregunta al día | Un día el pozo no contesta a nadie. A Tuga sí: su respuesta venía con tres días de retraso |
-| **4** | En este pueblo no se paga con dinero. Se paga con recuerdos. | Tienda con millones de frascos | No vendas a tu familia | La abuela compró un piano y ya no me conoce. Tuga tarda tanto en olvidar que conserva el recuerdo que lo devuelve todo |
-| **5** | En este pueblo, a mediodía, tu sombra intenta quitarte el sitio. | Sombra que cubre la plaza | No la pises | La sombra de Tuga se aburre de esperarle y se va. Y descubre que el alcalde no tiene sombra: *es* la sombra |
-| **6** | En este pueblo hay lag. Todo pasa cinco segundos tarde. | Icono de carga girando en el cielo | Esquiva antes de que te lo tiren | Tuga es tan lento que va sincronizado: es el único que ve lo que viene |
-| **7** | En este pueblo, el Ratoncito Pérez no deja monedas. Deja facturas. | Castillo hecho de dientes | No sonrías cerca de la ventana | Tuga no tiene dientes: es el único que puede entrar a negociar |
-| **8** | En este pueblo, de tres a cinco, si haces ruido se despierta la montaña. | Gigante dormido bajo el pueblo | Ni un estornudo | Tuga tarda dos horas en cruzar la calle: nunca hace ruido. El gigante solo fingía dormir porque nos tiene miedo |
-| **9** | En este pueblo, si no te quitas la máscara antes de las doce, se te queda para siempre. | Máscara gigante en la iglesia | Doce en punto | Mi madre lleva la suya desde 1987 y nadie se había dado cuenta. **Para carnaval (9 de febrero de 2027)** |
-| **10** | En este pueblo, una vez al año, sacamos a los vivos a pasear en ataúd. | Procesión de cien ataúdes | No te duermas dentro | Tuga se duerme. **Base real:** romería de Santa Marta de Ribarteme (Pontevedra), 29 de julio |
+**De dónde salen.** El 25 de diciembre de 2026 se buscó qué «En este pueblo…» se están viendo más (solo con buscador: TikTok y YouTube no se pueden abrir desde aquí, así que las cifras son las que dan otras webs). Lo que se repite en los que funcionan:
+- **«Todos X menos yo»:** todos salen de fiesta menos yo, todos pagan bailando menos yo, todos son infieles.
+- **Una consecuencia que se ve en el cuerpo:** cada mentira deja una peca, correr te vuelve de oro, los pasos se quedan brillando.
+- **Dinero, fama o familia:** cada vez que dicen tu nombre ganas un dólar, la montaña de dinero que se tritura.
+- **Un secreto que solo ve el protagonista:** olvidan a los que desaparecen menos yo, tu sombra enseña quién eres.
+
+Las de abajo son **historias propias** sobre esos mismos resortes, no copias. Cada una tiene una sola idea, un descubrimiento que le da la vuelta y un sitio que haga decir «wow».
+
+**1. El juguete de Reyes · para el 5 de enero**
+> En este pueblo, si la noche de Reyes te pillan despierto... te conviertes en juguete.
+
+El pueblo guarda a los suyos en vitrinas, sin tocarlos, para que no se rompan. La abuela tiene un soldadito que lleva cincuenta años impecable: es su hermano. Este año le toca a Turbo, un coche de cuerda, y Tuga, que no sabe tener cuidado, juega con él hasta que se le cae... y vuelve Turbo. **El giro:** un juguete vuelve a ser persona cuando alguien juega con él. Los guardaban para no perderlos, y por eso los perdían. **Wow:** la vitrina vista desde dentro, como una ciudad de juguetes con el salón al fondo, gigante. **Lo lento:** es el único que se queda jugando el tiempo que hace falta. **Castigo:** juguete.
+
+**2. Que digan tu nombre**
+> En este pueblo, si en todo el día nadie dice tu nombre... te vuelves transparente.
+
+Por la mañana todos se gritan por los balcones, el cartero es el más nítido del pueblo y el alcalde paga a un señor para que lo salude. A Tuga lo salva su abuela, que lo llama cuarenta veces al día («Tuga, come. Tuga, abrígate»), y a él le da vergüenza. Hasta que un día en casa nadie lo llama. **El giro:** no es él quien está desapareciendo, es ella. Todos la llaman «abuela», y nadie se acuerda de cómo se llama. **Wow:** el barrio de los transparentes, una ciudad entera de cristal que lleva años ahí. **Lo lento:** tarda tanto en leer el buzón que es el único que ha llegado a la última línea, donde está su nombre.
+
+**3. El más alto del pueblo**
+> En este pueblo, con cada mentira creces un centímetro.
+
+El alcalde mide catorce metros, el pescadero no cabe en la pescadería y a las bodas se va en andamio. Fuera del pueblo vive un gigante con la cabeza por encima de las nubes, y nadie se acerca: a saber qué habrá mentido ese. Tuga sube a preguntárselo. Tarda tres días. **El giro:** solo ha dicho una mentira, la misma todas las noches, a una niña: «Tu padre vuelve mañana». **Wow:** subir por el gigante como si fuera una montaña, con nubes a la altura del bolsillo. **Lo lento:** Tuga mide lo mismo que al nacer, porque cuando se le ocurre la mentira ya se han ido.
+
+**4. Vigilar la luna**
+> En este pueblo, siempre tiene que haber alguien mirando a la luna. Si nadie la mira... baja.
+
+La última vez se llevó tres tejados. El vigilante lleva sesenta años en la torre, sin una sola noche libre, y Tuga le hace el turno para que duerma. Y se duerme él también. Cuando abre los ojos, la luna está apoyada en las chimeneas, mirando por la ventana. **El giro:** no se cae. Viene a ver al vigilante, que es el único que la ha mirado siempre a ella, y al que no ha mirado nunca nadie. **Wow:** una luna del tamaño del pueblo rozando los tejados, con cráteres que son ojos. Empieza dando miedo de verdad.
+
+**5. El forastero sin defectos** *(con malo)*
+> En este pueblo, tu sombra hace lo que tú no te atreves a hacer.
+
+La del alcalde se esconde, la de la abuela baila y la de Tuga corre. Por eso aquí no se mira a la gente a la cara: se mira al suelo. Llega un forastero simpatiquísimo que siempre queda a las doce en punto, cuando no hay sombra. **El giro:** Tuga llega a la cita cinco horas tarde, con el sol ya bajo, y ve lo que hay en el suelo detrás de él. Él tiembla; su sombra, no. **Wow:** al atardecer, las sombras del pueblo, de cien metros, peleando en la pared de la montaña. **Castigo:** quedarte sin sombra y no atreverte a nada nunca más.
+
+**6. El banco de los recuerdos**
+> En este pueblo no se paga con dinero. Se paga con recuerdos.
+
+Un café cuesta un martes cualquiera; una casa, la infancia. El alcalde es tan rico que no sabe cómo se llama, y Turbo se compró la moto más rápida del mundo. Al llegar a casa le preguntó a Tuga: «¿Y tú quién eres?». **El giro:** en el banco hay un recuerdo que vale lo mismo que el que vendió Turbo: el de ese mismo día, pero visto por Tuga. Lo cambia. Ahora se acuerda Turbo por los dos. **Wow:** la cámara acorazada, una catedral con millones de ventanitas encendidas, y en cada una una vida pasando.
+
+**7. Diez segundos**
+> En este pueblo, todos pueden volver diez segundos atrás. Todos... menos yo.
+
+Nadie rompe un plato, nadie falla un penalti y nadie dice una tontería, porque la dice otra vez, bien. A Tuga le sale todo a la primera, o sea, mal. Hasta que se rompe la presa, y la ola tarda once segundos en llegar. Todos vuelven atrás una y otra vez, y la ola con ellos. **El giro:** es el único que sabe qué se hace cuando algo ya no tiene arreglo. **Wow:** una ola de cincuenta metros que va y viene, parada encima del pueblo. **Final:** Turbo le confiesa que le ha pedido perdón mil veces, y que siempre lo borraba.
+
+**8. El hilo rojo · para el 14 de febrero**
+> En este pueblo naces con un hilo rojo atado al dedo. Al otro lado está la persona que te toca. El mío nunca se ha movido.
+
+Todos tiran del suyo por la noche, y les contestan. A Tuga, nada, así que pensó que no había nadie. Un día lo sigue. **El giro:** al otro lado hay alguien igual de lento, que hace años que contesta: el tirón todavía venía de camino. **Wow:** el valle cruzado por miles de hilos rojos, y Tuga andando por encima de las nubes siguiendo el suyo.
+
+**9. La única noche · para carnaval, el 9 de febrero**
+> En este pueblo, la máscara que te pones en carnaval... se te queda todo el año.
+
+El panadero lleva meses siendo un tiburón, y hay tres alcaldes. Cada carnaval aparece un monstruo enorme que baila mejor que nadie y se va antes de las doce. Tuga lo sigue para ver quién es, y le intenta quitar la máscara. **El giro:** no lleva. Es la única noche del año en que nadie sale corriendo al verlo. **Wow:** el desfile, con carrozas más altas que la iglesia. **Final:** el pueblo se pone su cara, y se la queda todo el año.
+
+**10. Lo que tiembla a las ocho · para cuando lleguemos a 1.000, o antes**
+> En este pueblo, todos los días a las ocho tiembla el suelo. Y nadie pregunta por qué.
+
+La sopa se come con tapa, las camas están atornilladas y el sol sale cada día por un sitio distinto. Tuga es el único que nota que las montañas se mueven, porque van a su velocidad. Anda hasta el final del pueblo. Tarda un mes. **El giro:** el final del pueblo es una cabeza. Vivimos encima de una tortuga gigante, y lleva mil años andando hacia algún sitio. **Wow:** la cámara se aleja, y se aleja, y se aleja. Le va al canal como ninguna: es el origen de Tuga.
+
+**Orden recomendado:** 1 (tiene fecha) → 2, que es la más redonda → 4 → 3. La 5 es la que tiene malo.
+
+**Siguen libres de la lista anterior, en una línea:** el pozo que te contesta con tu voz de mañana; el pueblo con lag, donde todo pasa cinco segundos tarde; el Ratoncito Pérez que deja facturas; la montaña que se despierta si haces ruido a la hora de la siesta; y los vivos que se pasean en ataúd (base real: romería de Santa Marta de Ribarteme, 29 de julio).
 
 **Hecho:** «El Ojeras» (Nochebuena), en `ep02_ojeras/`. «Las doce uvas» (Nochevieja), en `ep04_desaparecidos/`. **Animada, a falta de la voz:** «Krampus» (Navidad), en `ep05_krampus/`. **Descartada:** la primera versión de las uvas, en la que te quedabas de piedra un mes (`ep03_uvas/`); al canal le faltaba misterio y el castigo le parecía poco. Se aprovechan sus piezas: el duelo de miradas con el Reloj, la clase y la playa siguen libres para otra historia.
 
 **Cuando se llegue a los 1.000:** el siguiente vídeo es el de destapar el pueblo nuevo, y tiene que ser una historia, no solo un paseo. Idea: «En este pueblo tapamos una cosa con una lona y nadie se acuerda de cómo se quita»; el candado se abre con la suscripción número 1.000 y el último en soltar la cuerda es Tuga, que se queda colgando y es el primero que lo ve desde arriba. A partir de ahí, las historias pasan en el pueblo nuevo.
-
-**Orden recomendado:** 2 (tiene fecha: 5 de enero) → 3, que es la mejor sin fecha.
 
 ## 4. Guiones
 
@@ -181,44 +238,40 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
 
 **Texto para publicarlo:** «¿A dónde crees que van los que se dejan una uva? 🍇👀 #nochevieja #uvas #historias #animacion»
 
-### «Krampus» (Navidad, ~2 min y medio, animado entero)
+**La versión corta (1:36)**, hecha sin gastar créditos cuando el canal dijo que los vídeos eran demasiado largos (`scripts/acorta_uvas.py`). Se quitan frases enteras de la voz ya grabada, siempre donde había un silencio, un cambio de plano y un cambio de música, y se le pone el final corto. Caen lo de la Luna y Benidorm, el columpio que se mueve solo, la mirada del Reloj, la nota y la segunda Nochevieja con las uvas. Se queda la cadena entera: desapareces → huele a pan en la panadería cerrada → a Tuga se le cae una uva → el que ha desaparecido es él, y los demás también están ahí → «¿qué pasa si desapareces otra vez?» → nadie se come la última → vuelven todos menos Turbo, que fue a buscarlo. **La larga** (2:34) sigue estando en la carpeta. Se puede hacer porque cada frase empieza con su plano y su música: otra razón para montar así los siguientes.
 
-> En este pueblo, en Navidad, solo puedes comer tres dulces al día. Si te comes el cuarto... viene Krampus. Primero se apagan las luces. Todas. Luego oyes las cadenas. Y luego... toc, toc. Pero no llama a la puerta. Suena dentro de él.
->
-> El panadero se comió cuatro. Cerró la puerta. Cerró las ventanas. Y Krampus le arrancó el tejado. Lo enganchó con la cadena. Le dio un lametón. Y en tres segundos... era de caramelo. Todavía estaba gritando. Desde entonces, cuando se va la luz... aquí no respira nadie.
->
-> Yo soy Tuga. Llevo tres días con el mismo polvorón. Los hace mi abuela. Están tan secos que te pasas una hora relamiéndote. Mi abuelo se comió cuatro. Por no hacerle un feo. De eso hace treinta años. Y ella todavía le pone el plato.
->
-> Y este año... Turbo. Come tan rápido que no le da tiempo a contar. Uno, dos, tres... cuatro. Se apagaron las luces. Nos metimos debajo de la cama. Toc. Toc. Silencio. Y la cama... salió volando.
->
-> Turbo echó a correr. Es el más rápido del pueblo. Krampus... es más rápido. Un lametón. Y mi hermano era de caramelo. Yo llegué tarde. Como siempre. Solo pude agarrarme a la cadena.
->
-> Subió la montaña. Y la montaña... estaba hueca. Había cascadas de chocolate. Y del techo colgaba un árbol de Navidad. Boca abajo. Me acerqué a mirar los adornos... Eran vecinos.
->
-> Entonces se giró. Así que me quedé quieto. Es lo que mejor se me da. Me miró. Me olió. Creyó que era un adorno. Y me colgó.
->
-> Cada Navidad se come tres. Enteros. Se comió uno. Se comió otro. Y el tercero... era mi hermano. Contó con los dedos. Y paró. Nunca se come cuatro. Se tumbó a dormir. Con la boca abierta. Y sonó su barriga. Toc, toc, toc, toc, toc. Muy rápido. Era Turbo. El caramelo se deshace. La gente, no.
->
-> Y ahí me llegó una idea. ¿Por qué nunca se come cuatro? Porque la norma... también es para él. Yo estaba colgado justo encima de su boca. Y llevaba tres días con el mismo polvorón. Lo solté. Cuatro. Abrió los ojos. Tosió. Intentó no hacerlo. Pero es que están muy secos. Y se relamió. Primero se apagaron sus ojos. Luego callaron las cadenas. Y en tres segundos... Krampus era de caramelo.
->
-> Toc, toc. ¡Crac! Salieron todos. A los del árbol los mojamos en chocolate. Como churros. El último en salir fue mi abuelo. Mi abuela no dijo nada. Le puso el plato. Se comió tres. Y por fin se atrevió a decírselo: «Están secos.»
->
-> Ahora Krampus está en el parque. De caramelo. Y hay una norma nueva: prohibido chuparlo. Porque el caramelo se deshace... Y el alcalde ya lleva tres.
+### «Krampus» (Navidad, ~1 min y medio, animado entero, versión 4)
 
-Y después, el final común.
+> En este pueblo, en Navidad, solo puedes comer tres dulces. Si te comes el cuarto... viene Krampus. Se va la luz. Oyes las cadenas. Y un toc, toc... que suena dentro de él.
+>
+> Yo soy Tuga, y mi abuela hace unos polvorones tan secos que llevo tres días con el mismo. Mi abuelo, por no hacerle un feo, se comió cuatro. Krampus le arrancó el tejado, le pegó un lametón... y en tres segundos era de caramelo. Hace treinta años, y ella aún le pone el plato.
+>
+> Este año fue mi hermano Turbo, que come tan rápido que perdió la cuenta. Nos metimos debajo de la cama... y la cama salió volando.
+>
+> Turbo es el más rápido del pueblo. Krampus, a cuatro patas, más. Cuando llegué, mi hermano ya era de caramelo, así que me agarré a la cadena.
+>
+> La montaña estaba hueca. Había cascadas de chocolate y un árbol de Navidad boca abajo. Y los adornos... eran vecinos.
+>
+> Como soy tan lento, me tomó por uno y me colgó.
+>
+> Se cenó a tres. El último, mi hermano. Contó con los dedos... y paró. Y en su barriga sonó: toc, toc, toc. Muy rápido. El caramelo se deshace. Turbo, no.
+>
+> ¿Y por qué nunca se come cuatro? Porque la norma también es para él. Y yo colgaba justo encima de su boca, con mi polvorón de tres días. Lo solté. Cuatro. Apretó los labios. Aguantó. Pero están tan secos... que se relamió. Y en tres segundos, el de caramelo era él.
+>
+> Salieron todos. El último, mi abuelo. Mi abuela le puso el plato, y él por fin se lo dijo: «Están secos.» «Pues por secos estás aquí.»
+
+Y después, el final común, en corto.
 
 **Por qué cuadra** (las preguntas que haría un espectador):
 - *¿Qué es lo que te convierte?* Dos cosas juntas: el cuarto dulce del día y un lametón. Al que se come cuatro, el lametón se lo da Krampus.
 - *¿Por qué no le pasa a él, si se pasa la noche comiendo dulces?* Porque cuenta: tres por Navidad, y para. Con tres se puede relamer sin peligro.
-- *¿Por qué funciona el plan?* El polvorón es el cuarto, y los de la abuela son tan secos que obligan a relamerse. Se avisa al presentar a Tuga («te pasas una hora relamiéndote»).
+- *¿Por qué funciona el plan?* El polvorón es el cuarto, y los de la abuela son tan secos que obligan a relamerse. Se avisa al presentar a Tuga («tan secos que llevo tres días con el mismo»).
 - *¿Qué es el «toc, toc»?* La gente que se tragó. El caramelo se deshace; la gente, no. Se oye al principio como la amenaza y al final se entiende.
 - *¿Por qué salen?* La cáscara de caramelo se rompe a golpes desde dentro. El «¡crac!» llega cuando él ya es de caramelo.
-- *¿Y los que cuelgan del árbol?* Están enteros: basta con deshacerles el caramelo. De ahí el baño de chocolate.
 - *¿Por qué a Tuga no lo convierte?* Lleva tres días con el mismo dulce, así que no llega ni a uno al día. Y quieto parece un adorno.
-- *¿Quién da cariño?* El abuelo, que se comió cuatro por no hacerle un feo a la abuela y vuelve treinta años después para decirle que están secos.
-- *¿Se queda abierta?* La historia acaba. Lo del alcalde (lleva tres lametones) es un remate, no una parte 2.
+- *¿Quién da cariño?* El abuelo, que se comió cuatro por no hacerle un feo a la abuela y vuelve treinta años después para decirle que están secos. Y ella tiene la última palabra: «Pues por secos estás aquí», que además es verdad: lo ha salvado el polvorón.
 
-**Las versiones anteriores** (Krampus te metía en una cesta y te ponía a hacer carbón en una mina) están en el historial, en el commit `4c32b4b`. Al canal le parecieron con poco miedo y con el mismo castigo de siempre. Sigue libre la idea de la puerta que huele.
+**Las versiones anteriores** están en el historial. En la segunda (commit `4c32b4b`), Krampus te metía en una cesta y te ponía a hacer carbón en una mina: al canal le pareció con poco miedo y con el mismo castigo de siempre. La tercera (`a0844d6`) era esta misma historia en 2:31: el panadero hacía de víctima, y ahora esa escena es la del abuelo, que ya estaba en la historia. Quien pierde a alguien y quien lo recupera son los mismos. Sigue libre la idea de la puerta que huele.
 
 **La música da miedo callándose** (`mix.py`): cada «toc», cada lametón y cada «cuatro» suenan sin nada debajo.
 
@@ -261,9 +314,9 @@ Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio 
 6. Vídeo: `scripts/montar.sh ep02_ojeras <carpeta> <salida> [ep02_ojeras/voz.wav]`. Saca dos versiones: con música y sin música, esta última para ponerle encima un sonido de TikTok. Después, `scripts/revisa.sh <vídeo>`: formato, volumen, cortes en negro y fotogramas congelados.
 
 **El final común** (desde «¿Y el número de la torre?» hasta «lo destapamos») está en `motor/`, con sus planos, su música, sus efectos y la manera de decirlo. En un episodio nuevo:
-- `guion.js`: `import {CIERRE} from '../motor/cierre_guion.js'` y `...CIERRE` al final de `LINEAS`. La frase del número se escribe sola con el de `motor/canal.json`, así que la voz y el marcador no pueden decir cosas distintas.
+- **Se usa el corto** (10 segundos): `import {CIERRE_CORTO} from '../motor/cierre_guion.js'` y `...CIERRE_CORTO` al final de `LINEAS`. El largo (`CIERRE`, 21 segundos) sigue funcionando; los planos y la música se dan cuenta solos de cuál es. La frase del número se escribe sola con el de `motor/canal.json`, así que la voz y el marcador no pueden decir cosas distintas.
 - `main.js`: `piezasCierre(X)` con el atrezo, `cierre(X,{…},CI)` después del último plano, `CI.letra()` y `CI.encima(c)`. Fuera de Navidad hay que darle otra estación (`est`) para que la plaza no salga con nieve y árbol.
-- `direccion.py`: `**FRASES_CIERRE`. `mix.py`: `cierre.prepara(M,FX,PESO)` y `NIV=cierre.musica()`.
+- `direccion.py`: `**FRASES_CORTO` (o `**FRASES_CIERRE` con el largo). `mix.py`: `cierre.prepara(M,FX,PESO)` y `NIV=cierre.musica()`.
 - **La voz ya está guardada** en `motor/voz_cierre/` (sale de la grabación de «Las doce uvas», con `python3 scripts/cierre_voz.py guarda ep04_desaparecidos`). `texto_voz.sh` pide solo la historia y la frase del número, y `fonemas.py` pega lo guardado sin tener que decirle nada. Una frase se reutiliza si dice exactamente lo mismo que la guardada; si cambia una palabra, se vuelve a pedir esa. Para repetir `fonemas.py` con «Las doce uvas», que sí lleva el final entero en su grabación, poner delante `VOZ_CIERRE=/nada`.
 - Se guarda la grabación de Enzo sin tocar y pasa por la cinta con el resto, así que suena igual que la historia. Hay que seguir usando la misma voz (Enzo) y el mismo modelo (Multilingual v2). La guardada es de una grabación de pantalla del móvil, así que sirve igual otra grabación de pantalla o el mp3 descargado: `pega` iguala el volumen.
 

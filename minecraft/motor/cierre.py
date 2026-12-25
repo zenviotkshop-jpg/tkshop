@@ -16,16 +16,18 @@ FRASES_CIERRE=dict(
  z7=[('Ya está ^hecho.',dict(v=.92,t=1.0,g=-1.2,e=-.4,d=.34,m=2.2)),('Pero el alcalde no me ^deja ^^enseñarlo.',dict(v=1.12,t=1.4,g=1.1,e=.6,m=1.5,d=.44))],
  z8=[('Solo digo que hay una noria gigante...',dict(v=1.02,t=.7,g=-1.0,e=-.3,d=.34)),('y que ^^vuela.',dict(v=.94,t=1.6,g=.9,e=.5,alarga=(2,1.35),d=.52,m=1.6))],
  z9=[('^^Suscríbete...',dict(v=1.0,t=1.3,g=1.2,e=.6,d=.34)),('y lo ^destapamos.',dict(v=1.02,t=1.4,g=2.4,e=1,coro=CORO,d=1.1))])
+FRASES_CORTO={k:FRASES_CIERRE[k] for k in('z3','z4','z5','z6','z9')} # para CIERRE_CORTO
 CENTRO=('pitido','motores','final')
-def prepara(M_,FX,PESO): # efectos del cierre; el pitido tapa «ria gigante»
-    global M,pon,toca,ini,fin,cuando,tPi,dPi,cen; import mezcla,temas
+def prepara(M_,FX,PESO): # efectos del cierre; el pitido tapa «ria gigante» (en el corto no hay)
+    global M,pon,toca,ini,fin,cuando,tPi,dPi,cen,corto; import mezcla,temas
     for m in(mezcla,temas): globals().update({k:v for k,v in vars(m).items() if k[0]!='_'})
     M=M_; pon,toca,ini,fin,cuando=M.pon,M.toca,M.ini,M.fin,M.cuando; cen=lambda t,ms,n=.13,g=.26,ins=celesta: [pon(t+k*n,ins(m,1.3),g,-.2+.1*(k%5)) for k,m in enumerate(ms)]
-    tPi=cuando('pitido')[0]; dPi=fin('z8',6)-tPi
+    corto=not cuando('pitido'); tPi,dPi=(0,.3) if corto else (cuando('pitido')[0],fin('z8',6)-cuando('pitido')[0])
     FX.update(gira=(gira,-12),giran=(giran,-8),clac=(clac,-9),motores=(motores,-9),tela=(tela,-10),pitido=(lambda:pitido(dPi),-7),final=(subida,-7))
     PESO.update(giran=6,clac=3,motores=8,tela=4,pitido=12,final=9)
-    if M.VOZ is not None: x=np.abs(M.VOZ); q=pitido(dPi); i=int(tPi*SR); M.VOZ[i:i+len(q)]+=q*rms(M.VOZ[x>x.max()*.08])*.62; PESO['pitido']=0 # con voz, el pitido va en la pista de la voz: la musica se aparta igual
+    if M.VOZ is not None and not corto: x=np.abs(M.VOZ); q=pitido(dPi); i=int(tPi*SR); M.VOZ[i:i+len(q)]+=q*rms(M.VOZ[x>x.max()*.08])*.62; PESO['pitido']=0 # con voz, el pitido va en la pista de la voz: la musica se aparta igual
 def musica(): # vuelve el tema del Reloj; y cuando se ve el bulto, el cancan de los hermanos con sintetizadores, sonando debajo de la lona. Devuelve los niveles de cada tramo
+    if corto: return musica_corta()
     tI1=ini('z1')-.10; tVs=ini('z1',6)-.10; tI2=ini('z2')-.10; tI3=ini('z3')-.08; tAu=ini('z4',0)-.06; tI4=ini('z5')-.08; tI5=ini('z6')-.08; tBu=ini('z6',2)-.08; tI6=ini('z7')-.10; tMy=ini('z7',3)-.06; tI7=ini('z8')-.08; tVl=ini('z8',7)-.08; tI8=ini('z9')-.10; tDs=ini('z9',1)-.06; fPi=tPi+dPi
     gruta(tI1,tVs-.03,.30,.27,g=.50,caj=.14); M.silencio(tVs-.02,tVs+.34); cama(tVs+.34,tI2+.05,(33,45,51,57),.040); pon(tVs+.36,caja(88,1.4),.26,.2)
     gruta(tI2,tI3-.05,.40,.38,tr=0,ins=TU,g=.66,baj=0,g2=.34,caj=.12)
@@ -36,3 +38,10 @@ def musica(): # vuelve el tema del Reloj; y cuando se ve el bulto, el cancan de 
     M.tapada(FU,[(0,.16),(tI6,.16),(tI6+.40,.72),(tMy-.02,.80),(tMy+.20,.10),(tI7,.16),(tPi-.05,.66),(tPi,.02),(fPi,.02),(fPi+.15,.30),(tVl+.4,.40),(tI8,.34),(tDs,.45),(M.D-.45,1),(M.D,1)])
     solemne(tMy+.12,tI7-.06,.24,g=.34); M.silencio(tPi-.01,fPi-.02); cen(tI8+.28,(76,79,84,88),.06,.34,CE)
     return [(tI1,-.5),(tVs,-5),(tI2,-2.5),(tI3,-2.5),(tAu,.5),(tI4,-1),(tI5,.5),(tBu,2),(tI6,1.5),(tMy,.5),(tI7,.5),(tVl,1.5),(tI8,1),(tDs,3)]
+def musica_corta(): # la abuela, la meta, y el pueblo nuevo que asoma: la musica de debajo de la lona se oye mas cuanto mas se ve, y la cinta la vuelve a tapar
+    tI3=ini('z3')-.08; tAu=ini('z4',0)-.06; tI4=ini('z5')-.08; tI5=ini('z6')-.08; tBu=ini('z6',2)-.08; tCi=ini('z6',7)-.02; tI8=ini('z9')-.10; tDs=ini('z9',1)-.06; n=(tAu-.06-tI3)/4
+    [(pon(tI3+k*n,tuba(b,.4),.50),pon(tI3+k*n,clarinete(b+24,n*.8),.26,-.2)) for k,b in enumerate((48,47,46,45))]; chiringuito(tAu,tI4-.05)
+    pon(tI5,redoble(max(.4,tBu-.03-tI5)),.30); cama(tI4,tBu,(43,50,55,59,65),.036); [pon(tI4+k*(tBu-tI4)/7,pizz(m,.4),.40,-.2+.07*k) for k,m in enumerate((55,59,62,65,67,71,74))]
+    FU=np.zeros((M.N,2)); futuro(tBu,M.D,.236,FU); pon(tBu,platillo(),.24,.2); pon(tBu,tuba(36,1.0),.55); pon(tCi,tuba(31,.7),.5)
+    M.tapada(FU,[(0,.10),(tBu,.20),(tCi-.05,.85),(tCi+.02,.06),(tI8,.20),(tDs,.45),(M.D-.45,1),(M.D,1)]); cen(tI8+.28,(76,79,84,88),.06,.34,CE)
+    return [(tI3,-1.5),(tAu,.5),(tI4,-1),(tI5,.5),(tBu,2),(tCi,0),(tI8,1),(tDs,3)]

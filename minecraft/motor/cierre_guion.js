@@ -15,3 +15,5 @@ export const CIERRE=[
  ['z8','Solo digo que hay una ~no|ria ~|gigante... y que *vuela.',.50],
  ['z9','*Suscríbete... y lo *destapamos.',1.2],
 ];
+// El corto, para que el video entero no pase de minuto y medio: la abuela, la meta y el pueblo nuevo (10 s en vez de 21). Misma voz guardada. En el guion: ...CIERRE_CORTO; cierre.js y cierre.py ven solos cual es.
+export const CIERRE_CORTO=CIERRE.filter(l=>['z3','z4','z5','z6','z9'].includes(l[0]));
