@@ -50,7 +50,7 @@ def tramo(x,sr,W,A,B,D,F,GE,mel): # W: palabras con fonemas y marcas; [A,B] huec
     gr=GE.get('grave',1) if D.get('piso') else 1; base=F*2**(D['t']*(gr if D['t']<0 else 1)/12); st=np.clip(base/D['v'],.6,3.); tr=x0+np.arange(len(y))/sr # tiempo en la grabacion de cada muestra
     if 'frena' in D: k,s,al=D['frena']; st=st*(1+(al-1)*np.clip((tr-W[k]['a'])/max(.05,(b-W[k]['a'])*.6),0,1))
     if 'alarga' in D: k,al=D['alarga']; p=W[k]['f'][W[k]['t']][1] if W[k]['t'] is not None else W[k]['a']; st=st*(1+(al-1)*loma(tr,p,W[k]['b'],.03,.03)) # se recrea en la palabra, desde la vocal fuerte
-    if 'cola' in D: p,al=D['cola']; st=st*(1+(al-1)*loma(tr,p,W[-1]['b'],.03,.03)) # la ultima silaba, mas larga que las demas
+    if 'cola' in D: p,u,al=D['cola']; st=st*(1+(al-1)*loma(tr,p,u,.02,.02)); f=W[-1]['f'][-1]; st=st*(1-.18*loma(tr,f[1],W[-1]['b'],.01,.03)*(f[0]=='s')) # la ultima vocal, mas larga que las demas; la s que venga detras no, que silba
     p0,p1,sm=D.get('alza',(0,1,0)); to=GE.get('tono',0) if D.get('piso') and 'nota' not in D and 'coro' not in D else 0; alza=lambda t:to+sm*(.5-.5*np.cos(np.pi*np.clip((t-p0)/(p1-p0),0,1))) # alza: el final se queda en alto. tono (GENERAL): semitonos que se sube la voz sin encoger la garganta
     if to or sm: st=st*2**(alza(tr)/12) # al subir, la cinta corre mas: se alarga antes para que dure lo mismo
     if 'nota' in D: # cantado: se alargan las vocales, no las consonantes

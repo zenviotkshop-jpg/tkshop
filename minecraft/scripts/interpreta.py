@@ -29,7 +29,7 @@ def remate(W,d): # como acaba Tuga las frases, si la grabacion no lo hace ya: lo
             if f in C.VOC: V[-1:]=[[V[-1][0],b]] if V and j and w['f'][j-1][0] in C.VOC and (f in 'iu' or w['f'][j-1][0] in 'iu') else V[-1:]+[[a,b]]
     if len(V)<3: return {}
     a,b=V[-1]; m=(tm>=a)&(tm<=b); q=(tm>=W[0]['a'])&(tm<=a); o={}; s=MN.signo(W[-1]['w']); du=(b-a)/np.median([y-x_ for x_,y in V[:-1]])
-    if GE.get('cola') and 'alarga' not in d: o['cola']=(a,float(np.clip(2**GE['cola']/du,1,1.5)))
+    if GE.get('cola') and 'alarga' not in d: o['cola']=(a,b,float(np.clip(2**GE['cola']/du,1,1.5)))
     if GE.get('alto') and s in('...',',') and m.sum()>2: k=float(np.clip(GE['alto']*(1 if s=='...' else .4)-(np.median(c[m])-np.median(c[q])),0,5)); o.update({'alza':(V[-2][0],a+.3*(b-a),k)} if k>.4 else {})
     return o
 def uno(i):

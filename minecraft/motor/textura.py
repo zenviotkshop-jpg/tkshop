@@ -1,7 +1,7 @@
 """Lo que le falta a la voz libre para sonar a la garganta de Tuga, medido contra «El Ojeras»: la s de aqui, los agudos con timbre en vez de soplo y el temblor natural de cada latido. Se le pasa a cada toma en voz_libre.py, antes de la cinta."""
 import re,numpy as np,parselmouth; from scipy.signal import butter,sosfiltfilt,fftconvolve,resample_poly; from scipy.ndimage import map_coordinates,gaussian_filter1d
 def zeta(t): return re.sub(r'[Zz]','θ',re.sub(r'[Cc](?=[eiéíEIÉÍ])','θ',t)) # la z y la c de «cinco» como en Espana: el modelo sesea, pero si se escriben con la zeta griega las pronuncia bien
-F=np.array([0,1500,2500,3500,4500,5500,6500,7750,9750,12500,22050.]); S_ES=np.array([0,0,6,5,4,-2.5,-2,-5,-10,-6,-6.])-1
+F=np.array([0,1500,2500,3500,4500,5500,6500,7750,9750,12500,22050.]); S_ES=np.array([0,.3,11.2,9.8,6,-1.2,.6,-5,-17.5,-10,-6.])-1
 def ese(y,sr,G=S_ES,cuanto=1.): # la s de Espana es mas grave y silba menos. Solo toca los instantes de s (ruido agudo y fuerte)
     n=1024; h=128; w=np.hanning(n+1)[:-1]; N=len(y); p=np.pad(y,(n,n)); f=np.fft.rfftfreq(n,1/sr); K=1+(len(p)-n)//h; Z=np.fft.rfft(np.lib.stride_tricks.sliding_window_view(p,n)[::h]*w); P=np.abs(Z)**2; hi=P[:,(f>3200)&(f<14000)].sum(1); lo=P[:,(f>80)&(f<3000)].sum(1); T=np.percentile(hi+lo,95); r=10*np.log10((hi+1e-12)/(lo+1e-12)); a=10*np.log10((hi+1e-12)/T)
     m=np.clip((r+1)/5,0,1)*np.clip((a+24)/6,0,1); k=np.hanning(7); m=np.clip(np.convolve(m,k/k.sum(),'same')*1.15,0,1)*cuanto; Z=Z*10**(m[:,None]*np.interp(f,F,G)[None]/20); X=np.fft.irfft(Z,n)*w; o=np.zeros(len(p)); q=np.zeros(len(p))
