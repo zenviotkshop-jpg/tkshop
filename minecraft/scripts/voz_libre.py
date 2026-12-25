@@ -1,27 +1,34 @@
 #!/usr/bin/env python3
-"""Lee el guion con la voz libre (motor/tts.py), sin gastar creditos: hace varias tomas de cada frase y se queda con la que mejor se entiende y mas viva suena.
-Uso: voz_libre.py <episodio> <salida.wav> <carpeta del reconocedor> [-n tomas] [-m M4:2,F3:1] [-v velocidad] [-s a1,c2+: repetir esas lineas; con +, solo se cambia si la nueva es mejor]     Despues, como con cualquier grabacion: fonemas.py <episodio> <salida.wav> ... e interpreta.py <episodio>
+"""Lee el guion con la voz libre (motor/tts.py), sin gastar creditos: hace muchas tomas de cada frase y se queda con la que habla como Tuga (motor/manera.py), se entiende y suena viva. Al final le da la s de aqui y el temblor de una garganta de verdad (motor/textura.py).
+Uso: voz_libre.py <episodio> <salida.wav> <carpeta del reconocedor> [-n tomas] [-m M1:4,F3:1] [-v velocidad] [-s a1,c2+: repetir esas lineas; con +, solo se cambia si la nueva es mejor]     Despues, como con cualquier grabacion: fonemas.py <episodio> <salida.wav> ... --entera e interpreta.py <episodio>
 La carpeta del reconocedor es la de oye.py. direccion.py puede traer LIBRE=dict(mezcla={...},vel=1.27,voces={'A':{'M5':1}},dice={'Krampus':'Crampus'}): la mezcla de Tuga, la de cada personaje (los nombres de VOCES) y palabras que se escriben de otra manera para que las pronuncie bien."""
 import sys,os; os.environ.setdefault('OPENBLAS_NUM_THREADS','1'); os.environ.setdefault('OMP_NUM_THREADS','1')
-import re,json,time,pickle,importlib.util,numpy as np,soundfile as sf,librosa,parselmouth; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../motor']; import alinear
+import re,json,time,pickle,importlib.util,numpy as np,soundfile as sf,librosa; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../motor']; import alinear,manera as MN,textura as TX
 from concurrent.futures import ProcessPoolExecutor; from difflib import SequenceMatcher; from oye import lim
-TUGA={'M1':1,'M4':1,'F3':1}; VEL=1.27; PAUSA=.38; V=DEC=None
-def abre(asr):
-    global V,DEC; from tts import Voz; from pocketsphinx import Decoder
-    V=Voz(1); DEC=Decoder(hmm=f'{asr}/cmusphinx-es-5.2/model_parameters/voxforge_es_sphinx.cd_ptm_4000',lm=f'{asr}/es-20k.lm.gz',dict=f'{asr}/es.dict',loglevel='FATAL')
+TUGA={'M1':4,'M4':1,'F3':1}; VEL=1.27; PAUSA=.38; V=DEC=ASR=MO=None
+FINAL={'...':('...?','?','...'),'?':('?',),'!':('!','.','...'),'.':('.','...','!','.')} # con que signo se le escribe el final: los «...» de Tuga se quedan en alto, y esta voz solo lo hace si le parece media pregunta; con punto, a veces se hunde
+def abre(asr,man=True):
+    global V,DEC,ASR,MO; from tts import Voz; from pocketsphinx import Decoder
+    V=Voz(1); ASR=asr; DEC=Decoder(hmm=f'{asr}/cmusphinx-es-5.2/model_parameters/voxforge_es_sphinx.cd_ptm_4000',lm=f'{asr}/es-20k.lm.gz',dict=f'{asr}/es.dict',loglevel='FATAL'); MO=MN.Manera() if man else None
 def limpia(y,sr): e=np.sqrt(np.convolve(y**2,np.ones(882)/882,'same')); h=np.flatnonzero(e>e.max()*.012); y=y[max(0,h[0]-1300):h[-1]+3500].copy(); m=300; y[:m]*=np.linspace(0,1,m); y[-m:]*=np.linspace(1,0,m); return y
 def toma(a):
-    k,g,mez,vel,sem,modo,fin=a; sr=V.sr; t=' '.join(g); g=[*g[:-1],re.sub(r'\.+(?=[»"]?$)',fin,g[-1])] if fin else g # fin: con punto final, esta voz se hunde a grave; con otro signo aguanta el tono
+    k,g,mez,vel,sem,modo,fin=a; sr=V.sr; t=' '.join(g); ps=t.split(' '); g=[TX.zeta(q) for q in [*g[:-1],re.sub(r'[.!?…]+(?=[»"]?$)',fin,g[-1])]]
     # g: los tramos de direccion.py; entre uno y otro tiene que haber silencio
     if modo==2 and len(g)>1: # tramo a tramo: para seguro
         Y=[limpia(V.di(q,mez,vel,sem+i),sr) for i,q in enumerate(g)]; R=np.sqrt((Y[0]**2).mean()); y=np.concatenate([c for q in Y for c in(q*(R/np.sqrt((q**2).mean()))**.6,np.zeros(int(.2*sr)))][:-1])
     else: y=limpia(V.di(marca(g,';') if modo==1 else ' '.join(g),mez,vel,sem),sr)
     e=np.sqrt(np.convolve(y**2,np.ones(441)/441,'same')); c=np.flatnonzero(np.diff(np.concatenate([[0],(e<np.percentile(e,92)*.03).astype(int),[0]]))).reshape(-1,2); fu=np.percentile(e,92); C=[(p+q)/2/len(y) for p,q in c if q-p>.12*sr and e[q:].max(initial=0)>.35*fu]; n=np.cumsum([len(lim(q)) for q in g]); falta=sum(not any(abs(m-u)<.2 for m in C) for u in n[:-1]/n[-1])
-    z=np.concatenate([np.zeros(4000),librosa.resample(y,orig_sr=sr,target_sr=16000),np.zeros(4800)]); z=(np.clip(z/np.abs(z).max()*.7,-1,1)*32767).astype('<i2').tobytes(); DEC.start_utt(); DEC.process_raw(z,full_utt=True); DEC.end_utt(); o=DEC.hyp(); o=o.hypstr if o else ''
-    ent=SequenceMatcher(None,lim(t).replace(' ',''),lim(o).replace(' ','')).ratio(); q=parselmouth.Sound(y,sr).to_pitch_ac(time_step=.01,pitch_floor=50,pitch_ceiling=450,voicing_threshold=.45).selected_array['frequency']; q=q[q>0]; q=q if len(q)>9 else np.full(9,130.); med=float(np.median(q)); st=12*np.log2(q/med)
-    return k,y,ent,float(np.percentile(st,95)),-float(np.percentile(st,4)),med,falta,o
-def nota(r,hz): _,_,ent,sube,hunde,med,falta,_=r; return ent-.4*falta+.03*min(sube,7)+.012*min(hunde,4)-.05*max(0,hunde-5)-.035*max(0,abs(12*np.log2(med/hz))-1) # que se entienda, que suba con vida, que no se hunda y que sea siempre el mismo personaje
-limpio=lambda t:re.sub(r'\*!?|\^+|!!|(?<=\s)!(?=[a-záéíóúñ«])|^!(?=[a-záéíóúñ«])|[~|]','',t)
+    P=MN.alinea(y,sr,ps,ASR+'/cmusphinx-es-5.2')
+    if not P: return k,None
+    q=np.cumsum([len(u.split(' ')) for u in a[1]])[:-1]; falta=max(falta,sum(P[j][2][0][1]-P[j-1][2][-1][2]<.08 for j in q)) # interpreta.py corta ahi: el hueco tiene que verse tambien entre las palabras
+    z=np.concatenate([np.zeros(4000),librosa.resample(y,orig_sr=sr,target_sr=16000),np.zeros(4800)]); z=(np.clip(z/np.abs(z).max()*.7,-1,1)*32767).astype('<i2').tobytes(); DEC.start_utt(); DEC.process_raw(z,full_utt=True); DEC.end_utt(); o=DEC.hyp(); o=o.hypstr if o else ''; ent=SequenceMatcher(None,lim(t).replace(' ',''),lim(o).replace(' ','')).ratio()
+    S=MN.silabas(P,y,sr); G=MN.grupos(P,S); A=MN.medidas(S); f=[(MN.signo(ps[S[q[-1]]['i']]),float(A[q[-1],2]),float(A[q[-1],3])) for q in G]; W=MO.objetivo(ps,S,G) if MO else A; cor=lambda u,v:float(np.nan_to_num(np.corrcoef(u,v)[0,1])) if len(u)>2 and np.std(u)>0 and np.std(v)>0 else 0.; no=[j for j in range(len(S)) if j not in {q[-1] for q in G}] or [0]
+    return k,dict(y=(np.clip(y/np.abs(y).max()*.95,-1,1)*32767).astype(np.int16),ent=ent,falta=falta,oye=o,med=100*2**(np.median([s['med'] for s in S])/12),fin=f,viva=MN.viva(y,sr),rango=float(np.ptp(np.percentile(A[:,1],[8,95]))),hunde=float(-A[no,1].min()),mel=cor(A[:,:3].ravel(),W[:,:3].ravel()),rit=cor(A[:,3],W[:,3]),sig=fin,modo=modo)
+def nota(r,hz): # que se entienda, que pare donde debe, que suene viva y que hable como Tuga
+    n=r['ent']-.4*r['falta']+.6*min(r['viva'],.30)+.010*min(r['rango'],13)+.10*r['rit']+.06*r['mel']-.035*max(0,abs(12*np.log2(r['med']/hz))-1)-.03*max(0,r['hunde']-8); z=[]
+    for s,f,d in r['fin']: z.append(.10*np.clip(d,-.3,1.1)+(.24*np.clip(f/6,-1,1) if s=='...' else .16*np.clip(f/8,-1,1) if s=='?' else -.03*max(0,-f-8)-.05*max(0,f-1) if s=='.' else 0)) # los «...» en alto; en el punto baja, pero sin hundirse; la ultima silaba, larga
+    return n+float(np.mean(z)) if z else n
+limpio=lambda t:re.sub(r'\*!?|[~|]','',' '.join(re.sub(r'^[\^_!]+','',w) for w in t.split(' '))) # sin las marcas de direccion.py ni las de los subtitulos
 def trozos(l,FR): # una toma por frase, hasta el punto (los suspensivos tambien cortan): [los tramos de direccion.py que la forman]
     P=[limpio(t) for t,_ in FR[l[0]]] if l[0] in FR else [q.strip() for q in re.findall(r'.+?(?:[.!?…]+["»]?(?=\s|$)|$)\s*',limpio(l[1])) if q.strip()]; assert ' '.join(P)==re.sub(r'\*!?|[~|]','',l[1]),(l[0],P); G=[]; v0=corta=None; X=[d.get('voz') for _,d in FR[l[0]]] if l[0] in FR else [None]*len(P)
     for q,v in zip(P,X): # [voz del personaje, tramos]; cada personaje, en su propia toma
@@ -30,20 +37,23 @@ def trozos(l,FR): # una toma por frase, hasta el punto (los suspensivos tambien 
     return G
 def marca(g,c): return ' '.join(q if i==len(g)-1 else re.sub(r'[,;:]?$',c,q) for i,q in enumerate(g)) # con punto y coma o suspensivos, para que pare donde hace falta
 if __name__=='__main__':
-    A=sys.argv[1:]; ep,sal,asr=A[:3]; op=lambda k,d:A[A.index(k)+1] if k in A else d; N=int(op('-n',6)); L=alinear.guion(ep); f=f'{ep}/direccion.py'; C={}; FR={}
+    A=sys.argv[1:]; ep,sal,asr=A[:3]; op=lambda k,d:A[A.index(k)+1] if k in A else d; N=int(op('-n',18)); L=alinear.guion(ep); f=f'{ep}/direccion.py'; C={}; FR={}
     if os.path.exists(f): sp=importlib.util.spec_from_file_location('d',f); D=importlib.util.module_from_spec(sp); sp.loader.exec_module(D); C=getattr(D,'LIBRE',{}); FR=D.FRASES
     mez={p.split(':')[0]:float(p.split(':')[1]) for p in op('-m','').split(',') if p} or C.get('mezcla',TUGA); vel=float(op('-v',C.get('vel',VEL))); U=[]
     for l in L:
         for v,g in trozos(l,FR):
             for a,b in C.get('dice',{}).items(): g=[q.replace(a,b) for q in g]
             m=C.get('voces',{}).get(v,mez); U.append((l[0],g,m))
-    cl=lambda u:json.dumps([u[1],u[2],vel],ensure_ascii=False); G=sal[:-4]+'_tomas.pkl'; otra=op('-s','').split(','); H={k:v for k,v in (pickle.load(open(G,'rb')) if os.path.exists(G) else {}).items()} # las frases que no cambian no se repiten; -s a1,c2 las repite con otras tomas
+    cl=lambda u:json.dumps([2,u[1],u[2],vel],ensure_ascii=False); G=sal[:-4]+'_tomas.pkl'; otra=op('-s','').split(','); H=pickle.load(open(G,'rb')) if os.path.exists(G) else {} # las frases que no cambian no se repiten; -s a1,c2 las repite con otras tomas
     F=[k for k,u in enumerate(U) if cl(u) not in H or u[0] in otra or u[0]+'+' in otra]; mov=int(time.time())%997 if '-s' in A else 0; R=[]
     if F:
-        with ProcessPoolExecutor(4,initializer=abre,initargs=(asr,)) as ex: R=list(ex.map(toma,[(k,U[k][1],U[k][2],vel,(s+mov)*101+k,s%3,('','...','!')[(s//3+s)%3]) for k in F for s in range(N)]))
+        si=lambda u:FINAL.get(MN.signo(u[1][-1]),('.','...','!'))
+        with ProcessPoolExecutor(4,initializer=abre,initargs=(asr,)) as ex: R=[r for r in ex.map(toma,[(k,U[k][1],U[k][2],vel,(s+mov)*101+k,s%3,si(U[k])[(s//3+s)%len(si(U[k]))]) for k in F for s in range(N)],chunksize=2) if r[1]]
     mz=lambda u:json.dumps(u[2]); med={}
-    for u in U: med.setdefault(mz(u),[r[5] for r in R if mz(U[r[0]])==mz(u)] or [H[cl(q)][5] for q in U if mz(q)==mz(u) and cl(q) in H])
-    for k in F: H[cl(U[k])]=max([r for r in R if r[0]==k]+([H[cl(U[k])]] if U[k][0]+'+' in otra else []),key=lambda r:nota(r,np.median(med[mz(U[k])])))
-    pickle.dump({cl(u):H[cl(u)] for u in U},open(G,'wb')); B=[H[cl(u)] for u in U]; ref=np.median([np.sqrt((b[1]**2).mean()) for b in B]); o=[np.zeros(8820)]
-    for (l,g,_),b in zip(U,B): t=' '.join(g); y=b[1]*ref/np.sqrt((b[1]**2).mean()); o+=[y,np.zeros(int(PAUSA*44100))]; print(f"{'OJO ' if b[2]<.7 or b[6] or b[4]>7.5 else '    '}{l} se entiende {b[2]:.2f}, sube {b[3]:.1f}, baja {b[4]:.1f} st, {b[5]:.0f} Hz | {t}  =>  {b[7]}")
-    x=np.concatenate(o); sf.write(sal,x/np.abs(x).max()*.9,44100,subtype='PCM_16'); print(f'{len(U)} frases x {N} tomas, {len(x)/44100:.1f} s | media: se entiende {np.mean([b[2] for b in B]):.2f}, sube {np.mean([b[3] for b in B]):.1f}, baja {np.mean([b[4] for b in B]):.1f} st')
+    for u in U: med.setdefault(mz(u),[r['med'] for k,r in R if mz(U[k])==mz(u)] or [H[cl(q)]['med'] for q in U if mz(q)==mz(u) and cl(q) in H])
+    for k in F: H[cl(U[k])]=max([r for q,r in R if q==k]+([H[cl(U[k])]] if U[k][0]+'+' in otra and cl(U[k]) in H else []),key=lambda r:nota(r,np.median(med[mz(U[k])])))
+    pickle.dump({cl(u):H[cl(u)] for u in U},open(G,'wb')); B=[H[cl(u)] for u in U]
+    with ProcessPoolExecutor(4) as ex: Y=list(ex.map(TX.pule,[b['y']/32768. for b in B],[44100]*len(B),range(len(B))))
+    ref=np.median([np.sqrt((y**2).mean()) for y in Y]); o=[np.zeros(8820)]
+    for (l,g,_),b,y in zip(U,B,Y): t=' '.join(g); o+=[y*ref/np.sqrt((y**2).mean()),np.zeros(int(PAUSA*44100))]; print(f"{'OJO ' if b['ent']<.7 or b['falta'] or b['hunde']>10 else '    '}{l} se entiende {b['ent']:.2f}, viva {b['viva']:.2f}, {b['med']:.0f} Hz, acaba {' '.join(f'{s}{f:+.0f}' for s,f,d in b['fin'])} | {t}  =>  {b['oye']}")
+    x=np.concatenate(o); sf.write(sal,x/np.abs(x).max()*.9,44100,subtype='PCM_16'); m=lambda k:np.mean([b[k] for b in B]); alt=[f for b in B for s,f,d in b['fin'] if s=='...']; print(f"{len(U)} frases x {N} tomas, {len(x)/44100:.1f} s | media: se entiende {m('ent'):.2f}, viva {m('viva'):.2f}, recorrido {m('rango'):.1f} st, ultima silaba {np.mean([d for b in B for _,_,d in b['fin']]):+.2f} octavas, los «...» acaban a {np.median(alt) if alt else 0:+.1f} st")
