@@ -5,7 +5,8 @@ GENERAL=dict(v=1.06,m=1.36,techo=3.4,garganta=.5,grave=.2,blando=.42,volumen=1.5
 EQ=[(230,2.2,.9),(900,-1.2,1.),(3300,1.5,.8),(9500,-2)]
 VOCES=dict(
  N=dict(f=1.30,piso=165,eq=EQ,eses=-13,compresion=1.4),                                              # Tuga
- A=dict(f=1.10,v=.98,eq=[(260,-1.5,1),(2600,3,.8),(7000,1.5)],eses=-12,compresion=1.4))              # el abuelo, a la mesa
+ A=dict(f=1.10,v=.98,eq=[(260,-1.5,1),(2600,3,.8),(7000,1.5)],eses=-12,compresion=1.4),              # el abuelo, a la mesa
+ B=dict(f=1.52,v=1.0,piso=195,eq=[(300,-1.5,1),(2600,2,.8),(9500,-2)],eses=-12,compresion=1.4))      # la abuela, como en «Las doce uvas»
 CORO=[(.80,-7,.012,.99),(.90,-6,.005,1.01),(1.13,-6,.009,1.0),(1.26,-8,.020,.985)]
 import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../motor')); from cierre import FRASES_CORTO
 RESPIRA=[] # respiraciones de verdad de la grabacion (segundos): se buscan al llegar
