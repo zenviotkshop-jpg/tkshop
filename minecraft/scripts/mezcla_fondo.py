@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mezcla con una sola musica de fondo de principio a fin (motor/fondos.py) y poquisimos efectos, como en las referencias.
-Uso: mezcla_fondo.py <episodio> <campanitas|cuerdas|piano> <salida.wav> <salida_sin_musica.wav>     Con ep04_corto («Las doce uvas» recortada) mezcla ya sobre los tiempos del video final: asi la musica no se corta en las uniones
+Uso: mezcla_fondo.py <episodio> <campanas|montana|luna|campanitas|cuerdas|piano> <salida.wav> <salida_sin_musica.wav>     Con ep04_corto («Las doce uvas» recortada) mezcla ya sobre los tiempos del video final: asi la musica no se corta en las uniones
 Cada episodio dice en su fondo.py cuando sube y cuando se calla la musica (guion_musical) y que efectos se quedan (EFECTOS y suenan)."""
 import sys,os,json,wave,types,importlib.util as iu,numpy as np
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); EP,NOM,SAL,SIN=sys.argv[1:5]; CORTO=EP=='ep04_corto'; os.environ.setdefault('NIVELES','-14,-11.5,-15.5'); sys.path.insert(0,R+'/motor')
