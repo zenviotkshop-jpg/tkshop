@@ -106,6 +106,7 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
 - **Volverse de madera** (`uMad` y `uMadN` en `luz.js`): por debajo de esa altura, o a un lado de un plano cualquiera, todo son tablas. Con la boca `titere`, a la gente le sale la raya de la mandíbula.
 - **Un monstruo da miedo por lo que hace antes de salir** (petición del canal, 24 de diciembre de 2026: «no da mucho miedo», «solamente les mete la bolsa y listo»). Lo que se usa en «Krampus»: un ritual que se repite y que el espectador aprende (se apagan las luces, suenan las cadenas, «toc, toc»); una víctima en los primeros 20 segundos que lo hace todo bien y da igual; que rompa el decorado (arranca el tejado, levanta la cama); que persiga a cuatro patas y gane al más rápido del pueblo; y silencio total justo antes de cada golpe. Después de cada susto, un chiste.
 - **Que se entienda a la primera** (petición del canal, 25 de diciembre de 2026: «mucho más intuitivo»). En los primeros diez segundos el narrador dice la norma entera, con su «si pasa esto, te salvas; si no, te pasa esto otro», y la imagen enseña justo lo que dice cada frase, con el personaje grande y de frente. Si algo sube, baja o se acaba, se pinta un medidor o un reloj. Prueba: ver el principio sin sonido y poder contar la norma.
+- **Si en la historia nadie ha visto algo, el espectador tampoco** (petición del canal, 25 de diciembre de 2026). La cara del Comediante no sale hasta que Tuga se atreve a mirarla, y así el misterio aguanta hasta la mitad del vídeo. Mientras tanto se enseña lo que ven los vecinos, que miran al suelo: zapatos, manos y la **sombra** (`motor/sombra.js`), que abre la boca, casi se ríe y la cierra de golpe. Antes de exportar, repasar todos los planos anteriores a la revelación, también el primer y el último fotograma de cada uno.
 - **La cara del monstruo se revisa de cerca** (misma petición) antes de exportar: boca cerrada, a medias y abierta, de frente y de lado. Los dientes, en una pieza limpia, sin sombras encima.
 - **El castigo no puede ser siempre desaparecer** (petición del 24 de diciembre de 2026). Ya usados: desaparecer («El Ojeras», «Las doce uvas») volverse de caramelo («Krampus») y de madera («El Comediante»). Libres: convertirse en juguete (Reyes), en cuadro, en eco, en sombra de otro.
 - **Un escenario que haga decir «wow» en cada vídeo** (misma petición: la mina pequeña le pareció «una tontería»). Tiene que ser enorme, con algo que se mueva y algo que no debería estar ahí, y enseñarse con un segundo largo sin narrador.
@@ -338,6 +339,12 @@ Y después, el final común, en corto.
 - El **medidor de risa** (`medidor` y `mide` en `ep06_comediante/main.js`): se llena con cada chiste, casi llega arriba y el «clac» lo vacía. Es lo que hace que se entienda sin sonido.
 - La víctima del principio sale grande, de frente y con un bocadillo («¿Sabes aquel que dice...?»), y la mano señala a cámara.
 - La boca de la marioneta: una sola fila de dientes arriba y otra abajo, sin sombras encima, y el hilo rojo enganchado en la barbilla y por delante de la nariz.
+
+**Qué se cambió en la tercera versión** (misma fecha: no enfocar la cara hasta que Tuga se atreve a mirarla). El texto y los tiempos son los mismos:
+- Hasta la palabra «primero» de «fui el primero en verle la cara», la cabeza está siempre fuera de plano. `VERLO` en `ep06_comediante/main.js` marca ese momento; antes de él, además, los hilos se pintan casi invisibles.
+- «Si se ríe, te salvas… ¡clac!» y el clac de Tuga se cuentan con la sombra en el suelo. En el parque y el mercadillo se le ven las piernas, en la fuente llega primero su sombra y en la playa lo tapa el toldo.
+- La vista sube de los zapatos a la cara de un tirón, y la cara aparece justo al decir «cara».
+- El dibujo del medidor es una carita amarilla: antes era la de la marioneta y la enseñaba.
 
 **Texto para publicarlo:** «Si ves unos zapatos gigantes, no levantes la vista 👞💧 #inocentes #enestepueblo #historias #animacion»
 
