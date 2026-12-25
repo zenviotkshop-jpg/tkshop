@@ -18,17 +18,18 @@ def plic_(): # una gota que cae en un charco: la burbuja sube de tono
     t=T(.20); g=lambda f:np.sin(2*np.pi*np.cumsum(f*(1+1.5*(t/.20)**1.6))/SR)*np.sin(np.pi*np.minimum(1,t/.20))**.6*np.exp(-t*10)
     return junta(.75,[(0,ruido(.03,2500,9000)*np.exp(-T(.03)*150),.5),(.012,g(820),1),(.20,g(1150),.34),(.36,g(980),.14)])
 def plof_(): return junta(.5,[(0,ruido(.3,240,2600)*np.exp(-T(.3)*17),1),(0,pop(150),.9),(.09,guija(1.2),.4),(.15,guija(1.6),.25)]) # un señor de un palmo contra la arena
+def cae_(): return junta(.6,[(0,plof_(),.8),(0,toc_(),.75)]) # el caparazon contra la arena
 def derrumbe_(): return junta(1.5,[(s,clac_(.8,p),g) for s,p,g in((0,.48,1),(.10,.72,.7),(.17,.95,.5),(.27,.56,.8),(.36,1.05,.45),(.43,.80,.55),(.58,.64,.5),(.74,.98,.28),(.92,.86,.16))]+[(.02,golpe()[:int(SR*.5)],.5)]) # toda la madera, de golpe, al suelo
 def suelta_(): return junta(.6,[(0,pop(300),1),(.01,clac_(1.4,1.5),.5),(.24,clac_(1.2,.9),.45),(.33,clac_(1.6,1.1),.22)]) # un brazo que se sale como un corcho y rebota
 def patada_(vuela=1.2): # el pie de madera, el silbido de lo lejos que se va y, alla al fondo, el chapuzon
     t=T(vuela); f=1050+900*np.sin(np.pi*np.minimum(1,t/vuela*.72+.12))-560*(t/vuela)**2; fiu=np.sin(2*np.pi*np.cumsum(f*(1+.012*np.sin(2*np.pi*13*t)))/SR)*np.sin(np.pi*(t/vuela)**.55)**.8*(1-.55*t/vuela)
     return junta(vuela+.9,[(0,toc_(),1),(.06,fiu,.20),(vuela,chapuzon(),.34)])
 VUELA=[1.2]
-EFECTOS=dict(pisa=(pisa_,-4),clac=(clac_,1),gota=(plic_,-3),plof=(plof_,-5),patada=(lambda:patada_(VUELA[0]),0),derrumbe=(derrumbe_,-4),risa=(risa_,-1),suelta=(suelta_,-1),toc=(toc_,-2)) # cuantos dB por debajo (o por encima) de la voz se nota cada uno en un movil
+EFECTOS=dict(pisa=(pisa_,-4),clac=(clac_,1),gota=(plic_,-3),plof=(plof_,-5),cae=(cae_,-3),patada=(lambda:patada_(VUELA[0]),0),derrumbe=(derrumbe_,-4),risa=(risa_,-1),suelta=(suelta_,-1),toc=(toc_,-2)) # cuantos dB por debajo (o por encima) de la voz se nota cada uno en un movil
 CL=[('a3',7),('c1',15),('c2',10),('c3',12),('d2',13),('e2',11)]
 def suenan(M):
     i=M.ini; q=lambda ef,t:next((x for x in M.cuando(ef,t-.6)),t); pie=i('g3',11); VUELA[0]=max(.5,i('h1')-.54-pie)
-    return sorted([(i(*c)+.01,'clac',.8 if c[0]=='e2' else 1) for c in CL]+[(q('pisa',.6),'pisa',1),(i('b3',8)+.02,'gota',1),(i('d1',7)+.04,'gota',1.1),(q('pof',i('g1',4)),'plof',1),(pie,'patada',1),(q('derrumbe',i('h1',4)),'derrumbe',1),(i('h1',11),'risa',1),(q('suelta',i('i3',2)),'suelta',1),(i('i4',2)+.35,'toc',1)])
+    return sorted([(i(*c)+.01,'clac',.8 if c[0]=='e2' else 1) for c in CL]+[(q('pisa',.6),'pisa',1),(i('b3',8)+.02,'gota',1),(i('d1',7)+.04,'gota',1.1),(q('pof',i('d4',1)),'cae',1),(q('pof',i('g1',4)),'plof',1),(pie,'patada',1),(q('derrumbe',i('h1',4)),'derrumbe',1),(i('h1',11),'risa',1),(q('suelta',i('i3',2)),'suelta',1),(i('i4',2)+.35,'toc',1)])
 def guion_musical(M): # (segundo, capas) y silencios: la musica se calla un poco antes de cada «clac»
     i,f=M.ini,M.fin; golpe=lambda t:.02+.5*math.ceil((t-.02)/.5-1e-6); pie=i('g3',11)
     return [(0,1.6),(i('a1',3),1.0),(i('a1',8),2.0),(i('a2'),1.6),(i('a3'),.8),(i('a3',8),1.8),(i('a4'),.7),(i('b1'),1.3),(i('b1',9),.8),(i('b2'),1.4),(i('b2',6),.8),(i('b2',11),1.8),(i('b3'),1.0),(i('b3',5),.5),
