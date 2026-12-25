@@ -2,12 +2,13 @@
 import * as THREE from 'three';import {Escena} from './pueblo.js';import {Post} from './post.js';import {G,matSombra} from './luz.js';import * as P from './personajes.js';import {rng} from './texturas.js';
 import {cl,L,V,S,tiempos,subtitulos,rotulo} from './montaje.js';
 export const U=1/16,PI=Math.PI;
-export function rodaje(LINEAS,{propios=[],vel=.92,pueblo}={}){
+// mudas: palabras que no llevan subtitulo (p => true), porque ya salen escritas en grande en la imagen
+export function rodaje(LINEAS,{propios=[],vel=.92,pueblo,mudas}={}){
  const Q=window.ESC||1,W=1080*Q|0,H=1920*Q|0;const gl=document.getElementById('gl'),out=document.getElementById('out').getContext('2d');
  const r=new THREE.WebGLRenderer({canvas:gl,preserveDrawingBuffer:true});r.setSize(W,H,false);r.autoClear=false;r.outputColorSpace=THREE.LinearSRGBColorSpace;
  const E=new Escena(pueblo),post=new Post(r,W,H),sc=new THREE.OrthographicCamera(),cam=new THREE.PerspectiveCamera(50,W/H,.1,220),F=post.mFin.uniforms;post.D.fr.value=220;
  // ---- palabras ----
- const PAL=tiempos(LINEAS,window.VOZ,vel),subt=subtitulos(PAL,propios);const w=(id,n=0)=>{const q=PAL.filter(p=>p.id===id);return q[n<0?q.length+n:n]},ini=(id,n)=>w(id,n).a-.05,fin=(id,n=-1)=>w(id,n).b;
+ const PAL=tiempos(LINEAS,window.VOZ,vel),subt=subtitulos(mudas?PAL.filter(p=>!mudas(p)):PAL,propios);const w=(id,n=0)=>{const q=PAL.filter(p=>p.id===id);return q[n<0?q.length+n:n]},ini=(id,n)=>w(id,n).a-.05,fin=(id,n=-1)=>w(id,n).b;
  // estan sonando las palabras i0..i1 de esa linea (T = principio del plano); dilo: boca de quien las dice
  const suena=(T,t,id,i0=0,i1=-1)=>{const a=T+t,q=PAL.filter(p=>p.id===id),b=i1<0?q.length+i1:i1;return q.some((p,i)=>i>=i0&&i<=b&&a>=p.a-.02&&a<p.b+.03)};const dilo=(T,t,id,i0,i1,cal='linea')=>suena(T,t,id,i0,i1)?(Math.sin(t*25)>.1?'grito':'o'):cal;
  // ---- reparto y atrezo ----
@@ -15,7 +16,7 @@ export function rodaje(LINEAS,{propios=[],vel=.92,pueblo}={}){
  // ---- estado del plano ---- (Z.act: decorado que da la luz a los personajes; Z.nieva 0 no, 1 delante de la camara)
  const Z={foco:6,ap:.14,shK:16,shC:[0,-4],nieva:0,fx:[],act:E.m,rot:null};
  const casa0=[E.esfera,E.camp].map(o=>o.position.clone());
- const limpia=()=>{[E.esfera,E.camp].forEach((o,i)=>{o.position.copy(casa0[i]);o.scale.setScalar(1)});Object.values(pers).forEach(c=>{const u=c.mat.uniforms;c.g.visible=false;c.g.scale.setScalar(c.sp.escala||1);c.g.rotation.set(0,0,0);u.uGris.value=0;u.uPie.value=-999;u.uDul.value=-999;u.uCol.value.set(1,1,1);u.uFill.value=c.sp.fill??.2;c.moflete(0,0)});extra.forEach(o=>o.visible=false);
+ const limpia=()=>{[E.esfera,E.camp].forEach((o,i)=>{o.position.copy(casa0[i]);o.scale.setScalar(1)});Object.values(pers).forEach(c=>{const u=c.mat.uniforms;c.g.visible=false;c.g.scale.setScalar(c.sp.escala||1);c.g.rotation.set(0,0,0);u.uGris.value=0;u.uPie.value=-999;u.uDul.value=-999;u.uMad.value=-999;u.uMadN.value.set(0,1,0);u.uCol.value.set(1,1,1);u.uFill.value=c.sp.fill??.2;c.moflete(0,0)});extra.forEach(o=>o.visible=false);
   for(let i=0;i<4;i++){G.uPL.value[i].set(0,-99,0,1);G.uPC.value[i].set(0,0,0)}G.uEmK.value=1;G.uCorte.value=-999;F.viejo.value=0;F.onda.value=9;F.flash.value=0;F.neg.value=0;F.expo.value=1.15;F.vin.value=.42;F.sat.value=1.28;F.tin.value.set(1,1,1);F.cen.value.set(.5,.6);
   Object.assign(Z,{foco:6,ap:.14,shK:16,shC:[0,-4],nieva:0,fx:[],act:E.m,rot:null});E.malla.visible=E.esfera.visible=E.camp.visible=E.nubes.visible=true;E.luna.scale.setScalar(1);E.luna.position.set(-22,44,-70);E.sol.scale.setScalar(1);E.sol.position.set(16,38,-70);E.nubes.position.set(0,0,0);E.bad.position.x=0;E.camp.rotation.set(0,0,0);cam.userData.roll=0;cam.userData.up=null;E.amb('noche')};
  const camara=(p,a,fov,t=0,tem=1)=>{const n=(k,s)=>Math.sin(t*k+s)*.6+Math.sin(t*k*2.3+s*2)*.4;cam.fov=fov;cam.position.set(p[0]+n(1.3,1)*.02*tem,p[1]+n(1.7,2)*.018*tem,p[2]);cam.up.set(...(cam.userData.up||[0,1,0]));cam.lookAt(a[0]+n(1.1,3)*.03*tem,a[1]+n(1.5,4)*.03*tem,a[2]);if(cam.userData.roll)cam.rotateZ(cam.userData.roll);Z.foco=cam.position.distanceTo(new THREE.Vector3(...a))};

@@ -87,14 +87,25 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
 - **El otro lado:** el mismo pueblo en tonos verdes y azules, donde están los que se dejaron una uva. `otro()` en `ep04_desaparecidos/main.js`; con una cortinilla de cubos se ven los dos lados a la vez en el mismo plano.
 - **El Alcalde** (chistera y banda): cuelga los carteles y las reglas. Personaje cómico, no el malo por defecto.
 - **Secundarios:** la Abuela (moño y gafas), el Panadero, el Pastor (sombrero de paja), el Abuelo (en blanco y negro).
+- **Los vecinos con oficio** (`motor/vecinos.js`; petición del canal, 25 de diciembre de 2026: personajes que se recuerden y que no sean de la familia de Tuga). Cada uno se reconoce por la silueta y tiene **una sola manía**, que se repite siempre que salga:
+  - **Mechas**, el peluquero (tupé rosa enorme, tijeras): solo sabe hacer un corte, el suyo.
+  - **Don Paco**, su cliente (bata de rayas, media cabeza rapada y media sin cortar): lleva diez años en el sillón. Al final de «El Comediante» sale con el tupé rosa, y así se queda.
+  - **Tomillo**, el jardinero (la barba es un seto con flores, sombrero de paja, regadera): está enfadado con **un cactus**, que también sale siempre y también está enfadado.
+  - **Sardina**, la pescadera (un pulpo de sombrero, delantal amarillo): no sabe hablar bajito.
+  - **Marea**, la socorrista (flotador de pato, manguitos, silbato): no sabe nadar.
+  - **Don Palmo**, el Comediante de verdad: mide un palmo, chaqueta de cuadros, pajarita verde gigante y cuatro pelos. Se quedó flotando en el mar con una gaviota encima.
+  - **La marioneta** (`motor/comediante.js`): siete metros, buena desde que se quedó sin hilos. Vive en el parque y los niños se le cuelgan de los brazos.
+  Al presentarlos sale un **cromo** con el nombre y la manía («TOMILLO · enemigos: 1 cactus»): `Z.cromo` en `ep06_comediante/main.js`.
+- **Sitios nuevos de «El Comediante»** (`ep06_comediante/lugares.js`, misma petición): la **playa** con muelle, faro, casetas y un castillo de arena que es la torre del Reloj; el **parque de los setos** (una tortuga y una jirafa recortadas, arco de rosas, cerezos); el **mercadillo** con el techo de paraguas; la **fuente** de mosaico con una tortuga de piedra; la **peluquería** (los tres carteles enseñan el mismo corte); y **encima de las nubes**, con el globo de retales. El mar se mueve de verdad (`class Mar`). `desdeMar(t)` en `main.js` pone la playa delante del pueblo entero, sin nieve: es otra manera de empezar con todo el pueblo a la vista.
 - **Escenarios ya hechos** (se pueden reutilizar): plaza con torre-reloj (de noche, al atardecer y de día), habitaciones, comedor, balcón del ayuntamiento, bosque nevado, montaña con la cueva arriba, cueva con 43 camitas y cama gigante, interior del saco, campanario, plaza en primavera, verano, otoño e invierno (`plaza(estacion)` en `ep03_uvas/main.js`), comedor de la abuela, clase y playa. En `ep04_desaparecidos/`: calle y obrador de la panadería, mesas largas en la plaza, la Luna y Benidorm. **Y en `ep04_desaparecidos/lugares.js`, los de fuera de la plaza:** casa de Tuga y Turbo (chimenea y tele), su puerta por fuera, colina de los columpios en las cuatro estaciones con el pueblo abajo, lago (helado o en primavera, con embarcadero y barca), callejón con escaleras, despacho del alcalde (corcho, chimenea y su retrato), parada del autobús con muro de carteles, campo de girasoles y viñas con lagar.
-- **El pueblo entero** (`motor/valle.js`): la ladera con todas las casas, vista desde un mirador, con el río helado y su puente, el **parque** (estanque, quiosco de la música, columpios, tobogán y muñeco de nieve), la **calle de los dulces**, la torre del Reloj, la escuela, la iglesia, el molino que gira, el tren que cruza el viaducto y la boca de la mina en la montaña. Está a tamaño real, así que se puede rodar dentro: `panorama(X,VA,t,{x,z})` pone ese punto del pueblo en el origen (en «Krampus», `villa(t,PARQUE)`, `villa(t,DULCES)`). La cámara cabe en el mirador, el puente, el parque y la calle de los dulces; en las calles de arriba no, porque los tejados de abajo la tapan. Con `valle(E,{nieve:0})` sale sin nieve (sin probar).
+- **El pueblo entero** (`motor/valle.js`): la ladera con todas las casas, vista desde un mirador, con el río helado y su puente, el **parque** (estanque, quiosco de la música, columpios, tobogán y muñeco de nieve), la **calle de los dulces**, la torre del Reloj, la escuela, la iglesia, el molino que gira, el tren que cruza el viaducto y la boca de la mina en la montaña. Está a tamaño real, así que se puede rodar dentro: `panorama(X,VA,t,{x,z})` pone ese punto del pueblo en el origen (en «Krampus», `villa(t,PARQUE)`, `villa(t,DULCES)`). La cámara cabe en el mirador, el puente, el parque y la calle de los dulces; en las calles de arriba no, porque los tejados de abajo la tapan. Con `valle(E,{nieve:0})` sale sin nieve (así está en «El Comediante»; el final común usa el mismo, con `piezasCierre(X,{nieve:0})`).
 - **Los vídeos empiezan con el pueblo entero** (petición del canal, 24 de diciembre de 2026, como en sus referencias): mientras se dice «En este pueblo», se ve toda la ladera y la cámara baja hasta los vecinos, que están delante saltando. Al fondo, algo de la historia que aún no se entiende (en «Krampus», unos cuernos y dos ojos rojos detrás de la montaña).
 - **Cada vídeo enseña algún sitio nuevo del pueblo**, y no la plaza de siempre (misma petición): así la gente lo conoce, le coge cariño y tiene más ganas de ver el pueblo nuevo. Quedan por estrenar por dentro la escuela, la iglesia, el molino y el tren.
 - **De «Krampus» se pueden reutilizar:** el propio Krampus (`motor/krampus.js`: pelo negro, cuernos enormes, cara roja de demonio, ojos encendidos con pupila de cabra, colmillos, lengua larguísima, cadenas, cencerros, una pezuña y una garra; anda a dos patas con `andar`, corre a cuatro con `galope`, se relame con `relame` y se vuelve de caramelo con `dulce`), la **gigacueva** (`ep05_krampus/gigacueva.js`: una montaña hueca con cascadas de chocolate, un río, un puente, dulces gigantes y un árbol de Navidad boca abajo con las luces encendidas), la panadería a la que se le arranca el tejado, la cama que sale volando y la barriga por dentro (`ep05_krampus/decorados.js`). **El abuelo ya está en casa:** desde este vídeo sale en color, sentado con la abuela. **Krampus se queda de estatua de caramelo en el parque**, con su cartel de «prohibido chupar».
 - **Trucos nuevos del motor** (salen de «Krampus»): *volverse de caramelo* (`uDul` en `luz.js`: por debajo de esa altura, todo son rayas duras y brillantes; sirve para personas, cadenas y monstruos), *apagón por zonas* (`uCorte`: las luces se apagan de lejos a cerca, casa por casa) y *cadenas de verdad* (`motor/cadena.js`: latigazo, arrastre, colgar y liar).
+- **Volverse de madera** (`uMad` y `uMadN` en `luz.js`): por debajo de esa altura, o a un lado de un plano cualquiera, todo son tablas. Con la boca `titere`, a la gente le sale la raya de la mandíbula.
 - **Un monstruo da miedo por lo que hace antes de salir** (petición del canal, 24 de diciembre de 2026: «no da mucho miedo», «solamente les mete la bolsa y listo»). Lo que se usa en «Krampus»: un ritual que se repite y que el espectador aprende (se apagan las luces, suenan las cadenas, «toc, toc»); una víctima en los primeros 20 segundos que lo hace todo bien y da igual; que rompa el decorado (arranca el tejado, levanta la cama); que persiga a cuatro patas y gane al más rápido del pueblo; y silencio total justo antes de cada golpe. Después de cada susto, un chiste.
-- **El castigo no puede ser siempre desaparecer** (misma petición). Ya usados: desaparecer («El Ojeras», «Las doce uvas») y volverse de caramelo («Krampus»). Libres: convertirse en juguete (Reyes), en cuadro, en eco, en sombra de otro.
+- **El castigo no puede ser siempre desaparecer** (misma petición). Ya usados: desaparecer («El Ojeras», «Las doce uvas») volverse de caramelo («Krampus») y de madera («El Comediante»). Libres: convertirse en juguete (Reyes), en cuadro, en eco, en sombra de otro.
 - **Un escenario que haga decir «wow» en cada vídeo** (misma petición: la mina pequeña le pareció «una tontería»). Tiene que ser enorme, con algo que se mueva y algo que no debería estar ahí, y enseñarse con un segundo largo sin narrador.
 - **Truco propio:** en el «año viejo» todo es sepia menos el objeto importante, que conserva su color.
 - Todo es original: texturas, personajes, música y efectos se generan por código. No se usa ningún archivo, logo ni nombre de Minecraft. No poner «Minecraft» en el nombre del canal ni como marca. Tampoco vale que un personaje recuerde a otro famoso sin querer: los mineros de «Krampus» salieron con bigote, peto azul y botones amarillos, y parecían Mario. Ahora llevan camisa de rayas y mandil de cuero.
@@ -109,10 +120,7 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
 
 Las de abajo son **historias propias** sobre esos mismos resortes, no copias. Cada una tiene una sola idea, un descubrimiento que le da la vuelta y un sitio que haga decir «wow».
 
-**0. El Comediante · idea del usuario (25 de diciembre de 2026), para el 28, Santos Inocentes** *(pendiente: elegir el monstruo)*
-> En este pueblo, una vez cada diez años, viene el Comediante. No viene a hacerte reír. Viene a que le hagas reír tú.
-
-Se va la luz, aparece un teatro y un foco elige a uno al azar. Tiene lo que dura una vela: si no se oye una risa, una aguja le cose la boca. Por eso en el pueblo hay gente que lleva bufanda hasta en agosto. Turbo cuenta cien chistes en un minuto y nadie pilla ninguno. Después el foco señala a Tuga, que tarda tanto en cruzar el escenario que es el primero que lo ve de cerca. **El giro (suyo: sí se estaba riendo, pero no hablaba):** le tiemblan los hombros y se le cae una lágrima. Se ha reído con todos, pero también tiene la boca cosida: fue el primero al que eligieron. Tuga tira del hilo y sale una risa de trescientos años. **Wow:** el teatro por dentro. Los seis modelos del monstruo están en `ep06_comediante/modelos.js` y las imágenes en `ep06_comediante/modelos_para_elegir/`.
+**0. El Comediante · hecho** (idea del canal, 25 de diciembre de 2026, para el 28, Santos Inocentes). Está en el apartado 4. Los seis modelos de monstruo entre los que se eligió la marioneta están en `ep06_comediante/modelos.js` y `ep06_comediante/modelos_para_elegir/`; los otros cinco (la Máscara, el Bufón, el Payaso triste, la Caja sorpresa y el Teatro andante) quedan libres.
 
 **1. El juguete de Reyes · para el 5 de enero**
 > En este pueblo, si la noche de Reyes te pillan despierto... te conviertes en juguete.
@@ -285,6 +293,45 @@ Y después, el final común, en corto.
 **De dónde sale:** Krampus es de las leyendas de los Alpes, el que acompaña a San Nicolás la noche del 5 al 6 de diciembre, con cuernos, cadenas, cencerros, lengua larga y una pezuña de cabra. Se parece a propósito al de las postales antiguas y los desfiles. Lo de los dulces, el lametón, el caramelo y la cueva es nuestro. Un personaje de leyenda se tiene que reconocer a la primera.
 
 **Texto para publicarlo:** «¿Cuántos dulces llevas hoy? Si se va la luz, no respires 🍬⛓️ #krampus #navidad #historias #animacion»
+
+### «El Comediante» (28 de diciembre, Santos Inocentes, ~1 min y medio, animado entero)
+
+> En este pueblo, una vez cada diez años, viene el Comediante. Señala a uno, y ese tiene que hacerle reír. Abre la boca, parece que se va a reír... ¡clac! Y te vuelves de madera.
+>
+> Al peluquero lo pilló a mitad de un corte. El cliente lleva diez años esperando. Por eso todos miramos al suelo: al que levanta la vista, lo señala. Solo le conocemos los zapatos. Y sabemos que gotea.
+>
+> Este año, en el parque, el jardinero le contó por qué no se habla con un cactus. ¡Clac! En el mercadillo, la pescadera se lo contó a gritos. ¡Clac! En la fuente, mi hermano Turbo soltó cien chistes en un minuto. ¡Clac!
+>
+> Y en la playa me señaló a mí. Yo soy Tuga, y solo me sé un chiste. Iba por «van dos»... ¡Clac! Los pies se me hicieron de madera, y me caí. Y una tortuga siempre se cae boca arriba.
+>
+> Así que fui el primero en mirarlo. Estaba llorando... de risa. Pero un hilo le cerraba la boca. Seguí el hilo. Arriba. Más arriba. Y al final, moviéndolo todo... un señor de un palmo.
+>
+> Ese era el Comediante. Como nadie se reía con él, no dejaba reír a nadie.
+>
+> La madera sube en un segundo. Pero a mí todo me llega tarde, y me dio tiempo a morder el hilo. «¡Temblad!», dijo. Le di una patada. La vio venir. Hasta se rio. Pero mi pie era de madera.
+>
+> Sin hilos, la marioneta se desplomó. Y se le escapó la risa. Trescientos años de chistes, de golpe. Y con cada carcajada, alguien dejaba de ser de madera.
+>
+> El peluquero terminó el corte. La marioneta vive en el parque. ¿Y el Comediante? Sigue en el mar. La socorrista no sabe nadar.
+
+Y después, el final común, en corto.
+
+**De quién es la idea:** del canal. El Comediante, la marioneta, que nadie la mire, que la controle alguien enclenque y no la deje reírse, la patada tonta y que acabe siendo buena. Lo demás es para que cuadre y para que cada frase sea un chiste.
+
+**Por qué cuadra** (las preguntas que haría un espectador):
+- *¿Por qué nadie se dio cuenta en trescientos años?* Porque al que levanta la vista, lo señala. Todos miran al suelo, y solo le conocen los zapatos.
+- *¿Había pistas?* Una, desde el principio: gotea. Son lágrimas de risa. En cada escena le caen gotas y le tiemblan los hombros.
+- *¿Por qué no se ríe?* Un hilo rojo le cierra la mandíbula. El «clac» no es que el chiste sea malo: es el tirón.
+- *¿Por qué lo ve Tuga?* Porque a él la madera le sube despacio, solo hasta los pies. Se cae, y una tortuga siempre se cae boca arriba.
+- *¿Y por qué no lo señala entonces?* Ya lo había señalado.
+- *¿Por qué hace eso el de arriba?* Era cómico y nadie se rio nunca con él.
+- *¿Cómo le hace daño una patada tan lenta?* No le hace falta ser rápida: el pie es de madera y él mide un palmo. El castigo se vuelve contra quien lo puso.
+- *¿Por qué vuelven los demás?* La madera era un chiste sin risa. Con cada carcajada que tenía guardada, se suelta uno.
+- *¿Quién da cariño?* La marioneta, que llevaba trescientos años riéndose de todos los chistes sin poder decirlo.
+
+**El sonido:** la música se calla antes de cada «clac». Al final, la risa es ese mismo «clac» repetido y suelto: lo que daba miedo era su manera de reírse. Siete sonidos en todo el vídeo, de tres clases (`ep06_comediante/fondo.py`).
+
+**Texto para publicarlo:** «Si ves unos zapatos gigantes, no levantes la vista 👞💧 #inocentes #enestepueblo #historias #animacion»
 
 ## 5. Cómo se hace un episodio
 Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio nuevo, copiar la forma de `ep04_desaparecidos`**, que usa las piezas comunes: `motor/rodaje.js` (cámara, focos, partículas, reparto, bucle de pintado y planos con dos mundos a la vez: `plano(t, fn, {otra, corte})`), `motor/temas.py` (las melodías que vuelven de un vídeo a otro) y `motor/mezcla.py` (tope de los efectos, cuánto suena cada tramo de música con `niveles`, música que se aparta con la voz, silencios, frenos y cinta floja). Así cada episodio solo escribe guion, atrezo, planos y música. `scripts/repasa_musica.py <ep>` mide la mezcla frase a frase, porque aquí no se puede oír.

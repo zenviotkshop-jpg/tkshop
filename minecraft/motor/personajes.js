@@ -21,7 +21,7 @@ export function pintaOjos(c,o){ // sobre 16x16
   const k=Math.round((Array.isArray(parp)?parp[s<0?0:1]:parp)*Hh);if(k>0){R(c,css(P,.84),X,Y,W,k);R(c,css(P,.55),X,Y+k-1,W,1)}
   if(ceja!==null){const cy=Y-2-cejaY-(susto?1:0);for(let i=0;i<W;i++){const dd=Math.round((s<0?i:W-1-i)/(W-1)*ceja);R(c,o.cejaCol||'#3a2418',X+i,cy+dd,1,o.cejaG||1)}}}}
 export function pintaBoca(c,b,cx,cy,o={}){const L=o.labio||'#6b2326';const m={linea:()=>R(c,L,cx-2,cy,4,1),larga:()=>R(c,L,cx-3,cy,6,1),sonrisa:()=>{R(c,L,cx-2,cy+1,4,1);R(c,L,cx-3,cy,1,1);R(c,L,cx+2,cy,1,1)},triste:()=>{R(c,L,cx-2,cy,4,1);R(c,L,cx-3,cy+1,1,1);R(c,L,cx+2,cy+1,1,1)},
-  o:()=>{R(c,'#3a0d14',cx-1,cy-1,3,3)},grito:()=>{R(c,'#3a0d14',cx-3,cy-1,6,4);R(c,'#fff',cx-3,cy-1,6,1);R(c,'#e2566a',cx-1,cy+2,3,1)},risa:()=>{R(c,'#3a0d14',cx-3,cy-1,6,3);R(c,'#fff',cx-3,cy-1,6,1);R(c,'#e2566a',cx-1,cy+1,3,1)},
+  titere:()=>{R(c,'#1c0a06',cx-4,cy-2,1,6);R(c,'#1c0a06',cx+3,cy-2,1,6);R(c,'#1c0a06',cx-3,cy-2,6,1);R(c,'#fff',cx-3,cy-1,6,1)},o:()=>{R(c,'#3a0d14',cx-1,cy-1,3,3)},grito:()=>{R(c,'#3a0d14',cx-3,cy-1,6,4);R(c,'#fff',cx-3,cy-1,6,1);R(c,'#e2566a',cx-1,cy+2,3,1)},risa:()=>{R(c,'#3a0d14',cx-3,cy-1,6,3);R(c,'#fff',cx-3,cy-1,6,1);R(c,'#e2566a',cx-1,cy+1,3,1)},
   m1:()=>{R(c,L,cx-2,cy,3,1);R(c,L,cx+1,cy+1,2,1)},m2:()=>{R(c,L,cx-3,cy+1,2,1);R(c,L,cx-1,cy,3,1)}};(m[b]||m.linea)()}
 export class Personaje{
  constructor(sp){this.sp=sp;const at=this.at=new Atlas(sp.atlas||256);const mat=this.mat=matPieza(at.t,{fill:sp.fill??.2,rim:sp.rim,bl:.3});this.g=new THREE.Group();const root=this.root=grp(this.g,0,0,0);
