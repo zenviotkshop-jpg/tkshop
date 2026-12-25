@@ -38,10 +38,13 @@ FRASES=dict(
  # la patada
  g1=[('Mordí el ^hilo,',dict(v=1.0,t=.9,g=.2,e=.1,d=.24)),('^tiré...',dict(v=.94,t=1.3,g=1.2,e=.6,alarga=(0,1.3),d=.40)),('y !!cayó.',dict(v=1.0,t=1.6,g=1.4,e=.5,m=1.6,d=.44))],
  g2=[('«!!¡Temblad!»,',dict(voz='P',v=.98,t=1.6,g=2.4,e=1,m=1.5,alarga=(0,1.25),d=.36)),('dijo.',dict(v=1.0,t=.3,g=-1.0,e=-.4,d=.40))],
- g3=[('Le di una ^patada.',dict(r=(0,-28),v=.90,t=.5,g=-.2,frena=(3,6,1.3),d=.36)),('La vio ^venir.',dict(v=1.0,t=1.0,g=.0,m=1.6,d=.34)),('Hasta se ^^rio.',dict(v=1.06,t=1.6,g=.6,e=.3,m=1.6,d=.38)),('Pero mi pie era de !!madera.',dict(v=1.0,t=1.1,g=1.8,e=.6,crece=(-1,2),alarga=(5,1.2),d=1.00))],
+ g3=[('Le di una ^patada.',dict(r=(0,-28),v=.90,t=.5,g=-.2,frena=(3,6,1.3),d=.36)),('La vio ^venir.',dict(v=1.0,t=1.0,g=.0,m=1.6,d=.34)),('Pero mi pie era de !!madera.',dict(v=1.0,t=1.1,g=1.8,e=.6,crece=(-1,2),alarga=(5,1.2),d=1.00))],
  # la risa de trescientos años
  h1=[('Sin hilos, la marioneta se ^desplomó.',dict(v=.98,t=.6,g=-.8,e=-.3,m=1.5,d=.46)),('Y se le escapó la ^^risa.',dict(v=.98,t=1.6,g=.4,e=.3,m=1.7,crece=(-1,1.5),alarga=(5,1.25),d=.44))],
- h2=[('Trescientos años de ^chistes, !!de !!golpe.',dict(v=1.12,t=1.8,g=2.0,e=.9,m=1.5,crece=(-1,1.5),d=.42)),('Y ya ^sabes:',dict(v=1.02,t=1.0,g=.0,e=.1,m=1.5,d=.28)),('si se ^ríe...',dict(v=1.02,t=1.3,g=.4,e=.2,m=1.6,d=.36)),('te ^^salvas.',dict(v=1.0,t=1.7,g=1.0,e=.5,m=1.7,alarga=(1,1.2),d=.46))],
- i1=[('El peluquero terminó el ^^corte.',dict(r=(1,-28),v=1.08,t=1.4,g=.6,e=.3,m=1.6,d=.36)),('La marioneta vive en el ^parque.',dict(v=.98,t=.9,g=-.4,e=-.1,m=1.5,alarga=(5,1.15),d=.42))],
- i2=[('¿Y el ^^Comediante?',dict(v=1.06,t=1.7,g=.6,e=.3,m=1.7,d=.34)),('Sigue en el ^mar.',dict(v=.98,t=.8,g=-.2,m=1.5,d=.40)),('La socorrista no sabe !!nadar.',dict(v=1.02,t=1.4,g=1.0,e=.3,m=1.6,alarga=(4,1.15),d=.60))],
+ h2=[('Trescientos años de ^chistes, !!de !!golpe.',dict(v=1.12,t=1.8,g=2.0,e=.9,m=1.5,crece=(-1,1.5),d=.42)),('Y ya ^sabes:',dict(v=1.02,t=1.0,g=.0,e=.1,m=1.5,d=.28)),('si se ^ríe...',dict(v=1.02,t=1.3,g=.4,e=.2,m=1.6,d=.36)),('te ^^salvas.',dict(v=1.0,t=1.7,g=1.0,e=.5,m=1.7,alarga=(1,1.2),d=.92))],
+ i1=[('El ^Comediante sigue en el ^mar:',dict(r=(1,-28),v=1.06,t=1.2,g=.2,e=.1,m=1.6,d=.34)),('la socorrista no sabe !!nadar.',dict(v=1.02,t=1.4,g=1.0,e=.3,m=1.6,alarga=(4,1.15),d=.50))],
+ # la fiesta: empieza bajito y en «bailo» entra el ritmo
+ i2=[('Y esa noche, sin ^hilos,',dict(r=(2,-28),v=.94,t=.4,g=-1.2,e=-.5,m=1.5,d=.34)),('la marioneta ^^bailó.',dict(v=1.02,t=1.9,g=1.4,e=.7,m=1.7,crece=(-1,1.5),alarga=(2,1.3),d=1.75))],
+ i3=[('Se le soltó un !!brazo...',dict(v=1.08,t=1.6,g=1.2,e=.5,m=1.6,alarga=(4,1.2),d=.44)),('y el brazo siguió ^^bailando.',dict(v=1.10,t=2.0,g=1.0,e=.5,m=1.7,d=.42))],
+ i4=[('Yo me ^caí boca ^arriba.',dict(r=(0,-28),v=.92,t=.4,g=-.8,e=-.3,m=1.5,alarga=(4,1.2),d=.54)),('Y ^creyeron que era un ^^paso.',dict(v=1.02,t=1.6,g=.6,e=.3,m=1.7,alarga=(5,1.2),d=.62))],
  **FRASES_CORTO)

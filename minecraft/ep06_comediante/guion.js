@@ -1,6 +1,6 @@
 // "El Comediante" - una vez cada diez años hay que hacer reir a la marioneta. Idea del usuario: la mueve alguien enclenque que no la deja reirse, y nadie la mira nunca.
 // La trampa se ve desde el principio: todos miran al suelo y lo unico que saben de el es que gotea (son lagrimas de risa). El «clac» no es que no le haga gracia: es el hilo.
-// Sin parte 2. Menos de minuto y medio con el final corto. Vecinos nuevos: Mechas, Don Paco, Tomillo, Sardina y Marea (motor/vecinos.js).
+// Sin parte 2. Minuto y medio largo con el final corto. Acaba en fiesta: la marioneta baila breakdance sin hilos (peticion del canal). Vecinos nuevos: Mechas, Don Paco, Tomillo, Sardina y Marea (motor/vecinos.js).
 import {CIERRE_CORTO} from '../motor/cierre_guion.js';
 export const LINEAS=[
  ['a1','En este pueblo, una vez cada diez años, viene el *Comediante.',.14],
@@ -23,10 +23,12 @@ export const LINEAS=[
  ['f1','Como nadie se reía con *él, no dejaba reír a la *marioneta.',.36],
  ['g1','Mordí el *hilo, tiré... y *!cayó.',.44],
  ['g2','«¡Temblad!», dijo.',.24],
- ['g3','Le di una *patada. La vio *venir. Hasta se rio. Pero mi pie era de *!madera.',.45],
+ ['g3','Le di una *patada. La vio *venir. Pero mi pie era de *!madera.',.45],
  ['h1','Sin hilos, la marioneta se desplomó. Y se le escapó la *risa.',.26],
- ['h2','Trescientos años de chistes, *!de *!golpe. Y ya sabes: si se ríe... te *salvas.',.40],
- ['i1','El peluquero terminó el *corte. La marioneta vive en el *parque.',.26],
- ['i2','¿Y el Comediante? Sigue en el *mar. La socorrista no sabe *!nadar.',.50],
+ ['h2','Trescientos años de chistes, *!de *!golpe. Y ya sabes: si se ríe... te *salvas.',.92],
+ ['i1','El Comediante sigue en el *mar: la socorrista no sabe *!nadar.',.40],
+ ['i2','Y esa noche, sin *hilos, la marioneta *bailó.',1.75],
+ ['i3','Se le soltó un *!brazo... y el brazo siguió *bailando.',.34],
+ ['i4','Yo me caí boca *arriba. Y creyeron que era un *paso.',.62],
  ...CIERRE_CORTO,
 ];

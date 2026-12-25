@@ -17,7 +17,10 @@ if CORTO: # los tiempos y la voz, pasados al video recortado
     P=[[w,pasa(a),pasa(a)+b-a,l,x] for w,a,b,l,x in P if pasa(a) is not None]; EV=[[pasa(t),n,g] for t,n,g in EV if pasa(t) is not None]; D=sum(b-a for a,b in T)
     w=wave.open(VOZ); sr,ch=w.getframerate(),w.getnchannels(); x=np.frombuffer(w.readframes(w.getnframes()),np.int16).reshape(-1,ch).astype(float); x=np.vstack([x,np.zeros((max(0,int(T[-1][1]*sr)+sr-len(x)),ch))]); VOZ=TMP+'_voz.wav'; A['graba'](VOZ,A['une'](x,T,sr,.012),sr,ch)
 json.dump(dict(dur=D,pal=[p[:4] for p in P],ev=EV),open(TMP+'.json','w')); sys.argv=['',TMP+'.json',SAL,SIN]+([VOZ] if VOZ else [])
-from mezcla import *; from fondos import fondo; import cierre
+from mezcla import *; from fondos import fondo,ritmo; import cierre
 M=Mezcla(f'{R}/{EP}/mix.py'); F={}; [F.setdefault(p[3],[]).append((p[0],dict(e=p[4]*.6))) for p in P]; M.DIR=types.SimpleNamespace(FRASES=F,VOLUMEN={})
 Q=modulo(f'{R}/{EP}/fondo.py','fondo_ep'); niv,calla=Q.guion_musical(M); M.EV=Q.suenan(M); FX=Q.EFECTOS; M.efectos(FX,{k:9 for k in FX},sep=.2,centro=tuple(FX)); print('suenan:',[(round(t,1),n) for t,n,_ in M.ok])
-M.mus+=fondo(NOM,D,niv,calla)[:M.N]; M.termina()
+m=fondo(NOM,D,niv,calla)[:M.N]
+if hasattr(Q,'fiesta'): # un rato de bateria y bajo debajo de la melodia, medido contra ella
+    tr=Q.fiesta(M); y=oido(m.mean(1))**2; ref=np.mean([y[int(a*SR):int(b*SR)].mean() for a,b in tr]); m+=ritmo(D,tr)[:M.N]*np.sqrt(ref)*db(getattr(Q,'FIESTA_DB',-1.0)); print('fiesta:',[(round(a,2),round(b,2)) for a,b in tr])
+M.mus+=m; M.termina()

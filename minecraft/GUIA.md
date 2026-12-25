@@ -94,9 +94,9 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
   - **Sardina**, la pescadera (un pulpo de sombrero, delantal amarillo): no sabe hablar bajito.
   - **Marea**, la socorrista (flotador de pato, manguitos, silbato): no sabe nadar.
   - **Don Palmo**, el Comediante de verdad: mide un palmo, chaqueta de cuadros, pajarita verde gigante y cuatro pelos. Se quedó flotando en el mar con una gaviota encima.
-  - **La marioneta** (`motor/comediante.js`): siete metros, buena desde que se quedó sin hilos. Vive en el parque y los niños se le cuelgan de los brazos.
+  - **La marioneta** (`motor/comediante.js`): siete metros, buena desde que se quedó sin hilos. Baila breakdance en la verbena; el brazo izquierdo se le suelta y baila por su cuenta.
   Al presentarlos sale un **cromo** con el nombre y la manía («TOMILLO · enemigos: 1 cactus»): `Z.cromo` en `ep06_comediante/main.js`.
-- **Sitios nuevos de «El Comediante»** (`ep06_comediante/lugares.js`, misma petición): la **playa** con muelle, faro, casetas y un castillo de arena que es la torre del Reloj; el **parque de los setos** (una tortuga y una jirafa recortadas, arco de rosas, cerezos); el **mercadillo** con el techo de paraguas; la **fuente** de mosaico con una tortuga de piedra; la **peluquería** (los tres carteles enseñan el mismo corte); y **encima de las nubes**, con el globo de retales. El mar se mueve de verdad (`class Mar`). `desdeMar(t)` en `main.js` pone la playa delante del pueblo entero, sin nieve: es otra manera de empezar con todo el pueblo a la vista.
+- **Sitios nuevos de «El Comediante»** (`ep06_comediante/lugares.js`, misma petición): la **playa** con muelle, faro, casetas y un castillo de arena que es la torre del Reloj; el **parque de los setos** (una tortuga y una jirafa recortadas, arco de rosas, cerezos); el **mercadillo** con el techo de paraguas; la **fuente** de mosaico con una tortuga de piedra; la **peluquería** (los tres carteles enseñan el mismo corte); y **encima de las nubes**, con el globo de retales. Y la **verbena** de noche (`verbena` y `class Pista`): pista de luces que cambia con el ritmo, bola de espejos colgada de la cruz que movía a la marioneta, escenario con letrero de bombillas, puestos, farolillos y el cactus de Tomillo pinchando la música. El mar se mueve de verdad (`class Mar`). `desdeMar(t)` en `main.js` pone la playa delante del pueblo entero, sin nieve: es otra manera de empezar con todo el pueblo a la vista.
 - **Escenarios ya hechos** (se pueden reutilizar): plaza con torre-reloj (de noche, al atardecer y de día), habitaciones, comedor, balcón del ayuntamiento, bosque nevado, montaña con la cueva arriba, cueva con 43 camitas y cama gigante, interior del saco, campanario, plaza en primavera, verano, otoño e invierno (`plaza(estacion)` en `ep03_uvas/main.js`), comedor de la abuela, clase y playa. En `ep04_desaparecidos/`: calle y obrador de la panadería, mesas largas en la plaza, la Luna y Benidorm. **Y en `ep04_desaparecidos/lugares.js`, los de fuera de la plaza:** casa de Tuga y Turbo (chimenea y tele), su puerta por fuera, colina de los columpios en las cuatro estaciones con el pueblo abajo, lago (helado o en primavera, con embarcadero y barca), callejón con escaleras, despacho del alcalde (corcho, chimenea y su retrato), parada del autobús con muro de carteles, campo de girasoles y viñas con lagar.
 - **El pueblo entero** (`motor/valle.js`): la ladera con todas las casas, vista desde un mirador, con el río helado y su puente, el **parque** (estanque, quiosco de la música, columpios, tobogán y muñeco de nieve), la **calle de los dulces**, la torre del Reloj, la escuela, la iglesia, el molino que gira, el tren que cruza el viaducto y la boca de la mina en la montaña. Está a tamaño real, así que se puede rodar dentro: `panorama(X,VA,t,{x,z})` pone ese punto del pueblo en el origen (en «Krampus», `villa(t,PARQUE)`, `villa(t,DULCES)`). La cámara cabe en el mirador, el puente, el parque y la calle de los dulces; en las calles de arriba no, porque los tejados de abajo la tapan. Con `valle(E,{nieve:0})` sale sin nieve (así está en «El Comediante»; el final común usa el mismo, con `piezasCierre(X,{nieve:0})`).
 - **Los vídeos empiezan con el pueblo entero** (petición del canal, 24 de diciembre de 2026, como en sus referencias): mientras se dice «En este pueblo», se ve toda la ladera y la cámara baja hasta los vecinos, que están delante saltando. Al fondo, algo de la historia que aún no se entiende (en «Krampus», unos cuernos y dos ojos rojos detrás de la montaña).
@@ -311,11 +311,11 @@ Y después, el final común, en corto.
 >
 > Como nadie se reía con él, no dejaba reír a la marioneta.
 >
-> Mordí el hilo, tiré... y cayó. «¡Temblad!», dijo. Le di una patada. La vio venir. Hasta se rio. Pero mi pie era de madera.
+> Mordí el hilo, tiré... y cayó. «¡Temblad!», dijo. Le di una patada. La vio venir. Pero mi pie era de madera.
 >
 > Sin hilos, la marioneta se desplomó. Y se le escapó la risa. Trescientos años de chistes, de golpe. Y ya sabes: si se ríe... te salvas.
 >
-> El peluquero terminó el corte. La marioneta vive en el parque. ¿Y el Comediante? Sigue en el mar. La socorrista no sabe nadar.
+> El Comediante sigue en el mar: la socorrista no sabe nadar. Y esa noche, sin hilos, la marioneta bailó. Se le soltó un brazo... y el brazo siguió bailando. Yo me caí boca arriba. Y creyeron que era un paso.
 
 Y después, el final común, en corto.
 
@@ -332,7 +332,7 @@ Y después, el final común, en corto.
 - *¿Por qué vuelven los demás?* Es la misma norma del principio: si se ríe, te salvas. Se ríe de golpe de todos los chistes, y se salvan todos.
 - *¿Quién da cariño?* La marioneta, que llevaba trescientos años riéndose de todos los chistes sin poder decirlo.
 
-**El sonido:** la música se calla antes de cada «clac». Al final, la risa es ese mismo «clac» repetido y suelto: lo que daba miedo era su manera de reírse. Ocho sonidos en todo el vídeo, de tres clases (`ep06_comediante/fondo.py`).
+**El sonido:** la música se calla antes de cada «clac». Al final, la risa es ese mismo «clac» repetido y suelto: lo que daba miedo era su manera de reírse. Nueve sonidos en todo el vídeo, de tres clases (`ep06_comediante/fondo.py`). En la fiesta, la melodía de la gruta sigue igual y debajo entran batería y bajo (`ritmo` en `motor/fondos.py`; los tramos, en `fiesta(M)`), con la mandíbula haciendo de percusión.
 
 **Qué se cambió en la segunda versión** (petición del canal, 25 de diciembre de 2026: la boca se veía rara y las primeras partes costaban de entender):
 - La norma se dice entera en la segunda y la tercera frase (te señala, hazle reír, si se ríe te salvas, si no te vuelves de madera) y se repite al final para que se entienda por qué vuelven todos.
@@ -345,6 +345,11 @@ Y después, el final común, en corto.
 - «Si se ríe, te salvas… ¡clac!» y el clac de Tuga se cuentan con la sombra en el suelo. En el parque y el mercadillo se le ven las piernas, en la fuente llega primero su sombra y en la playa lo tapa el toldo.
 - La vista sube de los zapatos a la cara de un tirón, y la cara aparece justo al decir «cara».
 - El dibujo del medidor es una carita amarilla: antes era la de la marioneta y la enseñaba.
+
+**Qué se cambió en la cuarta versión** (misma fecha: un final cómico y mucho más entretenido, con la marioneta ya libre haciendo breakdance y todo el pueblo alrededor):
+- El peluquero termina el corte dentro de «te salvas», sin frase propia, y el resto del final es la **verbena**.
+- La marioneta gira de cabeza y de espaldas (`ep06_comediante/baile.js`), se le suelta un brazo y el brazo sigue bailando solo. Tuga se cae boca arriba, como en la playa, todo el mundo se calla... y creen que es un paso.
+- Todo el baile, las luces de la pista y los saltos van a 120 pulsos por minuto, los mismos de la música: `compas(T)` da el pulso de cada segundo.
 
 **Texto para publicarlo:** «Si ves unos zapatos gigantes, no levantes la vista 👞💧 #inocentes #enestepueblo #historias #animacion»
 

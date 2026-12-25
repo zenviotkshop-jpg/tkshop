@@ -163,5 +163,34 @@ def luna(D,nivel,calla,p=.34):
         if F[k%14] in(0,4) and t>3: W.pon('soplo',t-2.2,traga((61,64,68)),.4)
         t+=4*b; k+=1
     W.pon('aire',0,viento(D,4*b),.1); return W.suma(dict(tema=0,canto=0,aire=0,caja=.4,soplo=.7,chelo=.8,cristal=.9,bajo=1.2,cama=1.5,violin=1.9,coro=2.2),dict(canto=0,tema=-1.5,aire=-23,caja=-10,soplo=-12,chelo=-12,cristal=-18,bajo=-14,cama=-12,violin=-9,coro=-13),nivel,calla,(3.2,.40),7600)
+# ---- la fiesta: bateria de breakdance y bajo, para poner debajo de «montana» un rato (mismo compas, misma tonalidad) ----
+def ritmo(D,tramos,c=2.0,t0=.02):
+    N=int(SR*D)+1; o=np.zeros((N,2)); p=c/16
+    def pon(t,x,g,pan=0):
+        i=int(round(t*SR)); j=min(N,i+len(x)); 
+        if 0<=i<N: o[i:j,0]+=x[:j-i]*g*min(1,1-pan); o[i:j,1]+=x[:j-i]*g*min(1,1+pan)
+    def bombo(): t=T(.26); return np.sin(2*np.pi*np.cumsum(52+130*np.exp(-t*42))/SR)*np.exp(-t*12)*np.minimum(1,t/.002)*np.clip((.26-t)/.05,0,1)+fft_filtro(R.standard_normal(len(t)),1500,5000)*np.exp(-t*300)*.25
+    def caja(v): t=T(.20); return v*(.55*np.sin(2*np.pi*np.cumsum(185+70*np.exp(-t*50))/SR)*np.exp(-t*26)+.75*fft_filtro(R.standard_normal(len(t)),900,8500)*np.exp(-t*(20 if v>.5 else 55)))*np.clip((.20-t)/.04,0,1)
+    def plato(d): t=T(d); return fft_filtro(R.standard_normal(len(t)),6500,None)*np.exp(-t*(70 if d<.1 else 16))*np.clip((d-t)/.02,0,1)
+    def bajo(m,d): t=T(d); f=hz(m); x=sum(np.sin(2*np.pi*f*k*t)/k*np.exp(-t*(2+k*2.2)) for k in range(1,12)); return x*np.minimum(1,t/.004)*np.clip((d-t)/.03,0,1)
+    def taco(f): t=T(.12); return sum(g*np.sin(2*np.pi*f*r*t)*np.exp(-t*q) for r,g,q in((1,1,48),(1.72,.8,60),(2.75,.5,85)))*np.minimum(1,t/.0008) # la mandibula de la marioneta: el «clac» que daba miedo ahora lleva el compas
+    K=((0,3,10),(0,6,10,11)); B=(((0,35,2),(3,35,1),(4,38,2),(7,40,1),(10,35,2),(13,33,1),(14,34,2)),((0,35,2),(3,35,1),(6,42,2),(8,40,1),(10,38,2),(12,35,1),(14,33,2)))
+    for a,b in tramos:
+        n=int(np.ceil((a-t0)/p-1e-6)); pon(a,plato(.9),.55); k0=n
+        while t0+n*p<b-.02:
+            t=t0+n*p; i=n%16; q=(n//16)%2; tr=7 if (n//64)%4==2 else 0
+            if i in K[q] or n==k0: pon(t,bombo(),.95)
+            if i in(4,12): pon(t,caja(1),.80)
+            elif i in(7,9,15): pon(t,caja(.22),.7)
+            if i%2==0: pon(t,plato(.05),.20 if i%4 else .28,.25)
+            elif R.random()<.5: pon(t,plato(.04),.10,.25)
+            if i in(6,14): pon(t,plato(.16),.17,.25)
+            for s,m,l in B[q]:
+                if s==i: pon(t,bajo(m+tr,l*p*.92),.42)
+            if i in(2,5,8,14): pon(t,taco(620 if i%4 else 780),.20,-.35)
+            n+=1
+        i=int(b*SR); m=int(.03*SR); o[i:]*=0 if i<N and (a,b)==tramos[-1] else 1; j=max(0,i-m); o[j:i]*=np.linspace(1,0,i-j)[:,None]
+        if (a,b)!=tramos[-1]: o[i:i+int(.6*SR)]=0
+    y=np.tanh(o*1.15)/1.15; w=oido(y.mean(1))**2; w=w[:len(w)//4410*4410].reshape(-1,4410).mean(1); return y/np.sqrt(w[w>w.max()*.01].mean())
 FONDOS=dict(campanas=campanas,montana=montana,luna=luna,campanitas=campanitas,cuerdas=cuerdas,piano=piano_)
 def fondo(nombre,D,nivel=None,calla=()): return FONDOS[nombre](D,nivel,calla)
