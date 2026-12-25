@@ -109,6 +109,11 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
 
 Las de abajo son **historias propias** sobre esos mismos resortes, no copias. Cada una tiene una sola idea, un descubrimiento que le da la vuelta y un sitio que haga decir «wow».
 
+**0. El Comediante · idea del usuario (25 de diciembre de 2026), para el 28, Santos Inocentes** *(pendiente: elegir el monstruo)*
+> En este pueblo, una vez cada diez años, viene el Comediante. No viene a hacerte reír. Viene a que le hagas reír tú.
+
+Se va la luz, aparece un teatro y un foco elige a uno al azar. Tiene lo que dura una vela: si no se oye una risa, una aguja le cose la boca. Por eso en el pueblo hay gente que lleva bufanda hasta en agosto. Turbo cuenta cien chistes en un minuto y nadie pilla ninguno. Después el foco señala a Tuga, que tarda tanto en cruzar el escenario que es el primero que lo ve de cerca. **El giro (suyo: sí se estaba riendo, pero no hablaba):** le tiemblan los hombros y se le cae una lágrima. Se ha reído con todos, pero también tiene la boca cosida: fue el primero al que eligieron. Tuga tira del hilo y sale una risa de trescientos años. **Wow:** el teatro por dentro. Los seis modelos del monstruo están en `ep06_comediante/modelos.js` y las imágenes en `ep06_comediante/modelos_para_elegir/`.
+
 **1. El juguete de Reyes · para el 5 de enero**
 > En este pueblo, si la noche de Reyes te pillan despierto... te conviertes en juguete.
 
