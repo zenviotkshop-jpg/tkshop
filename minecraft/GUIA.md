@@ -105,7 +105,9 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
 - **Trucos nuevos del motor** (salen de «Krampus»): *volverse de caramelo* (`uDul` en `luz.js`: por debajo de esa altura, todo son rayas duras y brillantes; sirve para personas, cadenas y monstruos), *apagón por zonas* (`uCorte`: las luces se apagan de lejos a cerca, casa por casa) y *cadenas de verdad* (`motor/cadena.js`: latigazo, arrastre, colgar y liar).
 - **Volverse de madera** (`uMad` y `uMadN` en `luz.js`): por debajo de esa altura, o a un lado de un plano cualquiera, todo son tablas. Con la boca `titere`, a la gente le sale la raya de la mandíbula.
 - **Un monstruo da miedo por lo que hace antes de salir** (petición del canal, 24 de diciembre de 2026: «no da mucho miedo», «solamente les mete la bolsa y listo»). Lo que se usa en «Krampus»: un ritual que se repite y que el espectador aprende (se apagan las luces, suenan las cadenas, «toc, toc»); una víctima en los primeros 20 segundos que lo hace todo bien y da igual; que rompa el decorado (arranca el tejado, levanta la cama); que persiga a cuatro patas y gane al más rápido del pueblo; y silencio total justo antes de cada golpe. Después de cada susto, un chiste.
-- **El castigo no puede ser siempre desaparecer** (misma petición). Ya usados: desaparecer («El Ojeras», «Las doce uvas») volverse de caramelo («Krampus») y de madera («El Comediante»). Libres: convertirse en juguete (Reyes), en cuadro, en eco, en sombra de otro.
+- **Que se entienda a la primera** (petición del canal, 25 de diciembre de 2026: «mucho más intuitivo»). En los primeros diez segundos el narrador dice la norma entera, con su «si pasa esto, te salvas; si no, te pasa esto otro», y la imagen enseña justo lo que dice cada frase, con el personaje grande y de frente. Si algo sube, baja o se acaba, se pinta un medidor o un reloj. Prueba: ver el principio sin sonido y poder contar la norma.
+- **La cara del monstruo se revisa de cerca** (misma petición) antes de exportar: boca cerrada, a medias y abierta, de frente y de lado. Los dientes, en una pieza limpia, sin sombras encima.
+- **El castigo no puede ser siempre desaparecer** (petición del 24 de diciembre de 2026). Ya usados: desaparecer («El Ojeras», «Las doce uvas») volverse de caramelo («Krampus») y de madera («El Comediante»). Libres: convertirse en juguete (Reyes), en cuadro, en eco, en sombra de otro.
 - **Un escenario que haga decir «wow» en cada vídeo** (misma petición: la mina pequeña le pareció «una tontería»). Tiene que ser enorme, con algo que se mueva y algo que no debería estar ahí, y enseñarse con un segundo largo sin narrador.
 - **Truco propio:** en el «año viejo» todo es sepia menos el objeto importante, que conserva su color.
 - Todo es original: texturas, personajes, música y efectos se generan por código. No se usa ningún archivo, logo ni nombre de Minecraft. No poner «Minecraft» en el nombre del canal ni como marca. Tampoco vale que un personaje recuerde a otro famoso sin querer: los mineros de «Krampus» salieron con bigote, peto azul y botones amarillos, y parecían Mario. Ahora llevan camisa de rayas y mandil de cuero.
@@ -296,21 +298,21 @@ Y después, el final común, en corto.
 
 ### «El Comediante» (28 de diciembre, Santos Inocentes, ~1 min y medio, animado entero)
 
-> En este pueblo, una vez cada diez años, viene el Comediante. Señala a uno, y ese tiene que hacerle reír. Abre la boca, parece que se va a reír... ¡clac! Y te vuelves de madera.
+> En este pueblo, una vez cada diez años, viene el Comediante. Te señala, y tienes que hacerle reír. Si se ríe, te salvas. Si no... ¡clac! Te vuelves de madera. Y nunca se ha reído.
 >
 > Al peluquero lo pilló a mitad de un corte. El cliente lleva diez años esperando. Por eso todos miramos al suelo: al que levanta la vista, lo señala. Solo le conocemos los zapatos. Y sabemos que gotea.
 >
-> Este año, en el parque, el jardinero le contó por qué no se habla con un cactus. ¡Clac! En el mercadillo, la pescadera se lo contó a gritos. ¡Clac! En la fuente, mi hermano Turbo soltó cien chistes en un minuto. ¡Clac!
+> En el parque, el jardinero le contó por qué no se habla con un cactus. ¡Clac! En el mercadillo, la pescadera se lo contó a gritos. ¡Clac! En la fuente, mi hermano Turbo soltó cien chistes en un minuto. ¡Clac!
 >
-> Y en la playa me señaló a mí. Yo soy Tuga, y solo me sé un chiste. Iba por «van dos»... ¡Clac! Los pies se me hicieron de madera, y me caí. Y una tortuga siempre se cae boca arriba.
+> Y en la playa me cayó una gota. Miré arriba... y me señaló. Yo soy Tuga, y solo me sé un chiste. Iba por «van dos»... ¡Clac! La madera sube en un segundo. Pero a mí todo me llega tarde: solo iba por los pies. Me caí. Y una tortuga siempre se cae boca arriba.
 >
-> Así que fui el primero en mirarlo. Estaba llorando... de risa. Pero un hilo le cerraba la boca. Seguí el hilo. Arriba. Más arriba. Y al final, moviéndolo todo... un señor de un palmo.
+> Así que fui el primero en verle la cara. Estaba llorando... de risa. Se reía con todos. Pero un hilo le cerraba la boca. ¡Clac! Era una marioneta. Seguí el hilo. Arriba. Más arriba. Y al final, tirando de él... un señor de un palmo.
 >
-> Ese era el Comediante. Como nadie se reía con él, no dejaba reír a nadie.
+> Como nadie se reía con él, no dejaba reír a la marioneta.
 >
-> La madera sube en un segundo. Pero a mí todo me llega tarde, y me dio tiempo a morder el hilo. «¡Temblad!», dijo. Le di una patada. La vio venir. Hasta se rio. Pero mi pie era de madera.
+> Mordí el hilo, tiré... y cayó. «¡Temblad!», dijo. Le di una patada. La vio venir. Hasta se rio. Pero mi pie era de madera.
 >
-> Sin hilos, la marioneta se desplomó. Y se le escapó la risa. Trescientos años de chistes, de golpe. Y con cada carcajada, alguien dejaba de ser de madera.
+> Sin hilos, la marioneta se desplomó. Y se le escapó la risa. Trescientos años de chistes, de golpe. Y ya sabes: si se ríe... te salvas.
 >
 > El peluquero terminó el corte. La marioneta vive en el parque. ¿Y el Comediante? Sigue en el mar. La socorrista no sabe nadar.
 
@@ -322,14 +324,20 @@ Y después, el final común, en corto.
 - *¿Por qué nadie se dio cuenta en trescientos años?* Porque al que levanta la vista, lo señala. Todos miran al suelo, y solo le conocen los zapatos.
 - *¿Había pistas?* Una, desde el principio: gotea. Son lágrimas de risa. En cada escena le caen gotas y le tiemblan los hombros.
 - *¿Por qué no se ríe?* Un hilo rojo le cierra la mandíbula. El «clac» no es que el chiste sea malo: es el tirón.
-- *¿Por qué lo ve Tuga?* Porque a él la madera le sube despacio, solo hasta los pies. Se cae, y una tortuga siempre se cae boca arriba.
-- *¿Y por qué no lo señala entonces?* Ya lo había señalado.
+- *¿Por qué señala a Tuga?* Le cae una lágrima en la cabeza y, sin pensar, mira arriba. Solo ve el dedo.
+- *¿Por qué es el primero en verle la cara?* Porque a él la madera le sube despacio, solo hasta los pies. Se cae, y una tortuga siempre se cae boca arriba.
 - *¿Por qué hace eso el de arriba?* Era cómico y nadie se rio nunca con él.
 - *¿Cómo le hace daño una patada tan lenta?* No le hace falta ser rápida: el pie es de madera y él mide un palmo. El castigo se vuelve contra quien lo puso.
-- *¿Por qué vuelven los demás?* La madera era un chiste sin risa. Con cada carcajada que tenía guardada, se suelta uno.
+- *¿Por qué vuelven los demás?* Es la misma norma del principio: si se ríe, te salvas. Se ríe de golpe de todos los chistes, y se salvan todos.
 - *¿Quién da cariño?* La marioneta, que llevaba trescientos años riéndose de todos los chistes sin poder decirlo.
 
-**El sonido:** la música se calla antes de cada «clac». Al final, la risa es ese mismo «clac» repetido y suelto: lo que daba miedo era su manera de reírse. Siete sonidos en todo el vídeo, de tres clases (`ep06_comediante/fondo.py`).
+**El sonido:** la música se calla antes de cada «clac». Al final, la risa es ese mismo «clac» repetido y suelto: lo que daba miedo era su manera de reírse. Ocho sonidos en todo el vídeo, de tres clases (`ep06_comediante/fondo.py`).
+
+**Qué se cambió en la segunda versión** (petición del canal, 25 de diciembre de 2026: la boca se veía rara y las primeras partes costaban de entender):
+- La norma se dice entera en la segunda y la tercera frase (te señala, hazle reír, si se ríe te salvas, si no te vuelves de madera) y se repite al final para que se entienda por qué vuelven todos.
+- El **medidor de risa** (`medidor` y `mide` en `ep06_comediante/main.js`): se llena con cada chiste, casi llega arriba y el «clac» lo vacía. Es lo que hace que se entienda sin sonido.
+- La víctima del principio sale grande, de frente y con un bocadillo («¿Sabes aquel que dice...?»), y la mano señala a cámara.
+- La boca de la marioneta: una sola fila de dientes arriba y otra abajo, sin sombras encima, y el hilo rojo enganchado en la barbilla y por delante de la nariz.
 
 **Texto para publicarlo:** «Si ves unos zapatos gigantes, no levantes la vista 👞💧 #inocentes #enestepueblo #historias #animacion»
 
