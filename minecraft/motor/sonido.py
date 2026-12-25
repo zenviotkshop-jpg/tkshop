@@ -249,3 +249,25 @@ def tripa_toc(): return junta(.4,[(0,golpe()[:int(SR*.3)],.8),(0,bonk(),.35)]) #
 def toctoc_r(): return junta(1.1,[(i*.062,tripa_toc()[:int(SR*.16)],.6+.4*(i%2)) for i in range(15)]) # Turbo, llamando
 def ronca(d=2.2): t=T(d); return garganta([46,58,66,50],[O_,A_,A_,M_],d,.55,.55)*np.sin(np.pi*np.minimum(1,t/(d*.62)))**.8*(t<d*.62)+.5*ruido(d,300,1800)*np.where(t>d*.66,np.sin(np.pi*(t-d*.66)/(d*.34)),0)
 def vitores(d=1.5): return junta(d+.2,[(0,gritos(1.1),1),(.15,aplauso(1.3),.6)])
+# ---- los pocos efectos de los videos con la musica del canal: tienen que reconocerse a la primera y en un movil (scripts/mezcla_fondo.py) ----
+def hierro(k=1.0,g=1.0): # un eslabon gordo contra otro: varios parciales que no casan, uno detras de otro
+    t=T(.42); F=((610,.55,15),(1130,.8,17),(1790,1,19),(2620,.8,22),(3710,.55,28),(5300,.35,38)); x=sum(a*np.sin(2*np.pi*f*k*rng.uniform(.985,1.015)*t+rng.uniform(0,6))*np.exp(-t*q) for f,a,q in F)*.42
+    return (x+ruido(.42,1500,9000)*np.exp(-t*120)*1.1+np.sin(2*np.pi*170*k*t)*np.exp(-t*40)*.5)*np.minimum(1,t/.0006)*g
+def cadena_viene(): # la arrastra a tirones, cada vez mas cerca: clan... clan, clan... CLAN, y un ultimo tintineo
+    c=[]
+    for t0,g,n,k in((0,.50,6,1.10),(.40,.72,8,1.0),(.80,1.0,11,.90)):
+        c+=[(t0,hierro(k*.82),g),(t0+.012,golpe()[:int(SR*.25)],g*.30)]+[(t0+.03+.30*q**1.3,hierro(k*rng.uniform(.95,1.45),rng.uniform(.25,.6)),g) for q in np.sort(rng.uniform(0,1,n))]+[(t0+.02,ruido(.30,900,5200)*np.sin(np.pi*T(.30)/.30)*np.interp(T(.30),np.linspace(0,.30,15),rng.uniform(.15,1,15)),g*.38)]
+    return junta(1.75,c+[(1.30,hierro(1.25),.30),(1.39,hierro(1.5),.18)])
+def cadena_corta(): return junta(.85,[(0,hierro(.85),1)]+[(.05+.36*q,hierro(rng.uniform(.95,1.5),rng.uniform(.3,.7)),1) for q in np.sort(rng.uniform(0,1,9))])
+def apagon(): # se baja el automatico del pueblo: clonc, y el zumbido que se muere
+    t=T(1.0); z=sum(np.sin(2*np.pi*np.cumsum(h*100*(.18+.82*np.exp(-t*3.6)))/SR+h)/h**.8 for h in range(1,12))*np.exp(-t*2.6)*np.minimum(1,t/.004); u=T(.3); clon=(np.sin(2*np.pi*310*u)+.8*np.sin(2*np.pi*730*u)*np.exp(-u*8)+.5*np.sin(2*np.pi*1370*u)*np.exp(-u*16))*np.exp(-u*18)+ruido(.3,700,6000)*np.exp(-u*90)*1.2
+    return junta(1.1,[(0,clon,1),(.02,z,.34),(.13,clon,.45)])
+def arranca(): # un tejado que se va entero: madera que cruje, se parte y vuela
+    t=T(.34); cruj=ruido(.34,380,3600)*np.interp(t,np.linspace(0,.34,32),rng.uniform(.05,1,32))*(t/.34)**1.2
+    return fft_filtro(junta(1.5,[(0,cruj,1.6),(.28,crac(),1.0),(.30,rompe(),.8),(.36,crac(),.7),(.33,ruido(.5,500,3600)*np.exp(-T(.5)*7),1.5),(.47,crac(),.5),(.42,soplo(.7,300,2600),.8)]),150,None)
+def traga(): # un trago enorme: glu... y cae al fondo
+    t=T(.34); y=np.sin(2*np.pi*np.cumsum(230+520*np.exp(-((t-.10)/.055)**2)+90*np.exp(-t*7))/SR)*np.sin(np.pi*np.minimum(1,t/.30))**.7*(t<.30)
+    return junta(.95,[(0,y,1),(.02,humedo(.24,320,1200,24),.5),(.50,tripa_toc(),.8),(.50,pop(190),.6)])
+def carameliza(): return junta(1.5,[(0,ruido(.55,2600,11000)*(T(.55)/.55)**2.2,.55)]+[(i*.052,timbre(f)[:int(SR*.5)],.30+.06*i) for i,f in enumerate((1175,1397,1568,1865,2093,2349,2794,3136))]+[(.50,crac(),.55),(.52,timbre(3136),.7)]) # sube como el hielo y se queda duro
+def revienta(): return fft_filtro(junta(1.6,[(0,crac(),1.4),(.03,rompe(),.8),(.05,crac(),.8)]+[(.05+.9*q**1.5,timbre(rng.uniform(1900,4200))[:int(SR*.18)],.22*(1-q*.6)) for q in np.sort(rng.uniform(0,1,16))]),150,None) # el caramelo, hecho añicos
+def lengua(): return junta(.9,[(0,humedo(.62,240,1500,13),1.2),(.05,humedo(.55,600,2600,21),.6),(.58,pop(360),.9),(.60,pop(520),.4)]) # el lameton de un bicho de cuatro metros

@@ -32,6 +32,20 @@ def remate(W,d): # como acaba Tuga las frases, si la grabacion no lo hace ya: lo
     if GE.get('cola') and 'alarga' not in d: o['cola']=(a,b,float(np.clip(2**GE['cola']/du,1,1.5)))
     if GE.get('alto') and MN.arriba(' '.join(w['w'] for w in W),d)>0 and m.sum()>2: k=float(np.clip(GE['alto']*(1 if s=='...' else .4)-(np.median(c[m])-np.median(c[q])),0,5)); o.update({'alza':(V[-2][0],a+.3*(b-a),k)} if k>.4 else {})
     return o
+def pegada(z,W,en,GE,V): # para la voz libre, que dice todas las silabas igual de fuertes y deja un siseo fijo en las vocales. GENERAL['pegada']: cuanto se exagera la diferencia de fuerza entre silabas (1 = nada). VOCES['vocal']: ecualizacion solo de las vocales; VOCES['tope']: techo de una consonante
+    Q=[(en(a),en(b)) for w in W for f,a,b in w['f'] if f in C.VOC]; r=GE.get('pegada',1); t=np.arange(len(z))/sr
+    if not Q: return z
+    if V.get('vocal'):
+        k=np.zeros(len(z)); [k.__setitem__(slice(int(a*sr),int(b*sr)),1) for a,b in Q]; h=np.hanning(int(.016*sr)); k=np.convolve(k,h/h.sum(),'same'); z=z*(1-k)+Z.ecualiza(z,sr,V['vocal'])*k
+    for f_,tp in V.get('tope',{}).items(): # esa consonante, como mucho a tantos dB de la vocal de al lado (la «ch» de la voz libre sale mas fuerte que las vocales)
+        for w in W:
+            for j,(f,a,b) in enumerate(w['f']):
+                if f!=f_ or b-a<.02: continue
+                rm=lambda u,v:np.sqrt((z[int(u*sr):int(v*sr)]**2).mean()+1e-12); vv=[rm(en(c),en(d)) for q,c,d in w['f'][max(0,j-2):j+3] if q in C.VOC]
+                if vv: a,b=en(a),en(b); k=min(0,tp-20*np.log10(rm(a,b)/max(vv))); z=z*Z.db(k*C.rampa(t,a+.004,b-.004,.010))
+    if r==1 or len(Q)<3: return z
+    e=10*np.log10(Z.suave(Z.lfilter(*Z.estante(sr,1600,4),z)**2,sr,.03)+1e-9); L=np.array([e[int(a*sr):max(int(a*sr)+1,int(b*sr))].max() for a,b in Q]); g=np.clip((r-1)*(L-L.mean()),-4.5,3.5); c=np.array([(a+b)/2 for a,b in Q])
+    return z*Z.db(Z.suave(np.interp(t,c,g)+20,sr,.05)-20) # entre vocal y vocal el volumen pasa poco a poco: las consonantes no se pierden
 def uno(i):
     l,W,d=G[i]; V=D.VOCES[d['voz']]; F=float(op('-f',V['f'])) if d['voz']=='N' else V['f']; Ab,Bb=hueco(i)
     d={**remate(W,d),**d,'v':d['v']*V.get('v',1)*(GE['v'] if d['voz']=='N' else 1),'piso':V.get('piso')}
@@ -42,6 +56,7 @@ def uno(i):
     for r,gd,ret,vv in d.get('coro',()): # el pueblo entero grita: la misma frase con gargantas de otros tamanos
         y,p2=C.tramo(x,sr,W,Ab,Bb,{**d,'v':d['v']*vv},F*r,GE,MEL); o=int((T[0][0]-p2(W[0]['a'])+ret)*sr); n=max(len(z),o+len(y)); z=np.pad(z,(0,n-len(z))); z[max(0,o):o+len(y)]+=y[max(0,-o):]*C.db(gd)
     m=int(.03*sr); z=np.pad(z,(m,m)); z=Z.acaba(z,sr,V['eq']+[(3000,2.2*d['e'],.7)],V['eses'],V.get('compresion',1.),rot=0)
+    z=pegada(z,W,lambda t:m/sr+pos(t),GE,V) if d['voz']=='N' else z
     z=Z.limitador(z,sr,np.sqrt(Z.suave(z**2,sr,.08).max())*Z.db(GE['cresta']-(1.5 if d['e']>=.9 else 0)),.001) # solo las puntas, para que un grito suene fuerte sin que el limitador final lo aplaste
     kz=Z.lfilter(*Z.estante(sr,1600,4),z); e=Z.suave(kz**2,sr,.08); media=10*np.log10((kz[e>e.max()*.04]**2).mean()); vocal=10*np.log10(e.max()); z*=Z.db(-23-(.4*media+.6*(vocal-5))+d['g']*GE['volumen']+V.get('g',0))
     T=[(m/sr+a,m/sr+b) for a,b in T]
