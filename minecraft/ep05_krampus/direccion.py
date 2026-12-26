@@ -1,7 +1,7 @@
 """Direccion de la voz de «Krampus». Como se escribe: ver ep02_ojeras/direccion.py.
 El miedo, cerca del oido y despacio; la persecucion, sin aliento; y siempre un chiste justo despues del susto.
 La voz (scripts/voz_nueva.py) ya actua sola: con actua=0 no se le toca la melodia ni la velocidad. De aqui salen las palabras que tienen que destacar (^ ^^ ! !!), que sirven para elegir la toma, las pausas, el volumen y los trucos de cinta de Tuga."""
-GENERAL=dict(actua=0.,v=1.0,m=1.3,techo=9,garganta=0,grave=1,blando=1,volumen=1.,cresta=9.,aire=.72,entrada=.12,baile=0)
+GENERAL=dict(actua=0.,v=1.0,m=1.3,techo=9,garganta=0,grave=1,blando=1,volumen=1.,cresta=9.,aire=.58,entrada=.12,baile=0)
 NUEVA=dict(voz='tuga',voces={'A':'abuelo','B':'abuela'})
 VOCES=dict(
  N=dict(f=1.0,eq=[(200,-2.2,1.0),(400,-0.6,1.0),(800,2.2,1.0),(1600,0.9,1.0),(3200,2.0,1.0),(6400,-4.5,1.0),(10000,-2.1)],eses=-13,compresion=1.25),   # Tuga
@@ -17,7 +17,7 @@ FRASES=dict(
  a1=[('En este ^pueblo, en Navidad,',dict(fin=1,v=1.02,t=1.0,g=.8,e=.3,m=1.45,d=.20)),('solo puedes comer !tres ^^dulces.',dict(v=1.06,t=1.2,g=.9,e=.4,m=1.5,d=.30)),('Si te comes el ^cuarto...',dict(fin=1,v=1.0,t=.8,g=.2,e=.2,crece=(-1,1.5),d=.44)),('viene !!Krampus.',dict(v=.86,t=.4,g=1.8,e=.5,cueva=.16,alarga=(1,1.3),d=.48))],
  a2=[('Se va la ^luz.',dict(v=.98,t=.7,g=-.6,e=-.2,m=1.5,d=.34)),('Oyes las ^cadenas.',dict(v=.94,t=.6,g=-1.2,e=-.5,cueva=.08,d=.78)),('Y un ^toc, ^toc...',dict(fin=-1,v=.92,t=.4,g=-1.2,e=-.5,cueva=.14,d=.44)),('que suena ^dentro de !él.',dict(v=.88,t=.3,g=-1.6,e=-.7,cueva=.14,alarga=(4,1.3),d=.52))],
  # Tuga, la abuela y el abuelo: el respiro
- b1=[('Yo soy ^Tuga,',dict(fin=-1,r=(2,-27),v=.98,t=.6,g=.6,alarga=(2,1.25),d=.20)),('y mi ^abuela hace unos polvorones tan !!secos que llevo tres días con el ^mismo.',dict(v=1.06,t=1.4,g=.8,e=.4,m=1.6,frena=(14,12,1.8),d=.40)),('Mi abuelo, por no hacerle un ^feo,',dict(fin=1,v=1.0,t=.8,g=-.2,e=.0,m=1.5,d=.22)),('se comió !!cuatro.',dict(v=.94,t=.6,g=.6,e=.2,crece=(-1,1.5),alarga=(2,1.25),d=.42))],
+ b1=[('Yo soy ^Tuga,',dict(fin=-1,r=(2,-27),v=.98,t=.6,g=.6,alarga=(2,1.25),d=.20)),('y mi ^abuela hace unos polvorones tan !!secos que llevo tres días con el ^mismo.',dict(v=1.06,t=1.4,g=.8,e=.4,m=1.6,frena=(14,8,1.5),d=.40)),('Mi abuelo, por no hacerle un ^feo,',dict(fin=1,v=1.0,t=.8,g=-.2,e=.0,m=1.5,d=.22)),('se comió !!cuatro.',dict(v=.94,t=.6,g=.6,e=.2,crece=(-1,1.5),alarga=(2,1.25),d=.42))],
  b2=[('Krampus le arrancó el !!tejado,',dict(fin=1,v=1.08,t=1.4,g=2.2,e=.8,m=1.5,crece=(-1.5,2),alarga=(4,1.2),d=.18)),('le pegó un ^lametón...',dict(fin=-1,v=1.06,t=1.9,g=1.4,e=.6,m=1.4,d=.34)),('y en tres segundos era de ^^caramelo.',dict(v=1.0,t=1.2,g=.4,e=.2,m=1.6,alarga=(6,1.2),d=.44)),('De eso hace ^treinta años,',dict(fin=-1,v=.94,t=.6,g=-1.0,e=-.4,d=.24)),('y mi ^abuela aún le pone el ^plato.',dict(v=.92,t=.4,g=-1.6,e=-.6,alarga=(7,1.25),d=.62))],
  # Turbo a toda velocidad... y el cuarto
  d1=[('Este año fue mi hermano ^^Turbo,',dict(fin=1,r=(0,-28),v=1.06,t=1.4,g=.8,e=.4,d=.14)),('que come tan rápido que perdió la ^^cuenta.',dict(v=1.18,t=1.4,g=1.0,e=.5,m=1.5,corre=(3,4),d=.36)),('Nos metimos debajo de la ^cama...',dict(fin=-1,v=1.0,t=.7,g=-1.4,e=-.5,m=1.5,d=.60)),('y la cama salió !!volando.',dict(v=1.04,t=1.8,g=2.8,e=1,alarga=(4,1.2),crece=(-2,1.5),d=.44))],

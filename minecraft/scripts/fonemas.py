@@ -78,6 +78,21 @@ if __name__=='__main__':
     for l,(_,ps,*_r),r in zip(L,J,R):
         assert len(r)==len(ps),(l[0],'no se ha podido colocar')
         for i,f in r: F=[q[0] for q in f]; S.append(dict(l=l[0],w=ps[i],f=[[n,round(p,3),round(q,3)] for n,p,q in f],t=tonica(limpia(ps[i]),F)))
+    # una palabra repetida («toc, toc, toc»): el modelo puede poner dos en el mismo golpe y dejarse otro sin dueño, y ese golpe se perderia al montar. Si hay tantos golpes como palabras, uno para cada una
+    q=0
+    while q<len(S):
+        g=q+1
+        while g<len(S) and limpia(S[g]['w'])==limpia(S[q]['w']) and S[g]['l']==S[q]['l']: g+=1
+        if g-q>1:
+            p0=S[q-1]['f'][-1][2] if q else 0; p1=S[g]['f'][0][1] if g<len(S) else len(x)/SR; z=act[int(p0/T):int(p1/T)]; H=[]
+            for i,j in np.flatnonzero(np.diff(np.concatenate([[0],z.astype(int),[0]]))).reshape(-1,2)*T+p0:
+                if H and i-H[-1][1]<.07: H[-1][1]=j
+                else: H.append([i,j])
+            H=[(i,j) for i,j in H if j-i>=.05 and e[int(i/T):int(j/T)].max()>ref*.25]; k=[sum(i-.03<(s['f'][0][1]+s['f'][-1][2])/2<j+.03 for s in S[q:g]) for i,j in H]
+            if len(H)==g-q and k!=[1]*(g-q):
+                print('repetidas, un golpe para cada una:',' '.join(s['w'] for s in S[q:g]),[round(float(i),2) for i,_ in H])
+                for s,(i,j) in zip(S[q:g],H): f=s['f']; u,v=f[0][1],f[-1][2]; s['f']=[[m,round(float(i+(b-u)*(j-i)/(v-u)),3),round(float(i+(c-u)*(j-i)/(v-u)),3)] for m,b,c in f]
+        q=g
     for q,s in enumerate(S): # principio y final de verdad de cada tramo hablado: el modelo mete algo de silencio en el primer y el ultimo sonido
         ant=S[q-1]['f'][-1][2] if q else 0; f=s['f']
         i=int(f[0][1]/T); z=np.flatnonzero(act[i:i+int(.3/T)]); z=z[0]*T if len(z) else 0
