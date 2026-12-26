@@ -229,6 +229,8 @@ Cada noche, una cosa enorme apoya la cara en el árbol del bosque y cuenta hasta
 >
 > Ahora le toca esconderse a él. Lleva tres días detrás de una farola. Lo ve el pueblo entero, pero nadie dice nada. Y cuando contamos... nos saltamos el treinta y siete.
 
+**El gigante:** el canal pidió ver modelos y, antes de verlos, mandó una foto de un bebé enorme, rollizo y enfurruñado: «me gustaría algo así». Así que quien cuenta es **un bebé gigante** (de bloques y con diseño propio, porque el de la foto parece un personaje de película). Tres versiones para elegir en `ep07_escondite/modelos.js` (`G` gruñón, `H` con babero, `I` del bosque; `A`–`F` son los seis niños que se hicieron antes), con las fotos en `ep07_escondite/modelos_para_elegir`. Cuando elija, hay que adaptar la historia: «un niño más alto que la iglesia, con las rodillas peladas» pasa a ser un bebé en pañales, y se salta el treinta y siete porque es muy pequeño.
+
 **12. El que sobra** *(para ganar suscriptores)*
 > En este pueblo, el marcador dice cuánta gente nos mira. Somos diecisiete. Esta noche... pone dieciocho.
 
