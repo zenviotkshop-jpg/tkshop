@@ -451,7 +451,7 @@ El guion está en `ep07_escondite/guion.js` y la dirección de la voz en `ep07_e
 
 **Se puede reutilizar:** Bruno (`motor/bruno.js`), los vecinos convertidos en banco, buzón y farola (`motor/cosas.js`) y los sitios de `ep07_escondite/lugares.js`: el **bosque del árbol gigante**, la **calle larga** con la casa de la abuela, la **estación** y la **granja**.
 
-**El sonido** (`ep07_escondite/fondo.py`): cada número de Bruno es un golpe que mueve el bosque. La música se calla antes de «corre», de «era el de mi abuela» y de «un bebé». Son 23 sonidos, casi todos en cuatro momentos (el «¡uno!», el «¡cien!», las pisadas y los «¡pop!»); se probó con 29 y sobraban.
+**El sonido** (`ep07_escondite/fondo.py`): cada número de Bruno es un golpe que mueve el bosque. La música se calla antes de «corre», de «era el de mi abuela» y de «un bebé». Son 26 sonidos, casi todos en cuatro momentos (el «¡uno!», el «¡cien!», las pisadas y los «¡pop!»); se probó con 29 y sobraban.
 
 **El final de los suscriptores** estrena los farolillos (apartado 5). Con 36 suscriptores, el siguiente es justo el **treinta y siete**, el número que se salta Bruno: por eso el farolillo de quien mira es el 37. Si cambia el número de `canal.json`, ese guiño se pierde.
 
