@@ -2,7 +2,7 @@
 // Al que cuenta se le oye desde el primer segundo, pero NO se le ve hasta f1. Todo cuadra con las normas del escondite: cuenta con la cara en un arbol, el que esta escondido detras de «casa» no lo ve, y el ultimo salva a todos.
 // Lo que avisa sin que se note: se salta el treinta y siete (es un bebe, no sabe contar) y a la abuela le suena la voz (jugaba con el). «Los gigantes crecen muy despacio»: por eso, setenta años despues, sigue en pañales.
 // [id, texto, pausa]. *verde lima  *!rojo. Las frases de Bruno (a1, a4, b5, d3, g3) llevan otra voz: direccion.py
-import {CIERRE_CORTO} from '../motor/cierre_guion.js';
+import {CIERRE_FAROL} from '../motor/cierre_guion.js';
 export const LINEAS=[
  ['a1','*!¡Uno!',.25],
  ['a2','En este pueblo, si oyes *contar en el bosque... *!corre.',.22],
@@ -32,5 +32,5 @@ export const LINEAS=[
  ['h1','Ahora le toca esconderse a *él. Lleva tres días detrás de una *farola.',.40],
  ['h2','Lo ve el pueblo *entero, pero nadie dice *nada.',.35],
  ['h3','Y cuando contamos... nos saltamos el *treinta *y *siete.',.70],
- ...CIERRE_CORTO,
+ ...CIERRE_FAROL,
 ];

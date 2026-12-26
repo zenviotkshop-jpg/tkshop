@@ -17,3 +17,14 @@ export const CIERRE=[
 ];
 // El corto, para que el video entero no pase de minuto y medio: la abuela, la meta y el pueblo nuevo (10 s en vez de 21). Misma voz guardada. En el guion: ...CIERRE_CORTO; cierre.js y cierre.py ven solos cual es.
 export const CIERRE_CORTO=CIERRE.filter(l=>['z3','z4','z5','z6','z9'].includes(l[0]));
+// El de los farolillos (26 de diciembre de 2026), el que se usa desde «Por mí y por todos»: habla de lo que se lleva el que mira, no de lo que nos falta. Cada suscriptor es un farolillo de verdad en el cielo (los que diga canal.json) y el siguiente, el del espectador, esta apagado en las manos de Tuga. En «Por mí y por todos» eran 36, y el siguiente era justo el treinta y siete que se salta Bruno.
+// s1 lleva el numero: se lee otra vez en cada video, con la voz de Tuga. En el guion: ...CIERRE_FAROL; cierre.js lo ve solo.
+const N_=enLetras(CANAL.youtube).split(' ');
+export const PALABRAS_N=N_.length; // cuantas palabras ocupa el numero: las de detras se cuentan desde ahi
+export const SIGUIENTE=enLetras(CANAL.youtube+1).replace(/ún$/,'uno').replace(/un$/,'uno'); // el numero que le toca al que mira
+export const CIERRE_FAROL=[
+ ['s1',`Ya somos ${N_.map(w=>'*!'+w).join(' ')} suscriptor${CANAL.youtube===1?'':'es'}: un *farolillo por cada *uno.`,.35],
+ ['s2','Y con *mil... el pueblo entero va a *!cambiar.',.40],
+ ['s3',`El ${SIGUIENTE.split(' ').map(w=>'*!'+w).join(' ')} está *apagado. Es el *!tuyo.`,.30],
+ ['s4','*Suscríbete... y lo echamos a *volar.',1.2],
+];

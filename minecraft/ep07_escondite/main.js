@@ -209,6 +209,8 @@ plano(TP,(t,u,d)=>{manana(t+26);const q=t-(D('h3',8)-TP),ri=q>.35;escondido(t+3,
 // ===== el numero de la torre =====
 const comedor_=(o={})=>{E.malla.visible=E.esfera.visible=E.camp.visible=false;CM.M.visible=true;CM.M.position.set(o.dx||0,0,0);Z.act={luzEn:(x,y,z)=>Math.min(.55,CM.luzEn(x-(o.dx||0),y,z))};Z.shC=[0,0];Z.shK=9;E.amb('noche');F.expo.value=1.15};
 const plaza=()=>{E.malla.visible=true;Z.act=E.m;Z.nieva=1;E.amb('noche')};
-cierre(X,{tuga,tur,alc,abu,pan,vec,kid,FR,PUE,QUIETO,CT,cara,plaza,casaAbuela:()=>comedor_({dx:-1.5})},CI);
+// Bruno tambien mira los farolillos: asoma por detras del pueblo, y al soltar el tuyo aplaude
+const invitado=(t,m)=>{if(m==='tuyo')return;B.en(m==='cielo'?-4.7:4.5,-1.6,m==='cielo'?-10:-9.5,1.05,m==='cielo'?.55:-.55).pose({sen:0,bi:[-1.9,.1,.3,-.4,0],bd:[-1.9,.1,.3,-.4,0],mi:'abierta',md:'abierta',cab:[-.30,0,.08*Math.sin(t*3)],alto:.6*Math.abs(Math.sin(t*5))});B.cara({ojos:m==='vuela'?'feliz':'abre',mira:[0,1],boca:m==='vuela'?'risa':'o',ceja:.05,cejaY:2})};
+cierre(X,{invitado,tuga,tur,alc,abu,pan,vec,kid,FR,PUE,QUIETO,CT,cara,plaza,casaAbuela:()=>comedor_({dx:-1.5})},CI);
 //FIN
 X.arranca(mia,async()=>{CI.letra();TABLA.pinta();grabado()},encima);

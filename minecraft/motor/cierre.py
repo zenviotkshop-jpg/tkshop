@@ -17,6 +17,16 @@ FRASES_CIERRE=dict(
  z8=[('Solo digo que hay una noria gigante...',dict(v=1.02,t=.7,g=-1.0,e=-.3,d=.34)),('y que ^^vuela.',dict(v=.94,t=1.6,g=.9,e=.5,alarga=(2,1.35),d=.52,m=1.6))],
  z9=[('^^Suscríbete...',dict(fin=-1,v=1.0,t=1.3,g=1.2,e=.6,d=.34)),('y lo ^destapamos.',dict(v=1.02,t=1.4,g=2.4,e=1,coro=CORO,d=1.1))])
 FRASES_CORTO={k:FRASES_CIERRE[k] for k in('z3','z4','z5','z6','z9')} # para CIERRE_CORTO
+def numero_farol(): # «Ya somos treinta y ^^seis suscriptores:», sacado del guion
+    f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'cierre_guion.js'); w=subprocess.check_output(['node','--input-type=module','-e',f"import {{CIERRE_FAROL}} from 'file://{f}';console.log(CIERRE_FAROL[0][1].split(':')[0]+':')"],text=True).split()
+    k=max(i for i,p in enumerate(w) if '*' in p); return ' '.join(('^^' if i==k else '')+p.replace('*!','') for i,p in enumerate(w))
+def siguiente_farol(): # «El treinta y ^^siete está ^apagado.»
+    f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'cierre_guion.js'); w=subprocess.check_output(['node','--input-type=module','-e',f"import {{SIGUIENTE}} from 'file://{f}';console.log(SIGUIENTE)"],text=True).split(); w[-1]='^^'+w[-1]; return 'El '+' '.join(w)+' está ^apagado.'
+FRASES_FAROL=dict( # para CIERRE_FAROL
+ s1=[(numero_farol(),dict(fin=1,r=(1,-28),v=1.04,t=1.3,g=.6,e=.4,m=1.6,d=.26)),('un ^^farolillo por cada ^uno.',dict(v=.98,t=1.1,g=.4,e=.2,m=1.6,d=.40))],
+ s2=[('Y con ^^mil...',dict(fin=1,v=.98,t=1.0,g=.2,e=.1,m=1.55,d=.34)),('el pueblo entero va a !!cambiar.',dict(v=1.0,t=1.4,g=1.2,e=.5,m=1.6,d=.46))],
+ s3=[(siguiente_farol(),dict(v=.98,t=.8,g=-.2,e=-.1,m=1.55,d=.40)),('Es el !!tuyo.',dict(v=.94,t=1.1,g=.6,e=.3,m=1.6,d=.50))],
+ s4=[('^^Suscríbete...',dict(fin=-1,v=1.0,t=1.3,g=1.0,e=.5,m=1.5,d=.30)),('y lo echamos a ^^volar.',dict(v=.98,t=1.5,g=1.2,e=.6,m=1.6,d=1.1))])
 CENTRO=('pitido','motores','final')
 def prepara(M_,FX,PESO): # efectos del cierre; el pitido tapa «ria gigante» (en el corto no hay)
     global M,pon,toca,ini,fin,cuando,tPi,dPi,cen,corto; import mezcla,temas

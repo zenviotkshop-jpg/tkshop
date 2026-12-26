@@ -8,7 +8,7 @@ VOCES=dict(
  B=dict(f=1.0,eq=[(140,2.5,1)],eses=-12,compresion=1.4),    # Bruno: un crio con garganta de gigante
  A=dict(f=1.0,eq=[(300,-1.5,1)],eses=-12,compresion=1.3))   # la abuela
 CORO=[(.80,-7,.012,.99),(.90,-6,.005,1.01),(1.13,-6,.009,1.0),(1.26,-8,.020,.985)]
-import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../motor')); from cierre import FRASES_CORTO
+import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../motor')); from cierre import FRASES_FAROL
 RESPIRA='soplo' # el aire se hace en interpreta.py
 FRENOS=()
 BRU=dict(voz='B',v=.96,t=1.2,g=2.4,e=.8,m=1.4,cueva=.30)
@@ -46,4 +46,4 @@ FRASES=dict(
  h1=[('Ahora le toca esconderse a ^^él.',dict(r=(1,-28),v=1.06,t=1.4,g=.6,e=.3,m=1.65,d=.34)),('Lleva tres días detrás de una ^farola.',dict(v=1.02,t=1.2,g=.2,e=.1,m=1.65,d=.44))],
  h2=[('Lo ve el pueblo ^entero,',dict(fin=1,v=1.02,t=1.0,g=.0,e=.1,m=1.6,d=.26)),('pero nadie dice ^^nada.',dict(v=.96,t=.9,g=-.6,e=-.2,m=1.6,alarga=(3,1.2),d=.44))],
  h3=[('Y cuando ^contamos...',dict(fin=1,v=.98,t=.8,g=-.2,e=.0,m=1.55,d=.36)),('nos saltamos el ^^treinta ^^y ^^siete.',dict(v=.96,t=1.2,g=.2,e=.1,m=1.65,d=.80))],
- **FRASES_CORTO)
+ **FRASES_FAROL)

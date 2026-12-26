@@ -25,7 +25,9 @@ def pop_(): return junta(.6,[(0,pop(300),1),(.012,pop(520),.5),(0,palma(1.1),.35
 def bee_(): return junta(.8,[(0,bee(372,.66),1)])
 def portazo_(): return junta(.7,[(0,bonk(),1),(0,golpe()[:int(SR*.4)],.6),(.02,caer(),.5)])
 def disimula_(): return junta(1.3,[(0,silbido(),1),(.13,silbido()*.45,1)])
-EFECTOS=dict(golpe=(trueno_,-5),pajaros=(alas_,-6),portazo=(portazo_,-2),pop=(pop_,-1),cruje=(cruje_,-3),pisada=(paso_,-1),pasa=(pasa_,0),llanto=(lloro_,-1),toca=(toca_,-2),onda=(onda_,-5),bee=(bee_,-1),risa=(risita_,-1),silbido=(disimula_,-5),boing=(boing,-4)) # cuantos dB por debajo (o por encima) de la voz se nota cada uno en un movil
+def prende_(): return junta(1.3,[(0,ruido(.45,500,3800)*np.exp(-((T(.45)-.10)/.09)**2),.8),(.07,campana(659,1.2),.5),(.13,campana(988,1.1),.45),(.16,brillo(),.4)]) # la llama coge y el papel se enciende
+def suelta_(): t=T(1.4); return ruido(1.4,350,2600)*np.sin(np.pi*np.minimum(1,t/1.4))**2*.8+junta(1.4,[(.12+i*.12,campana(f,.8),.20) for i,f in enumerate((659,784,988,1175,1319,1568))]) # sale volando
+EFECTOS=dict(prende=(prende_,-3),suelta=(suelta_,-5),golpe=(trueno_,-5),pajaros=(alas_,-6),portazo=(portazo_,-2),pop=(pop_,-1),cruje=(cruje_,-3),pisada=(paso_,-1),pasa=(pasa_,0),llanto=(lloro_,-1),toca=(toca_,-2),onda=(onda_,-5),bee=(bee_,-1),risa=(risita_,-1),silbido=(disimula_,-5),boing=(boing,-4)) # cuantos dB por debajo (o por encima) de la voz se nota cada uno en un movil
 def suenan(M):
     ev=[(t,n,g) for t,n,g in M.EV if n in EFECTOS]; i,f=M.ini,M.fin; L=[]
     pone=lambda n,a,b,g=1,mx=9: L.extend([(t,n,g) for t,m,_ in ev if m==n and a<=t<b][:mx])
@@ -34,11 +36,12 @@ def suenan(M):
     pone('golpe',i('d3')-.2,f('d3')+.1,1.0); pone('pasa',i('d4')-.3,f('d4')); pone('pisada',i('d4'),i('e1'),1,3)
     pone('pisada',i('f1')-.3,i('f1',2)+.2,1.1,1); pone('llanto',i('f1',8)-.3,i('f2')); pone('toca',i('f4')-.2,f('f4')); pone('onda',i('f4'),f('f4'))
     pone('pop',i('g1')-.2,f('g1')); pone('bee',i('g1'),f('g1')+.1); pone('risa',f('g3'),i('h1')); pone('silbido',i('h2')-.2,f('h2'))
+    pone('prende',i('s4')-.2,M.D); pone('suelta',i('s4'),M.D)
     return sorted(L)
 def guion_musical(M): # (segundo, capas) y silencios: la musica se calla antes de lo que da miedo y antes de «un bebe»
     i,f=M.ini,M.fin
     return [(0,1.2),(i('a2'),1.6),(i('a2',9),2.6),(i('a3',6),1.2),(i('a4'),.7),(i('a5'),1.6),(i('b1'),1.3),(i('b1',7),1.8),(i('b2'),1.5),(i('b3'),1.0),(i('b3',4),1.6),(i('b4'),.7),(i('b5'),1.4),(i('c1'),.8),(i('c1',8),.5),
             (i('d1'),1.0),(i('d1',8),1.7),(i('d2'),1.1),(i('d3'),.6),(i('d4'),2.4),(i('d4',6),2.8),(i('e1'),.6),(i('e1',8),.9),(i('e2'),.8),(i('e2',3),.5),(i('e3'),1.0),(i('e3',3),1.5),(i('e3',7),.6),
             (i('f1'),1.6),(i('f1',2),.6),(i('f1',8),1.8),(i('f2'),1.2),(i('f3'),2.0),(i('f3',3),1.5),(i('f3',13),2.2),(i('f4'),.6),(i('f4',3),3),(i('g1'),2.6),(i('g2'),1.4),(i('g2',6),.6),(i('g3'),.5),(f('g3')+.1,2.4),
-            (i('h1'),1.8),(i('h2'),1.6),(i('h3'),2.0),(i('h3',5),2.4),(i('z3'),1.6),(i('z5'),2.2),(i('z6'),3),(M.D,3)], \
-           [(f('a2',8)+.03,i('a2',9)-.03),(f('a3')+.02,i('a5')-.05),(f('b4')+.04,i('b5')+.25),(f('d2')+.05,i('d3',3)+.55),(f('e2',3)+.03,i('e2',5)-.03),(f('f1',7)+.02,i('f1',8)-.03),(f('f4',2)+.10,i('f4',3)-.03),(f('g1',9)+.02,i('g1',10)+.35),(f('g3')+.02,f('g3')+.10)]
+            (i('h1'),1.8),(i('h2'),1.6),(i('h3'),2.0),(i('h3',5),2.4),(i('s1'),1.8),(i('s1',-1)-.5,2.4),(i('s2'),2.2),(i('s2',3),3),(i('s3'),.9),(i('s4'),1.4),(i('s4',1),3),(M.D,3)], \
+           [(f('a2',8)+.03,i('a2',9)-.03),(f('a3')+.02,i('a5')-.05),(f('b4')+.04,i('b5')+.25),(f('d2')+.05,i('d3',3)+.55),(f('e2',3)+.03,i('e2',5)-.03),(f('f1',7)+.02,i('f1',8)-.03),(f('f4',2)+.10,i('f4',3)-.03),(f('g1',9)+.02,i('g1',10)+.35),(f('g3')+.02,f('g3')+.10),(f('s3')+.04,i('s4')-.03)]
