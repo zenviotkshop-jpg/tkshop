@@ -2,10 +2,13 @@
 """Hace la voz definitiva: <ep>/voz_original.wav + voz_fonemas.json (los crea fonemas.py) + direccion.py  ->  voz.wav y voz.json
 Uso: interpreta.py <episodio> [-o salida.wav] [-g a1,a2] [-t voz.json] [-f 1.4] [--videojuego]     (-g: solo esas frases, para probar; -t: conserva los tiempos de esa voz, asi no hay que repetir el render; -f: otro tamano de voz, con los mismos tiempos; --videojuego: voz de consola antigua)
 La grabacion se parte solo donde el narrador calla de verdad; cada tramo pasa entero por la cinta (motor/cinta.py)."""
-import sys,json,os,re,wave,importlib.util,numpy as np; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../motor']; import voz as Z,cinta as C,alinear,manera as MN; from fonemas import sonidos,limpia
+import sys,json,os,re,wave,importlib.util,parselmouth,numpy as np; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../motor']; import voz as Z,cinta as C,alinear,manera as MN; from fonemas import sonidos,limpia
 from concurrent.futures import ProcessPoolExecutor
 A=sys.argv[1:]; ep=A[0]; op=lambda k,d=None:A[A.index(k)+1] if k in A else d; sal=op('-o',f'{ep}/voz.wav'); solo=op('-g'); solo=solo.split(',') if solo else None
-sp=importlib.util.spec_from_file_location('d',os.environ.get('DIRECCION',f'{ep}/direccion.py')); D=importlib.util.module_from_spec(sp); sp.loader.exec_module(D); x,sr=Z.lee(f'{ep}/voz_original.wav'); S=json.load(open(f'{ep}/voz_fonemas.json')); GE=D.GENERAL; MEL=C.melodia(x,sr,colas=True)
+sp=importlib.util.spec_from_file_location('d',os.environ.get('DIRECCION',f'{ep}/direccion.py')); D=importlib.util.module_from_spec(sp); sp.loader.exec_module(D); x,sr=Z.lee(f'{ep}/voz_original.wav'); S=json.load(open(f'{ep}/voz_fonemas.json')); GE=D.GENERAL; _m=MN.tono(x[:int(25*sr)],sr); _m=100*2**(np.median(_m[1][_m[2]])/12)/130; MEL=C.melodia(x,sr,colas=True,k_=_m if _m>1.35 else 1.)
+def poco(W,d,q): # GENERAL['actua']: para una voz que ya actua sola (scripts/voz_nueva.py). 0 = no se le toca la melodia ni la velocidad, solo quedan las pausas, el volumen a medias y los trucos (frena, corre, hondo, tiembla, eco); 1 = todo lo que dice direccion.py
+    for w in W: w['m']={k:v*q for k,v in w['m'].items()}
+    return {**d,'v':1+(d['v']-1)*q,'t':d['t']*q,'m':1+(d['m']-1)*q,'e':d['e']*q,'g':d['g']*(.5+.5*q),**({'alarga':(d['alarga'][0],1+(d['alarga'][1]-1)*q)} if 'alarga' in d else {}),**({'crece':tuple(v*(.5+.5*q) for v in d['crece'])} if 'crece' in d else {})}
 G=[]; k=0
 for l in alinear.guion(ep):
     ps=[re.sub(r'\*!?|[~|]','',w) for w in l[1].split(' ')]; q=0
@@ -16,8 +19,17 @@ for l in alinear.guion(ep):
         W=[]
         for m in t.split(' '):
             w,mk=C.lee_marcas(m); assert w==ps[q]==S[k]['w'],(l[0],m,ps[q],S[k]['w']); W.append({**S[k],'m':mk}); q+=1; k+=1
-        G.append((l[0],W,{**dict(v=1,t=0,g=0,m=GE['m'],e=0,d=.26,voz='N'),**d}))
+        d={**dict(v=1,t=0,g=0,m=GE['m'],e=0,d=.26,voz='N'),**d}; G.append((l[0],W,poco(W,d,GE['actua']) if 'actua' in GE and not any(k in d for k in('nota','coro')) else d))
     assert q==len(ps),l[0]
+def une(G): # con GENERAL['actua']: donde la voz ha seguido sin parar no se parte (sonaria a corte); se juntan los dos tramos y manda la pausa del segundo
+    R=[]
+    for l,W,d in G:
+        if R and R[-1][0]==l and R[-1][2]['voz']==d['voz'] and W[0]['a']-R[-1][1][-1]['b']<=.06 and not any(k in q for q in(R[-1][2],d) for k in('nota','coro')):
+            _,U,e=R[-1]; n,m=len(U),len(W); quita=[k for k in('frena','corre') if k in e]; print(f"{l}: sigue sin parar en «{U[-1]['w']} {W[0]['w']}», van juntos"+(f' (se pierde {quita})' if quita else ''))
+            R[-1]=(l,U+W,{**{k:v for k,v in e.items() if k not in quita},**{k:(v[0]+n,*v[1:]) if k in('frena','corre','hondo','tiembla','alarga') else v for k,v in d.items()},'g':(e['g']*n+d['g']*m)/(n+m)})
+        else: R.append((l,W,d))
+    return R
+if 'actua' in GE: G=une(G)
 for (l,W,d),(l2,W2,_) in zip(G,G[1:]): assert W2[0]['a']-W[-1]['b']>.06 or 'nota' in d,f"{l}: pausa metida donde la grabacion sigue sin parar ({W[-1]['w']} {W2[0]['w']})" # partir ahi suena a corte
 REF=json.load(open(op('-t'))) if '-t' in A else None; K0=np.cumsum([0]+[len(g[1]) for g in G])
 hueco=lambda i:(G[i-1][1][-1]['b'] if i else 0,G[i+1][1][0]['a'] if i+1<len(G) else len(x)/sr)
@@ -32,6 +44,17 @@ def remate(W,d): # como acaba Tuga las frases, si la grabacion no lo hace ya: lo
     if GE.get('cola') and 'alarga' not in d: o['cola']=(a,b,float(np.clip(2**GE['cola']/du,1,1.5)))
     if GE.get('alto') and MN.arriba(' '.join(w['w'] for w in W),d)>0 and m.sum()>2: k=float(np.clip(GE['alto']*(1 if s=='...' else .4)-(np.median(c[m])-np.median(c[q])),0,5)); o.update({'alza':(V[-2][0],a+.3*(b-a),k)} if k>.4 else {})
     return o
+def foco(z,W,pos,d,GE): # GENERAL['foco']: semitonos que la palabra importante (^ ^^ ! !!) tiene que quedar por encima de las demas de su tramo. Se mide como ha salido y se sube solo lo que falte: la voz libre deja caer justo esas, sobre todo si cierran la frase, y asi no se entiende que es lo que se esta contando
+    if not GE.get('foco') or any(k in d for k in('nota','coro')): return False
+    p=parselmouth.Sound(np.pad(z,2205),sr).to_pitch_ac(time_step=.005,pitch_floor=95,pitch_ceiling=620,silence_threshold=.03,voicing_threshold=.4,octave_cost=.02,octave_jump_cost=.7); q=p.selected_array['frequency']; t=p.xs()-2205/sr; q=np.where(q>0,12*np.log2(np.maximum(q,1)/200),np.nan); truco={d[k][0] for k in('frena','hondo','corre') if k in d}; P={}
+    for j,w in enumerate(W):
+        f=w['f'][w['t']] if w['t'] is not None else ('',w['a'],w['b']); m=(t>=pos(f[1])-.01)&(t<=pos(f[2])+.05)
+        if limpia(w['w']) not in MN.ATONAS or w['m']['sube'] or w['m']['fuerte']: P[j]=float(np.nanpercentile(q[m],85)) if np.isfinite(q[m]).sum()>3 else None
+    K=[j for j,w in enumerate(W) if (w['m']['sube'] or w['m']['fuerte']) and P.get(j) is not None and j not in truco]; R=[v for j,v in P.items() if v is not None and j not in K and j not in truco]; base=np.median(R) if R else None; hay=False
+    for j in K:
+        m=W[j]['m0']; quiere=GE['foco']*(1+.45*(m['sube']+m['fuerte']-1))*(1 if d['e']>-.35 else .45); r=base if base is not None else np.nanmedian(q)+1.; falta=float(np.clip(r+quiere-P[j],0,7))
+        if falta>.4: W[j]['m']['foco']=W[j]['m'].get('foco',0)+falta*.9; hay=True
+    return hay
 def pegada(z,W,en,GE,V): # para la voz libre, que dice todas las silabas igual de fuertes y deja un siseo fijo en las vocales. GENERAL['pegada']: cuanto se exagera la diferencia de fuerza entre silabas (1 = nada). VOCES['vocal']: ecualizacion solo de las vocales; VOCES['tope']: techo de una consonante
     Q=[(en(a),en(b)) for w in W for f,a,b in w['f'] if f in C.VOC]; r=GE.get('pegada',1); t=np.arange(len(z))/sr
     if not Q: return z
@@ -49,7 +72,12 @@ def pegada(z,W,en,GE,V): # para la voz libre, que dice todas las silabas igual d
 def uno(i):
     l,W,d=G[i]; V=D.VOCES[d['voz']]; F=float(op('-f',V['f'])) if d['voz']=='N' else V['f']; Ab,Bb=hueco(i)
     d={**remate(W,d),**d,'v':d['v']*V.get('v',1)*(GE['v'] if d['voz']=='N' else 1),'piso':V.get('piso')}
+    W=[{**w,'m':dict(w['m']),'m0':w['m']} for w in W]
     if 'nota' in d: Ab,Bb=W[0]['a']-(.03 if i and G[i-1][2].get('nota') else .1),W[-1]['b']+(.02 if i+1<len(G) and G[i+1][2].get('nota') else .2)
+    if D.GENERAL.get('foco'):
+        for _ in range(2):
+            z,pos=C.tramo(x,sr,W,Ab,Bb,d,F,GE,MEL)
+            if not foco(z,W,pos,d,GE): break
     for _ in range(3 if REF and 'nota' not in d else 1):
         z,pos=C.tramo(x,sr,W,Ab,Bb,d,F,GE,MEL); T=[(pos(w['a']),pos(w['b'])) for w in W]
         if REF: du=REF[K0[i+1]-1][1]-REF[K0[i]][0]; r=(T[-1][1]-T[0][0])/du; d['v']*=r if abs(r-1)*du>.0015 else 1

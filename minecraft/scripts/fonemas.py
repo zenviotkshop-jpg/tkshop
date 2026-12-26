@@ -2,7 +2,7 @@
 """Prepara una grabacion nueva para interpreta.py: busca cada palabra y cada sonido del guion.
 Uso: fonemas.py <episodio> <audio o grabacion de pantalla> <carpeta del modelo cmusphinx-es-5.2>   -> <ep>/voz_original.wav y <ep>/voz_fonemas.json
 Primero coloca las palabras (alinear.py) y despues los fonemas con el modelo de voz en espanol de CMU Sphinx (SourceForge, gratis; pip install pocketsphinx)."""
-import sys,re,json,subprocess,os,wave,numpy as np; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import alinear,cierre_voz # las frases del final comun que ya estan guardadas no vienen en la grabacion: se pegan al acabar
+import sys,re,json,subprocess,os,wave,numpy as np; sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'motor')]; import alinear,cierre_voz # las frases del final comun que ya estan guardadas no vienen en la grabacion: se pegan al acabar
 from concurrent.futures import ProcessPoolExecutor
 V='aeiou'
 def limpia(w): return re.sub(r'[^a-záéíóúüñ]','',w.lower())
@@ -28,15 +28,24 @@ def tonica(w,F): # que fonema es la vocal acentuada
         if F[k] in 'iu' and ((k+1 in voc and F[k+1] in 'aeo') or (k-1 in voc)): continue
         nuc.append(k)
     nuc=nuc or voc[:1]; return nuc[0] if len(nuc)==1 else nuc[-2] if w[-1] in 'aeiouns' else nuc[-1]
-def linea(a):
+def linea(a): # el modelo aprendio con voces de adulto: a una voz aguda y de garganta pequena se la reconoce mejor poniendola mas despacio (k<1) y devolviendo los tiempos a su sitio
+    er=None
+    for k in dict.fromkeys((a[5] if len(a)>5 else 1.,.84,1.,.74,.66)):
+        try: return linea_(a[:5],k)
+        except RuntimeError as e: er=e
+    raise er
+def quiza(a): # para la segunda pasada: si no se puede colocar, vale la primera
+    try: return linea(a)
+    except RuntimeError: return []
+def linea_(a,k):
     wav,ps,ini,fin,M=a; from pocketsphinx import Decoder
     d=Decoder(hmm=f'{M}/model_parameters/voxforge_es_sphinx.cd_ptm_4000',lm=None,dict=f'{M}/etc/voxforge_es_sphinx.dic',loglevel='FATAL',bestpath=False,beam=1e-80,wbeam=1e-60,pbeam=1e-80); ws=[f'p{i}q' for i in range(len(ps))]
     for i,(w,p) in enumerate(zip(ws,ps)): d.add_word(w,' '.join(sonidos(limpia(p))),i==len(ws)-1)
-    raw=subprocess.check_output(['ffmpeg','-v','error','-i',wav,'-af',f'atrim={ini}:{fin},asetpts=PTS-STARTPTS','-ac','1','-ar','16000','-f','s16le','-']); d.set_align_text(' '.join(ws))
+    raw=subprocess.check_output(['ffmpeg','-v','error','-i',wav,'-af',f'atrim={ini}:{fin},asetpts=PTS-STARTPTS'+(f',asetrate={int(44100*k)}' if k!=1 else ''),'-ac','1','-ar','16000','-f','s16le','-']); d.set_align_text(' '.join(ws))
     for q in(0,1):
         d.start_utt(); d.process_raw(raw,full_utt=True); d.end_utt()
         if q==0: d.set_alignment()
-    return [(int(w.name[1:-1]),[(p.name,ini+p.start*.01,ini+(p.start+p.duration)*.01) for p in w]) for w in d.get_alignment() if re.fullmatch(r'p\d+q',w.name)]
+    return [(int(w.name[1:-1]),[(p.name,ini+p.start*.01*k,ini+(p.start+p.duration)*.01*k) for p in w]) for w in d.get_alignment() if re.fullmatch(r'p\d+q',w.name)]
 def por_silencios(ps,ini,fin,act,T): # reparte las frases de una linea entre los trozos hablados: (primera palabra, ultima, desde, hasta). None si no hay bastantes silencios
     cor=[i+1 for i,w in enumerate(ps[:-1]) if re.search(r'[.:!?…]["»]?$',w)]; F=list(zip([0]+cor,cor+[len(ps)])); m=len(F)
     if m<2: return None
@@ -55,13 +64,13 @@ if __name__=='__main__':
     ep,au,M=sys.argv[1:4]; L0=alinear.guion(ep); L=L0 if '--entera' in sys.argv else cierre_voz.faltan(L0); # --entera: la grabacion trae tambien el final comun (la voz libre lo lee cada vez)
     SR=44100; x=alinear.abre(au,SR); x=x/np.abs(x).max()*.9; h=int(.005*SR); e=np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1)); ref=np.percentile(e[e>0],92); k=np.flatnonzero(e>ref*.02); a0,b0=max(0,k[0]*h-int(.15*SR)),min(len(x),k[-1]*h+int(.4*SR)); x=x[a0:b0]; sal=f'{ep}/voz_original.wav'
     w=wave.open(sal,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(np.round(np.clip(x,-1,1)*32767).astype(np.int16).tobytes()); w.close()
-    _,P,a,b,_=alinear.hace(sal,L); J=[]; n=0
-    for l in L: ps=[re.sub(r'\*!?|[~|]','',q) for q in l[1].split(' ')]; J.append((sal,ps,round(max(0,a[n]-.12),2),round(float(b[n+len(ps)-1])+.12,2),M)); n+=len(ps)
+    _,P,a,b,_=alinear.hace(sal,L); J=[]; n=0; import manera; c,v=manera.tono(x[:int(40*SR)],SR,70,600)[1:]; K0=round(float(np.clip(150/(100*2**(np.median(c[v])/12)),.74,1.)),2); K0=1. if K0>.9 else K0
+    for l in L: ps=[re.sub(r'\*!?|[~|]','',q) for q in l[1].split(' ')]; J.append((sal,ps,round(max(0,a[n]-.12),2),round(float(b[n+len(ps)-1])+.12,2),M,K0)); n+=len(ps)
     with ProcessPoolExecutor(4) as ex: R=list(ex.map(linea,J))
     e=np.sqrt(np.convolve(x**2,np.ones(221)/221,'same'))[::44]; T=44/SR; act=e>ref*.035; S=[]
     # segunda pasada: cada frase por separado, entre silencio y silencio (con la linea entera, a veces una palabra se cuela al otro lado de la pausa)
     K=[(n,t) for n,j in enumerate(J) for t in (por_silencios(j[1],j[2],j[3],act,T) or [])]
-    with ProcessPoolExecutor(4) as ex: R2=list(ex.map(linea,[(sal,J[n][1][i:j],round(max(0,p-.08),2),round(q+.10,2),M) for n,(i,j,p,q) in K]))
+    with ProcessPoolExecutor(4) as ex: R2=list(ex.map(quiza,[(sal,J[n][1][i:j],round(max(0,p-.08),2),round(q+.10,2),M,K0) for n,(i,j,p,q) in K]))
     for n in dict.fromkeys(n for n,_ in K):
         z=[(t,r) for (k,t),r in zip(K,R2) if k==n]
         if all(len(r)==t[1]-t[0] for t,r in z): R[n]=[(t[0]+i,f) for t,r in z for i,f in r]

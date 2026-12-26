@@ -1,0 +1,37 @@
+{
+ "tuga": {
+  "archivo": "tuga.flac",
+  "texto": "En este pueblo, si te comes el cuarto dulce... viene Krampus. Turbo es el más rápido. Pero Krampus, a cuatro patas, corre más que él. ¡Y la cama salió volando! A mi abuelo se lo llevó hace treinta años.",
+  "talla": 1.08,
+  "hz": 200,
+  "piso": 140,
+  "viveza": 1.12,
+  "foco": 1.8,
+  "descripcion": "一位十六岁的男高中生，声音清亮，好奇、机灵，讲述自己的冒险，真诚自然，情绪饱满。年轻男声，不要女声，不要童声。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音。语速较快，吐字清晰，情绪起伏大，重点词要突出。",
+  "semilla": 2
+ },
+ "abuelo": {
+  "archivo": "abuelo.flac",
+  "texto": "Hijo, los polvorones de tu abuela están secos. Muy secos. Pero eso no se lo digas a nadie, que llevo cincuenta años casado. ¡Y quiero seguir vivo!",
+  "descripcion": "一位七十五岁的西班牙老爷爷，男声，声音沙哑、低沉、慈祥，略微颤抖，说话慢，带着顽皮的幽默。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1
+ },
+ "abuela": {
+  "archivo": "abuela.flac",
+  "texto": "¿Secos? ¿Mis polvorones, secos? Pues mira, llevan treinta años saliendo igual. Y al que no le gusten, que cene aire. ¡Siéntate ahora mismo!",
+  "descripcion": "一位七十岁的西班牙老奶奶，女声，声音温暖、略微沙哑，精明泼辣，说话干脆利落，带讽刺的幽默。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1
+ },
+ "comediante": {
+  "archivo": "comediante.flac",
+  "texto": "¡Temblad! ¡Soy el gran Comediante! Nadie se ha reído nunca de mí. Bueno... nadie se ha reído nunca. ¡Pero eso se va a acabar!",
+  "descripcion": "一个只有巴掌大的小矮人反派，男声，声音又尖又细又高，装腔作势，虚张声势，滑稽可笑，情绪激动。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 2
+ },
+ "alcalde": {
+  "archivo": "alcalde.flac",
+  "texto": "¡Vecinos! Como alcalde, os prometo que no pasa nada. Absolutamente nada. Y si pasa, yo no he sido. ¡Que nadie toque los dulces!",
+  "descripcion": "一位五十多岁的镇长，男声，声音洪亮、自大、官腔十足，夸张滑稽，喜欢演讲。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1
+ }
+}
