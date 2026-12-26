@@ -1,0 +1,31 @@
+// EL CUARTO DE TURBO: el suelo es una pista de atletismo, hay trofeos, zapatillas y una pizarra grande donde apunta a los que comentan. Sale al final de todos los videos (motor/cierre.js).
+// Los nombres se ponen en pizarra.json antes de cada render (los pasa el canal: nunca se inventan). Sin nombres, salen la abuela y Bruno. Origen: suelo, centro; camara por +z.
+import * as THREE from 'three';import {Mundo} from './mundo.js';import {matMundo,matPieza} from './luz.js';import {R} from './personajes.js';import {rng} from './texturas.js';import LISTA from './pizarra.json';
+const LA=(c,e=0)=>({all:'lana',tint:c,emis:e}),MC=c=>({all:'tablasc',tint:c}),MA={all:'tablas'},OR={all:'oro',emis:.15},BO=(c,e=2.4)=>({all:'bombilla',tint:c,emis:e});
+export const PARED=-5,PIZ={x:0,y:3.75,w:4.9,h:3.5};
+export function cuartoTurbo(E){const m=new Mundo(14,11,20,-7,-1,-7),B=(...a)=>m.box(...a),r=rng(17);
+ // la pista: calles rojas con rayas blancas que llevan a la pizarra
+ for(let x=-6;x<6;x++)for(let z=-6;z<12;z++)m.set(x,-1,z,LA((x+z)&1?'#c8503c':'#bf4a38'));for(let x=-4;x<=4;x+=2)B(x-.06,0,-4.9,x+.06,.02,12,LA('#fff6ee'));B(-5,0,-3.3,5,.021,-3.05,LA('#fff6ee'));
+ // paredes: azules, con una franja de cuadros de meta
+ for(let y=0;y<9;y++){for(let x=-6;x<6;x++)m.set(x,y,-6,{all:'yeso',tint:y===8?'#fff2dc':'#4f93d8'});for(let z=-6;z<12;z++)for(const x of[-6,5])m.set(x,y,z,{all:'yeso',tint:'#4585c8'})}
+ for(let x=-10;x<10;x++)for(let j=0;j<2;j++)B(x*.5,6.35+j*.5,-5,x*.5+.5,6.85+j*.5,-4.93,LA((x+j)&1?'#20202c':'#fff6ee'));
+ B(-5,0,-5,5,.35,-4.85,MA);
+ // marco de la pizarra y repisa con tizas
+ {const{x,y,w,h}=PIZ,a=w/2,b=h/2;B(x-a-.2,y-b-.2,-5,x+a+.2,y-b,-4.74,MA);B(x-a-.2,y+b,-5,x+a+.2,y+b+.2,-4.74,MA);for(const s of[-1,1])B(x+s*(a+.1)-.1,y-b,-5,x+s*(a+.1)+.1,y+b,-4.74,MA);B(x-a,y-b-.3,-4.95,x+a,y-b-.18,-4.45,MA);[['#ffffff',-1.6],['#ffd23e',-1.2],['#ff7ac0',-.8]].forEach(([c,q])=>B(q,y-b-.18,-4.7,q+.28,y-b-.08,-4.6,LA(c,.2)))}
+ // zapatillas en fila, debajo de la pizarra
+ [['#ff5a4a',-2.2],['#3fc8e8',-1.4],['#ffd23e',-.6],['#5fc86a',.2],['#ff7ac0',1.0],['#a070e8',1.8]].forEach(([c,q])=>{for(const d of[0,.32]){B(q+d,.0,-4.6,q+d+.24,.09,-4.0,LA('#ffffff'));B(q+d,.09,-4.6,q+d+.24,.28,-4.1,LA(c));B(q+d,.28,-4.6,q+d+.24,.42,-4.35,LA(c))}});
+ // estanteria de trofeos a la derecha, cartel y cama con forma de coche a la izquierda
+ for(const s of[-1,1])for(const y of[1.6,3.4])for(let z=-3.6;z<3;z+=1.6){const x=s*4.6;B(x-.4,y-.12,z-.8,x+.4,y,z+.8,MA);B(x-.22,y,z-.22,x+.22,y+.1,z+.22,MA);B(x-.06,y+.1,z-.06,x+.06,y+.35,z+.06,OR);B(x-.24,y+.35,z-.24,x+.24,y+.85,z+.24,OR);for(const q of[-1,1])B(x-.05,y+.45,z+q*.34-.08,x+.05,y+.75,z+q*.34+.08,OR)}
+ // luces de camerino alrededor de la pizarra
+ for(let i=0;i<=10;i++){const x=-2.5+i*.5;B(x-.08,PIZ.y+PIZ.h/2+.24,-4.9,x+.08,PIZ.y+PIZ.h/2+.40,-4.74,BO(['#ffd84a','#fff2c0'][i&1]))}
+ for(const x of[-3,0,3]){m.luz(x,6,-3,14);m.luz(x,3,1,13);m.luz(x,5,6,12)}m.propagar();
+ const M=new THREE.Mesh(m.malla(),matMundo(E.arr)),g=new THREE.Group();g.add(M);
+ const cv=document.createElement('canvas');cv.width=980;cv.height=700;const c=cv.getContext('2d'),t=new THREE.CanvasTexture(cv);t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;const pl=new THREE.Mesh(new THREE.PlaneGeometry(PIZ.w,PIZ.h),matPieza(t,{em:.20,fill:.35,bl:.3,rim:[0,0,0]}));pl.position.set(PIZ.x,PIZ.y,-4.90);g.add(pl);
+ let kk=-1;const polvo=(n,col,s)=>{const q=rng(s);c.fillStyle=col;for(let i=0;i<n;i++)c.fillRect(q()*980,q()*700,2+q()*5,2+q()*3)};
+ const tx=(s,x,y,z,col,al='left',mx=900)=>{c.font=`900 ${z}px Mont`;c.textAlign=al;c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y,mx)};
+ // k (0..1): cuanto se ha escrito ya de «TÚ»
+ return{g,M,luzEn:(x,y,z)=>m.luzEn(x,y,z),pinta(k){k=Math.round(k*12)/12;if(k===kk)return;kk=k;R(c,'#1f4a3a',0,0,980,700);polvo(500,'rgba(255,255,255,.045)',4);
+  tx('HAN COMENTADO',490,78,92,'#ffffff','center');c.fillStyle='#ffffff';c.fillRect(60,134,860,8);const L=LISTA.nombres.slice(0,8);
+  if(L.length)L.forEach((n,i)=>tx(n.toUpperCase(),i%2?510:60,196+(i>>1)*62,50,['#ffffff','#ffd9ec','#d8f2ff','#e6ffd0'][i%4],'left',415));else{tx('LA ABUELA (9 VECES)',60,216,66,'#ffd9ec');tx('BRUNO: «36, 38...»',60,318,66,'#d8f2ff')}
+  if(k>0){c.save();c.beginPath();c.rect(0,400,120+k*500,300);c.clip();tx('TÚ',150,556,270,'#ffe04a');c.restore()}else{c.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<9;i++)c.fillRect(150+i*52,640,34,8)}
+  polvo(1500,'rgba(31,74,58,.55)',9);t.needsUpdate=true}}}

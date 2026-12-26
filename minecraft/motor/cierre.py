@@ -26,7 +26,8 @@ FRASES_FAROL=dict( # para CIERRE_FAROL
  s1=[(numero_farol(),dict(fin=1,r=(1,-28),v=1.04,t=1.3,g=.6,e=.4,m=1.6,d=.26)),('un ^^farolillo por cada ^uno.',dict(v=.98,t=1.1,g=.4,e=.2,m=1.6,d=.40))],
  s2=[('Y con ^^mil...',dict(fin=1,v=.98,t=1.0,g=.2,e=.1,m=1.55,d=.34)),('el pueblo entero va a !!cambiar.',dict(v=1.0,t=1.4,g=1.2,e=.5,m=1.6,d=.46))],
  s3=[(siguiente_farol(),dict(v=.98,t=.8,g=-.2,e=-.1,m=1.55,d=.40)),('Es el !!tuyo.',dict(v=.94,t=1.1,g=.6,e=.3,m=1.6,d=.50))],
- s4=[('^^Suscríbete...',dict(fin=-1,v=1.0,t=1.3,g=1.0,e=.5,m=1.5,d=.30)),('y lo echamos a ^^volar.',dict(v=.98,t=1.5,g=1.2,e=.6,m=1.6,d=1.1))])
+ s4=[('^^Suscríbete...',dict(fin=-1,v=1.0,t=1.3,g=1.0,e=.5,m=1.5,d=.30)),('y lo echamos a ^^volar.',dict(v=.98,t=1.5,g=1.2,e=.6,m=1.6,d=.72))],
+ s5=[('Y si ^^comentas...',dict(fin=1,r=(0,-28),v=1.02,t=1.1,g=.4,e=.2,m=1.6,d=.26)),('saldrás en la !!pizarra del cuarto de ^Turbo.',dict(v=1.04,t=1.4,g=.8,e=.4,m=1.65,d=1.0))])
 CENTRO=('pitido','motores','final')
 def prepara(M_,FX,PESO): # efectos del cierre; el pitido tapa «ria gigante» (en el corto no hay)
     global M,pon,toca,ini,fin,cuando,tPi,dPi,cen,corto; import mezcla,temas

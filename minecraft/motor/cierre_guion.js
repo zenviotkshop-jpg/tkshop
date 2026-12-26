@@ -26,5 +26,6 @@ export const CIERRE_FAROL=[
  ['s1',`Ya somos ${N_.map(w=>'*!'+w).join(' ')} suscriptor${CANAL.youtube===1?'':'es'}: un *farolillo por cada *uno.`,.35],
  ['s2','Y con *mil... el pueblo entero va a *!cambiar.',.40],
  ['s3',`El ${SIGUIENTE.split(' ').map(w=>'*!'+w).join(' ')} está *apagado. Es el *!tuyo.`,.30],
- ['s4','*Suscríbete... y lo echamos a *volar.',1.2],
+ ['s4','*Suscríbete... y lo echamos a *volar.',.70],
+ ['s5','Y si *comentas... saldrás en la *!pizarra del cuarto de *Turbo.',1.0], // motor/cuarto_turbo.js; los nombres, en pizarra.json
 ];
