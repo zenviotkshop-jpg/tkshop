@@ -259,7 +259,7 @@ Es igual que este, pero sin nadie, con luz amarilla y un zumbido. Los sitios vac
 - **28. El eco que se adelanta.** «En este valle, el eco contesta antes de que hables.» **Primer fotograma:** Tuga con la boca cerrada y su voz gritando «¡socorro!» en la montaña. Se pasa el día sin abrir la boca para que no se cumpla. **Giro:** el grito no era por él. Es el que despierta al pueblo a tiempo.
 - **29. El cuarto golpe** *(miedo)*. «Si llaman tres veces, abre. Si llaman cuatro, no es una persona.» **Primer fotograma:** una puerta temblando. **Giro:** el cuarto suena más flojo porque viene de dentro, del armario. Llevaban años cerrando con llave para que no entrara, y lo que quería era salir.
 - **30. La foto del pueblo.** «En la foto de cada año hay uno que no mira a la cámara. A ese no lo volvemos a ver.» **Primer fotograma:** cien caras sonriendo y una, de terror, mirando por encima. **Giro:** detrás del fotógrafo hay un gigante vergonzoso que posa todos los años, y se lleva al que lo ve para que no lo cuente. Tuga le da la vuelta a la cámara.
-- **31. El autobús de las 3:33.** «Hay un autobús que no está en el horario. Te lleva al mejor día de tu vida. Nadie se ha bajado.» **Primer fotograma:** un autobús encendido flotando en la niebla. **Giro:** el que compra billete no quiere volver. Tuga lo pierde y llega andando, así que es el único sin billete y el único que puede sacar a su abuela. **Wow:** una avenida con el mejor día de cada vecino.
+- **31. HECHA, con otra historia del canal** (apartado 4). **31. El autobús de las 3:33.** «Hay un autobús que no está en el horario. Te lleva al mejor día de tu vida. Nadie se ha bajado.» **Primer fotograma:** un autobús encendido flotando en la niebla. **Giro:** el que compra billete no quiere volver. Tuga lo pierde y llega andando, así que es el único sin billete y el único que puede sacar a su abuela. **Wow:** una avenida con el mejor día de cada vecino.
 - **32. La nube encima.** «Cuando haces algo malo, te sale una nube encima.» **Primer fotograma:** sol para todos y una tormenta solo sobre la abuela. Nadie le habla. **Giro:** las nubes se pueden coger. Lleva años quedándose con las de los demás, y la más negra es la de Turbo.
 - **33. Te enciendes.** «Cuando te gusta alguien, te enciendes como una bombilla.» **Primer fotograma:** la plaza de noche y dos personas iluminándola. **Giro:** a Tuga le llega tres semanas tarde, en pleno apagón, y su luz saca al pueblo del túnel. Todos quieren saber por quién es. *(cómica)*
 - **34. Al uno por ciento** *(con malo)*. «Todos tenemos batería. Si llegas a cero, te apagas.» **Primer fotograma:** porcentajes en rojo y un vecino apagándose a mitad de una frase. **Giro:** el señor de los enchufes ha hecho olvidar que uno se carga abrazando a otro. Turbo corre siempre al tres por ciento.
@@ -270,7 +270,7 @@ Es igual que este, pero sin nadie, con luz amarilla y un zumbido. Los sitios vac
 
 **Siguen libres de la lista anterior, en una línea:** el pozo que te contesta con tu voz de mañana; el pueblo con lag, donde todo pasa cinco segundos tarde; el Ratoncito Pérez que deja facturas; la montaña que se despierta si haces ruido a la hora de la siesta; y los vivos que se pasean en ataúd (base real: romería de Santa Marta de Ribarteme, 29 de julio).
 
-**Hecho:** «El Ojeras» (Nochebuena), en `ep02_ojeras/`; «Krampus» (Navidad), en `ep05_krampus/`; «El Comediante» (28 de diciembre), en `ep06_comediante/`; y «Por mí y por todos» (el escondite, vale para cualquier fecha), en `ep07_escondite/`. **Animada, a falta de la voz C:** «Las doce uvas» (Nochevieja), en `ep04_desaparecidos/`. **Descartada:** la primera versión de las uvas, en la que te quedabas de piedra un mes (`ep03_uvas/`); al canal le faltaba misterio y el castigo le parecía poco. Se aprovechan sus piezas: el duelo de miradas con el Reloj, la clase y la playa siguen libres para otra historia.
+**Hecho:** «El Ojeras» (Nochebuena), en `ep02_ojeras/`; «Krampus» (Navidad), en `ep05_krampus/`; «El Comediante» (28 de diciembre), en `ep06_comediante/`; y «Por mí y por todos» (el escondite, vale para cualquier fecha), en `ep07_escondite/`; y «El autobús de las 3:33» (cualquier fecha), en `ep08_autobus/`. **Animada, a falta de la voz C:** «Las doce uvas» (Nochevieja), en `ep04_desaparecidos/`. **Descartada:** la primera versión de las uvas, en la que te quedabas de piedra un mes (`ep03_uvas/`); al canal le faltaba misterio y el castigo le parecía poco. Se aprovechan sus piezas: el duelo de miradas con el Reloj, la clase y la playa siguen libres para otra historia.
 
 **Cuando se llegue a los 1.000:** el siguiente vídeo es el de destapar el pueblo nuevo, y tiene que ser una historia, no solo un paseo. Idea: «En este pueblo tapamos una cosa con una lona y nadie se acuerda de cómo se quita»; el candado se abre con la suscripción número 1.000 y el último en soltar la cuerda es Tuga, que se queda colgando y es el primero que lo ve desde arriba. A partir de ahí, las historias pasan en el pueblo nuevo.
 
@@ -481,6 +481,56 @@ El guion está en `ep07_escondite/guion.js` y la dirección de la voz en `ep07_e
 **Al rehacer la voz:** el grito «¡Por mí y por todos!» lleva la toma elegida a mano (`-e f4=4,d2=1`; la otra es la de «detrás de su propio árbol»), porque la que escogía el programa bajaba el tono en «mí».
 
 **Texto para publicarlo:** «¿Tú dónde te esconderías? 🌲👣 #escondite #misterio #historias #animacion»
+
+### «El autobús de las 3:33» (cualquier fecha, ~1 min y 20 s, animado entero)
+
+El canal eligió la idea 31 el 26 de diciembre de 2026 y la cambió: el autobús es una trampa que lleva a la gente a una mina, esclavizada por el **Rey Rata**, y Tuga la salva. Mandó una imagen de un autobús submarino naranja; el nuestro (`ep08_autobus/piezas.js`, clase `Autobus`) tiene esa idea, con periscopio, ojos de buey, hélice y letrero de «3:33», pero es de diseño propio, porque el de la imagen es de una serie. El guion está en `ep08_autobus/guion.js`.
+
+> En este pueblo, a las tres y treinta y tres de la noche... pasa un autobús.
+>
+> Te lleva al mejor día de tu vida. Y nadie se ha bajado.
+>
+> Se subió el alcalde. Se subió la pescadera. Y hace un año... mi abuela.
+>
+> Todos mandan la misma postal: «Estoy genial. No vengáis». Con la misma letra. Y una esquina mordida.
+>
+> Y cada noche, los gatos arañan el suelo.
+>
+> Yo soy Tuga, y llevaba un año intentando cogerlo. Pero siempre llegaba a las tres y treinta y cuatro.
+>
+> Así que esta vez salí de casa... el día anterior.
+>
+> Por la ventana vi la playa. Y a mi abuela, saludando.
+>
+> La toqué. Era de cartón.
+>
+> Y entonces, el autobús empezó a bajar.
+>
+> Debajo del pueblo hay una montaña de queso. Y allí estaban todos, encadenados, picando para el Rey Rata.
+>
+> «¡Más queso!»
+>
+> Mi abuela me vio y se echó a llorar. «Ay, Tuga... Para una vez que llegas a tiempo.»
+>
+> Todos picaban rápido, y cambiaban de pared. Yo soy tan lento... que en un mes seguía en el mismo agujero.
+>
+> Y mi agujero... llegó arriba.
+>
+> Por ahí salió el olor a queso. Y por ahí entraron... los gatos.
+>
+> El Rey Rata pidió perdón. Pero los gatos no hablan rata.
+>
+> Volvimos todos. Ahora el autobús lo conduce mi abuela. Y va a la playa de verdad.
+>
+> Sigue pasando a las tres y treinta y tres. Y yo sigo llegando a las tres y treinta y cuatro.
+>
+> Pero ahora... me espera.
+
+**Por qué cuadra:** la postal lleva siempre la misma letra y una esquina mordida (las escribe una rata); los gatos arañan el suelo porque huelen el queso; el autobús es un submarino porque baja. Todos cambian de pared al picar, y Tuga, por lento, sigue un mes en el mismo agujero: por eso es el único que llega arriba. Por el agujero sale el olor y entran los gatos.
+
+**Se puede reutilizar:** el autobús, los gatos (`gato`), las ratas (`GUARDIA`, `CHOFER`, `REY`) y los sitios de `ep08_autobus/lugares.js`: la **mina de queso**, el **túnel de Tuga** cortado por delante y el **autobús por dentro**. Desde ahora el autobús lo conduce la abuela, con gorra de capitana, y va a la playa.
+
+**El sonido** (`ep08_autobus/fondo.py`): unos 35 sonidos, uno por cada cosa que se nombra o decide la escena; la música se calla antes de «era de cartón», «bajar», «llegó arriba», «los gatos» y «me espera».
 
 ## 5. Cómo se hace un episodio
 Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio nuevo, copiar la forma de `ep04_desaparecidos`**, que usa las piezas comunes: `motor/rodaje.js` (cámara, focos, partículas, reparto, bucle de pintado y planos con dos mundos a la vez: `plano(t, fn, {otra, corte})`), `motor/temas.py` (las melodías que vuelven de un vídeo a otro) y `motor/mezcla.py` (tope de los efectos, cuánto suena cada tramo de música con `niveles`, música que se aparta con la voz, silencios, frenos y cinta floja). Así cada episodio solo escribe guion, atrezo, planos y música. `scripts/repasa_musica.py <ep>` mide la mezcla frase a frase, porque aquí no se puede oír.
