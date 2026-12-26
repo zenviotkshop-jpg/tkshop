@@ -25,7 +25,7 @@ def pop_(): return junta(.6,[(0,pop(300),1),(.012,pop(520),.5),(0,palma(1.1),.35
 def bee_(): return junta(.8,[(0,bee(372,.66),1)])
 def portazo_(): return junta(.7,[(0,bonk(),1),(0,golpe()[:int(SR*.4)],.6),(.02,caer(),.5)])
 def disimula_(): return junta(1.3,[(0,silbido(),1),(.13,silbido()*.45,1)])
-EFECTOS=dict(golpe=(trueno_,-2),pajaros=(alas_,-6),portazo=(portazo_,-2),pop=(pop_,1),cruje=(cruje_,-3),pisada=(paso_,-1),pasa=(pasa_,0),llanto=(lloro_,-1),toca=(toca_,-2),onda=(onda_,-5),bee=(bee_,-1),risa=(risita_,-1),silbido=(disimula_,-5),boing=(boing,-4)) # cuantos dB por debajo (o por encima) de la voz se nota cada uno en un movil
+EFECTOS=dict(golpe=(trueno_,-5),pajaros=(alas_,-6),portazo=(portazo_,-2),pop=(pop_,-1),cruje=(cruje_,-3),pisada=(paso_,-1),pasa=(pasa_,0),llanto=(lloro_,-1),toca=(toca_,-2),onda=(onda_,-5),bee=(bee_,-1),risa=(risita_,-1),silbido=(disimula_,-5),boing=(boing,-4)) # cuantos dB por debajo (o por encima) de la voz se nota cada uno en un movil
 def suenan(M):
     ev=[(t,n,g) for t,n,g in M.EV if n in EFECTOS]; i,f=M.ini,M.fin; L=[]
     pone=lambda n,a,b,g=1,mx=9: L.extend([(t,n,g) for t,m,_ in ev if m==n and a<=t<b][:mx])
