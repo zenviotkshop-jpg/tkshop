@@ -182,11 +182,53 @@ El panadero lleva meses siendo un tiburón, y hay tres alcaldes. Cada carnaval a
 
 La sopa se come con tapa, las camas están atornilladas y el sol sale cada día por un sitio distinto. Tuga es el único que nota que las montañas se mueven, porque van a su velocidad. Anda hasta el final del pueblo. Tarda un mes. **El giro:** el final del pueblo es una cabeza. Vivimos encima de una tortuga gigante, y lleva mil años andando hacia algún sitio. **Wow:** la cámara se aleja, y se aleja, y se aleja. Le va al canal como ninguna: es el origen de Tuga.
 
-**Orden recomendado:** 1 (tiene fecha) → 2, que es la más redonda → 4 → 3. La 5 es la que tiene malo.
+**Segunda tanda** (pedida por el canal el 26 de diciembre de 2026). Pensadas ya con el gancho delante: cada una dice qué se ve en el primer fotograma.
+
+**11. Por mí y por todos** *(la recomendada)*
+> En este pueblo, cuando empieza a contar... escóndete en tu casa. Si te encuentra en la calle, te conviertes en lo que tengas al lado.
+
+Cada noche, una cosa enorme apoya la cara en el árbol del bosque y cuenta hasta cien. Por eso hay un banco que parpadea, una farola que estornuda y un buzón que saluda. A Tuga el cien le pilla a mitad de camino. **Primer fotograma:** el monstruo, más alto que la iglesia, de espaldas y tapándose los ojos, y el pueblo entero corriendo. **La cuenta** suena de fondo y sale en pantalla durante medio vídeo: es lo que aguanta al espectador. **El giro:** está jugando al escondite. Lleva cien años, porque los otros niños se fueron a casa y nadie se lo dijo. Y en el escondite hay una norma que se sabe todo el mundo: el último que llega a la pared salva a los demás. En ser el último, a Tuga no le gana nadie. «¡Por mí y por todos mis compañeros!», y el banco, la farola y el buzón vuelven a ser vecinos. **Final cómico:** ahora le toca esconderse a él. Se mete detrás de una farola, y el pueblo entero hace como que no lo ve. **Wow:** el bosque del árbol gigante, con las marcas de cien años contando. **Castigo:** mobiliario urbano.
+
+**12. El que sobra** *(para ganar suscriptores)*
+> En este pueblo, el marcador dice cuánta gente nos mira. Somos diecisiete. Esta noche... pone dieciocho.
+
+Se cuentan unos a otros, y están todos. Cada vez que se va la luz, hay una pisada más en la nieve, más cerca. Los perros ladran hacia la cámara. **Primer fotograma:** el marcador saltando de 17 a 18 y todo el pueblo girándose a la vez. **El giro:** la cámara es el intruso; llevamos todo el vídeo mirando con sus ojos. Tuga se acerca, muy despacio, y lo señala: «Eres tú». Si te suscribes, el marcador cuadra y el pueblo puede dormir. **Última frase:** «¿Que ya eres de los diecisiete? Entonces... mira detrás de ti». Hay que poner el número real del día. Es la más corta: puede quedarse en un minuto, y el final común ya va dentro de la historia.
+
+**13. El muñeco de nieve · para enero**
+> En este pueblo, no le pongas cara al muñeco de nieve. Lo que le pongas... te lo quita a ti.
+
+Todos los muñecos del pueblo están lisos. Un niño le pone ojos a uno, y al día siguiente él tiene dos botones. El muñeco ya ve, y va casa por casa a por lo que le falta: la sonrisa del alcalde, la nariz del panadero, la voz de la pescadera. **Primer fotograma:** cien muñecos sin cara mirando al pueblo, y uno que gira la cabeza. **El giro:** funciona con todo, no solo con lo bueno. La abuela sale con su chal y le pone lo que a ella le sobra: el lumbago. Luego, los noventa años. El muñeco se dobla, se le caen las cosas robadas y se derrite; y la abuela baja la cuesta en trineo. **Wow:** el valle nevado con el ejército de muñecos. **Castigo:** botones en vez de ojos.
+
+**14. Se vende el rojo** *(con malo)*
+> En este pueblo hay un puesto que lo regala todo. Solo te pide una cosa: el color rojo.
+
+¿Y para qué quieres el rojo? Lo da todo el mundo, y dejan de verlo: los tomates les parecen grises, y la sangre también. Tuga llega tarde y ya no quedan regalos, así que él sí lo ve. **Primer fotograma:** el pueblo en blanco y negro y, detrás de los vecinos, una cosa roja gigantesca que nadie mira. **Lo que engancha:** el espectador también la ve, y quiere avisarles. **El giro:** el del puesto trabaja para ella; la próxima semana compra el azul, que es el del mar, y habrá otra. **La solución:** nadie ve el rojo, pero la harina sí. El panadero y medio pueblo se la tiran encima. **Wow:** todo el vídeo en gris menos lo rojo, y al final el color volviendo de golpe. **Castigo:** volverte gris.
+
+**15. La fila de velas** *(leyenda real: la Santa Compaña, de Galicia)*
+> En este pueblo, si de noche ves pasar una fila de velas... cierra la persiana. Van a buscar a alguien.
+
+Cada noche se paran un poco más cerca de casa de la abuela. En la leyenda, al frente va un vivo que por la mañana no se acuerda de nada, y cada día está más débil. Tuga busca quién es: mira quién bosteza y quién tiene cera en las manos. **Primer fotograma:** cientos de velas bajando la montaña, sin nadie que las lleve. **El giro:** la cera está en sus propias zapatillas. El que va delante es él. Y como es tan lento, siempre amanece antes de llegar: por eso en el pueblo hace un mes que no se muere nadie. **El final:** el que va delante elige el camino, así que esa noche los lleva a la playa. Y el último de la fila pregunta: «¿Falta mucho?». **Wow:** el valle de noche con un río de velas.
+
+**16. El pueblo del revés** *(para verlo dos veces)*
+> En este pueblo, no parpadees delante del espejo. Tu reflejo espera a que cierres los ojos... para cambiarte el sitio.
+
+El que sale se delata: ahora es zurdo y escribe al revés. Tuga sospecha de Turbo, del alcalde, de todos. **Primer fotograma:** Tuga lavándose los dientes, y el reflejo quieto, mirándolo. **El giro:** se cambiaron todos hace años, y las pistas están a la vista desde el primer segundo: los carteles del pueblo llevan todo el vídeo escritos al revés. El único original es él, porque parpadea tan despacio que al reflejo se le hace tarde. **Última frase:** «Vuelve a verlo. Fíjate en los carteles». **Wow:** el otro lado, el mismo pueblo en silencio, con los vecinos de verdad golpeando el cristal.
+
+**17. La hora que falta · para el cambio de hora, el 28 de marzo**
+> En este pueblo, la noche que cambian la hora... alguien se la lleva.
+
+A las dos son las tres. Lo que pasa en medio no lo ha visto nadie, porque todos se quedan congelados. El reloj de Tuga lleva retrasado desde que nació, así que a él esa hora sí le llega. **Primer fotograma:** el pueblo entero parado a mitad de un gesto, y una sombra con un saco yendo de uno a otro. **El giro:** la hora que devuelve en octubre no es la misma: se queda las buenas y te da una vieja. Por eso los abuelos tienen arrugas. **Wow:** el almacén de las horas robadas, millones de relojes de arena, cada uno con su tarde dentro. **Final:** la abuela recupera las suyas y tiene veinte años hasta que amanece.
+
+**18. El pueblo de abajo** *(final de escalofrío)*
+> En este pueblo hay una baldosa que nadie pisa. Si la pisas... te caes al pueblo de abajo.
+
+Es igual que este, pero sin nadie, con luz amarilla y un zumbido. Los sitios vacíos que dan mal rollo están muy de moda desde la película «Backrooms». Allí vive algo que imita las voces de tu familia. **Primer fotograma:** Tuga atravesando el suelo de la plaza como si fuera agua. **La pista:** le llama su hermano, «¡Tuga, date prisa!». Y Turbo no le ha dicho eso en su vida: siempre lo espera. Así lo descubre, encuentra al de verdad y suben los dos por la escalera. **El final:** ya en casa, sentados a la mesa, Turbo le dice: «Date prisa». **Wow:** el pueblo vacío hasta el horizonte. Es la única que acaba mal, y por eso conviene no hacer dos así seguidas.
+
+**Orden recomendado:** 1, porque tiene fecha (5 de enero) → 11 → 12 → 13, que pide nieve → 14 → 15. La 2 sigue siendo de las más redondas. Con malo: la 5 y la 14. Con final de miedo: la 18.
 
 **Siguen libres de la lista anterior, en una línea:** el pozo que te contesta con tu voz de mañana; el pueblo con lag, donde todo pasa cinco segundos tarde; el Ratoncito Pérez que deja facturas; la montaña que se despierta si haces ruido a la hora de la siesta; y los vivos que se pasean en ataúd (base real: romería de Santa Marta de Ribarteme, 29 de julio).
 
-**Hecho:** «El Ojeras» (Nochebuena), en `ep02_ojeras/`. «Las doce uvas» (Nochevieja), en `ep04_desaparecidos/`. **Animada, a falta de la voz:** «Krampus» (Navidad), en `ep05_krampus/`. **Descartada:** la primera versión de las uvas, en la que te quedabas de piedra un mes (`ep03_uvas/`); al canal le faltaba misterio y el castigo le parecía poco. Se aprovechan sus piezas: el duelo de miradas con el Reloj, la clase y la playa siguen libres para otra historia.
+**Hecho:** «El Ojeras» (Nochebuena), en `ep02_ojeras/`; «Krampus» (Navidad), en `ep05_krampus/`; y «El Comediante» (28 de diciembre), en `ep06_comediante/`. **Animada, a falta de la voz C:** «Las doce uvas» (Nochevieja), en `ep04_desaparecidos/`. **Descartada:** la primera versión de las uvas, en la que te quedabas de piedra un mes (`ep03_uvas/`); al canal le faltaba misterio y el castigo le parecía poco. Se aprovechan sus piezas: el duelo de miradas con el Reloj, la clase y la playa siguen libres para otra historia.
 
 **Cuando se llegue a los 1.000:** el siguiente vídeo es el de destapar el pueblo nuevo, y tiene que ser una historia, no solo un paseo. Idea: «En este pueblo tapamos una cosa con una lona y nadie se acuerda de cómo se quita»; el candado se abre con la suscripción número 1.000 y el último en soltar la cuerda es Tuga, que se queda colgando y es el primero que lo ve desde arriba. A partir de ahí, las historias pasan en el pueblo nuevo.
 
