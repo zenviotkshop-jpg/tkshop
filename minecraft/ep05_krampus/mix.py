@@ -31,7 +31,7 @@ golpazo(tKr); krampus(tKr,tA2-.04,.165,ins=TR,g=.44,tr=-12,baj=.5,cam=.040); kra
 krampus(tA2,tCa2-.10,.25,ins=CE,g=.42,tr=12,baj=.30,cam=.030); krampus(tA2,tCa2-.10,.25,g=.34,baj=0); M.silencio(tCa2-.14,tCa2+.06)    # con la ultima luz se apaga la musica
 cama(tCa2,tTo2+.10,(31,37,43,49),.046); [pon(t,tuba(31,.5),.40) for t in np.arange(tCa2+.12,tTo2,.56)]; M.silencio(tTo2+.10,tB1-.05); cama(tDe,tB1-.03,(30,36,42),.030) # «suena dentro de el»: solo los golpes
 # ---- 2. La abuela, el polvoron y lo que le paso al abuelo ----
-tAb=I('b1',4); tSe=I('b1',9); tDi=I('b1',11); tVi=I('b1',18); tFe=I('b1',24); tC4=I('b1',27); tB2=I('b2'); tTe=I('b2',2); tLa=I('b2',5); t3s=I('b2',9); tCa=I('b2',13); t30=I('b2',16); tPl=I('b2',19); tD1=I('d1')
+tAb=I('b1',4); tSe=I('b1',9); tDi=I('b1',11); tVi=I('b1',18); tFe=I('b1',24); tC4=I('b1',27); tB2=I('b2'); tTe=I('b2',2); tLa=I('b2',5); t3s=I('b2',9); tCa=I('b2',13); t30=I('b2',16); tPl=I('b2',21); tD1=I('d1')
 cancan(tB1,tAb-.05,.42,ins=TU,g=.80,tr=-12,baj=0,ac=.28); noche(tAb,tDi-.04,.17,ins=CL,g=.44,gc=0,baj=.42,ac=.20); cancan(tDi,tVi-.05,.42,ins=TU,g=.72,tr=-12,baj=0,ac=.26); [pon(tDi+k*.30,pizz(m,.4),.30,.2) for k,m in enumerate((72,71,69,67,65)) if tDi+k*.30<tVi-.1]
 noche(tVi,tC4-.03,.20,g=.44,gc=.036,desde=8); pon(tC4,tuba(31,.9),.52); [pon(tC4+k*.12,caja(m,1.2),.34) for k,m in enumerate((70,69,70,67))]; M.silencio(tC4+.62,tTe+.04)
 golpazo(tTe+.05); krampus(tTe+.05,tLa-.04,.150,ins=TR,g=.46,baj=.5,cam=.044); krampus(tTe+.05,tLa-.04,.150,ins=CL,g=.30,tr=12,baj=0); M.silencio(tLa-.02,t3s-.04)
@@ -60,16 +60,16 @@ def asombro(a,b): # la cueva: acordes anchos que suben y arpegios de celesta
 golpazo(tHu,43,.5); asombro(tHu,tAr-.05); turrones(tAr,tBa-.05,.24,ins=CE,g=.46,baj=.32,ac=.10,tam=0,ins2=CJ,g2=.24); cama(tAr,tBa,(48,55,64,67),.036); [pon(tBa+k*.09,caja(m,1.0),.34) for k,m in enumerate((91,88,84,79,76,72,67)) if tBa+k*.09<tAc-.05]
 krampus(tAc,tVe-.06,.24,ins=CJ,g=.40,tr=12,baj=.26,cam=.034); M.silencio(tVe-.05,tVe+.16); pon(tVe+.16,tuba(30,1.0),.6); cama(tVe+.16,tGi-.05,(36,42,48,54,59),.054); M.silencio(tGi-.06,tGi+.20); pon(tGi+.20,tuba(29,.9),.6); cama(tGi+.20,tG1,(35,41,47,53),.050)
 # ---- 6. Quieto ----
-tOl=I('g1',4); tCg=I('g1',8); tH1=I('h1')
+tOl=I('g1',4); tCg=I('g1',9); tH1=I('h1')
 cancan(tG1,tOl-.05,.36,ins=TU,g=.66,tr=-12,baj=0,ac=.20); krampus(tOl,tCg-.06,.24,ins=PZ,g=.40,baj=.20,desde=2,cam=.036); [pon(tCg+k*.085,pizz(m,.4),.42) for k,m in enumerate((55,59,62,67,71,74,79,83)) if tCg+k*.085<tH1-.1]
 # ---- 7. Tres ----
-tU3=I('h1',4); tHm=I('h1',7); tCn=I('h1',8); tNu=I('h1',12); tTm=fin('h1')+.30; tH2=I('h2'); tTq=I('h2',5); tMu=I('h2',8); tCd=I('h2',10); tLg=I('h2',14); tI1=I('i1')
+tU3=I('h1',4); tHm=I('h1',7); tCn=I('h1',8); tNu=I('h1',12); tTm=fin('h1')+.30; tH2=I('h2'); tTq=I('h2',5); tMu=I('h2',8); tCd=I('h2',12); tLg=I('h2',16); tI1=I('i1')
 krampus(tH1,tU3-.04,.17,ins=TR,g=.46,tr=-12,baj=.5,cam=.038,arp=.14); cama(tU3,tHm+.2,(38,44,50,56),.044); M.silencio(primero('gulp',tHm-.1,tCn,tHm+.3)-.04,tCn-.03)
 [pon(tCn+k*(tNu-tCn)/3,pizz(m,.6),.46) for k,m in enumerate((55,58,62))]; pon(tNu,tuba(43,.7),.46); cama(tNu,tTm,(43,49,55),.030)
 noche(tTm+.45,tTq-.10,.30,ins=TU,g=.62,tr=-12,gc=.030); M.silencio(tTq-.40,tMu-.05)                                                    # se duerme con «Noche de paz» en tuba
 cancan(tMu,tCd-.04,.112,ins=CL,g=.50,tam=.12); cancan(tMu,tCd-.04,.112,ins=TR,g=.30,tr=0,baj=0,ac=0); asombro(tCd,tLg-.05); turrones(tLg,tI1-.05,.17,ins=TR,g=.42,tr=0,tam=.12)
 # ---- 8. La idea y el polvoron ----
-tId=primero('ding',tI1,I('i1',3),I('i1',2)); tPq=I('i1',3); tPn=I('i1',7); tTa=I('i1',12); tI2=I('i2'); tYp=I('i2',8); tLo=I('i2',14); tI3=I('i3'); tAp=I('i3',1); tIn=I('i3',4); tPs=I('i3',5); tRe=I('i3',9); t3=I('i3',12); tKc=I('i3',16); tJ1=I('j1')
+tId=primero('ding',tI1,I('i1',3),I('i1',2)); tPq=I('i1',3); tPn=I('i1',7); tTa=I('i1',12); tI2=I('i2'); tYp=I('i2',8); tLo=I('i2',14); tI3=I('i3'); tAp=I('i3',1); tIn=I('i3',4); tPs=I('i3',5); tRe=I('i3',14); t3=I('i3',17); tKc=I('i3',21); tJ1=I('j1')
 cen(tId,(72,76,79,84),.07,.36,pizz); cama(tI1,tPq+.05,(48,55,64,67),.033); krampus(tPq,tPn-.04,.22,ins=PZ,g=.46,baj=.40,arp=.14); cama(tPn,tTa,(43,50,55,59),.034); krampus(tPn,tTa-.04,.30,ins=CJ,g=.34,tr=12,baj=.2); krampus(tTa,tI2-.05,(.20,.15),g=.48,baj=.46,cam=.034)
 gruta(tI2,tYp-.04,.27,.24,g=.50,caj=.10); cancan(tYp,tLo-.05,.36,ins=TU,g=.72,tr=-12,baj=0,ac=.26); M.silencio(tLo-.03,tAp-.03); pon(tI3+.02,tuba(31,.8),.5)
 krampus(tAp,tIn-.04,.17,g=.46,baj=.44); cama(tIn,tPs,(44,50,56,59),.036); pon(tIn,redoble(max(.4,tPs-tIn)),.26); [pon(tIn+k*.105,pizz(m,.3),.36) for k,m in enumerate((67,68)*9) if tIn+k*.105<tPs-.1]

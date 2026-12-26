@@ -11,7 +11,7 @@ def momentos(M): # la primera vez que suena cada cosa a partir de una palabra
 def suenan(M):
     m=momentos(M); i,f=M.ini,M.fin; q=lambda ef,t:next((x for x in M.cuando(ef,t-.6)),t)
     return sorted([(m['ruge'],'ruge',1),(q('apaga',i('a2',3)-.1),'apagon',1),(i('a2',4)-.02,'cadenas',1),(m['tejado']-.30,'tejado',1),(q('lametazo',i('b2',8)),'lengua',1),(q('cristaliza',i('b2',10)),'caramelo',1),
-                   (q('estallido',i('d1',21))-.30,'cama',1),(q('cadenas',i('e2',11)),'cadena',1),(q('gulp',i('i3')-.1),'traga',1),(q('cristaliza',i('i3',16)),'caramelo',1),(m['revienta'],'revienta',1)]+[(t,'toctoc',1) for t in m['toc']+m['turbo']])
+                   (q('estallido',i('d1',21))-.30,'cama',1),(q('cadenas',i('e2',11)),'cadena',1),(q('gulp',i('i3')-.1),'traga',1),(q('cristaliza',i('i3',21)),'caramelo',1),(m['revienta'],'revienta',1)]+[(t,'toctoc',1) for t in m['toc']+m['turbo']])
 def guion_musical(M): # (segundo, capas) y silencios. El miedo se hace callando
     i,f,m=M.ini,M.fin,momentos(M); toc,tur=m['toc'],m['turbo']; cae=f('i2')+.06
     return [(0,1.4),(i('a1',10),1.8),(m['ruge'],3),(i('a2'),1.4),(i('a2',4),.6),(toc[0],.4),(i('a2',12),.8),(i('b1'),1.2),(i('b2'),2.2),(m['tejado'],3),(i('b2',9),1.4),(i('b2',16),.7),(i('d1'),1.5),(i('d1',13),1.8),(f('d1')-1,2.8),(i('e1'),3),(f('e1'),3),(i('e2'),1.6),(i('f1'),.8),(i('f2'),2.6),(i('f2',9),1),(i('g1'),1.2),(i('h1'),1.8),(i('h1',8),1),(tur[0],.4),(i('h2',8),1.6),(i('i1'),1),(i('i2'),1.8),(cae,2.2),(i('i3'),.6),(i('i3',3),1.2),(i('i3',5),2.2),(f('i3')-1.5,3),(m['revienta'],3),(i('j1',2),2),(i('j1',6),1.2),(i('z3'),1.6),(i('z5'),2.2),(i('z6'),3),(M.D,3)], \
