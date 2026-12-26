@@ -302,7 +302,7 @@ Y después, el final común, en corto.
 
 ### «El Comediante» (28 de diciembre, Santos Inocentes, ~1 min y medio, animado entero)
 
-> En este pueblo, una vez cada diez años, viene el Comediante. Te señala, y tienes que hacerle reír. Si se ríe, te salvas. Si no... ¡clac! Te vuelves de madera. Y nunca se ha reído.
+> En este pueblo, cada diez años, viene el Comediante. Te señala, y tienes que hacerle reír. Si se ríe, te salvas. Si no... ¡clac! Te vuelves de madera. Y nunca se ha reído.
 >
 > Al peluquero lo pilló a mitad de un corte. El cliente lleva diez años esperando. Por eso todos miramos al suelo: al que levanta la vista, lo señala. Solo le conocemos los zapatos... y las gotas que le caen.
 >
@@ -310,13 +310,13 @@ Y después, el final común, en corto.
 >
 > Y en la playa me cayó una gota. Miré arriba... y me señaló. Yo soy Tuga, y solo me sé un chiste: «Van dos...» ¡Clac! A mí todo me llega tarde: la madera solo me llegó a los pies. Me caí. Y una tortuga siempre se cae boca arriba.
 >
-> Así que fui el primero en verle la cara. Estaba llorando... de risa. Se reía con todos. Pero un hilo le cerraba la boca. ¡Clac! Era una marioneta. Seguí el hilo. Arriba. Más arriba. Y la movía... un señor más pequeño que una gaviota.
+> Fui el primero en verle la cara. Estaba llorando... de risa. Se reía con todos. Pero un hilo le cerraba la boca. ¡Clac! Era una marioneta. Seguí el hilo. Arriba. Más arriba. Y la movía... un señor más pequeño que una gaviota.
 >
 > Ese era el Comediante de verdad. Como nadie se reía con él, no dejaba reír a la marioneta.
 >
 > Mordí el hilo, tiré... y cayó. «¡Temblad!», dijo. Le di una patada. Ni se apartó. Pero mi pie era de madera.
 >
-> Sin hilos, la marioneta se desplomó. Y se le escapó la risa. Trescientos años de chistes, de golpe. Y ya sabes: si se ríe... te salvas.
+> Sin hilos, la marioneta se desplomó. Y se le escapó la risa. Trescientos años de chistes, de golpe. Y si se ríe... te salvas.
 >
 > El Comediante sigue en el mar: la socorrista no sabe nadar. Y esa noche, sin hilos, la marioneta bailó. Se le soltó un brazo... y el brazo siguió bailando. Yo me caí boca arriba. Y todos creyeron que era un paso de baile.
 
@@ -357,9 +357,9 @@ Y después, el final común, en corto.
 **Qué se cambió en la quinta versión** (26 de diciembre de 2026: «hay que entonar mucho mejor para que se entiendan las cosas»):
 - Las frases que solo se entendían leyéndolas se han escrito para el oído: «sabemos que gotea» pasó a «las gotas que le caen»; «la madera sube en un segundo, pero solo iba por los pies» a «la madera solo me llegó a los pies»; y «tirando de él... un señor de un palmo» a «la movía... un señor más pequeño que una gaviota».
 - La voz es la nueva de Tuga, la C (apartado 5, paso 2), y la palabra importante de cada frase queda siempre más alta que las demás.
-- El tamaño del Comediante se explica con una comparación que se ve: «un señor más pequeño que una gaviota», con la gaviota al lado.
+- El tamaño del Comediante se explica con una comparación que se ve: «un señor más pequeño que una gaviota», con la gaviota al lado. La gaviota ya se ve antes, posada en la cabeza de un vecino de madera, y al final acaba encima del Comediante: tres veces, y así es un chiste.
 
-**Texto para publicarlo:** «Si ves unos zapatos gigantes, no levantes la vista 👞💧 #inocentes #enestepueblo #historias #animacion»
+**Texto para publicarlo:** «¿Qué chiste le contarías tú? 🎭😂 #inocentes #humor #historias #animacion»
 
 ## 5. Cómo se hace un episodio
 Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio nuevo, copiar la forma de `ep04_desaparecidos`**, que usa las piezas comunes: `motor/rodaje.js` (cámara, focos, partículas, reparto, bucle de pintado y planos con dos mundos a la vez: `plano(t, fn, {otra, corte})`), `motor/temas.py` (las melodías que vuelven de un vídeo a otro) y `motor/mezcla.py` (tope de los efectos, cuánto suena cada tramo de música con `niveles`, música que se aparta con la voz, silencios, frenos y cinta floja). Así cada episodio solo escribe guion, atrezo, planos y música. `scripts/repasa_musica.py <ep>` mide la mezcla frase a frase, porque aquí no se puede oír.
@@ -369,6 +369,10 @@ Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio 
      - **La voz de Tuga es la C** (`tuga` en `motor/voces/`), para todos los vídeos desde ahora. La eligió el canal el 26 de diciembre de 2026 entre cinco: A, la más parecida a la de «El Ojeras»; B, misteriosa; C, chaval, la más cercana; D, gamberra, la más aguda; y E, cuentacuentos. No cambiar ni su muestra ni sus números sin preguntarle.
      - Es Qwen3-TTS (licencia Apache 2.0, [código](https://github.com/QwenLM/Qwen3-TTS)). **Inventa una garganta a partir de una descripción** y luego lee cualquier texto con ella (`motor/clona.py`). La muestra de cada voz está en `motor/voces/`, con su texto, su descripción y su semilla en `voces.json`. No es la voz de nadie, y a este modelo no se le da nunca la voz de una persona sin su permiso; tampoco la de Enzo.
      - `QWEN=<carpeta> python3 scripts/voz_nueva.py <ep> <salida.wav> <carpeta del reconocedor> -n 4 -b 20` lee el guion entero, línea a línea. De cada una hace varias tomas y se queda con la que se entiende entera (lo escucha Whisper), hace subir la palabra marcada en `direccion.py`, para donde debe y suena más natural. `-s a1,c2` hace más tomas de esas líneas y `-v` lee con otra voz de `voces.json`. Después, `fonemas.py ... --entera` e `interpreta.py`, como siempre.
+     - **Ritmo.** Las voces inventadas hablan despacio: la C, sin tocar, se iba a casi 2 minutos en un guion que con la voz anterior duraba 1:35. Se arregla con tres cosas, en este orden: escribir más corto (un guion de minuto y medio no pasa de **330 palabras** con el final incluido), elegir las tomas que van con ganas y `ritmo` en `voces.json` (1,2 = un 20 % más deprisa). El ritmo acorta las vocales el triple que las consonantes, como hace una persona; apretar todo igual se come las consonantes. Por encima de 1,2 empieza a sonar peor.
+     - **Lo que manda al elegir la toma** es que la palabra importante no se caiga. Whisper da por buena una frase aunque el remate («no sabe **nadar**») se diga diez semitonos por debajo del resto, y así de oído no se entiende el chiste. El informe lo enseña en `claves`: semitonos de cada palabra marcada sobre las demás. Si una sale por debajo de -4, más tomas de esa línea con `-s`.
+     - `piso` es el tono al que no llega nunca: al canal no le gusta que la voz se vaya a grave. Frena poco a poco, sin tope seco.
+     - **Con la voz ya montada, siempre `QWEN=<carpeta> python3 scripts/entiende.py <ep>`**, y otra vez con la mezcla (`... <ep> mezcla.wav`). Whisper la escucha entera, con los trucos de cinta puestos, y avisa de cada palabra que no se entiende. En «El Comediante» avisó de dos: el frenazo se comía «Van dos» (se oía «bando») y «tarde» (se oía «tan»). Un frenazo no debe pasar de 8 semitonos (`frena=(5,8,1.6)`).
      - En `QWEN` tienen que estar `py` (un Python 3.12 con `pip install qwen-tts`), `base` ([Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base)) y `whisper` ([whisper-large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo)). Hacen falta 10 GB de disco y permiso de red para huggingface.co y sus servidores de descarga (cas-bridge.xethub.hf.co, us.aws.cdn.hf.co). Si a `base` le falta `merges.txt`, vale el de VoiceDesign.
      - **El tamaño de Tuga** (`motor/talla.py`, con los números de cada voz en `voces.json`): `talla` encoge la garganta (1.08 = un 8 % más pequeña), `hz` coloca el tono, `piso` no la deja irse a grave, `viveza` exagera la melodía y `foco` son los semitonos que la palabra importante tiene que quedar por encima de las demás. La Tuga de «El Ojeras» era un narrador adulto con la cinta a ×1,30; estas voces ya hablan más agudo, y con la cinta sola acababan chillando. Se probó también a encoger la garganta con un filtro: quedaba robótica.
      - **`actua=0` en `GENERAL`:** esta voz ya actúa sola, así que `interpreta.py` no le toca la melodía ni la velocidad. De `direccion.py` solo salen las palabras que tienen que destacar, las pausas, el volumen y los trucos de cinta (frenar en «lento» o «tarde», acelerar con Turbo). Retocarla más la vuelve robótica.
