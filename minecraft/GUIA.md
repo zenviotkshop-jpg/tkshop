@@ -13,6 +13,20 @@ Sacado de medir las 6 referencias (fotogramas, subtítulos, cortes y volumen), n
 | irvintovar_ | Todos tienen millones de seguidores menos él | Marcador sobre cada cabeza | 103 s | 1,5 s |
 | niloco13 | Dos volcanes lanzan a la gente al sol | Volcanes y sol con cara | 66 s | 1,4 s |
 
+### Dos referencias más (26 de diciembre de 2026)
+
+El canal pasó dos vídeos que le gustan bastante, los dos de la misma cuenta: uno de nombres que riman (2:48) y otro de espejos que enseñan lo que pasó ayer (3:01). Lo que tienen en común:
+- **Norma y problema personal en unos siete segundos.** Primero la norma, y enseguida por qué le duele al protagonista («y ayer, alguien se llevó a mi hermanita»).
+- **La norma se entiende con ejemplos tontos:** el padre que se afeita de memoria lleva siete tiritas.
+- **Todo lo que sale vuelve.** Una maceta, un apellido subrayado, un pañuelo manchado, un canario: parecen chistes o decorado, y luego resuelven la historia.
+- **La solución sale de la propia norma,** mirada de otra manera. Nada llega de fuera.
+- **Un plano cada 1,2 segundos** (unos 140 por vídeo), casi todos de una sola acción.
+- **Vecinos con nombre, oficio y una manía,** y muchos sitios con cartel. En uno, el nombre flota encima de la cabeza.
+- **Subtítulo de una palabra,** con color fijo para lo que importa (en el de los espejos, azul para «espejo» y amarillo para «ayer»).
+- **El final vuelve a una imagen del principio,** ya con otro sentido. Sin moraleja.
+
+Duran el doble de lo que pide el canal para los nuestros (minuto y medio), así que se copia la manera de contar, no la duración.
+
 ### La fórmula común
 1. **Segundo 0:** «En este pueblo…» + una norma absurda contada como si fuera normal. Sin saludo ni presentación.
 2. **0–15 s:** la norma se demuestra con chistes de 1–2 s (el alcalde, la panadera, la abuela).
@@ -188,6 +202,32 @@ La sopa se come con tapa, las camas están atornilladas y el sol sale cada día 
 > En este pueblo, cuando empieza a contar... escóndete en tu casa. Si te encuentra en la calle, te conviertes en lo que tengas al lado.
 
 Cada noche, una cosa enorme apoya la cara en el árbol del bosque y cuenta hasta cien. Por eso hay un banco que parpadea, una farola que estornuda y un buzón que saluda. A Tuga el cien le pilla a mitad de camino. **Primer fotograma:** el monstruo, más alto que la iglesia, de espaldas y tapándose los ojos, y el pueblo entero corriendo. **La cuenta** suena de fondo y sale en pantalla durante medio vídeo: es lo que aguanta al espectador. **El giro:** está jugando al escondite. Lleva cien años, porque los otros niños se fueron a casa y nadie se lo dijo. Y en el escondite hay una norma que se sabe todo el mundo: el último que llega a la pared salva a los demás. En ser el último, a Tuga no le gana nadie. «¡Por mí y por todos mis compañeros!», y el banco, la farola y el buzón vuelven a ser vecinos. **Final cómico:** ahora le toca esconderse a él. Se mete detrás de una farola, y el pueblo entero hace como que no lo ve. **Wow:** el bosque del árbol gigante, con las marcas de cien años contando. **Castigo:** mobiliario urbano.
+
+**Elegida por el canal** (26 de diciembre de 2026), con este desenlace y una condición: al que cuenta se le oye desde el bosque, pero **no se le ve** hasta que Tuga lo encuentra; el primer fotograma de arriba ya no vale. Historia propuesta, a falta de su visto bueno:
+
+> En este pueblo, cuando algo empieza a contar en el bosque... corre a casa. Si llega a cien y sigues en la calle, te conviertes en lo que tengas al lado.
+>
+> El alcalde se apoyó en un banco. Ahora se le sientan encima. Y mi amiga Nube, la oveja, es el único buzón con lana.
+>
+> Nadie sabe quién cuenta. Los que lo han visto son farolas. Solo sabemos que tiembla el suelo... y que siempre se salta el treinta y siete.
+>
+> Mi abuela es la única que no corre. Se queda en la ventana, escuchando. Dice que esa voz le suena.
+>
+> Yo soy Tuga, el más lento del pueblo. Anoche iba por el veinte y aún no había doblado la esquina. No llegaba. Así que fui hacia el bosque: allí no hay bancos en los que convertirse.
+>
+> Treinta y seis. Treinta y ocho. Noventa y nueve... Cien. Algo enorme me pasó por encima y corrió hacia el pueblo. Y me dejó solo con su árbol.
+>
+> Tenía la marca de una frente. Y debajo, escrito a navaja: «Cuenta tú, Bruno. Nosotros nos escondemos». Había seis nombres. El último... era el de mi abuela.
+>
+> No estaba cazando. Estaba jugando al escondite. Y llevaba setenta años buscándolos.
+>
+> Entonces volvió. Y por fin lo vi: un niño más alto que la iglesia, con las rodillas peladas. Alargó el dedo hacia mí. Pero en el escondite, el último puede salvar a todos. Y a ser el último no me gana nadie. Toqué el árbol. «¡Por mí y por todos mis compañeros!»
+>
+> ¡Pop! El banco era el alcalde. ¡Pop! El buzón dijo «bee».
+>
+> Mi abuela salió en zapatillas. «Perdona, Bruno. Me llamaron a cenar.»
+>
+> Ahora le toca esconderse a él. Lleva tres días detrás de una farola. Lo ve el pueblo entero, pero nadie dice nada. Y cuando contamos... nos saltamos el treinta y siete.
 
 **12. El que sobra** *(para ganar suscriptores)*
 > En este pueblo, el marcador dice cuánta gente nos mira. Somos diecisiete. Esta noche... pone dieciocho.
