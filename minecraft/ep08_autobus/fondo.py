@@ -16,20 +16,25 @@ def prende(): return junta(1.0,[(0,ruido(.30,900,6500)*np.exp(-T(.30)*14),1.1),(
 def suelta(): t=T(1.1); return ruido(1.1,300,2600)*np.sin(np.pi*(t/1.1)**.7)**1.6+.25*brillo()[:len(t)]
 def tizas(): return junta(1.0,[(i*.13,rasca()[:int(SR*.12)],.9) for i in range(6)])
 def pajar(): return junta(1.2,[(0,pajarito(),1),(.5,pajarito(),.7)])
-EFECTOS=dict(bocina=(bocina,-7),motor=(motores,-10),campana=(lambda:campana(220,2.2),-9),frena=(frena,-6),puerta=(puerta_si,-12),papel=(pagina,-10),garra=(garra,-7),miau=(miau,-8),fallo=(fallo,-11),pajarito=(pajar,-13),carton=(tela,-3),golpe=(golpe,-3),susto=(susto,-2),baja=(baja,-5),wow=(maravilla,-11),pico=(picada,-8),cadena=(cadena_corta,-8),chilla=(chilla,-7),llora=(llora,-8),rompe=(rompe,-7),brillo=(brillo,-11),huele=(olfatea_g,-8),caen=(caen,-8),maullan=(maullan,-5),viva=(vitores,-10),olas=(olas,-8),prende=(prende,-9),suelta=(suelta,-7),tiza=(tizas,-9))
+def baja2(): t=T(2.2); return ruido(2.2,60,700)*np.sin(np.pi*(t/2.2)**.5)*1.6+np.sin(2*np.pi*np.cumsum(150-45*t)/SR)*.5*np.minimum(1,t/.1)*np.exp(-t*.7)
+def puertona(): t=T(1.4); return junta(2.0,[(0,ruido(1.4,50,480)*np.interp(t,np.arange(0,1.45,.05),rng.uniform(.4,1,29))*2.2,1),(.62,golpe(),1),(.0,chirr(),.4)])
+def lloron(): return junta(1.8,[(s,garganta([150,215,190,120],[A_,A_,O_,M_],.62,.25,.18)*np.sin(np.pi*(T(.62)/.62)**.7),g) for s,g in((0,1),(.58,.9),(1.12,.8))])
+EFECTOS=dict(baja2=(baja2,-7),puertona=(puertona,-4),ruge=(ruge,-6),gru=(lambda:grune(.9),-6),lloron=(lloron,-7),bocina=(bocina,-7),motor=(motores,-10),campana=(lambda:campana(220,2.2),-9),frena=(frena,-6),puerta=(puerta_si,-12),papel=(pagina,-10),garra=(garra,-7),miau=(miau,-8),fallo=(fallo,-11),pajarito=(pajar,-13),carton=(tela,-3),golpe=(golpe,-3),susto=(susto,-2),baja=(baja,-5),wow=(maravilla,-11),pico=(picada,-8),cadena=(cadena_corta,-8),chilla=(chilla,-7),llora=(llora,-8),rompe=(rompe,-7),brillo=(brillo,-11),huele=(olfatea_g,-8),caen=(caen,-8),maullan=(maullan,-5),viva=(vitores,-10),olas=(olas,-8),prende=(prende,-9),suelta=(suelta,-7),tiza=(tizas,-9))
 def suenan(M):
     i,f=M.ini,M.fin; L=[]; ev=[(t,n,g) for t,n,g in M.EV if n in EFECTOS]
     pone=lambda n,a=0,b=1e9,mx=1: L.extend([x for x in ev if x[1]==n and a<=x[0]<b][:mx])
     a2=i('a2')
     for n in('bocina','motor','campana','frena'): pone(n,0,a2)
     pone('papel',i('b2')-.2); pone('garra',i('b3')-.2); pone('miau',i('b3')-.2,i('c1')); pone('fallo',i('c1')); pone('bocina',i('c2'),i('d1')); pone('carton'); pone('golpe',i('d2'),i('d3')); pone('susto'); pone('baja')
-    pone('wow'); pone('pico',i('e1'),i('e2'),2); pone('cadena'); pone('golpe',i('e2')-.2,f('e2')); pone('chilla',i('e2')-.2,f('e2')); pone('llora'); pone('pico',i('f1')-.2,i('f1',7),2); pone('pico',i('f1',11)-.2,i('f2'))
+    for n in('baja2','puertona','ruge','gru'): pone(n)
+    pone('brillo',i('d6',5)); pone('golpe',i('d7',4),i('e1')); pone('cadena',i('d7')); pone('pico',i('d7',8),i('e1')); pone('lloron')
+    pone('wow'); pone('pico',i('e1'),i('e2'),2); pone('golpe',i('e2')-.2,f('e2')); pone('chilla',i('e2')-.2,f('e2')); pone('llora'); pone('pico',i('f1')-.2,i('f1',7),2); pone('pico',i('f1',11)-.2,i('f2'))
     for n in('rompe','huele','caen','maullan'): pone(n)
     pone('miau',i('g1')); pone('viva'); pone('bocina',i('h1'),i('h2')); pone('olas'); pone('fallo',i('h2')); pone('brillo',i('h3')-.2)
     pone('prende',i('s4')-.2); pone('suelta',i('s4')); pone('tiza',i('s5')); return sorted(L)
 def guion_musical(M): # (segundo, capas) y silencios
     i,f=M.ini,M.fin
     return [(0,1.6),(i('a1',5),1.1),(i('a1',13),2.8),(i('a2'),1.4),(i('a2',8),.8),(i('b1'),1.2),(i('b1',12),.7),(i('b2'),1.0),(i('b2',9),1.4),(i('b3'),1.6),(i('c1'),.9),(i('c1',9),1.8),(i('c2'),1.0),(i('c2',7),1.9),
-            (i('d1'),.8),(i('d2'),.5),(i('d3'),1.6),(i('d3',4),2.8),(i('e1'),2.6),(i('e1',8),1.6),(i('e1',14),2.4),(i('e2'),3),(i('e3'),.7),(i('f1'),2.2),(i('f1',7),.8),(i('f1',11),1.5),(i('f2'),.8),(i('f2',3),2.6),(i('f3'),1.4),(i('f3',7),2.0),(i('f3',11),3),
-            (i('g1'),1.2),(i('g1',5),.7),(i('h1'),2.6),(i('h1',2),2.0),(i('h2'),1.6),(i('h2',9),1.0),(i('h3'),.8),(i('h3',2),1.6),(i('s1'),1.8),(i('s1',-1)-.5,2.4),(i('s2'),2.2),(i('s2',3),3),(i('s3'),.9),(i('s4'),1.4),(i('s4',1),3),(i('s5'),1.6),(i('s5',5),2.6),(M.D,3)], \
-           [(f('a1',12)+.02,i('a1',13)-.04),(f('b1',11)+.03,i('b1',12)-.03),(f('c2',6)+.04,i('c2',7)-.03),(f('d2',1)+.03,i('d2',2)+.6),(f('d3',3)+.02,i('d3',4)-.02),(f('f2',2)+.03,i('f2',3)-.03),(f('f3',10)+.03,i('f3',11)-.05),(f('g1',4)+.03,i('g1',5)-.03),(f('g1',10)+.05,f('g1',10)+.55),(f('h3',1)+.05,i('h3',2)-.03),(f('s3')+.04,i('s4')-.03)]
+            (i('d1'),.8),(i('d2'),.5),(i('d3'),1.6),(i('d3',4),2.8),(i('d4'),2.0),(i('d4',3),.8),(i('d4',8),2.6),(i('d5'),1.2),(i('d5',5),1.8),(i('d6'),1.0),(i('d6',6),.7),(i('d7'),1.3),(f('d7')+.16,3),(i('e1',6),1.6),(i('e1',12),2.4),(i('e2'),3),(i('e3'),.7),(i('f1'),2.2),(i('f1',7),.8),(i('f1',11),1.5),(i('f2'),.8),(i('f2',3),2.6),(i('f3'),1.4),(i('f3',7),2.0),(i('f3',11),3),
+            (i('f4'),1.6),(i('f4',6),1.0),(i('g1'),1.2),(i('g1',5),.7),(i('h1'),2.6),(i('h1',2),2.0),(i('h4'),2.2),(i('h2'),1.6),(i('h2',9),1.0),(i('h3'),.8),(i('h3',2),1.6),(i('s1'),1.8),(i('s1',-1)-.5,2.4),(i('s2'),2.2),(i('s2',3),3),(i('s3'),.9),(i('s4'),1.4),(i('s4',1),3),(i('s5'),1.6),(i('s5',5),2.6),(M.D,3)], \
+           [(f('a1',12)+.02,i('a1',13)-.04),(f('b1',11)+.03,i('b1',12)-.03),(f('c2',6)+.04,i('c2',7)-.03),(f('d2',1)+.03,i('d2',2)+.6),(f('d3',3)+.02,i('d3',4)-.02),(f('d4',2)+.05,i('d4',3)-.02),(f('d6',7)+.02,i('d6',9)-.03),(f('d7')+.02,f('d7')+.15),(f('f2',2)+.03,i('f2',3)-.03),(f('f3',10)+.03,i('f3',11)-.05),(f('g1',4)+.03,i('g1',5)-.03),(f('g1',10)+.05,f('g1',10)+.55),(f('h3',1)+.05,i('h3',2)-.03),(f('s3')+.04,i('s4')-.03)]

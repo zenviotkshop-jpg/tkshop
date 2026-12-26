@@ -482,7 +482,7 @@ El guion está en `ep07_escondite/guion.js` y la dirección de la voz en `ep07_e
 
 **Texto para publicarlo:** «¿Tú dónde te esconderías? 🌲👣 #escondite #misterio #historias #animacion»
 
-### «El autobús de las 3:33» (cualquier fecha, ~1 min y 20 s, animado entero)
+### «El autobús de las 3:33» (cualquier fecha, ~1 min y 38 s, versión 2, animado entero)
 
 El canal eligió la idea 31 el 26 de diciembre de 2026 y la cambió: el autobús es una trampa que lleva a la gente a una mina, esclavizada por el **Rey Rata**, y Tuga la salva. Mandó una imagen de un autobús submarino naranja; el nuestro (`ep08_autobus/piezas.js`, clase `Autobus`) tiene esa idea, con periscopio, ojos de buey, hélice y letrero de «3:33», pero es de diseño propio, porque el de la imagen es de una serie. El guion está en `ep08_autobus/guion.js`.
 
@@ -506,7 +506,15 @@ El canal eligió la idea 31 el 26 de diciembre de 2026 y la cambió: el autobús
 >
 > Y entonces, el autobús empezó a bajar.
 >
-> Debajo del pueblo hay una montaña de queso. Y allí estaban todos, encadenados, picando para el Rey Rata.
+> Bajó, y bajó. Hasta la boca de una rata gigante.
+>
+> En la puerta había dos guardaespaldas. Con más músculos que cuello.
+>
+> Uno llevaba tatuado «Amor de madre». El otro, un quesito.
+>
+> Me quitaron la maleta. Me pusieron una cadena. Y me dieron un pico.
+>
+> Dentro había una montaña de queso. Y allí estaban todos, encadenados, picando para el Rey Rata.
 >
 > «¡Más queso!»
 >
@@ -518,9 +526,13 @@ El canal eligió la idea 31 el 26 de diciembre de 2026 y la cambió: el autobús
 >
 > Por ahí salió el olor a queso. Y por ahí entraron... los gatos.
 >
+> Los guardaespaldas se pusieron a llorar. Uno llamó a su madre.
+>
 > El Rey Rata pidió perdón. Pero los gatos no hablan rata.
 >
 > Volvimos todos. Ahora el autobús lo conduce mi abuela. Y va a la playa de verdad.
+>
+> Los guardaespaldas llevan las maletas.
 >
 > Sigue pasando a las tres y treinta y tres. Y yo sigo llegando a las tres y treinta y cuatro.
 >
@@ -528,9 +540,11 @@ El canal eligió la idea 31 el 26 de diciembre de 2026 y la cambió: el autobús
 
 **Por qué cuadra:** la postal lleva siempre la misma letra y una esquina mordida (las escribe una rata); los gatos arañan el suelo porque huelen el queso; el autobús es un submarino porque baja. Todos cambian de pared al picar, y Tuga, por lento, sigue un mes en el mismo agujero: por eso es el único que llega arriba. Por el agujero sale el olor y entran los gatos.
 
+**Versión 2** (27 de diciembre de 2026, pedida por el canal tras ver la primera): la cueva, mucho más inmensa y oscura, que dé mal rollo; el vídeo un poco más largo, con la entrada a la cueva; y ratas guardaespaldas muy fuertes y tatuadas. La mina pasa a 108 bloques de ancho, 58 de alto y 124 de fondo, con cuatro pisos de luces que dan la escala, jaulas, puentes y ojos rojos. La entrada (`boca`) es una cara de rata gigante tallada en la roca. Los guardaespaldas (`MAZAS`) llevan «Amor de madre» y un quesito, y al final lloran y cargan las maletas.
+
 **Se puede reutilizar:** el autobús, los gatos (`gato`), las ratas (`GUARDIA`, `CHOFER`, `REY`) y los sitios de `ep08_autobus/lugares.js`: la **mina de queso**, el **túnel de Tuga** cortado por delante y el **autobús por dentro**. Desde ahora el autobús lo conduce la abuela, con gorra de capitana, y va a la playa.
 
-**El sonido** (`ep08_autobus/fondo.py`): unos 35 sonidos, uno por cada cosa que se nombra o decide la escena; la música se calla antes de «era de cartón», «bajar», «llegó arriba», «los gatos» y «me espera».
+**El sonido** (`ep08_autobus/fondo.py`): unos 45 sonidos, uno por cada cosa que se nombra o decide la escena; la música se calla antes de «era de cartón», «bajar», «llegó arriba», «los gatos» y «me espera».
 
 ## 5. Cómo se hace un episodio
 Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio nuevo, copiar la forma de `ep04_desaparecidos`**, que usa las piezas comunes: `motor/rodaje.js` (cámara, focos, partículas, reparto, bucle de pintado y planos con dos mundos a la vez: `plano(t, fn, {otra, corte})`), `motor/temas.py` (las melodías que vuelven de un vídeo a otro) y `motor/mezcla.py` (tope de los efectos, cuánto suena cada tramo de música con `niveles`, música que se aparta con la voz, silencios, frenos y cinta floja). Así cada episodio solo escribe guion, atrezo, planos y música. `scripts/repasa_musica.py <ep>` mide la mezcla frase a frase, porque aquí no se puede oír.
@@ -606,7 +620,7 @@ Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio 
 
 **El final común** (desde «¿Y el número de la torre?» hasta «lo destapamos») está en `motor/`, con sus planos, su música, sus efectos y la manera de decirlo. En un episodio nuevo:
 - **El de los farolillos es el que se usa ahora** (unos 15 segundos con la pizarra, pedido por el canal el 26 de diciembre de 2026: que al final den más ganas de suscribirse). No dice lo que nos falta, sino lo que se lleva el que mira: cada suscriptor es un farolillo de verdad en el cielo del pueblo, y el siguiente, apagado y con «TÚ» escrito, lo tiene Tuga en las manos. Al decir «suscríbete» se enciende, y sube con los demás. `import {CIERRE_FAROL}` y `...CIERRE_FAROL` en `guion.js`, `**FRASES_FAROL` en `direccion.py`, y los sonidos `prende` y `suelta` como en `ep07_escondite/fondo.py`. **Es una promesa: en cada vídeo tiene que haber tantos farolillos como suscriptores**, y salen solos del número de `motor/canal.json`. Con `invitado` se asoma un personaje del episodio.
-- **La pizarra del cuarto de Turbo** (`motor/cuarto_turbo.js`, pedida por el canal el 26 de diciembre de 2026) cierra ese final: «Y si comentas... saldrás en la pizarra del cuarto de Turbo», y Turbo escribe «TÚ» en amarillo. **También es una promesa:** antes de cada render, poner en `motor/pizarra.json` los nombres de quienes hayan comentado (`{"nombres": ["...", "..."]}`, caben ocho). Los pasa el canal, nunca se inventan, y mejor el nombre de usuario que el nombre real; leerlos antes, por si alguno es una burrada. Con la lista vacía salen la abuela («9 veces») y Bruno («36, 38...»). Suena `tiza`.
+- **La pizarra del cuarto de Turbo** (`motor/cuarto_turbo.js`, pedida por el canal el 26 de diciembre de 2026) cierra ese final: «Y si comentas... saldrás en la pizarra del cuarto de Turbo», y Turbo escribe «TÚ» en amarillo. **También es una promesa:** antes de cada render, poner en `motor/pizarra.json` los nombres de quienes hayan comentado (`{"nombres": ["...", "..."]}`, caben ocho). O un comentario de verdad, pegado como una captura: `{"nombres": [], "comentario": {"de": "@usuario", "dice": "..."}}`; así salió el primero, en «El autobús de las 3:33». Los pasa el canal, nunca se inventan, y mejor el nombre de usuario que el nombre real; leerlos antes, por si alguno es una burrada. Con la lista vacía salen la abuela («9 veces») y Bruno («36, 38...»). Suena `tiza`.
 - **El corto** (10 segundos), el de «Krampus» y «El Comediante»: `import {CIERRE_CORTO} from '../motor/cierre_guion.js'` y `...CIERRE_CORTO` al final de `LINEAS`. El largo (`CIERRE`, 21 segundos) sigue funcionando; los planos y la música se dan cuenta solos de cuál es. La frase del número se escribe sola con el de `motor/canal.json`, así que la voz y el marcador no pueden decir cosas distintas.
 - `main.js`: `piezasCierre(X)` con el atrezo, `cierre(X,{…},CI)` después del último plano, `CI.letra()` y `CI.encima(c)`. Fuera de Navidad hay que darle otra estación (`est`) para que la plaza no salga con nieve y árbol.
 - `direccion.py`: `**FRASES_CORTO` (o `**FRASES_CIERRE` con el largo). `mix.py`: `cierre.prepara(M,FX,PESO)` y `NIV=cierre.musica()`.
