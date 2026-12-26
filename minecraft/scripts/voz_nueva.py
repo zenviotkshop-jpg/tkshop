@@ -25,7 +25,7 @@ def juzga(a):
     sal,t,claves,asr=a; x,sr=sf.read(sal); x=librosa.resample(x if x.ndim==1 else x.mean(1),orig_sr=sr,target_sr=44100); sr=44100; e=np.sqrt(np.convolve(x**2,np.ones(882)/882,'same')); h=np.flatnonzero(e>e.max()*.012); x=x[max(0,h[0]-1300):h[-1]+4400].copy(); n=300; x[:n]*=np.linspace(0,1,n); x[-n:]*=np.linspace(1,0,n); ps=t.split(' '); mal=[]; md0=100*2**(np.median(MN.tono(x,sr,70,600)[1])/12); P=None
     for g in(1.,max(1.,min(1.35,md0/150))): # el reconocedor solo conoce voces de adulto: una aguda se le pasa mas lenta
         P=P or (lambda R:R and [(w,i,[(k,u/g,v/g) for k,u,v in F]) for w,i,F in R])(MN.alinea(x if g==1 else librosa.resample(x,orig_sr=sr,target_sr=int(sr*g)),sr,ps,asr+'/cmusphinx-es-5.2'))
-    r=dict(mal=mal,t=len(x)/sr,x=None,foc=0.,rango=0.,med=md0,falta=0,sobra=0,nat=3.5,ok=P is not None,cl=[],voz=[],voc=[],hab=len(x)/sr)
+    r=dict(mal=mal,t=len(x)/sr,x=None,foc=0.,rango=0.,med=md0,falta=0,sobra=0,nat=3.5,ok=P is not None,cl=[],voz=[],hab=len(x)/sr)
     if P:
         S=MN.silabas(P,x,sr,70,600); al={}; [al.__setitem__(s['i'],max(al.get(s['i'],-99),s['ini'],s['med'],s['fin'])) for s in S if s['ton']]; ot=[v for j,v in al.items() if j not in claves and re.sub(r'\W','',ps[j]).lower() not in MN.ATONAS]; b=np.median(ot) if ot else np.median([s['med'] for s in S])+1; f=[al[j]-b for j in claves if j in al]; m=[s['med'] for s in S]; r['cl']=[(next(s['a'] for s in S if s['i']==j and s['ton']),next(s['b'] for s in S if s['i']==j and s['ton']),float(al[j]-b)) for j in claves if j in al]
         hu=[P[j][2][0][1]-P[j-1][2][-1][2] for j in range(1,len(P))]; fu=[MN.signo(w) in('.','...','!','?',':') for w in ps[:-1]]; co=[MN.signo(w)!='' for w in ps[:-1]]; r.update(foc=float(np.mean(f)) if f else 0.,rango=float(np.ptp(np.percentile(m,[5,95]))),med=float(100*2**(np.median(m)/12)),falta=sum(q<.10 for q,u in zip(hu,fu) if u),sobra=sum(q>.16 for q,u in zip(hu,co) if not u)+sum(q>1.1 for q in hu))
@@ -35,13 +35,13 @@ def juzga(a):
         r['nat']=float(np.mean(Z))
     except ImportError: pass
     c,v=MN.tono(x,sr,70,600)[1:]; r['voz']=c[v][::4]
-    if P: r['voc']=[(float(u),float(v)) for _,_,F in P for k,u,v in F if k in 'aeiou']; r['hab']=len(x)/sr-sum(max(0,P[j][2][0][1]-P[j-1][2][-1][2]-.12) for j in range(1,len(P))) # hab: lo que tarda en decirlo, sin las pausas
+    if P: r['hab']=len(x)/sr-sum(max(0,P[j][2][0][1]-P[j-1][2][-1][2]-.12) for j in range(1,len(P))) # hab: lo que tarda en decirlo, sin las pausas
     if P: x,r['zetas']=zeta.castiza(x,sr,[(k,u,v) for _,_,F in P for k,u,v in F])
     r['x']=(x/np.abs(x).max()*32000).astype(np.int16); return r
 def viste(a): # la talla, el tono y el ritmo del personaje (voces.json), y la palabra importante siempre por encima de las demas ('foco': semitonos)
-    x,cl,v,md,voc,ri=a; x=x/32768.; q=v.get('foco',1.8); sube=[(a_,b_,min(5.,q-k)) for a_,b_,k in cl if q-k>.4]
+    x,cl,v,md,ri=a; x=x/32768.; q=v.get('foco',1.8); sube=[(a_,b_,min(5.,q-k)) for a_,b_,k in cl if q-k>.4]
     if v.get('talla',1)==1 and not v.get('hz') and not sube and ri==1: return a[0]
-    y=talla(x,44100,v.get('talla',1.),v.get('hz') or md,v.get('piso'),v.get('viveza',1.),md=md,sube=sube,ritmo=ri,vocales=voc); return (y/np.abs(y).max()*32000).astype(np.int16)
+    y=talla(x,44100,v.get('talla',1.),v.get('hz') or md,v.get('piso'),v.get('viveza',1.),md=md,sube=sube,ritmo=ri); return (y/np.abs(y).max()*32000).astype(np.int16)
 def nota(r,hz,ideal,p=()): # lo que mas pesa, que se entienda; despues, que las palabras importantes no se caigan: es lo que hace que se siga la historia de oido
     q=[c[2] for c in r['cl']]; cl=float(np.average(np.clip(q,-9,2),weights=p if len(p)==len(q) else None)) if q else 0.; return -1.2*len(r['mal'])-(1.5 if not r['ok'] else 0)+.5*(r['nat']-3.5)+.11*cl+.03*min(r['rango'],16)-.25*r['falta']-.15*r['sobra']-.08*max(0,abs(12*np.log2(r['med']/hz))-1.5)-.9*max(0,np.log2(r['hab']/ideal)+.06)-.5*max(0,-np.log2(r['hab']/ideal)-.35)
 def reparto(ep,T,N,tuga=None,otra=()): # que hay que leer: [linea, texto, palabras marcadas, voz, tomas]
@@ -71,9 +71,9 @@ if __name__=='__main__':
             q[0]['mal']=falla(U[u][1],O[q[1]])
             if B[u] is None and not q[0]['mal']: B[u]=q[0]
     for u in range(len(U)): B[u]=B[u] or min(C[u],key=lambda q:(len(q[0]['mal']) or 9))[0]
-    def ritmo(b,u,v): q=v.get('ritmo',1.); return 1. if q==1 else float(np.clip(q*(b['hab']/(len(re.sub(r'\W','',u[1]))/vel))**.5,1.,q+.12)) # la voz inventada habla despacio: se aprieta, y mas la toma que va mas lenta
+    def ritmo(b,u,v): q=v.get('ritmo',1.); return 1. if q==1 else float(np.clip(q*(b['hab']/(len(re.sub(r'\W','',u[1]))/vel))**.34,1.,q+.08)) # la voz inventada habla despacio: se aprieta, y mas la toma que va mas lenta
     V=json.load(open(VO+'/voces.json')); [v.update(ritmo=float(op('-r',0))) for v in V.values() if op('-r',0) and 'ritmo' in v]; sal=op('-o',sal); md={g:100*2**(np.median(np.concatenate([b['voz'] for b,u in zip(B,U) if u[3]==g]))/12) for g in {u[3] for u in U}}
-    with ProcessPoolExecutor(4) as ex: Y=list(ex.map(viste,[(b['x'],b['cl'],V[u[3]],md[u[3]],b['voc'],ritmo(b,u,V[u[3]])) for b,u in zip(B,U)]))
+    with ProcessPoolExecutor(4) as ex: Y=list(ex.map(viste,[(b['x'],b['cl'],V[u[3]],md[u[3]],ritmo(b,u,V[u[3]])) for b,u in zip(B,U)]))
     for b,y in zip(B,Y): b['x']=y; b['t']=len(y)/44100
     m=np.median([np.sqrt(((b['x']/32768.)**2).mean()) for b in B])
     for (l,t,k,g,R,_),b in zip(U,B): y=b['x']/32768.; X+=[y*m/np.sqrt((y**2).mean()),np.zeros(int(PAUSA*44100))]; print(f"{'OJO ' if b['mal'] or not b['ok'] else '    '}{l:3s} {b['t']:4.1f} s, {b['med']:3.0f} Hz, claves {' '.join(f'{c[2]:+.0f}' for c in b['cl'])}, recorrido {b['rango']:4.1f}, natural {b['nat']:.2f}{', faltan pausas '+str(b['falta']) if b['falta'] else ''}{', pausas de mas '+str(b['sobra']) if b['sobra'] else ''} | {t[:70]} {'<<'+'; '.join(b['mal'])+'>>' if b['mal'] else ''}")

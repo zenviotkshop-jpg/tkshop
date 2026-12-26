@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Hace la voz definitiva: <ep>/voz_original.wav + voz_fonemas.json (los crea fonemas.py) + direccion.py  ->  voz.wav y voz.json
-Uso: interpreta.py <episodio> [-o salida.wav] [-g a1,a2] [-t voz.json] [-f 1.4] [--videojuego]     (-g: solo esas frases, para probar; -t: conserva los tiempos de esa voz, asi no hay que repetir el render; -f: otro tamano de voz, con los mismos tiempos; --videojuego: voz de consola antigua)
+Uso: interpreta.py <episodio> [-o salida.wav] [-g a1,a2] [-t voz.json [-tol .05]] [-f 1.4] [--videojuego]     (-g: solo esas frases, para probar; -t: conserva los tiempos de esa voz, asi no hay que repetir el render; -tol: sin estirar los tramos que se desvien menos que eso, que estirarlos los ensucia: solo se colocan donde empezaban; -f: otro tamano de voz, con los mismos tiempos; --videojuego: voz de consola antigua)
 La grabacion se parte solo donde el narrador calla de verdad; cada tramo pasa entero por la cinta (motor/cinta.py)."""
 import sys,json,os,re,wave,importlib.util,parselmouth,numpy as np; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../motor']; import voz as Z,cinta as C,alinear,manera as MN; from fonemas import sonidos,limpia
 from concurrent.futures import ProcessPoolExecutor
@@ -80,7 +80,7 @@ def uno(i):
             if not foco(z,W,pos,d,GE): break
     for _ in range(3 if REF and 'nota' not in d else 1):
         z,pos=C.tramo(x,sr,W,Ab,Bb,d,F,GE,MEL); T=[(pos(w['a']),pos(w['b'])) for w in W]
-        if REF: du=REF[K0[i+1]-1][1]-REF[K0[i]][0]; r=(T[-1][1]-T[0][0])/du; d['v']*=r if abs(r-1)*du>.0015 else 1
+        if REF: du=REF[K0[i+1]-1][1]-REF[K0[i]][0]; r=(T[-1][1]-T[0][0])/du; d['v']*=r if abs(r-1)*du>.0015 and abs(r-1)>float(op('-tol',0)) else 1
     for r,gd,ret,vv in d.get('coro',()): # el pueblo entero grita: la misma frase con gargantas de otros tamanos
         y,p2=C.tramo(x,sr,W,Ab,Bb,{**d,'v':d['v']*vv},F*r,GE,MEL); o=int((T[0][0]-p2(W[0]['a'])+ret)*sr); n=max(len(z),o+len(y)); z=np.pad(z,(0,n-len(z))); z[max(0,o):o+len(y)]+=y[max(0,-o):]*C.db(gd)
     m=int(.03*sr); z=np.pad(z,(m,m)); z=Z.acaba(z,sr,V['eq']+[(3000,2.2*d['e'],.7)],V['eses'],V.get('compresion',1.),rot=0)
