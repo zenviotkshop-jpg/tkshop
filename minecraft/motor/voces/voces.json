@@ -39,5 +39,15 @@
   "texto": "¡Vecinos! Como alcalde, os prometo que no pasa nada. Absolutamente nada. Y si pasa, yo no he sido. ¡Que nadie toque los dulces!",
   "descripcion": "一位五十多岁的镇长，男声，声音洪亮、自大、官腔十足，夸张滑稽，喜欢演讲。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
   "semilla": 1
+ },
+ "bruno": {
+  "archivo": "bruno.flac",
+  "texto": "¡Uno! ¡Dos! ¡Tres! ¡Treinta y seis! ¡Treinta y ocho! ¡Noventa y nueve! ¡Cien! ¿Y qué había de cenar?",
+  "descripcion": "动画片里的卡通巨人宝宝，像三四岁小孩的声音，奶声奶气，大声数数，玩捉迷藏，每个数字都拖长一点，兴奋又天真。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1,
+  "talla": 0.7,
+  "hz": 112,
+  "ritmo": 0.88,
+  "foco": 1.2
  }
 }

@@ -110,6 +110,7 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
   - **Don Palmo**, el Comediante de verdad: mide un palmo, chaqueta de cuadros, pajarita verde gigante y cuatro pelos. Se quedó flotando en el mar con la gaviota encima.
   - **La gaviota** (`Gaviota` en `motor/vecinos.js`): más alta que él, cejas de juez y ningún sentido del humor. Está posada a su lado cuando Tuga lo descubre, grazna al oírse nombrar, lo ve caer sin moverse y acaba usándolo de boya.
   - **La marioneta** (`motor/comediante.js`): siete metros, buena desde que se quedó sin hilos. Baila breakdance en la verbena; el brazo izquierdo se le suelta y baila por su cuenta.
+  - **Bruno** (`motor/bruno.js`): el bebé gigante del bosque, de setenta años. Se salta el treinta y siete, lleva un nido en la cabeza y se esconde detrás de una farola. Desde «Por mí y por todos», juega con el pueblo.
   Al presentarlos sale un **cromo** con el nombre y la manía («TOMILLO · enemigos: 1 cactus»): `Z.cromo` en `ep06_comediante/main.js`.
 - **Sitios nuevos de «El Comediante»** (`ep06_comediante/lugares.js`, misma petición): la **playa** con muelle, faro, casetas y un castillo de arena que es la torre del Reloj; el **parque de los setos** (una tortuga y una jirafa recortadas, arco de rosas, cerezos); el **mercadillo** con el techo de paraguas; la **fuente** de mosaico con una tortuga de piedra; la **peluquería** (los tres carteles enseñan el mismo corte); y **encima de las nubes**, con el globo de retales. Y la **verbena** de noche (`verbena` y `class Pista`): pista de luces que cambia con el ritmo, bola de espejos colgada de la cruz que movía a la marioneta, escenario con letrero de bombillas, puestos, farolillos y el cactus de Tomillo pinchando la música. El mar se mueve de verdad (`class Mar`). `desdeMar(t)` en `main.js` pone la playa delante del pueblo entero, sin nieve: es otra manera de empezar con todo el pueblo a la vista.
 - **Escenarios ya hechos** (se pueden reutilizar): plaza con torre-reloj (de noche, al atardecer y de día), habitaciones, comedor, balcón del ayuntamiento, bosque nevado, montaña con la cueva arriba, cueva con 43 camitas y cama gigante, interior del saco, campanario, plaza en primavera, verano, otoño e invierno (`plaza(estacion)` en `ep03_uvas/main.js`), comedor de la abuela, clase y playa. En `ep04_desaparecidos/`: calle y obrador de la panadería, mesas largas en la plaza, la Luna y Benidorm. **Y en `ep04_desaparecidos/lugares.js`, los de fuera de la plaza:** casa de Tuga y Turbo (chimenea y tele), su puerta por fuera, colina de los columpios en las cuatro estaciones con el pueblo abajo, lago (helado o en primavera, con embarcadero y barca), callejón con escaleras, despacho del alcalde (corcho, chimenea y su retrato), parada del autobús con muro de carteles, campo de girasoles y viñas con lagar.
@@ -203,33 +204,9 @@ La sopa se come con tapa, las camas están atornilladas y el sol sale cada día 
 
 Cada noche, una cosa enorme apoya la cara en el árbol del bosque y cuenta hasta cien. Por eso hay un banco que parpadea, una farola que estornuda y un buzón que saluda. A Tuga el cien le pilla a mitad de camino. **Primer fotograma:** el monstruo, más alto que la iglesia, de espaldas y tapándose los ojos, y el pueblo entero corriendo. **La cuenta** suena de fondo y sale en pantalla durante medio vídeo: es lo que aguanta al espectador. **El giro:** está jugando al escondite. Lleva cien años, porque los otros niños se fueron a casa y nadie se lo dijo. Y en el escondite hay una norma que se sabe todo el mundo: el último que llega a la pared salva a los demás. En ser el último, a Tuga no le gana nadie. «¡Por mí y por todos mis compañeros!», y el banco, la farola y el buzón vuelven a ser vecinos. **Final cómico:** ahora le toca esconderse a él. Se mete detrás de una farola, y el pueblo entero hace como que no lo ve. **Wow:** el bosque del árbol gigante, con las marcas de cien años contando. **Castigo:** mobiliario urbano.
 
-**Elegida por el canal** (26 de diciembre de 2026), con este desenlace y una condición: al que cuenta se le oye desde el bosque, pero **no se le ve** hasta que Tuga lo encuentra; el primer fotograma de arriba ya no vale. Historia propuesta, a falta de su visto bueno:
+**Elegida por el canal** (26 de diciembre de 2026) y animada en `ep07_escondite/`. Puso una condición: al que cuenta se le oye desde el bosque, pero **no se le ve** hasta que Tuga lo encuentra; el primer fotograma de arriba ya no vale. Ahora el vídeo abre con el pueblo entero de noche, un «¡UNO!» que sacude los tejados y los pájaros que salen del bosque. Está contada en el apartado 4.
 
-> En este pueblo, cuando algo empieza a contar en el bosque... corre a casa. Si llega a cien y sigues en la calle, te conviertes en lo que tengas al lado.
->
-> El alcalde se apoyó en un banco. Ahora se le sientan encima. Y mi amiga Nube, la oveja, es el único buzón con lana.
->
-> Nadie sabe quién cuenta. Los que lo han visto son farolas. Solo sabemos que tiembla el suelo... y que siempre se salta el treinta y siete.
->
-> Mi abuela es la única que no corre. Se queda en la ventana, escuchando. Dice que esa voz le suena.
->
-> Yo soy Tuga, el más lento del pueblo. Anoche iba por el veinte y aún no había doblado la esquina. No llegaba. Así que fui hacia el bosque: allí no hay bancos en los que convertirse.
->
-> Treinta y seis. Treinta y ocho. Noventa y nueve... Cien. Algo enorme me pasó por encima y corrió hacia el pueblo. Y me dejó solo con su árbol.
->
-> Tenía la marca de una frente. Y debajo, escrito a navaja: «Cuenta tú, Bruno. Nosotros nos escondemos». Había seis nombres. El último... era el de mi abuela.
->
-> No estaba cazando. Estaba jugando al escondite. Y llevaba setenta años buscándolos.
->
-> Entonces volvió. Y por fin lo vi: un niño más alto que la iglesia, con las rodillas peladas. Alargó el dedo hacia mí. Pero en el escondite, el último puede salvar a todos. Y a ser el último no me gana nadie. Toqué el árbol. «¡Por mí y por todos mis compañeros!»
->
-> ¡Pop! El banco era el alcalde. ¡Pop! El buzón dijo «bee».
->
-> Mi abuela salió en zapatillas. «Perdona, Bruno. Me llamaron a cenar.»
->
-> Ahora le toca esconderse a él. Lleva tres días detrás de una farola. Lo ve el pueblo entero, pero nadie dice nada. Y cuando contamos... nos saltamos el treinta y siete.
-
-**El gigante:** el canal pidió ver modelos y, antes de verlos, mandó una foto de un bebé enorme, rollizo y enfurruñado: «me gustaría algo así». Así que quien cuenta es **un bebé gigante** (de bloques y con diseño propio, porque el de la foto parece un personaje de película). Tres versiones para elegir en `ep07_escondite/modelos.js` (`G` gruñón, `H` con babero, `I` del bosque; `A`–`F` son los seis niños que se hicieron antes), con las fotos en `ep07_escondite/modelos_para_elegir`. Cuando elija, hay que adaptar la historia: «un niño más alto que la iglesia, con las rodillas peladas» pasa a ser un bebé en pañales, y se salta el treinta y siete porque es muy pequeño.
+**El gigante** es un bebé de setenta años: el canal pidió modelos, mandó una foto de un bebé enorme en pañales («me gustaría algo así») y, de tres versiones (`ep07_escondite/modelos.js`, fotos en `modelos_para_elegir`), eligió **la 3, el del bosque**: musgo, un nido en la cabeza, lágrimas y un pino de sonajero. El diseño es propio, porque el de la foto parece un personaje de película.
 
 **12. El que sobra** *(para ganar suscriptores)*
 > En este pueblo, el marcador dice cuánta gente nos mira. Somos diecisiete. Esta noche... pone dieciocho.
@@ -270,7 +247,7 @@ Es igual que este, pero sin nadie, con luz amarilla y un zumbido. Los sitios vac
 
 **Siguen libres de la lista anterior, en una línea:** el pozo que te contesta con tu voz de mañana; el pueblo con lag, donde todo pasa cinco segundos tarde; el Ratoncito Pérez que deja facturas; la montaña que se despierta si haces ruido a la hora de la siesta; y los vivos que se pasean en ataúd (base real: romería de Santa Marta de Ribarteme, 29 de julio).
 
-**Hecho:** «El Ojeras» (Nochebuena), en `ep02_ojeras/`; «Krampus» (Navidad), en `ep05_krampus/`; y «El Comediante» (28 de diciembre), en `ep06_comediante/`. **Animada, a falta de la voz C:** «Las doce uvas» (Nochevieja), en `ep04_desaparecidos/`. **Descartada:** la primera versión de las uvas, en la que te quedabas de piedra un mes (`ep03_uvas/`); al canal le faltaba misterio y el castigo le parecía poco. Se aprovechan sus piezas: el duelo de miradas con el Reloj, la clase y la playa siguen libres para otra historia.
+**Hecho:** «El Ojeras» (Nochebuena), en `ep02_ojeras/`; «Krampus» (Navidad), en `ep05_krampus/`; «El Comediante» (28 de diciembre), en `ep06_comediante/`; y «Por mí y por todos» (el escondite, vale para cualquier fecha), en `ep07_escondite/`. **Animada, a falta de la voz C:** «Las doce uvas» (Nochevieja), en `ep04_desaparecidos/`. **Descartada:** la primera versión de las uvas, en la que te quedabas de piedra un mes (`ep03_uvas/`); al canal le faltaba misterio y el castigo le parecía poco. Se aprovechan sus piezas: el duelo de miradas con el Reloj, la clase y la playa siguen libres para otra historia.
 
 **Cuando se llegue a los 1.000:** el siguiente vídeo es el de destapar el pueblo nuevo, y tiene que ser una historia, no solo un paseo. Idea: «En este pueblo tapamos una cosa con una lona y nadie se acuerda de cómo se quita»; el candado se abre con la suscripción número 1.000 y el último en soltar la cuerda es Tuga, que se queda colgando y es el primero que lo ve desde arriba. A partir de ahí, las historias pasan en el pueblo nuevo.
 
@@ -458,6 +435,28 @@ Y después, el final común, en corto.
 
 **Texto para publicarlo:** «¿Qué chiste le contarías tú? 🎭😂 #inocentes #humor #historias #animacion»
 
+### «Por mí y por todos» (el escondite, animado entero, ~1 min y medio)
+
+El guion está en `ep07_escondite/guion.js` y la dirección de la voz en `ep07_escondite/direccion.py`. Idea, desenlace y gigante elegidos por el canal (apartado 3, idea 11).
+
+**De qué va:** algo enorme cuenta hasta cien en el bosque. Si te pilla en la calle, te conviertes en lo que tengas al lado: el alcalde es un banco, Nube es un buzón con lana y los que han visto al que cuenta son farolas. Tuga no llega a casa y se esconde detrás de su árbol. Allí lee «Cuenta tú, Bruno. Nosotros nos escondemos» y seis nombres; el último es el de su abuela.
+
+**Que la historia aguante preguntas:**
+- *¿Por qué se salta el treinta y siete?* Es un bebé y no sabe contar bien. Se avisa pronto y vuelve en la última frase.
+- *¿Por qué sigue siendo un bebé setenta años después?* «Los gigantes crecen muy despacio»: se ve con las marcas de altura en el árbol, un centímetro en setenta años.
+- *¿Por qué no corre la abuela?* Le suena la voz: jugaba con él. Se fue a cenar y nadie avisó a Bruno.
+- *¿Por qué Tuga puede salvarlos?* Es la norma del escondite que se sabe todo el mundo: el último salva a los demás, y a ser el último no le gana nadie.
+
+**A Bruno no se le ve hasta «un bebé»** (petición del canal). Antes hay voz, pinos que tiemblan, pájaros, una sombra que pasa por encima de Tuga y dos ojos entre los árboles. El árbol se enseña siempre por detrás hasta que él se ha ido, para que nadie eche de menos al que cuenta.
+
+**Se puede reutilizar:** Bruno (`motor/bruno.js`), los vecinos convertidos en banco, buzón y farola (`motor/cosas.js`) y los sitios de `ep07_escondite/lugares.js`: el **bosque del árbol gigante**, la **calle larga** con la casa de la abuela, la **estación** y la **granja**.
+
+**El sonido** (`ep07_escondite/fondo.py`): cada número de Bruno es un golpe que mueve el bosque. La música se calla antes de «corre», de «era el de mi abuela» y de «un bebé». Son 23 sonidos, casi todos en cuatro momentos (el «¡uno!», el «¡cien!», las pisadas y los «¡pop!»); se probó con 29 y sobraban.
+
+**Al rehacer la voz:** el grito «¡Por mí y por todos!» lleva la toma elegida a mano (`-e f4=4`), porque la que escogía el programa bajaba el tono en «mí».
+
+**Texto para publicarlo:** «¿Tú dónde te esconderías? 🌲👣 #escondite #misterio #historias #animacion»
+
 ## 5. Cómo se hace un episodio
 Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio nuevo, copiar la forma de `ep04_desaparecidos`**, que usa las piezas comunes: `motor/rodaje.js` (cámara, focos, partículas, reparto, bucle de pintado y planos con dos mundos a la vez: `plano(t, fn, {otra, corte})`), `motor/temas.py` (las melodías que vuelven de un vídeo a otro) y `motor/mezcla.py` (tope de los efectos, cuánto suena cada tramo de música con `niveles`, música que se aparta con la voz, silencios, frenos y cinta floja). Así cada episodio solo escribe guion, atrezo, planos y música. `scripts/repasa_musica.py <ep>` mide la mezcla frase a frase, porque aquí no se puede oír.
 1. Guion en `ep02_ojeras/guion.js` (`*` = palabra en verde, `*!` = en rojo, `~no|ria` = censurada desde la barra: se oye y se lee «no», y encima van un pitido y una tira negra). `scripts/texto_voz.sh <ep>` saca el texto limpio para ElevenLabs (`texto_para_la_voz.txt`) y cuenta los caracteres.
@@ -474,7 +473,7 @@ Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio 
      - En `QWEN` tienen que estar `py` (un Python 3.12 con `pip install qwen-tts`), `base` ([Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base)) y `whisper` ([whisper-large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo)). Hacen falta 10 GB de disco y permiso de red para huggingface.co y sus servidores de descarga (cas-bridge.xethub.hf.co, us.aws.cdn.hf.co). Si a `base` le falta `merges.txt`, vale el de VoiceDesign.
      - **El tamaño de Tuga** (`motor/talla.py`, con los números de cada voz en `voces.json`): `talla` encoge la garganta (1.08 = un 8 % más pequeña), `hz` coloca el tono, `piso` no la deja irse a grave, `viveza` exagera la melodía y `foco` son los semitonos que la palabra importante tiene que quedar por encima de las demás. La Tuga de «El Ojeras» era un narrador adulto con la cinta a ×1,30; estas voces ya hablan más agudo, y con la cinta sola acababan chillando. Se probó también a encoger la garganta con un filtro: quedaba robótica.
      - **`actua=0` en `GENERAL`:** esta voz ya actúa sola, así que `interpreta.py` no le toca la melodía ni la velocidad. De `direccion.py` solo salen las palabras que tienen que destacar, las pausas, el volumen y los trucos de cinta (frenar en «lento» o «tarde», acelerar con Turbo). Retocarla más la vuelve robótica.
-     - **Los personajes** tienen cada uno la suya: `NUEVA=dict(voz='tuga',voces={'A':'abuelo','B':'abuela'})` en `direccion.py`, con las letras de `VOCES`. Hechos: `abuelo`, `abuela`, `comediante` y `alcalde`. **Se comprueba que suenan a lo que son** con dos modelos libres, antes de usarlas: `alefiury/wav2vec2-large-xlsr-53-gender-recognition-librispeech` (hombre o mujer) y `laion/clap-htsat-unfused`, al que se le pregunta si es una anciana, un anciano o un niño. La primera abuela tenía el mismo tono que Tuga (180 Hz) y salía hombre al 99 %; la de ahora ronda los 260 Hz, con la garganta un 5 % mayor (`talla` .95 en `voces.json`, para que no parezca una niña), y sale mujer al 99,9 %. Pedir «voz muy aguda» no sirve: salen ratoncitos de más de 400 Hz. Funcionó «成熟女性的中音… 音调自然，不要尖细，不要像小孩».
+     - **Los personajes** tienen cada uno la suya: `NUEVA=dict(voz='tuga',voces={'A':'abuelo','B':'abuela'})` en `direccion.py`, con las letras de `VOCES`. Hechos: `abuelo`, `abuela`, `comediante`, `alcalde` y `bruno` (un crío con garganta de gigante: `talla` 0,70). **Se comprueba que suenan a lo que son** con dos modelos libres, antes de usarlas: `alefiury/wav2vec2-large-xlsr-53-gender-recognition-librispeech` (hombre o mujer) y `laion/clap-htsat-unfused`, al que se le pregunta si es una anciana, un anciano o un niño. La primera abuela tenía el mismo tono que Tuga (180 Hz) y salía hombre al 99 %; la de ahora ronda los 260 Hz, con la garganta un 5 % mayor (`talla` .95 en `voces.json`, para que no parezca una niña), y sale mujer al 99,9 %. Pedir «voz muy aguda» no sirve: salen ratoncitos de más de 400 Hz. Funcionó «成熟女性的中音… 音调自然，不要尖细，不要像小孩».
      - **Para inventar otra voz** (modelo VoiceDesign): la descripción en chino es la que mejor obedece. Con esta frase al final habla con la z de España, y sin ella sesea: «说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音。». Cada semilla da una garganta distinta: hacer muchas y elegir (de más de 40 salieron las cinco que se le mandaron al canal). Las descripciones de niño o de dibujo animado salen demasiado agudas (más de 300 Hz) y se entienden peor; funciona pedir un narrador joven y ponerle después el tamaño de Tuga.
      - Si aun así alguna z sale como s, `motor/zeta.py` la arregla sola: le quita el silbido de los agudos justo en ese sonido.
    - **Las frases se escriben para el oído.** Si una frase solo se entiende leyéndola, no vale. Nada de elipsis («Krampus, a cuatro patas, más» pasó a «Pero Krampus, a cuatro patas, corre más que él»), ni sujetos que haya que adivinar.
