@@ -13,15 +13,20 @@
  },
  "abuelo": {
   "archivo": "abuelo.flac",
-  "texto": "Hijo, los polvorones de tu abuela están secos. Muy secos. Pero eso no se lo digas a nadie, que llevo cincuenta años casado. ¡Y quiero seguir vivo!",
-  "descripcion": "一位七十五岁的西班牙老爷爷，男声，声音沙哑、低沉、慈祥，略微颤抖，说话慢，带着顽皮的幽默。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
-  "semilla": 1
+  "texto": "Cariño... tengo que decirte una cosa. Los polvorones... están secos.",
+  "descripcion": "一位七十五岁的西班牙老头，男声，嗓音干涩沙哑、略带鼻音，老态龙钟，声音发颤，语气委屈又好笑。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1,
+  "ritmo": 1.12
  },
  "abuela": {
   "archivo": "abuela.flac",
-  "texto": "¿Secos? ¿Mis polvorones, secos? Pues mira, llevan treinta años saliendo igual. Y al que no le gusten, que cene aire. ¡Siéntate ahora mismo!",
-  "descripcion": "一位七十岁的西班牙老奶奶，女声，声音温暖、略微沙哑，精明泼辣，说话干脆利落，带讽刺的幽默。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
-  "semilla": 1
+  "texto": "¿Secos? ¿Cómo que secos? ¡Mis polvorones! Llevo treinta años haciéndolos igual. ¡Pues por secos estás aquí!",
+  "descripcion": "一位七十五岁的老奶奶，女声，成熟女性的中音，声音苍老但清楚，明显的老年颤音，慈祥又泼辣，像配音演员演的童话里的外婆。音调自然，不要尖细，不要像小孩，不要男声。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1,
+  "ritmo": 1.06,
+  "talla": 0.95,
+  "hz": 262,
+  "foco": 1.8
  },
  "comediante": {
   "archivo": "comediante.flac",

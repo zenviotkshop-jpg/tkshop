@@ -106,6 +106,12 @@ Petición del canal al ver el primer borrador de «Las doce uvas» (te quedabas 
 - **Trucos nuevos del motor** (salen de «Krampus»): *volverse de caramelo* (`uDul` en `luz.js`: por debajo de esa altura, todo son rayas duras y brillantes; sirve para personas, cadenas y monstruos), *apagón por zonas* (`uCorte`: las luces se apagan de lejos a cerca, casa por casa) y *cadenas de verdad* (`motor/cadena.js`: latigazo, arrastre, colgar y liar).
 - **Volverse de madera** (`uMad` y `uMadN` en `luz.js`): por debajo de esa altura, o a un lado de un plano cualquiera, todo son tablas. Con la boca `titere`, a la gente le sale la raya de la mandíbula.
 - **Un monstruo da miedo por lo que hace antes de salir** (petición del canal, 24 de diciembre de 2026: «no da mucho miedo», «solamente les mete la bolsa y listo»). Lo que se usa en «Krampus»: un ritual que se repite y que el espectador aprende (se apagan las luces, suenan las cadenas, «toc, toc»); una víctima en los primeros 20 segundos que lo hace todo bien y da igual; que rompa el decorado (arranca el tejado, levanta la cama); que persiga a cuatro patas y gane al más rápido del pueblo; y silencio total justo antes de cada golpe. Después de cada susto, un chiste.
+- **El gancho: los primeros cuatro segundos deciden** (petición del canal, 26 de diciembre de 2026: «son los segundos importantes en los que la audiencia decide si verlo o no verlo»). Reglas:
+  - *El primer fotograma ya es imposible.* Nada de plano general que se va acercando: se mira parado, sin sonido y en pequeño, y tiene que dar ganas de saber qué pasa. En los seis vídeos de referencia hay algo absurdo en pantalla antes del medio segundo.
+  - *Una sola frase con todo:* la norma, el monstruo y el castigo. El castigo **se ve**, no se deja para luego.
+  - *Se sigue viendo todo el pueblo* en «En este pueblo», pero desde un sitio inesperado (dentro de una boca, en «Krampus»).
+  - *Un golpe por segundo:* cuatro planos en cuatro segundos, cada uno más grande que el anterior, y el sonido empieza en el fotograma 0.
+- **Nada flota.** Toda cuerda, cadena o hilo tiene dos puntas, y las dos se ven agarradas a algo, apoyadas en el suelo o saliendo del encuadre. Si alguien tira, se ve quién.
 - **Que se entienda a la primera** (petición del canal, 25 de diciembre de 2026: «mucho más intuitivo»). En los primeros diez segundos el narrador dice la norma entera, con su «si pasa esto, te salvas; si no, te pasa esto otro», y la imagen enseña justo lo que dice cada frase, con el personaje grande y de frente. Si algo sube, baja o se acaba, se pinta un medidor o un reloj. Prueba: ver el principio sin sonido y poder contar la norma.
 - **Si en la historia nadie ha visto algo, el espectador tampoco** (petición del canal, 25 de diciembre de 2026). La cara del Comediante no sale hasta que Tuga se atreve a mirarla, y así el misterio aguanta hasta la mitad del vídeo. Mientras tanto se enseña lo que ven los vecinos, que miran al suelo: zapatos, manos y la **sombra** (`motor/sombra.js`), que abre la boca, casi se ríe y la cierra de golpe. Antes de exportar, repasar todos los planos anteriores a la revelación, también el primer y el último fotograma de cada uno.
 - **La cara del monstruo se revisa de cerca** (misma petición) antes de exportar: boca cerrada, a medias y abierta, de frente y de lado. Los dientes, en una pieza limpia, sin sombras encima.
@@ -259,11 +265,11 @@ La sopa se come con tapa, las camas están atornilladas y el sol sale cada día 
 
 **La versión corta (1:36)**, hecha sin gastar créditos cuando el canal dijo que los vídeos eran demasiado largos (`scripts/acorta_uvas.py`). Se quitan frases enteras de la voz ya grabada, siempre donde había un silencio, un cambio de plano y un cambio de música, y se le pone el final corto. Caen lo de la Luna y Benidorm, el columpio que se mueve solo, la mirada del Reloj, la nota y la segunda Nochevieja con las uvas. Se queda la cadena entera: desapareces → huele a pan en la panadería cerrada → a Tuga se le cae una uva → el que ha desaparecido es él, y los demás también están ahí → «¿qué pasa si desapareces otra vez?» → nadie se come la última → vuelven todos menos Turbo, que fue a buscarlo. **La larga** (2:34) sigue estando en la carpeta. Se puede hacer porque cada frase empieza con su plano y su música: otra razón para montar así los siguientes.
 
-### «Krampus» (Navidad, 1:35, animado entero, versión 4)
+### «Krampus» (Navidad, animado entero, versión 5)
 
 **Terminado el 26 de diciembre de 2026** con la voz C de Tuga (`Krampus_FINAL.mp4`); el abuelo y la abuela tienen su propia voz. Cinco frases se reescribieron para que se entiendan de oído: «Krampus, a cuatro patas, más» pasó a «Pero Krampus, a cuatro patas, corre más que él».
 
-> En este pueblo, en Navidad, solo puedes comer tres dulces. Si te comes el cuarto... viene Krampus. Se va la luz. Oyes las cadenas. Y un toc, toc... que suena dentro de él.
+> En este pueblo, si te comes cuatro dulces... viene Krampus, y te convierte en uno. Primero se va la luz. Luego oyes las cadenas. Y un toc, toc... que suena dentro de él.
 >
 > Yo soy Tuga, y mi abuela hace unos polvorones tan secos que llevo tres días con el mismo. Mi abuelo, por no hacerle un feo, se comió cuatro. Krampus le arrancó el tejado, le pegó un lametón... y en tres segundos era de caramelo. De eso hace treinta años, y mi abuela aún le pone el plato.
 >
@@ -279,7 +285,7 @@ La sopa se come con tapa, las camas están atornilladas y el sol sale cada día 
 >
 > ¿Y por qué nunca se come cuatro? Porque la norma también es para él. Y yo colgaba justo encima de su boca, con mi polvorón de tres días. Lo solté. ¡Cuatro! Apretó los labios. Aguantó. Pero los polvorones de mi abuela son tan secos... que se relamió. Y en tres segundos, el de caramelo era él.
 >
-> Salieron todos. El último, mi abuelo. Mi abuela le puso el plato, y él por fin se lo dijo: «Están secos.» «Pues por secos estás aquí.»
+> Salieron todos. El último, mi abuelo. Mi abuela le puso el plato, y él por fin se lo dijo: «Cariño... están secos.» «¿Secos? ¡Pues por secos estás aquí!»
 
 Y después, el final común, en corto.
 
@@ -291,6 +297,11 @@ Y después, el final común, en corto.
 - *¿Por qué salen?* La cáscara de caramelo se rompe a golpes desde dentro. El «¡crac!» llega cuando él ya es de caramelo.
 - *¿Por qué a Tuga no lo convierte?* Lleva tres días con el mismo dulce, así que no llega ni a uno al día. Y quieto parece un adorno.
 - *¿Quién da cariño?* El abuelo, que se comió cuatro por no hacerle un feo a la abuela y vuelve treinta años después para decirle que están secos. Y ella tiene la última palabra: «Pues por secos estás aquí», que además es verdad: lo ha salvado el polvorón.
+
+**Lo que cambió en la versión 5** (el canal, 26 de diciembre de 2026: «los primeros segundos… llame mucho más la atención», la abuela «no parece ni de mujer» y «la cadena está flotando»):
+- *El arranque.* Antes, la norma tardaba 5 segundos y la cara de Krampus no salía hasta el 4,6. Ahora el primer fotograma ya es el pueblo entero visto **desde dentro de su boca**, y en cuatro segundos y una sola frase se ven la norma, el monstruo y el castigo (el vecino acaba de caramelo).
+- *La cadena.* Al agarrarla Tuga, la otra punta se perdía en el aire. Ahora sale de la muñeca de Krampus, que se lleva a Turbo a la espalda, y sigue así al entrar en la montaña.
+- *Las voces de los abuelos,* nuevas (apartado 5, «Los personajes»).
 
 **Las versiones anteriores** están en el historial. En la segunda (commit `4c32b4b`), Krampus te metía en una cesta y te ponía a hacer carbón en una mina: al canal le pareció con poco miedo y con el mismo castigo de siempre. La tercera (`a0844d6`) era esta misma historia en 2:31: el panadero hacía de víctima, y ahora esa escena es la del abuelo, que ya estaba en la historia. Quien pierde a alguien y quien lo recupera son los mismos. Sigue libre la idea de la puerta que huele.
 
@@ -379,7 +390,7 @@ Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio 
      - En `QWEN` tienen que estar `py` (un Python 3.12 con `pip install qwen-tts`), `base` ([Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base)) y `whisper` ([whisper-large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo)). Hacen falta 10 GB de disco y permiso de red para huggingface.co y sus servidores de descarga (cas-bridge.xethub.hf.co, us.aws.cdn.hf.co). Si a `base` le falta `merges.txt`, vale el de VoiceDesign.
      - **El tamaño de Tuga** (`motor/talla.py`, con los números de cada voz en `voces.json`): `talla` encoge la garganta (1.08 = un 8 % más pequeña), `hz` coloca el tono, `piso` no la deja irse a grave, `viveza` exagera la melodía y `foco` son los semitonos que la palabra importante tiene que quedar por encima de las demás. La Tuga de «El Ojeras» era un narrador adulto con la cinta a ×1,30; estas voces ya hablan más agudo, y con la cinta sola acababan chillando. Se probó también a encoger la garganta con un filtro: quedaba robótica.
      - **`actua=0` en `GENERAL`:** esta voz ya actúa sola, así que `interpreta.py` no le toca la melodía ni la velocidad. De `direccion.py` solo salen las palabras que tienen que destacar, las pausas, el volumen y los trucos de cinta (frenar en «lento» o «tarde», acelerar con Turbo). Retocarla más la vuelve robótica.
-     - **Los personajes** tienen cada uno la suya: `NUEVA=dict(voz='tuga',voces={'A':'abuelo','B':'abuela'})` en `direccion.py`, con las letras de `VOCES`. Hechos: `abuelo`, `abuela`, `comediante` y `alcalde`.
+     - **Los personajes** tienen cada uno la suya: `NUEVA=dict(voz='tuga',voces={'A':'abuelo','B':'abuela'})` en `direccion.py`, con las letras de `VOCES`. Hechos: `abuelo`, `abuela`, `comediante` y `alcalde`. **Se comprueba que suenan a lo que son** con dos modelos libres, antes de usarlas: `alefiury/wav2vec2-large-xlsr-53-gender-recognition-librispeech` (hombre o mujer) y `laion/clap-htsat-unfused`, al que se le pregunta si es una anciana, un anciano o un niño. La primera abuela tenía el mismo tono que Tuga (180 Hz) y salía hombre al 99 %; la de ahora ronda los 260 Hz, con la garganta un 5 % mayor (`talla` .95 en `voces.json`, para que no parezca una niña), y sale mujer al 99,9 %. Pedir «voz muy aguda» no sirve: salen ratoncitos de más de 400 Hz. Funcionó «成熟女性的中音… 音调自然，不要尖细，不要像小孩».
      - **Para inventar otra voz** (modelo VoiceDesign): la descripción en chino es la que mejor obedece. Con esta frase al final habla con la z de España, y sin ella sesea: «说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音。». Cada semilla da una garganta distinta: hacer muchas y elegir (de más de 40 salieron las cinco que se le mandaron al canal). Las descripciones de niño o de dibujo animado salen demasiado agudas (más de 300 Hz) y se entienden peor; funciona pedir un narrador joven y ponerle después el tamaño de Tuga.
      - Si aun así alguna z sale como s, `motor/zeta.py` la arregla sola: le quita el silbido de los agudos justo en ese sonido.
    - **Las frases se escriben para el oído.** Si una frase solo se entiende leyéndola, no vale. Nada de elipsis («Krampus, a cuatro patas, más» pasó a «Pero Krampus, a cuatro patas, corre más que él»), ni sujetos que haya que adivinar.
