@@ -49,5 +49,13 @@
   "hz": 112,
   "ritmo": 0.88,
   "foco": 1.2
+ },
+ "nube": {
+  "archivo": "nube.flac",
+  "texto": "¿Ves? Se ha dormido. ¡Abre tú primero! A ti nunca te hice oveja. Tú ya eras mi amigo. Porque con un lobo no juega nadie.",
+  "descripcion": "动画电影里的女孩角色，女声，十二岁，声音明亮清澈、亲切可爱，说话慢而温柔，尾音略带忧伤和孤独。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1,
+  "ritmo": 1.05,
+  "foco": 1.6
  }
 }
