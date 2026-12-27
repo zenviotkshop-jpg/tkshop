@@ -1,0 +1,6 @@
+# El repositorio es publico: los videos de otros canales, su transcripcion y su analisis no se suben nunca
+referencias/
+build/
+node_modules/
+__pycache__/
+*BORRADOR*
