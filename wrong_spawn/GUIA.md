@@ -69,7 +69,7 @@ Lo eligió el canal el 27 de diciembre de 2026, con un vídeo de referencia de 3
 - **Guion:** premisa en diez segundos, un número que sube y un precio cuando llegue al final; detalles concretos («Nine missing cats»), una broma que vuelve y un gesto pequeño (dos golpes en la pared).
 
 ## 7. Ideas para empezar
-El primer vídeo es el de Minecraft (decisión del canal); las seis versiones para elegir están en `IDEAS_MINECRAFT.md`.
+El primer vídeo es el de Minecraft (decisión del canal). Su historia está en `ep01_minecraft/historia.md`; las seis ideas que se barajaron antes, en `IDEAS_MINECRAFT.md`.
 
 1. **What If You Lived in GTA 6?** El juego salió en noviembre de 2026 y se habla de él en todas partes. No eres el protagonista: eres el peatón. Vives en la ciudad donde a cada esquina alguien roba un coche, y tienes que llegar al trabajo.
 2. **What If You Lived in Minecraft?** El sol dura diez minutos, los árboles flotan y tú tienes hambre. ¿Cuánto pesa de verdad un bloque de oro?
