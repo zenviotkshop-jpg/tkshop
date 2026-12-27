@@ -59,6 +59,8 @@ Unas **2.150 palabras** a 165 por minuto, que es el ritmo de la referencia de es
 | 11:30–13:00 | La salida estaba en una frase del principio. Última imagen, sin moraleja |
 
 ## 6. El estilo de animación
+Este estilo es para **la casa del chico** (el principio y el final). El mundo de cada vídeo se hace con el motor 3D de bloques de Tuga (`minecraft/motor`, en su rama).
+
 Lo eligió el canal el 27 de diciembre de 2026, con un vídeo de referencia de 3:20 («What If You Were Born a God in a Human Family?»). Medido en él, no de memoria. Se copia **la manera**, nunca sus personajes, sus decorados ni su historia.
 - **Dibujo:** 2D plano, de piezas articuladas. Cabezas grandes y redondas, ojos de punto, línea gruesa azul marino. Cada uno se reconoce por el pelo y una prenda.
 - **Luz:** azules, turquesas y morados muy saturados, viñeta oscura en los bordes, halos de luz, textura de papel y un pelín de color corrido. Lo mágico va siempre en dorado.
