@@ -1,6 +1,6 @@
 """Inventa las voces del casting de un episodio, en ingles, con Qwen3-TTS VoiceDesign (Apache 2.0). Se ejecuta con el Python que tiene qwen-tts.
 Uso: inventa_voces.py <ep/casting.py> <modelo> <carpeta> <semilla> [papel,papel...]      Escribe <carpeta>/<papel>_<letra>_<semilla>.wav y no repite lo que ya esta."""
-import sys,os,time,warnings; warnings.filterwarnings('ignore'); import torch,soundfile as sf; from inventa_voces_casting import casting
+import sys,os,time,warnings; warnings.filterwarnings('ignore'); import torch,soundfile as sf; from reparto import casting
 if __name__=='__main__':
     from qwen_tts import Qwen3TTSModel
     f,mod,out,sem=sys.argv[1:5]; sem=int(sem); K=casting(f); solo=sys.argv[5].split(',') if len(sys.argv)>5 else K.CASTING; os.makedirs(out,exist_ok=True); torch.set_num_threads(os.cpu_count()); t=time.time(); h=0

@@ -1,6 +1,6 @@
 """Un video corto por papel para elegir voz desde el movil: cada opcion con su letra grande y lo que dice, todas al mismo volumen.
 Uso: video_voces.py <ep/casting.py> <carpeta de tomas con eleccion.json> <carpeta de salida>"""
-import sys,os,json,subprocess,tempfile,html; from concurrent.futures import ThreadPoolExecutor; from inventa_voces_casting import casting
+import sys,os,json,subprocess,tempfile,html; from concurrent.futures import ThreadPoolExecutor; from reparto import casting
 H=os.path.dirname(os.path.abspath(__file__)); COLOR=dict(narrador='#7a4dff',chico='#2e9bff',norm='#3f9d4a',clerigo='#a43bc4',mama='#ff5f8f',aldeanos='#e08a1e')
 JS="const {chromium}=require('playwright'),fs=require('fs');(async()=>{const J=JSON.parse(fs.readFileSync(process.argv[2]));const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});for(const [h,o] of J){await p.setContent(h);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:o})}await b.close()})()"
 def tarjeta(p,c,o,dice,F):

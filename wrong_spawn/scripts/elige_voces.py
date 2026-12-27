@@ -3,7 +3,7 @@ Uso: elige_voces.py <ep/casting.py> <carpeta de tomas> <carpeta con los modelos 
 Mira cuatro cosas: que se entienda (Whisper), el tono medio, si es hombre o mujer, y si parece de la edad pedida (CLAP). El oido final es el del canal."""
 import sys,os,re,glob,json,warnings; warnings.filterwarnings('ignore'); os.environ.setdefault('HF_HUB_DISABLE_XET','1')
 from difflib import SequenceMatcher; import numpy as np,torch,librosa
-from inventa_voces_casting import casting
+from reparto import casting
 NUM={'26':'twenty six','52':'fifty two','12':'twelve','1':'one','1000000':'one million','2':'two'}
 def limpia(t): t=re.sub(r'(?<=\d),(?=\d)','',t.lower()); t=re.sub(r'\d+',lambda m:NUM.get(m[0],m[0]),t.replace('-',' ')); return re.findall(r"[a-z']+",t)
 EDAD={'chico':['a teenage boy talking','an adult man talking','an old man talking','a woman talking'],'viejo':['an old man talking','a teenage boy talking','a young woman talking','a child talking'],'vieja':['an old woman talking','a child talking','a man talking','a young woman talking'],'hombre':['an adult man talking','a child talking','an old man talking','a woman talking'],'mujer':['an adult woman talking','a child talking','a man talking','an old woman talking']}
