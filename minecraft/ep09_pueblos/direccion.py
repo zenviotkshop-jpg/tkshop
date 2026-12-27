@@ -10,7 +10,7 @@ import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__
 RESPIRA='soplo' # el aire se hace en interpreta.py
 FRENOS=()
 FRASES=dict(
- a1=[('!!¡En !!este !!pueblo nos !!mudamos!',dict(fin=1,v=1.0,t=2.2,g=3.0,e=.9,m=1.9,d=.24)),('Y el pueblo nuevo...',dict(fin=1,v=1.04,t=.9,g=.2,e=.1,m=1.55,d=.26)),('lo eliges !!tú.',dict(v=1.0,t=1.6,g=1.2,e=.6,m=1.7,d=.36))],
+ a1=[('!!¡En !!este !!pueblo!',dict(fin=1,v=1.0,t=2.4,g=3.0,e=.9,m=1.9,d=.16)),('¡Nos !!mudamos!',dict(fin=1,v=1.0,t=2.2,g=2.4,e=.8,m=1.8,d=.24)),('¡Y el pueblo nuevo...',dict(fin=1,v=1.04,t=1.0,g=.4,e=.2,m=1.6,d=.24)),('lo eliges !!tú!',dict(v=1.0,t=1.8,g=1.6,e=.6,m=1.75,d=.36))],
  b1=[('Uno: el ^^futurista.',dict(v=1.02,t=1.4,g=.8,e=.4,m=1.65,d=.24)),('Los coches vuelan.',dict(v=1.06,t=1.0,g=.2,e=.1,m=1.6,d=.26)),('Y mi abuela, !!también.',dict(v=1.0,t=1.4,g=.6,e=.3,m=1.7,d=.44))],
  c1=[('Dos: el del ^^desierto.',dict(v=1.02,t=1.4,g=.8,e=.4,m=1.65,d=.24)),('Hace tanto calor...',dict(fin=1,v=1.04,t=.9,g=.0,e=.0,m=1.6,d=.26)),('que Turbo fríe huevos en mi !!caparazón.',dict(v=1.06,t=1.4,g=.6,e=.3,m=1.7,d=.44))],
  d1=[('Tres: el ^^pesquero.',dict(v=1.02,t=1.4,g=.8,e=.4,m=1.65,d=.24)),('Aquí pescas peces.',dict(v=1.06,t=1.0,g=.2,e=.1,m=1.6,d=.28)),('O los peces te pescan a !!ti.',dict(v=1.02,t=1.4,g=.6,e=.3,m=1.7,d=.44))],

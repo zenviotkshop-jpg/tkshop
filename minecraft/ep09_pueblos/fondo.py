@@ -11,7 +11,7 @@ def marcha(): return junta(1.4,[(i*.30,golpe()[:int(SR*.22)],.7) for i in range(
 def buu(): t=T(1.2); return garganta([300,460,420,260],[O_,O_,O_,O_],1.2,.25)*np.sin(np.pi*t/1.2)**.7
 def tic(): t=T(.16); return (np.sin(2*np.pi*880*t)+.4*np.sin(2*np.pi*1760*t))*np.exp(-t*30)
 def fallo(): return junta(1.0,[(0,trompeta(58,.28),1),(.30,trompeta(54,.55),1)])
-EFECTOS=dict(aire=(aire,-12),nave=(nave,-8),cohete=(cohete,-6),freir=(freir,-7),chapuzon=(chapuzon,-6),ronca=(ronca,-4),marcha=(marcha,-7),buu=(buu,-7),tic=(tic,-11),fallo=(fallo,-10),papel=(pagina,-13),susto=(susto,-6),brillo=(brillo,-10))
+EFECTOS=dict(aire=(aire,-12),nave=(nave,-8),cohete=(cohete,-6),freir=(freir,-7),chapuzon=(chapuzon,-6),ronca=(ronca,-4),marcha=(marcha,-3),buu=(buu,-7),tic=(tic,-11),fallo=(fallo,-10),papel=(pagina,-13),susto=(susto,-6),brillo=(brillo,-10))
 def suenan(M): return sorted([(t,n,g) for t,n,g in M.EV if n in EFECTOS])
 def guion_musical(M):
     i,f=M.ini,M.fin; N=[(0,2.2),(i('a1',5),1.2),(i('a1',9),2.4)]

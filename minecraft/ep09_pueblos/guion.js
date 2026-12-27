@@ -1,6 +1,6 @@
 // "Elige el pueblo nuevo" - seis pueblos posibles, con todos vestidos para cada uno; la gente vota en los comentarios (pedido por el canal, 27-12-2026).
 export const LINEAS=[
- ['a1','*!¡En *!este *!pueblo nos *!mudamos! Y el pueblo nuevo... lo eliges *!tú.',.35],
+ ['a1','*!¡En *!este *!pueblo! ¡Nos *!mudamos! ¡Y el pueblo nuevo... lo eliges *!tú!',.35],
  ['b1','Uno: el *futurista. Los coches vuelan. Y mi abuela, *!también.',.40],
  ['c1','Dos: el del *desierto. Hace tanto calor... que Turbo fríe huevos en mi *!caparazón.',.40],
  ['d1','Tres: el *pesquero. Aquí pescas peces. O los peces te pescan a *!ti.',.40],
