@@ -10,7 +10,7 @@ import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__
 RESPIRA='soplo' # el aire se hace en interpreta.py
 FRENOS=()
 FRASES=dict(
- a1=[('En este ^pueblo,',dict(fin=1,v=1.02,t=1.0,g=.6,e=.2,m=1.45,d=.14)),('a las ^^tres ^^y ^^treinta ^^y ^^tres de la noche...',dict(fin=1,v=1.06,t=1.0,g=.4,e=.1,m=1.5,d=.26)),('pasa un !!autobús.',dict(v=1.0,t=1.4,g=1.0,e=.4,m=1.6,alarga=(2,1.15),d=.32))],
+ a1=[('!!¡En !!este !!pueblo!',dict(fin=1,v=1.0,t=2.2,g=3.0,e=.9,m=1.9,d=.16)),('¡A las ^^tres ^^y ^^treinta ^^y ^^tres de la noche...',dict(fin=1,v=1.06,t=1.0,g=.4,e=.1,m=1.5,d=.26)),('pasa un !!autobús!',dict(v=1.0,t=1.8,g=2.0,e=.7,m=1.75,alarga=(2,1.15),d=.32))],
  a2=[('Te lleva al ^^mejor día de tu vida.',dict(v=1.06,t=1.3,g=.6,e=.3,m=1.6,d=.32)),('Y nadie se ha !!bajado.',dict(v=.98,t=.8,g=-.2,e=-.1,m=1.5,alarga=(4,1.2),d=.44))],
  b1=[('Se subió el ^^alcalde.',dict(r=(0,-28),v=1.10,t=1.1,g=.2,e=.1,m=1.5,d=.20)),('Se subió la ^^pescadera.',dict(v=1.10,t=1.2,g=.4,e=.2,m=1.5,d=.26)),('Y hace un año...',dict(fin=1,v=.98,t=.6,g=-.8,e=-.3,d=.32)),('mi !!abuela.',dict(v=.94,t=.8,g=-.2,e=-.2,m=1.55,alarga=(1,1.2),d=.44))],
  b2=[('Todos mandan la misma ^postal:',dict(fin=1,r=(0,-28),v=1.08,t=1.0,g=.2,e=.1,m=1.5,d=.22)),('«Estoy genial.',dict(v=1.08,t=1.4,g=.6,e=.3,m=1.6,d=.20)),('No ^^vengáis».',dict(v=1.02,t=1.0,g=.2,e=.1,m=1.6,d=.28)),('Con la misma ^letra.',dict(v=1.04,t=.8,g=-.4,e=-.1,m=1.5,d=.26)),('Y una esquina !!mordida.',dict(v=1.0,t=1.0,g=.4,e=.1,m=1.6,d=.38))],

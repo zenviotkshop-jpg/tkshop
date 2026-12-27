@@ -2,7 +2,7 @@
 // Pistas: la postal (misma letra, esquina mordida: la escribe una rata), los gatos que arañan el suelo (huelen el queso) y el periscopio (un autobus que baja). Tuga salva a todos por lento: es el unico que no cambia de agujero.
 import {CIERRE_FAROL} from '../motor/cierre_guion.js';
 export const LINEAS=[
- ['a1','En este *pueblo, a las *tres *y *treinta *y *tres de la noche... pasa un *!autobús.',.30],
+ ['a1','*!¡En *!este *!pueblo! ¡A las *tres *y *treinta *y *tres de la noche... pasa un *!autobús!',.30],
  ['a2','Te lleva al *mejor día de tu vida. Y nadie se ha *!bajado.',.45],
  ['b1','Se subió el *alcalde. Se subió la *pescadera. Y hace un año... mi *!abuela.',.40],
  ['b2','Todos mandan la misma *postal: «Estoy genial. No *vengáis». Con la misma *letra. Y una esquina *!mordida.',.35],

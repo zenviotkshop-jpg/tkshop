@@ -486,7 +486,7 @@ El guion está en `ep07_escondite/guion.js` y la dirección de la voz en `ep07_e
 
 El canal eligió la idea 31 el 26 de diciembre de 2026 y la cambió: el autobús es una trampa que lleva a la gente a una mina, esclavizada por el **Rey Rata**, y Tuga la salva. Mandó una imagen de un autobús submarino naranja; el nuestro (`ep08_autobus/piezas.js`, clase `Autobus`) tiene esa idea, con periscopio, ojos de buey, hélice y letrero de «3:33», pero es de diseño propio, porque el de la imagen es de una serie. El guion está en `ep08_autobus/guion.js`.
 
-> En este pueblo, a las tres y treinta y tres de la noche... pasa un autobús.
+> ¡En este pueblo! ¡A las tres y treinta y tres de la noche... pasa un autobús!
 >
 > Te lleva al mejor día de tu vida. Y nadie se ha bajado.
 >
@@ -539,6 +539,8 @@ El canal eligió la idea 31 el 26 de diciembre de 2026 y la cambió: el autobús
 > Pero ahora... me espera.
 
 **Por qué cuadra:** la postal lleva siempre la misma letra y una esquina mordida (las escribe una rata); los gatos arañan el suelo porque huelen el queso; el autobús es un submarino porque baja. Todos cambian de pared al picar, y Tuga, por lento, sigue un mes en el mismo agujero: por eso es el único que llega arriba. Por el agujero sale el olor y entran los gatos.
+
+**El principio, gritado** (pedido por el canal el 27 de diciembre de 2026: «1000 veces más enérgico»): en el guion, «¡En este pueblo!» va con exclamaciones, que es lo que hace que la voz C grite de verdad; en `direccion.py`, `!!¡En !!este !!pueblo!` con `t=2.2,g=3.0,e=.9`; de seis tomas, la que empieza más aguda (`-e a1=0`). Pasa de 167 a 329 Hz. La bocina y el motor del primer segundo bajan a la mitad para no taparla. En los próximos vídeos, empezar así.
 
 **Versión 2** (27 de diciembre de 2026, pedida por el canal tras ver la primera): la cueva, mucho más inmensa y oscura, que dé mal rollo; el vídeo un poco más largo, con la entrada a la cueva; y ratas guardaespaldas muy fuertes y tatuadas. La mina pasa a 108 bloques de ancho, 58 de alto y 124 de fondo, con cuatro pisos de luces que dan la escala, jaulas, puentes y ojos rojos. La entrada (`boca`) es una cara de rata gigante tallada en la roca. Los guardaespaldas (`MAZAS`) llevan «Amor de madre» y un quesito, y al final lloran y cargan las maletas.
 
