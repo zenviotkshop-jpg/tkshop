@@ -30,6 +30,10 @@ EFECTOS=dict(cencerro=(cence2,-8),campanon=(campanon,-7),garras=(garras_,-9),ali
 def suenan(M):
     i=M.ini; ev=[(t,n,g) for t,n,g in M.EV if n in EFECTOS]; fuera=('prende','suelta','tiza')
     L=[x for x in ev if x[1] not in fuera and x[0]<i('s1')-.2]
+    # solo los justos: los que se repiten, unicamente donde cuentan algo
+    donde=dict(susto=('a2','e2','g3','h1'),aliento=('a2','e2','g3','j1'),cling=('c1','g2','j2'),garras=('a3','b1'),pasitos=('g1','h2'),aspas=(),ruge=('a1',),ronca=('d3','j4'),tictac=('h2',))
+    dentro=lambda t,l:i(l)-.25<=t<=M.fin(l)+.3
+    L=[x for x in L if x[1] not in donde or any(dentro(x[0],l) for l in donde[x[1]])]
     L+=[x for x in ev if x[1]=='suelta' and x[0]>=i('s4')][:1] or [(i('s4'),'suelta',1)]
     L+=[x for x in ev if x[1]=='prende' and x[0]>=i('s4')-.2][:1]+[x for x in ev if x[1]=='tiza' and x[0]>=i('s5')][:1]; return sorted(L)
 def guion_musical(M): # (segundo, capas) y silencios

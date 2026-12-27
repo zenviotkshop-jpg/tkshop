@@ -1,5 +1,5 @@
 """Direccion de la voz de «Los ojos del monstruo»: misterio y bromas alternados; de la plaza en adelante, cada vez mas cerca y mas tierno. Las frases estan en texto.py."""
-GENERAL=dict(actua=0.,v=1.0,m=1.3,techo=9,garganta=0,grave=1,blando=1,volumen=1.,cresta=9.,aire=.54,entrada=.12,baile=0)
+GENERAL=dict(actua=0.,v=1.035,m=1.3,techo=9,garganta=0,grave=1,blando=1,volumen=1.,cresta=9.,aire=.54,entrada=.12,baile=0)
 NUEVA=dict(voz='tuga',voces={'O':'nube','L':'alcalde','P':'comediante'})
 VOCES=dict(
  N=dict(f=1.0,eq=[(200,-2.2,1.0),(400,-0.6,1.0),(800,2.2,1.0),(1600,0.9,1.0),(3200,2.0,1.0),(6400,-4.5,1.0),(10000,-2.1)],eses=-13,compresion=1.25),   # Tuga 
