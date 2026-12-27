@@ -1,6 +1,6 @@
 # Wrong Spawn: vídeos largos de YouTube en inglés
 
-Apartado abierto el 27 de diciembre de 2026. Canal nuevo, aparte de Tuga y de la serie de TikTok Shop: vídeos en **inglés**, horizontales, de unos **16 minutos**, para YouTube y para monetizar.
+Apartado abierto el 27 de diciembre de 2026. Canal nuevo, aparte de Tuga y de la serie de TikTok Shop: vídeos en **inglés**, horizontales, de unos **13 minutos** (al principio eran 16; lo cambió el canal el mismo día), para YouTube y para monetizar.
 
 ## 1. El nicho
 **«What if you lived in…?»** Alguien en pijama se despierta cada vez en un mundo que no es el suyo y tiene que vivir allí: videojuegos (Minecraft, GTA 6) y épocas de la historia (la prehistoria, los tiempos de Jesús).
@@ -19,6 +19,7 @@ Todo sale de `perfil/`, dibujado aquí en vector: es nuestro, y el personaje se 
 - `personaje.js`: el protagonista (cara, busto y cama). Se le reconoce por el **antifaz morado de dormir subido a la frente**, con los ojos cerrados encima de los suyos abiertos como platos, el pelo de recién levantado y el pijama de rayas. No se lo quita nunca, vaya donde vaya.
 - `mundos.js`: los cuatro mundos del banner. Ninguno copia logos, personajes ni texturas de los juegos.
 - `node perfil/render.cjs <carpeta> [perfil_a perfil_b perfil_c banner]` los saca otra vez.
+- **Ya puestos en el canal** por el usuario (27 de diciembre de 2026).
 - **Foto:** tres opciones (1080×1080, pensadas para el recorte en círculo). A, los cuatro mundos detrás; B, media cara dibujada y media en cubos; C, fondo amarillo y grito.
 - **Banner:** `WrongSpawn_banner.png` (2560×1440). Nombre y personaje caben en los 1546×423 px del centro, que es lo que se ve en el móvil.
 
@@ -35,7 +36,7 @@ Buscado el 27 de diciembre de 2026. Las páginas oficiales de YouTube no se abre
 ## 4. De un vídeo que pasa el usuario a uno nuestro
 De la referencia se copia **por qué funciona**, no lo que dice ni lo que se ve.
 1. **Llega el vídeo**, subido a la conversación. Con un enlace solo no basta: YouTube está cerrado en la red de este entorno.
-2. `python3 scripts/analiza.py <vídeo> <nombre>`: cortes, ritmo, volumen, palabras por minuto, transcripción y hojas de fotogramas. Se queda en `referencias/`, que **no se sube a git** porque el repositorio es público.
+2. `python3 scripts/analiza.py <vídeo> <nombre>` (con `--recorte` si es una grabación de pantalla con marco): cortes, ritmo, volumen, palabras por minuto, transcripción y hojas de fotogramas. Se queda en `referencias/`, que **no se sube a git** porque el repositorio es público.
 3. **Ficha:** qué promete en los 10 primeros segundos, cada cuánto pasa algo nuevo, qué pregunta deja abierta en cada capítulo, cuándo aflojan.
 4. **Idea y título nuestros**, y tres miniaturas para elegir **antes** de escribir: si el título no da ganas, el vídeo no se hace.
 5. **Documentación.** En los de historia, cada dato con su fuente, en `epNN/fuentes.md`. En los de juegos, las reglas de verdad del juego.
@@ -44,24 +45,32 @@ De la referencia se copia **por qué funciona**, no lo que dice ni lo que se ve.
 8. **Voz, animación, mezcla y montaje.** La voz inglesa se elige oyendo varias. El modelo libre de la línea de Tuga (Qwen3-TTS, licencia Apache 2.0) no gasta créditos de ElevenLabs; está en `minecraft/`, en la rama de esa línea.
 9. **Al subirlo:** título, descripción con el aviso de «not an official product», capítulos, miniatura y la casilla de contenido hecho con IA cuando toque.
 
-## 5. Los 16 minutos
-Unas **2.500 palabras** a 160 por minuto (el revisor acepta de 15 a 17,5 minutos). Es un punto de partida, no una plantilla: el orden cambia en cada vídeo, y en eso se nota que no están hechos en serie.
+## 5. Los 13 minutos
+Unas **2.150 palabras** a 165 por minuto, que es el ritmo de la referencia de estilo (el revisor acepta de 12 a 14,5 minutos), y unos **240 planos**. Es un punto de partida, no una plantilla: el orden cambia en cada vídeo, y en eso se nota que no están hechos en serie.
 
 | Minuto | Qué pasa |
 |---|---|
-| 0:00–0:30 | Se despierta. En dos frases, dónde está y qué lo va a matar. Sin saludo ni intro |
-| 0:30–2:00 | El primer error, por pensar como alguien de hoy. Se ve la regla del sitio |
-| 2:00–5:00 | Primer día: comer, beber, no morirse. Algo que ha visto al llegar aún no se explica |
-| 5:00–8:00 | Primera noche. Aparece un personaje al que coger cariño |
-| 8:00–12:00 | Ya sabe vivir allí, y sale el problema de verdad: una decisión sin opción buena |
-| 12:00–15:00 | Todo lo que ha aprendido, a la vez. Vuelve lo del minuto 2 y se entiende |
-| 15:00–16:00 | ¿Se quedaría a vivir? Cierra los ojos… y se oye el siguiente mundo |
+| 0:00–0:10 | La premisa, en tres frases cortas. Sin saludo ni intro |
+| 0:10–1:15 | La regla, lo que cuesta y el marcador en pantalla |
+| 1:15–4:00 | Lo divertido de vivir allí. Se planta la broma que se repite y el gesto que hará llorar |
+| 4:00–6:30 | El primer precio de verdad. El marcador ya no hace gracia |
+| 6:30–9:00 | Alguien pide algo que no se puede dar |
+| 9:00–11:30 | El marcador llega al límite: una decisión sin opción buena |
+| 11:30–13:00 | La salida estaba en una frase del principio. Última imagen, sin moraleja |
 
-- Algo nuevo a la vista cada pocos segundos, y una pregunta abierta siempre.
-- El **despertar** y el **sonido del siguiente mundo** son la firma del canal; lo demás cambia.
-- Es una historia, no una lista de curiosidades: los datos salen porque le hacen falta para sobrevivir.
+## 6. El estilo de animación
+Lo eligió el canal el 27 de diciembre de 2026, con un vídeo de referencia de 3:20 («What If You Were Born a God in a Human Family?»). Medido en él, no de memoria. Se copia **la manera**, nunca sus personajes, sus decorados ni su historia.
+- **Dibujo:** 2D plano, de piezas articuladas. Cabezas grandes y redondas, ojos de punto, línea gruesa azul marino. Cada uno se reconoce por el pelo y una prenda.
+- **Luz:** azules, turquesas y morados muy saturados, viñeta oscura en los bordes, halos de luz, textura de papel y un pelín de color corrido. Lo mágico va siempre en dorado.
+- **Ritmo:** 63 planos en 200 segundos, uno cada **3,2 s**. Dentro del plano siempre se mueve algo, y la cámara se acerca despacio. Muchos decorados se repiten con otra luz.
+- **Marcador fijo arriba a la derecha** («412 OF 10,000»): dice en todo momento cuánto falta. Es lo que hace que la gente se quede.
+- **Rótulos** cortos en una caja oscura de esquinas redondas: edades, cifras y los diálogos. No hay subtítulos de todo.
+- **Voz:** en segunda persona y en presente («You're born a god»), a **167 palabras por minuto** y casi sin pausas. Frases de **6 palabras** de media, 14 la más larga.
+- **Guion:** premisa en diez segundos, un número que sube y un precio cuando llegue al final; detalles concretos («Nine missing cats»), una broma que vuelve y un gesto pequeño (dos golpes en la pared).
 
-## 6. Ideas para empezar
+## 7. Ideas para empezar
+El primer vídeo es el de Minecraft (decisión del canal); las seis versiones para elegir están en `IDEAS_MINECRAFT.md`.
+
 1. **What If You Lived in GTA 6?** El juego salió en noviembre de 2026 y se habla de él en todas partes. No eres el protagonista: eres el peatón. Vives en la ciudad donde a cada esquina alguien roba un coche, y tienes que llegar al trabajo.
 2. **What If You Lived in Minecraft?** El sol dura diez minutos, los árboles flotan y tú tienes hambre. ¿Cuánto pesa de verdad un bloque de oro?
 3. **What If You Lived 20,000 Years Ago?** Mamuts, frío y un grupo de treinta personas que decide si te da de comer.

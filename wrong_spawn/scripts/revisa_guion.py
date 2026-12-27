@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Revisa un guion antes de grabar nada: cuanto va a durar, si se parece demasiado a una referencia y si repite frases de otros episodios.
-Uso: revisa_guion.py <ep/guion.md> [--ppm 160] [--min 15] [--max 17.5]
+Uso: revisa_guion.py <ep/guion.md> [--ppm 165] [--min 12] [--max 14.5]
 Formato: '## titulo' abre cada capitulo; lo que va entre [corchetes] es lo que se ve y no cuenta; lo demas es lo que se dice.
 Acaba con error si la duracion no entra o si hay frases copiadas."""
 import sys,re,os,glob,argparse,unicodedata
@@ -18,7 +18,7 @@ def iguales(p,otro): # frases del guion que estan tal cual en el otro texto, jun
         else: i+=1
     return o
 def main():
-    a=argparse.ArgumentParser(); a.add_argument('guion'); a.add_argument('--ppm',type=float,default=160); a.add_argument('--min',type=float,default=15); a.add_argument('--max',type=float,default=17.5); a=a.parse_args()
+    a=argparse.ArgumentParser(); a.add_argument('guion'); a.add_argument('--ppm',type=float,default=165); a.add_argument('--min',type=float,default=12); a.add_argument('--max',type=float,default=14.5); a=a.parse_args()
     t=open(a.guion,encoding='utf-8').read(); mal=0; caps=re.split(r'^## +',t,flags=re.M)[1:]; total=0
     if not caps: sys.exit("El guion no tiene capitulos: cada uno empieza con '## titulo'")
     for c in caps:
