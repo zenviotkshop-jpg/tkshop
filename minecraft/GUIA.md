@@ -25,7 +25,7 @@ El canal pasó dos vídeos que le gustan bastante, los dos de la misma cuenta: u
 - **Subtítulo de una palabra,** con color fijo para lo que importa (en el de los espejos, azul para «espejo» y amarillo para «ayer»).
 - **El final vuelve a una imagen del principio,** ya con otro sentido. Sin moraleja.
 
-Duran el doble de lo que pide el canal para los nuestros (minuto y medio), así que se copia la manera de contar, no la duración.
+Duran casi 3 minutos, que es el máximo de los nuestros desde el 27 de diciembre.
 
 ### La fórmula común
 1. **Segundo 0:** «En este pueblo…» + una norma absurda contada como si fuera normal. Sin saludo ni presentación.
@@ -56,7 +56,9 @@ El mundo puede ser absurdo, pero cumple sus propias reglas. Antes de animar nada
 5. **¿Cómo ha llegado cada personaje a cada sitio?** Entre plano y plano nadie se teletransporta, y los objetos tampoco.
 6. **¿A quién se le coge cariño, y con qué gesto concreto?** Un detalle pequeño que se repite al final vale más que un discurso.
 
-### Minuto y medio como mucho, y la historia bien trabada
+### Lo que la historia necesite, hasta 3 minutos, y bien trabada
+**Desde el 27 de diciembre de 2026 los vídeos pueden durar hasta 3 minutos**, porque la voz ya no gasta créditos («pueden durar todo lo que necesites»). El tiempo de más es para que cada paso se vea y para coger cariño a los personajes, no para rellenar: cada frase añade una pista, un chiste o un giro. Lo que sigue se escribió con el límite antiguo de minuto y medio; lo de trabar la historia sigue valiendo.
+
 Petición del canal al ver el tercer borrador de «Krampus» (2:31): los vídeos eran demasiado largos y las historias, menos elaboradas que las de sus referencias. Releídas las seis palabra por palabra, lo que hacen es esto:
 1. **Una sola idea por vídeo,** y todo sale de ella. Si una escena se puede quitar sin que se note, sobra. Mejor pocas cosas que se explican unas a otras que muchas sueltas.
 2. **Frases enteras y encadenadas:** «porque», «así que», «entonces». No una lista de frases de tres palabras: cada una empuja a la siguiente, y con menos palabras se cuenta más.
@@ -553,8 +555,10 @@ El canal pasó un vídeo en inglés, de 173 s y estilo Roblox, y pidió coger la
 - **Qué tiene la idea de partida:** un gigante te hace elegir entre dos puertas; todos cogen la buena y vuelven con su deseo y un «regalo» atado. El regalo es un sedal. El amigo vuelve raro, por la noche se ven los hilos, y quien abre la mala descubre que el gigante lo mueve un niño viejo y ahora le toca a él. **Por qué engancha:** una elección que el espectador también hace, un regalo inocente que luego da miedo y una regla («de ahí no vuelve nadie») que resulta ser verdad por otro motivo.
 - **Lo nuestro:** el gigante es el **faro del pueblo**, las puertas son **conchas** (dorada y negra), el regalo es una **pulsera que es un anzuelo** y la víctima, Sardina, la pescadera (la pescadora pescada). Turbo es el que vuelve sonriendo demasiado.
 - **El final, propio y sin escalofrío suelto:** el faro pasa a ser Tuga, pero todo le llega tarde, y el hambre le llegaría el jueves. Le da tiempo a soltarlos a todos, los niños lo usan de tobogán... y hoy es jueves.
+- **Versión larga** (la buena; el canal pidió más tiempo tras ver la de 1:25). Lo que se añade: la pulsera no sale, el cartel de **Nico** (abrió la negra hace trescientos años y es el niño viejo del final), Turbo ya no se ríe de los chistes, las tijeras de la abuela que se rompen, la noche sin dormir con los ojos del faro en la ventana, las carreras en las que Turbo siempre esperaba (por eso Tuga abre la negra), el caracol, el estornudo que lanza a tres vecinos y un desenlace entero.
+- **El desenlace:** el hambre llega el jueves, la mano agarra a Turbo y la abuela sale con la bandeja: «¿Pero a este niño le habéis dado de cenar?». Nadie se lo había preguntado en trescientos años. Doce polvorones después, los hilos se sueltan solos. Nico sopla 312 velas y Tuga le sube la cena al faro cada jueves (sale el lunes).
 - **Coherencia:** Turbo y Tuga son gemelos, pero Tuga salió del huevo **un** día tarde; por eso cumple al día siguiente.
-- **Piezas reutilizables:** `faro.js` (`Faro` articulado, con bufanda y párpados de Tuga si `tuga:1`; `Concha`; `Hilos`), `lugares.js` (`cala`, `torre` por dentro y `ojos`, el cuarto de las dos ventanas).
+- **Piezas reutilizables:** `faro.js` (`Faro` articulado, con bufanda y párpados de Tuga si `tuga:1`; `Concha`; `Hilos`), `lugares.js` (`cala`, `torre` por dentro `ojos`, el cuarto de las dos ventanas, y `dormi`, el cuarto de los hermanos). En `main.js`: cama, cartel de «Se busca», tijeras, meta, caracol, bandeja de polvorones y tarta de 312 velas.
 
 ## 5. Cómo se hace un episodio
 Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio nuevo, copiar la forma de `ep04_desaparecidos`**, que usa las piezas comunes: `motor/rodaje.js` (cámara, focos, partículas, reparto, bucle de pintado y planos con dos mundos a la vez: `plano(t, fn, {otra, corte})`), `motor/temas.py` (las melodías que vuelven de un vídeo a otro) y `motor/mezcla.py` (tope de los efectos, cuánto suena cada tramo de música con `niveles`, música que se aparta con la voz, silencios, frenos y cinta floja). Así cada episodio solo escribe guion, atrezo, planos y música. `scripts/repasa_musica.py <ep>` mide la mezcla frase a frase, porque aquí no se puede oír.
