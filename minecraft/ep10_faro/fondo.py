@@ -27,12 +27,13 @@ def nam(): return junta(1.0,[(0,golpe(),1),(0,mordisco(),1),(.12,crac(),.8)])
 def corte(): return junta(.6,[(0,tic(1.5),1),(.05,tic(1.1),1),(.07,np.sin(2*np.pi*np.cumsum(620*np.exp(-T(.4)*3))/SR)*np.exp(-T(.4)*9),.7)])
 def escupe(): return junta(1.3,[(0,soplo(.18,300,4500),1),(.04,gulp(),1),(.16,boing(),.7),(.62,golpe(),.6)])
 def tripasg(): return junta(2.0,[(0,tripas(1.1),1),(.65,tripas(1.3),1)])
-EFECTOS=dict(levanta=(levanta,-5),paso_g=(pasog,-3),golpe=(golpe,-3),maravilla=(maravilla,-11),puertona=(puertona,-4),timbre=(brillo,-10),cling=(brillo,-9),juguete=(brillo,-10),cuerda=(cuerda,-9),susto=(susto,-2),latigo=(latigo,-5),chilla=(chilla,-7),nam=(nam,-2),aplauso=(aplauso,-13),chirrido=(chirr,-13),tripas_g=(tripasg,-2),corte=(corte,-8),escupe=(escupe,-5),viva=(vitores,-11),desliza=(desliza,-8),tictac=(tictac,-10),viento=(ventisca,-12),olas=(olas,-10),ruge=(ruge,-6),fallo=(fallo,-11),prende=(prende,-9),suelta=(suelta,-7),tiza=(tizas,-9))
+EFECTOS=dict(levanta=(levanta,-9),paso_g=(pasog,-3),golpe=(golpe,-1),maravilla=(maravilla,-11),puertona=(puertona,-4),timbre=(brillo,-10),cling=(brillo,-9),juguete=(brillo,-10),cuerda=(cuerda,-9),susto=(susto,-2),latigo=(latigo,-5),chilla=(chilla,-7),nam=(nam,-5),aplauso=(aplauso,-13),chirrido=(chirr,-13),tripas_g=(tripasg,-4),corte=(corte,-8),escupe=(escupe,-5),viva=(vitores,-11),desliza=(desliza,-9),tictac=(tictac,-10),viento=(ventisca,-12),olas=(olas,-10),ruge=(ruge,-6),fallo=(fallo,-11),prende=(prende,-9),suelta=(suelta,-7),tiza=(tizas,-9))
 def suenan(M):
     i=M.ini; L=[]; ev=[(t,n,g) for t,n,g in M.EV if n in EFECTOS]
     for n in EFECTOS:
-        if n not in('prende','suelta','tiza','tictac','olas','viva','puertona'): L+=[x for x in ev if x[1]==n and x[0]<i('s1')-.2]
+        if n not in('prende','suelta','tiza','tictac','olas','viva','puertona','aplauso','chirrido','viento','juguete','paso_g','cuerda','corte','susto'): L+=[x for x in ev if x[1]==n and x[0]<i('s1')-.2]
     L+=[x for x in ev if x[1] in('viva','puertona') and x[0]<i('s1')-.2]
+    for n,a,m in(('paso_g','a1',1),('cuerda','d2',1),('corte','h3',3),('susto','d2',1),('susto','e3',1)): L+=[x for x in ev if x[1]==n and x[0]>=i(a)-.3][:m]
     L+=[(i('s4')-.0,'suelta',1)] if not any(x[1]=='suelta' for x in ev) else [x for x in ev if x[1]=='suelta' and x[0]>=i('s4')][:1]
     L+=[x for x in ev if x[1]=='prende' and x[0]>=i('s4')-.2][:1]+[x for x in ev if x[1]=='tiza' and x[0]>=i('s5')][:1]; return sorted(L)
 def guion_musical(M): # (segundo, capas) y silencios

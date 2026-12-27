@@ -62,11 +62,11 @@ def viste(a): # la talla, el tono y el ritmo del personaje (voces.json), y la pa
     y=talla(x,44100,v.get('talla',1.),v.get('hz') or md,v.get('piso'),v.get('viveza',1.),md=md,sube=sube,ritmo=ri); return (y/np.abs(y).max()*32000).astype(np.int16)
 def nota(r,hz,ideal,p=()): # lo que mas pesa, que se entienda; despues, que las palabras importantes no se caigan: es lo que hace que se siga la historia de oido
     q=[c[2] for c in r['cl']]; cl=float(np.average(np.clip(q,-9,2),weights=p if len(p)==len(q) else None)) if q else 0.; return -1.2*len(r['mal'])-(1.5 if not r['ok'] else 0)+.5*(r['nat']-3.5)+.11*cl+.03*min(r['rango'],16)-.25*r['falta']-.15*r['sobra']-.12*r.get('graves',0)-.08*max(0,abs(12*np.log2(r['med']/hz))-1.5)-.9*max(0,np.log2(r['hab']/ideal)+.06)-.5*max(0,-np.log2(r['hab']/ideal)-.35)
-def reparto(ep,T,N,tuga=None,otra=()): # que hay que leer: [linea, texto, palabras marcadas, voz, tomas]
+def reparto(ep,T,N,tuga=None,otra=[]): # que hay que leer: [linea, texto, palabras marcadas, voz, tomas]
     L=alinear.guion(ep); sp=importlib.util.spec_from_file_location('d',f'{ep}/direccion.py'); D=importlib.util.module_from_spec(sp); sp.loader.exec_module(D); C=getattr(D,'NUEVA',{}); tuga=tuga or C.get('voz','tuga'); V=json.load(open(VO+'/voces.json')); U=[]
     for l in L:
         for v,t,k in trozos(l,D.FRASES):
-            d=t; [d:=d.replace(a,b) for a,b in C.get('dice',{}).items()]; g=C.get('voces',{}).get(v,tuga) if v and v!='N' else tuga; h=hashlib.md5(f'{g}|{V[g]["texto"]}|{d}'.encode()).hexdigest()[:8]; n=N+(N if l[0] in otra else 0)
+            d=t; [d:=d.replace(a,b) for a,b in C.get('dice',{}).items()]; g=C.get('voces',{}).get(v,tuga) if v and v!='N' else tuga; h=hashlib.md5(f'{g}|{V[g]["texto"]}|{d}'.encode()).hexdigest()[:8]; n=N+N*otra.count(l[0])
             U.append((l[0],t,k,g,[dict(sal=f'{os.path.abspath(T)}/{l[0]}_{h}_{s}.wav',texto=t,dice=d,ref=f'{VO}/{V[g]["archivo"]}',ref_texto=V[g]['texto'],semilla=s+1) for s in range(n)],fuerza(D.FRASES,l[0],t) if l[0] in D.FRASES else []))
     return U
 if __name__=='__main__':
