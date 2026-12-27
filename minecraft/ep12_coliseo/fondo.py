@@ -39,7 +39,7 @@ def suenan(M):
     i=M.ini; ev=[(t,n,g) for t,n,g in M.EV if n in EFECTOS]; fuera=('prende','suelta','tiza')
     L=[x for x in ev if x[1] not in fuera and x[0]<i('s1')-.2]
     # solo los justos: los que se repiten, unicamente donde cuentan algo
-    donde=dict(publico=('a1','d1','l2'),viento=('a4','b4'),pasitos=('b2',),aliento=('e2','h3'),cruje=('c1',),cae=('c2','f2'),toc=(),polea=(),puf=('a3','k1'),brillo=('a4','i3','j1'),susto=('d3','e2'),arena=('e1',),temblor=('a1','e1','g1'))
+    donde=dict(publico=('a1','d1','l2'),viento=('a4',),pasitos=(),llora=(),revela=(),aliento=('e2','h3'),cruje=('c1',),cae=('c2',),toc=(),polea=(),puf=('a3','k1'),brillo=('i3','j1'),susto=('d3','e2'),arena=('e1',),temblor=('a1','e1','g1'))
     dentro=lambda t,l:i(l)-.25<=t<=M.fin(l)+.3
     L=[x for x in L if x[1] not in donde or any(dentro(x[0],l) for l in donde[x[1]])]
     L+=[x for x in ev if x[1]=='suelta' and x[0]>=i('s4')][:1] or [(i('s4'),'suelta',1)]
