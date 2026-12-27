@@ -1,0 +1,35 @@
+// El faro que se pone de pie, las dos conchas gigantes y los hilos. Unidades: bloques; origen del faro, entre los pies (de pie mide unos 36).
+import * as THREE from 'three';
+const gr=(...m)=>{const g=new THREE.Group();g.add(...m);return g},V3=(...a)=>new THREE.Vector3(...a);
+export class Faro{constructor(E){const c=E.cub,mt=E.mt,BL=mt([.86,.83,.78],{fill:.2}),RO=mt([.70,.07,.06],{fill:.2}),ME=mt([.13,.15,.24],{fill:.24,bl:.5}),LA=mt([.80,.48,.10],{fill:.25,bl:.4}),PI=mt([.36,.36,.46],{fill:.2}),PI2=mt([.26,.27,.36],{fill:.2}),AL=mt([.12,.36,.18],{fill:.2}),NG=mt([.02,.02,.05],{fill:.1,rim:[0,0,0]}),DI=mt([.95,.92,.80],{fill:.35});
+ this.luzM=mt([1,.80,.30],{em:1.7,fill:1,rim:[0,0,0]});const g=this.g=new THREE.Group(),cad=this.cad=gr();cad.position.y=11.4;g.add(cad);
+ const pierna=s=>{const k=gr(c(3.0,6.0,3.2,PI2,0,-3,0),c(3.6,1.6,3.8,PI,0,-5.4,0),c(3.7,.5,3.9,AL,0,-4.4,0),c(4.6,1.6,5.8,PI,0,-6.9,.9),c(4.8,.4,6.0,AL,0,-6.1,.9),...[-1.5,0,1.5].map(x=>c(1.2,1.1,1.2,PI2,x,-7.1,4.1)));k.position.y=-3.8;const h=gr(c(3.2,4.4,3.4,PI,0,-2,0),k);h.position.set(s*2.7,0,0);cad.add(h);return{h,k}};this.pi=pierna(1);this.pd=pierna(-1);
+ const t=this.tor=gr();cad.add(t);for(let i=0;i<7;i++){const w=8.6-i*.42;t.add(c(w,2.06,w,i&1?RO:BL,0,.8+i*2,0),c(w*.72,2.07,w+1.0,i&1?RO:BL,0,.8+i*2,0),c(w+1.0,2.07,w*.72,i&1?RO:BL,0,.8+i*2,0))}for(const[y,x]of[[5,1.2],[9,-1.1]])t.add(c(1.3,1.7,.3,ME,x,y,4.75-y*.10),c(.9,1.3,.34,this.luzM,x,y,4.78-y*.10));t.add(c(2.2,3.0,.3,LA,0,1.2,4.85),c(1.7,2.7,.4,mt([.30,.14,.05],{fill:.2}),0,1.1,4.87));
+ t.add(c(9.4,.7,9.4,ME,0,14.4,0));for(const s of[-1,1]){t.add(c(9.4,.16,.16,ME,0,16.0,s*4.6),c(.16,.16,9.4,ME,s*4.6,16.0,0));for(let i=0;i<7;i++)t.add(c(.14,1.5,.14,ME,-4.6+i*1.53,15.3,s*4.6))}
+ const cb=this.cab=gr();cb.position.y=14.8;t.add(cb);cb.add(c(6.8,7.6,6.4,BL,0,3.8,0),c(6.0,7.6,7.2,BL,0,3.8,0),c(7.6,.6,7.6,ME,0,7.7,0));[[8.2,1.0,8.1],[6.8,1.1,9.1],[5.0,1.1,10.1],[3.0,1.0,11.0]].forEach(([w,h,y])=>cb.add(c(w,h,w,RO,0,y,0)));cb.add(c(.5,2.0,.5,ME,0,12.3,0),c(1.1,1.1,1.1,LA,0,13.4,0));
+ // los ojos: dos ventanas redondas con marco de laton y cruceta; parpados que bajan
+ this.par=[];this.vid=[];this.cru=[];for(const s of[-1,1]){const e=gr();e.position.set(s*1.72,4.9,3.62);cb.add(e);for(let i=0;i<16;i++){const a=i/16*6.283;e.add(c(.62,.62,.5,LA,Math.cos(a)*1.42,Math.sin(a)*1.42,.05))}e.add(c(2.5,1.7,.14,NG,0,0,-.02),c(1.7,2.5,.14,NG,0,0,-.02));const v=gr(c(2.3,1.5,.1,this.luzM,0,0,.06),c(1.5,2.3,.1,this.luzM,0,0,.06));e.add(v);this.vid.push(v);const q=gr(c(.16,2.5,.12,ME,0,0,.16),c(2.5,.16,.12,ME,0,0,.16));e.add(q);this.cru.push(q);const p=c(2.9,2.7,.34,BL,0,2.7,.28);e.add(p);this.par.push(p)}
+ // la boca: un porton con dientes
+ cb.add(c(4.6,1.7,.3,NG,0,1.35,3.62));for(let i=0;i<6;i++)cb.add(c(.52,.55,.3,DI,-1.75+i*.70,1.95,3.80));const m=this.man=gr(c(5.0,.7,.8,LA,0,0,3.7),...[0,1,2,3,4,5].map(i=>c(.52,.55,.3,DI,-1.75+i*.70,.55,3.86)));m.position.y=.55;cb.add(m);cb.add(c(5.2,.34,.6,LA,0,2.35,3.75));
+ // bigotes de algas
+ cb.add(...[-3,-2.2,2.3,3.1].map((x,i)=>c(.5,2.2+i%2,.3,AL,x,6.7-(i%2)*.5,3.75)));
+ // la bufanda de Tuga, para cuando el faro es el
+ const B1=mt([.86,.10,.08],{fill:.25}),B2=mt([1,.72,.08],{fill:.25});this.buf=gr(...[...Array(8)].flatMap((_,i)=>[c(1.15,1.7,8.4,i&1?B2:B1,-4.0+i*1.15,-.1,0)]),...[...Array(4)].map((_,i)=>c(2.0,1.3,.7,i&1?B2:B1,2.4,-1.6-i*1.3,4.5)));cb.add(this.buf);
+ const brazo=s=>{const vig=(L)=>[c(1.1,L,1.1,ME,0,-L/2,0),...[...Array(4)].map((_,i)=>c(1.5,.35,1.5,LA,0,-.8-i*L/4,0))],dd=[];const ma=gr(c(2.8,1.9,1.1,ME,0,-.9,0));for(let i=0;i<4;i++){const f2=gr(c(.46,2.2,.46,ME,0,-1.1,0),c(.5,.4,.9,LA,0,-2.2,.3)),punta=new THREE.Object3D();punta.position.set(0,-2.3,.6);f2.add(punta);f2.position.y=-2.1;const f1=gr(c(.56,2.2,.56,ME,0,-1.05,0),c(.7,.5,.7,LA,0,-2.1,0),f2);f1.position.set(-1.1+i*.74,-1.7,0);ma.add(f1);dd.push({f1,f2,punta})}
+  ma.position.y=-7;const e=gr(...vig(7),c(1.8,1.8,1.8,LA,0,0,0),ma);e.position.y=-7.4;const h=gr(...vig(7.4),c(2.6,2.6,2.6,PI,0,0,0),e);h.position.set(s*5.0,12.6,0);t.add(h);return{h,e,ma,dd}};this.bi=brazo(1);this.bd=brazo(-1);
+ this.pose({})}
+ // bi/bd: [x,z,codo,muneca,dedos]; ag: 0 de pie, 1 agachado; cab [x,y,z]; ojo: 0 cerrado..1 abierto; boca 0..1; luz; tuga: es Tuga
+ pose(o={}){const a=o.ag||0,f=(p,s)=>{p.h.rotation.set(-1.75*a,0,s*.10*a);p.k.rotation.x=2.6*a};f(this.pi,1);f(this.pd,-1);this.cad.position.y=11.4-a*6.2+(o.y||0);this.tor.rotation.set(o.inc||0,o.giro||0,o.lad||0);const[x,y,z]=o.cab||[0,0,0];this.cab.rotation.set(x,y,z);const p=o.ojo??1;this.par.forEach(m=>{m.position.y=1.38+1.45*p;m.scale.y=Math.max(.06,1-p*.95)*1.02;m.position.y=1.42-1.42*(1-p)+(1-(1-p))*.1});this.man.position.y=.55-(o.boca||0)*.55;this.buf.visible=!!o.tuga;this.luzM.uniforms.uEm.value=1.7*(o.luz??1);
+  for(const n of['bi','bd']){const s=n==='bi'?1:-1,[q=0,w=.12,e=.15,m=0,d=.3]=o[n]||[],b=this[n];b.h.rotation.set(q,0,s*w,'YXZ');b.e.rotation.x=-e;b.ma.rotation.x=m;b.dd.forEach(({f1,f2},i)=>{f1.rotation.set(-d*.7,0,(i-1.5)*.13);f2.rotation.x=-d})}return this}
+ en(x,y,z,ry=0,s=1){this.g.visible=true;this.g.position.set(x,y,z);this.g.rotation.y=ry;this.g.scale.setScalar(s);return this}
+ dedo(k){this.g.updateMatrixWorld(true);const b=k<4?this.bi:this.bd;return b.dd[k%4].punta.getWorldPosition(V3())}
+ ojos(){this.g.updateMatrixWorld(true);return this.vid.map(v=>v.getWorldPosition(V3()))}}
+// una concha: base y tapa por celdas; ab: 0 cerrada..1.3
+export class Concha{constructor(E,A,B,IN,emis=0){const c=E.cub,m1=E.mt(A,{fill:.22,bl:.5}),m2=E.mt(B,{fill:.22}),mi=E.mt(IN,{fill:.2,em:emis,rim:[0,0,0]}),DI=E.mt([.96,.93,.84],{fill:.4});const q=.6;this.g=gr();this.tapa=gr();this.die=[];const base=gr();this.g.add(base,this.tapa);base.position.y=this.tapa.position.y=1.25;
+ for(let i=-5;i<=5;i++)for(let k=0;k<9;k++){const x=i*q,z=k*q+.3,r=(x/3.2)**2+((z-2.6)/2.8)**2;if(r>1.02)continue;const h=1.35*Math.sqrt(Math.max(.04,1-r*.92))*(i&1?.84:1.04)+.12,M=i&1?m2:m1;base.add(c(q*1.02,h,q*1.02,M,x,-h/2-.05,z),c(q,.1,q,mi,x,0,z));this.tapa.add(c(q*1.02,h,q*1.02,M,x,h/2+.05,z),c(q,.1,q,mi,x,0,z));if(r>.62&&z>1.8){const d=gr(c(.34,.62,.34,DI,0,-.31,0),c(.18,.36,.18,DI,0,-.76,0));d.position.set(x,0,z);this.tapa.add(d);const e=gr(c(.34,.62,.34,DI,0,.31,0),c(.18,.36,.18,DI,0,.76,0));e.position.set(x+.3,0,z);base.add(e);this.die.push(d,e)}}
+ for(const s of[-1,1])base.add(c(1.4,.9,.8,m2,s*1.1,-.2,.1));this.abre(0)}
+ abre(a,di=0){this.tapa.rotation.x=-a;this.die.forEach(d=>d.visible=!!di);return this}
+ en(x,y,z,ry=0,s=1){this.g.visible=true;this.g.position.set(x,y,z);this.g.rotation.set(0,ry,0);this.g.scale.setScalar(s);return this}}
+export class Hilos{constructor(E,n=44){const m=E.mt([1,.55,.10],{em:1.5,fill:1,rim:[0,0,0]});this.g=gr();this.h=[...Array(n)].map(()=>{const b=E.cub(1,1,1,m);b.userData.sinSombra=1;this.g.add(b);return b});this.n=0}
+ cero(){this.n=0;this.h.forEach(b=>b.visible=false);this.g.visible=true}
+ de(a,b,w=.05){const o=this.h[this.n++];if(!o)return;const d=b.clone().sub(a);o.visible=true;o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(V3(0,1,0),d.clone().normalize());o.scale.set(w,d.length(),w)}}

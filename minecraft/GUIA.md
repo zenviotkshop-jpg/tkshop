@@ -548,6 +548,14 @@ El canal eligió la idea 31 el 26 de diciembre de 2026 y la cambió: el autobús
 
 **El sonido** (`ep08_autobus/fondo.py`): unos 45 sonidos, uno por cada cosa que se nombra o decide la escena; la música se calla antes de «era de cartón», «bajar», «llegó arriba», «los gatos» y «me espera».
 
+### «El faro» (`ep10_faro/`, 27 de diciembre de 2026, cualquier fecha)
+El canal pasó un vídeo en inglés, de 173 s y estilo Roblox, y pidió coger la idea y cambiar personajes, sitio, estilo y poco más, con el final de siempre.
+- **Qué tiene la idea de partida:** un gigante te hace elegir entre dos puertas; todos cogen la buena y vuelven con su deseo y un «regalo» atado. El regalo es un sedal. El amigo vuelve raro, por la noche se ven los hilos, y quien abre la mala descubre que el gigante lo mueve un niño viejo y ahora le toca a él. **Por qué engancha:** una elección que el espectador también hace, un regalo inocente que luego da miedo y una regla («de ahí no vuelve nadie») que resulta ser verdad por otro motivo.
+- **Lo nuestro:** el gigante es el **faro del pueblo**, las puertas son **conchas** (dorada y negra), el regalo es una **pulsera que es un anzuelo** y la víctima, Sardina, la pescadera (la pescadora pescada). Turbo es el que vuelve sonriendo demasiado.
+- **El final, propio y sin escalofrío suelto:** el faro pasa a ser Tuga, pero todo le llega tarde, y el hambre le llegaría el jueves. Le da tiempo a soltarlos a todos, los niños lo usan de tobogán... y hoy es jueves.
+- **Coherencia:** Turbo y Tuga son gemelos, pero Tuga salió del huevo **un** día tarde; por eso cumple al día siguiente.
+- **Piezas reutilizables:** `faro.js` (`Faro` articulado, con bufanda y párpados de Tuga si `tuga:1`; `Concha`; `Hilos`), `lugares.js` (`cala`, `torre` por dentro y `ojos`, el cuarto de las dos ventanas).
+
 ## 5. Cómo se hace un episodio
 Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio nuevo, copiar la forma de `ep04_desaparecidos`**, que usa las piezas comunes: `motor/rodaje.js` (cámara, focos, partículas, reparto, bucle de pintado y planos con dos mundos a la vez: `plano(t, fn, {otra, corte})`), `motor/temas.py` (las melodías que vuelven de un vídeo a otro) y `motor/mezcla.py` (tope de los efectos, cuánto suena cada tramo de música con `niveles`, música que se aparta con la voz, silencios, frenos y cinta floja). Así cada episodio solo escribe guion, atrezo, planos y música. `scripts/repasa_musica.py <ep>` mide la mezcla frase a frase, porque aquí no se puede oír.
 1. Guion en `ep02_ojeras/guion.js` (`*` = palabra en verde, `*!` = en rojo, `~no|ria` = censurada desde la barra: se oye y se lee «no», y encima van un pitido y una tira negra). `scripts/texto_voz.sh <ep>` saca el texto limpio para ElevenLabs (`texto_para_la_voz.txt`) y cuenta los caracteres.

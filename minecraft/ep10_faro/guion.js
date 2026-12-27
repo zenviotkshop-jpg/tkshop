@@ -1,0 +1,25 @@
+// "El faro" - parte de la idea de un video que paso el canal (un gigante te hace elegir entre dos puertas; el regalo es un sedal y quien abre la mala acaba siendo el gigante). Personajes, sitio, chistes y final son de Tuga.
+import {CIERRE_FAROL} from '../motor/cierre_guion.js';
+export const LINEAS=[
+ ['a1','*!¡En *!este *!pueblo! ¡Cuando cumples *doce años... el *faro se pone de *!pie!',.35],
+ ['a2','Te pone delante dos *conchas. La *dorada te da lo que pidas. De la *!negra... no ha vuelto *nadie.',.35],
+ ['a3','Así que todos eligen la *dorada. Y vuelven con su *deseo... y una *!pulsera.',.40],
+ ['b1','Mi abuela pidió unos *dientes nuevos. El alcalde, un sombrero más *!alto.',.40],
+ ['c1','Yo soy *Tuga. Turbo y yo somos *gemelos. Pero yo salí del huevo un día *!tarde.',.40],
+ ['c2','Así que a él le tocó *primero. Pidió zapatillas con *luces. Y volvió... sonriendo *!demasiado.',.45],
+ ['d1','Esa noche se levantó sin *despertarse. Y no era el *!único.',.40],
+ ['d2','Entonces salió la *luna. Y vi los *!hilos. De cada *pulsera... a los dedos del *!faro.',.45],
+ ['e1','Tiró de uno. Y pescó... a la *!pescadera.',.40],
+ ['e2','La concha dorada se *abrió. Y tenía *!dientes.',.60],
+ ['e3','No eran *pulseras. Eran *!anzuelos.',.55],
+ ['f1','Al día siguiente cumplía *yo. *!«¡Elige!», dijo el faro. Y elegí la *!negra.',.45],
+ ['g1','Dentro había una *escalera. Subía, y subía, y *subía. Tardé tres *!horas.',.40],
+ ['g2','Arriba había dos ventanas *redondas. Eran los *!ojos del faro.',.45],
+ ['g3','Y en una silla, un niño *viejísimo, atado a mil *hilos. *«Por fin. Te toca a *!ti.»',.50],
+ ['h1','De la negra no vuelve nadie... porque el faro pasas a ser *!tú. Y el faro tiene *!hambre.',.45],
+ ['h2','Pero a mí todo me llega *tarde. El hambre me llegaría el *!jueves.',.40],
+ ['h3','Así que los solté a *todos. Uno a uno. Y la concha escupió a la *!pescadera.',.45],
+ ['i1','Ahora el faro soy *!yo. Los niños lo usan de *tobogán.',.40],
+ ['i2','Solo hay un *problema. Que hoy... es *!jueves.',1.0],
+ ...CIERRE_FAROL,
+];
