@@ -632,3 +632,13 @@ Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio 
 `motor/` es común a todos los episodios: `texturas.js`, `mundo.js` (bloques), `luz.js`, `pueblo.js` (plaza, reloj, día/noche), `valle.js` (el pueblo entero, con el parque y la calle de los dulces), `personajes.js` (reparto y expresiones), `ojeras.js` y `krampus.js` (los monstruos), `cadena.js` (cadenas de eslabones), `post.js` (cámara, color y sepia), `contador.js` (el marcador), `pueblo_nuevo.js` (el pueblo de la meta, su lona, la raja y el cartel), `censura.js` (cubos, cinta y rayos de luz), `cierre_guion.js`, `cierre.js` y `cierre.py` (el final común), `montaje.js` (tiempos y subtítulos) y `sonido.py` (instrumentos y efectos).
 
 El episodio 1 conserva sus propios `hoja.sh` y `render_final.sh`.
+
+### «Elige el pueblo nuevo» (`ep09_pueblos/`, 27 de diciembre de 2026)
+
+Vídeo corto de votación: seis pueblos posibles y la gente vota por número en los comentarios. No es una historia: cada pueblo tiene una vista entera, un chiste y su cartel con el número.
+
+1. Futurista (coches que vuelan, la abuela con cohete) · 2. Desierto (Turbo fríe huevos en el caparazón) · 3. Pesquero (el pez pesca a Tuga) · 4. Medieval (el dragón que ronca) · 5. Selva (Tuga, en el metro 1 de la escalera) · 6. Terror (la abuela persigue a los fantasmas).
+
+- `pueblos.js`: los seis decorados, cada uno con su plaza libre para los personajes. El que gane se puede ampliar desde aquí.
+- `trajes.js`: Tuga, Turbo y la abuela vestidos para cada pueblo. Tuga lleva siempre su bufanda de rayas, para que se le reconozca. Los vecinos llevan un sombrero de cada sitio.
+- La votación dibujada (`Z.enc`) y el cartel con número (`Z.car`) valen para otras encuestas.
