@@ -570,6 +570,16 @@ El canal pasó otro vídeo en inglés (178 s, estilo Roblox) y pidió «haz lo m
 - **Sitios nuevos** (`lugares.js`): el **cuarto de Tuga** visto desde la calle, la **plaza de la campana** con la escalera larga, la **terraza del molino** con el pueblo a los pies y los **tejados** con bombillas.
 - **Piezas reutilizables** (`piezas.js`): `NUBE` y `LOBO` (de pie), `oveja` del prado (con lo que llevaba el vecino), `gallina`, `gallinero`, `campana`, `aspas`, `zarpa`, `manos`. En `main.js`: `mons(abierto)` pone la vista del monstruo (sepia dentro de un ojo) y `Z.par` cierra los párpados de Tuga. Voz `nube` en `motor/voces/`.
 
+### «El coliseo» (`ep12_coliseo/`, 27 de diciembre de 2026, cualquier fecha)
+Parte de la idea de un vídeo que pasó el canal (al morir apareces en una carrera contra la Muerte, y la Muerte resulta ser el padre del protagonista). De aquel vídeo quedan la norma, el «No ganes», el sitio con tu nombre, las huellas que pasan la meta y la revelación. Lo de aquí:
+- **Por qué tiene que ser Tuga:** es el más lento, y su padre, el más rápido, iba siempre a su paso («un, dos, un, dos»). Por eso la Muerte no lo persigue: camina a su paso.
+- **La pista:** la bufanda. Tuga la lleva desde el primer vídeo; aquí se sabe que su padre se llevó una igual, y asoma por debajo de la capucha.
+- **La salida:** la norma habla de ganar y de perder, pero no de empatar. Cruzan la meta de la mano y a la vez, así que no pierde nadie y vuelven todos.
+- **El remate:** la abuela lava la túnica a noventa grados, encoge y ahora la Muerte es una gallina. Gana todo el mundo menos Tuga, que empata.
+- **Sitios nuevos:** el Coliseo (`lugares.js`, con la grada hasta las nubes, el foso de pompas y la calle del pueblo al otro lado de la meta) y la calle del cole con la polea de la abuela.
+- **Piezas para otros vídeos:** `muerte.js` (gigante articulada con capucha vacía y arena), `piezas.js` (el padre, gladiador, pirata, lavadora, pompas de jabón, caparazón suelto y la gallina con túnica) y la voz `padre` en `motor/voces/`.
+- **El padre de Tuga** queda vivo y en el pueblo a partir de este vídeo.
+
 ## 5. Cómo se hace un episodio
 Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio nuevo, copiar la forma de `ep04_desaparecidos`**, que usa las piezas comunes: `motor/rodaje.js` (cámara, focos, partículas, reparto, bucle de pintado y planos con dos mundos a la vez: `plano(t, fn, {otra, corte})`), `motor/temas.py` (las melodías que vuelven de un vídeo a otro) y `motor/mezcla.py` (tope de los efectos, cuánto suena cada tramo de música con `niveles`, música que se aparta con la voz, silencios, frenos y cinta floja). Así cada episodio solo escribe guion, atrezo, planos y música. `scripts/repasa_musica.py <ep>` mide la mezcla frase a frase, porque aquí no se puede oír.
 1. Guion en `ep02_ojeras/guion.js` (`*` = palabra en verde, `*!` = en rojo, `~no|ria` = censurada desde la barra: se oye y se lee «no», y encima van un pitido y una tira negra). `scripts/texto_voz.sh <ep>` saca el texto limpio para ElevenLabs (`texto_para_la_voz.txt`) y cuenta los caracteres.
