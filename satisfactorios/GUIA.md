@@ -118,7 +118,7 @@ del canal no es un personaje, sino el acabado: fondo oscuro, materiales reales e
 
 ## 5. Cómo se hace
 
-- `videos/`: los vídeos buenos. Cada uno tiene su simulación (`olas.py`) y su sonido (`olas_audio.py`). `videos/render.sh olas
+- `videos/`: los vídeos buenos, terminados en `videos/listos/`. Cada uno tiene su simulación (`olas.py`) y su sonido (`olas_audio.py`). `videos/render.sh olas
   salida.mp4 4` lo hace en 4 trozos a la vez y lo une.
 - `python3 videos/olas.py fotos 2,8,15 hoja.png` saca fotogramas sueltos para revisar.
 - `reales.py`: toca y mezcla las grabaciones de `sonidos/` en una sala.

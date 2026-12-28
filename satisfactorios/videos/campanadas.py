@@ -209,7 +209,7 @@ def main(sal, fotos=None, ini=0, fin=None):
         ok = np.flatnonzero(bri > .02)
         if not s.roto: orden = ok
         luces(img, em, s.x[ok], s.y[ok], s.vx[ok], s.vy[ok], C[ok], rad[ok], len(ok), Q, CX, CY, dt=1 / FPS * (.55 if not s.roto else 1.0 + 1.3 * min(1, e / .25)))
-        if vuelve: x0 = np.array([150.]); y0 = np.array([190.]); luces(img, em, x0, y0, np.array([-34.]), np.array([21.]), cuerpo_negro(np.array([.5])) * 1.5 * vuelve, np.array([radio(1)]), 1, Q, CX, CY, 1 / FPS)
+        if vuelve: x0 = np.array([150.]); y0 = np.array([190.]); luces(img, em, x0, y0, np.array([-34.]), np.array([21.]), cuerpo_negro(np.array([.02])) * 1.5 * vuelve, np.array([radio(1)]), 1, Q, CX, CY, 1 / FPS)
         def aro(mx, my, k, ten):
             p = np.c_[mx + CX, my + CY].astype(np.float32); q = np.roll(p, -1, 0); g = np.hstack([p, q]); c = (ORO * (1 - ten) + np.array([1.5, .55, .2]) * ten) * (.62 + .9 * ten) * k; c = np.broadcast_to(c, (M, 3)).astype(np.float32).copy()
             _lineas(img, g, np.full(M, 3.6, np.float32), c, M); _lineas(em, g / Q, np.full(M, 1.2, np.float32), c * (.10 + .5 * ten), M)
