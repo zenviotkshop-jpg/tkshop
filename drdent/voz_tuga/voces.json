@@ -1,0 +1,70 @@
+{
+ "tuga": {
+  "archivo": "tuga.flac",
+  "texto": "En este pueblo, si te comes el cuarto dulce... viene Krampus. Turbo es el más rápido. Pero Krampus, a cuatro patas, corre más que él. ¡Y la cama salió volando! A mi abuelo se lo llevó hace treinta años.",
+  "talla": 1.08,
+  "hz": 200,
+  "piso": 142,
+  "viveza": 1.2,
+  "foco": 1.8,
+  "ritmo": 1.185,
+  "descripcion": "一位十六岁的男高中生，声音清亮，好奇、机灵，讲述自己的冒险，真诚自然，情绪饱满。年轻男声，不要女声，不要童声。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音。语速较快，吐字清晰，情绪起伏大，重点词要突出。",
+  "semilla": 2
+ },
+ "abuelo": {
+  "archivo": "abuelo.flac",
+  "texto": "Cariño... tengo que decirte una cosa. Los polvorones... están secos.",
+  "descripcion": "一位七十五岁的西班牙老头，男声，嗓音干涩沙哑、略带鼻音，老态龙钟，声音发颤，语气委屈又好笑。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1,
+  "ritmo": 1.12
+ },
+ "abuela": {
+  "archivo": "abuela.flac",
+  "texto": "¿Secos? ¿Cómo que secos? ¡Mis polvorones! Llevo treinta años haciéndolos igual. ¡Pues por secos estás aquí!",
+  "descripcion": "一位七十五岁的老奶奶，女声，成熟女性的中音，声音苍老但清楚，明显的老年颤音，慈祥又泼辣，像配音演员演的童话里的外婆。音调自然，不要尖细，不要像小孩，不要男声。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1,
+  "ritmo": 1.06,
+  "talla": 0.95,
+  "hz": 262,
+  "foco": 1.8
+ },
+ "comediante": {
+  "archivo": "comediante.flac",
+  "texto": "¡Temblad! ¡Soy el gran Comediante! Nadie se ha reído nunca de mí. Bueno... nadie se ha reído nunca. ¡Pero eso se va a acabar!",
+  "descripcion": "一个只有巴掌大的小矮人反派，男声，声音又尖又细又高，装腔作势，虚张声势，滑稽可笑，情绪激动。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 2
+ },
+ "alcalde": {
+  "archivo": "alcalde.flac",
+  "texto": "¡Vecinos! Como alcalde, os prometo que no pasa nada. Absolutamente nada. Y si pasa, yo no he sido. ¡Que nadie toque los dulces!",
+  "descripcion": "一位五十多岁的镇长，男声，声音洪亮、自大、官腔十足，夸张滑稽，喜欢演讲。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1
+ },
+ "bruno": {
+  "archivo": "bruno.flac",
+  "texto": "¡Uno! ¡Dos! ¡Tres! ¡Treinta y seis! ¡Treinta y ocho! ¡Noventa y nueve! ¡Cien! ¿Y qué había de cenar?",
+  "descripcion": "动画片里的卡通巨人宝宝，像三四岁小孩的声音，奶声奶气，大声数数，玩捉迷藏，每个数字都拖长一点，兴奋又天真。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1,
+  "talla": 0.7,
+  "hz": 112,
+  "ritmo": 0.88,
+  "foco": 1.2
+ },
+ "nube": {
+  "archivo": "nube.flac",
+  "texto": "¿Ves? Se ha dormido. ¡Abre tú primero! A ti nunca te hice oveja. Tú ya eras mi amigo. Porque con un lobo no juega nadie.",
+  "descripcion": "动画电影里的女孩角色，女声，十二岁，声音明亮清澈、亲切可爱，说话慢而温柔，尾音略带忧伤和孤独。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1,
+  "ritmo": 1.05,
+  "foco": 1.6
+ },
+ "padre": {
+  "archivo": "padre.flac",
+  "texto": "Hijo, conmigo ibas siempre de la mano. Un, dos. Un, dos. No tengas prisa, que yo te espero.",
+  "descripcion": "动画电影里的父亲，男声，四十五岁，声音低沉、温暖、略带沙哑，说话很慢、很轻，像在耳边低语，神秘又充满感情。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1,
+  "ritmo": 1.12,
+  "foco": 1.6,
+  "hz": 104
+ }
+}
