@@ -30,9 +30,9 @@ const raton=T=>{const k=S(tramo(T,A4+.5,CLIC-.22));return[L(1330,960,k),L(900,66
 plano(A4,(t,u,d,T)=>{caido(T);Z.sinPan=true;const r=raton(T);Z.hud.push(c=>H.muerte(c,9,{motivo:MO,raton:r,encima:r[1]<735&&Math.abs(r[0]-960)<600&&T>CLIC-.4}))});ev(CLIC,'boton',1.6);
 const nace=(T,t)=>{const j=Math.max(0,.55-2.6*t*t*4);return[0,j,8]};
 plano(A5,(t,u,d,T)=>{noche();Z.sinPan=true;const p=nace(T,t);chico(...p,.15,T,{cab:[0,.6*sin(t*5),0]});libre(V([2.3,1.7,12.4],[2.0,1.6,11.8],u),[0,1.15,8],62)});ev(A5,'pop',1.3);
-plano(A6,(t,u,d,T)=>{noche();Z.sinPan=true;chico(0,0,8,.4,T,{cab:[-.1,.4*sin(t*4),0]});libre(V([-5.4,2.6,15.6],[-5.0,2.5,15.0],u),[1.2,1.7,4],66);tit('SAME FIELD',t,{y:220,s:14})});ev(A6,'titulo',.8);
-plano(A7,(t,u,d,T)=>{noche(15500);Z.sinPan=true;const so=J.sitioSol(15500).multiplyScalar(-10);J.cam.up.set(0,1,0);primera([0,0,8],[so.x,1.0+so.y,8+so.z],{fov:58,sinMano:1,sinMira:1});tit('SAME NIGHT',t,{y:220,s:14})});ev(A7,'titulo',.9);
-plano(A8,(t,u,d,T)=>{noche();Z.sinPan=true;chico(0,0,8,.1,T,{cab:[.75*S(tramo(t,0,.2)),0,0]});libre(V([.7,1.35,10.3],[.55,1.3,10.0],u),[0,1.05,8],58);tit('SAME PAJAMAS',t,{y:220,s:14})});ev(A8,'titulo',1)}
+plano(A6,(t,u,d,T)=>{noche();Z.sinPan=true;chico(0,0,8,.4,T,{cab:[-.1,.4*sin(t*4),0]});libre(V([-5.4,2.6,15.6],[-5.0,2.5,15.0],u),[1.2,1.7,4],66);tit('SAME FIELD',t,{y:64,s:14})});ev(A6,'titulo',.8);
+plano(A7,(t,u,d,T)=>{noche(15500);Z.sinPan=true;const so=J.sitioSol(15500).multiplyScalar(-10);J.cam.up.set(0,1,0);primera([0,0,8],[so.x,1.0+so.y,8+so.z],{fov:58,sinMano:1,sinMira:1});tit('SAME NIGHT',t,{y:64,s:14})});ev(A7,'titulo',.9);
+plano(A8,(t,u,d,T)=>{noche();Z.sinPan=true;chico(0,0,8,.1,T,{cab:[.75*S(tramo(t,0,.2)),0,0]});libre(V([.7,1.35,10.3],[.55,1.3,10.0],u),[0,1.05,8],58);tit('SAME PAJAMAS',t,{y:64,s:14})});ev(A8,'titulo',1)}
 // ===== Los bolsillos =====
 {const A1=D('c5'),A2=D('c5',4),A3=ini('c5',-2)-.05,A4=D('b9'),A5=D('c6'),A6=D('c6',3);
 plano(A1,(t,u,d,T)=>{noche();chico(0,0,8,.35,T,{cab:[-.05,.35*sin(t*2.6),0]});libre(V([1.5,1.65,10.7],[1.25,1.6,10.2],u),[0,1.35,8],58)});
