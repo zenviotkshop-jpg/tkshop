@@ -124,3 +124,9 @@ Todo se lanza desde `wrong_spawn/`. La primera vez, `npm install`.
 **El narrador:** voz A con energía, casi sin pausas (0,13 s como mucho dentro de una frase) y entre 205 y 232 palabras por minuto. Al leer con ganas sube de tono, así que se le baja un semitono.
 
 **Los tonos del narrador** (el canal lo pidió más expresivo el 28 de diciembre de 2026): cada línea del guion dice cómo se cuenta: `ganas`, `misterio`, `guasa` o `ternura`; si lleva dos, se prueban los dos. Cada tono tiene su muestra en `ep/voces/narrador_<tono>.flac`, hecha con `scripts/lee_guion.py estilos`: la interpretación la inventa el modelo que diseña voces y la garganta es siempre la de la voz elegida (parecido de 0,97 o más).
+
+## Al alargar un vídeo que el canal ya ha visto
+- Fijar en `tomas_fijas.json` todas las tomas ya montadas antes de volver a usar `monta_voz.py monta`: así lo aprobado no cambia. Los tiempos de cada palabra sí pueden moverse un poco al medirlos otra vez: dejar en `voz_inicio.json` los antiguos para las líneas viejas, porque los fotogramas ya pintados van con ellos.
+- Las tomas de una frase muy corta («How much?») pueden salir en otro tono: compararlas con la muestra del personaje antes de montar.
+- Si la música entra fuerte justo en la palabra del chiste, añadir esa frase a `CLARO` en `sonido_inicio.py`.
+- Si solo cambia el sonido, no hace falta volver a comprimir la imagen: `ffmpeg -c:v copy` con el sonido nuevo.

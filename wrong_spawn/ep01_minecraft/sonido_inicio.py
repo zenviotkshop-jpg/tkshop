@@ -174,6 +174,8 @@ for p,niv in SEC:
     e=(p.y**2).mean(1); a=e[e>e.max()*.004]; mus+=p.y*(1.22*niv/np.sqrt(a.mean()) if len(a) else 0)
 mus=mus+s.rev(mus,1.4,.22,N); mus=fft_filtro(mus,45,11000); mus-=.25*fft_filtro(mus,1300,3300)
 w=int(SR*.02); env=np.sqrt(np.convolve(voz**2,np.ones(w)/w,'same')); act=(env>.012).astype(float); k=np.exp(-np.arange(int(SR*.6))/(SR*.16)); k/=k.sum(); act=np.clip(fftconvolve(act,k)[:N]*1.35,0,1); mus*=(1-.52*act)[:,None]
+CLARO=[('r13',4,fin('r13')),('r17',9,fin('r17')),('r19',0,ini('r19',2)-.05)] # «diamond!», «you eat!» y «Forty diamonds!»: aqui la musica entra fuerte y se baja un poco mas
+for i,j,b in CLARO: a=ini(i,j)-.10; m=np.ones(N); x,y=int(a*SR),int(b*SR); r=int(.10*SR); m[x:y]=.50; m[x-r:x]=np.linspace(1,.5,r); m[y:y+r]=np.linspace(.5,1,r); mus*=m[:,None]
 # ---- efectos ----
 # dentro del juego suenan los sonidos oficiales (build/mc_sonidos, que baja scripts/trae_minecraft.sh), con el tono al que los pone el juego y su pequeña variacion
 MC=bd+'/mc_sonidos/'; vez={}
@@ -195,6 +197,7 @@ G=dict(paso_piedra=.24,marco=.42,aire=.26,azada=.50,planta=.44,abono=.42,brota=.
 fx=Pista(); EV=sorted(sum((json.load(open(f))['ev'] for f in [f'{bd}/ep01_minecraft_{x}.json' for x in('dormir','inicio','aldea','fin_dragon','precio','puesto')]),[])); ult={}
 for t,n,g in EV:
     if n in('zombi1','esqueleto','arana') and ini('a11',5)-.1<t<fin('a11'): g*=.42 # que se entienda «they wake up»; el gruñido fuerte va justo detras
+    if t>fin('b19') and n in('trueque','orbe','mordisco','gloria','gemas') and any(ini(i,j)-.12<t<b for i,j,b in CLARO): g*=.30 # las frases que son el golpe del chiste, limpias
     if n not in FX: print('SIN SONIDO:',n); continue
     x=FX[n](); x=x/np.abs(x).max(); fx.pon(t,x,G[n]*g,rng.uniform(-.15,.15))
 for t,n,g in ((fin('a11')+.02,'mob_zombie_say',.34),(ini('b5',0)+1.6,'mob_zombie_say',.10),(ini('a12',6),'mob_spider_say',.10),(ini('a14',6),'mob_zombie_say',.12),(ini('a14',12),'mob_skeleton_say',.10),(ini('b6',1),'mob_zombie_say',.14),(ini('c4',13),'mob_zombie_say',.08),(ini('c8',4),'mob_zombie_say',.10),(ini('c19',2),'mob_zombie_say',.12),(ini('c21',2),'mob_villager_idle',.10)): x=mc(n)(); fx.pon(t,x/np.abs(x).max(),g,rng.uniform(-.5,.5)) # la noche, de fondo
