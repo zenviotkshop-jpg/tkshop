@@ -83,5 +83,5 @@ plano(K2,(t,u,d,T)=>{abre();clerigo(T,{cab:[.12,0,0]});const g=reb(tramo(t,.02,.
 plano(K3,(t,u,d,T)=>{abre();clerigo(T);chico(-.35,0,-27.0,.25,T,{cab:[-.05,0,.05*sin(t*30)*(1-u)],bd:t>.2?[-.7,0,-.55]:undefined,bi:t>.2?[-.7,0,.55]:undefined});cae(T);yo.fuego=.85;libre(V([.45,1.6,-24.6],[.25,1.55,-25.0],sal(u)),[-.33,1.38,-27],46);dice('One million...')});
 plano(K4,(t,u,d,T)=>{abre();clerigo(T);chico(-.35,0,-27.0,.25,T,{cab:[-.12,.05*sin(t*40),0],bd:[-2.86,0,-.03],bi:[-2.86,0,.03]});cae(T);yo.fuego=.85;const g=reb(tramo(t,0,.16));libre([.2,1.5,L(-24.7,-25.2,g)],[-.33,1.62,-27],L(54,48,g));dice('...WHAT?!',{s:10})});
 plano(K5,(t,u,d,T)=>{abre();vil(CL,.35,-24.5,PI-.15,{cab:[.05,0,0]},0);CL.fuego=.8;chico(-.35,0,-27.0,.25,T,{cab:[-.05,0,0],bd:[-2.86,0,-.03],bi:[-2.86,0,.03]});vil(NO,-1.15,-25.62,.75,{cab:[0,L(0,.55,S(tramo(t,.15,.35)))-L(0,.9,S(tramo(t,.5,.72))),0]},0);cae(T);libre(V([1.75,1.85,-24.15],[1.65,1.8,-24.3],u),[-.55,1.12,-26.9],66)});
-J.arranca({mia,T0:K1,T1:VZ.dur,encima:(c,T)=>{const q=T-PRECIO;if(q>0)H.jefe(c,0,{k:S(q/.25)});const n=S(tramo(T,VZ.dur-.42,VZ.dur-.04));if(n>0){c.fillStyle=`rgba(0,0,0,${n})`;c.fillRect(0,0,1920,1080)}}})}
+J.arranca({mia,T0:K1,T1:ini('k6')-.08,encima:(c,T)=>{const q=T-PRECIO;if(q>0)H.jefe(c,0,{k:S(q/.25)})}})}
 return true};

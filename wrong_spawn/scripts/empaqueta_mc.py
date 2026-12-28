@@ -36,11 +36,16 @@ for k in(0,1):
 pa=img('particle/particles')
 for i in range(8): T['humo%d'%i]=pa.crop((i*8,0,i*8+8,8)).resize((16,16),0)
 for i in range(16): T['bola%d'%i]=pa.crop((i*8,80,i*8+8,88)).resize((16,16),0)
-for k,n in {'patata':'items/potato','filete':'items/beef_cooked','gema':'items/diamond'}.items(): T[k]=limpia(np.asarray(img(n)).astype(float))
+for k,n in {'patata':'items/potato','filete':'items/beef_cooked','gema':'items/diamond','asada':'items/potato_baked','venenosa':'items/potato_poisonous','hueso':'items/bone','polvo':'items/dye_powder_white','azada':'items/wood_hoe','casco_h':'items/iron_helmet','casco_o':'items/gold_helmet','casco_m':'items/chainmail_helmet','casco_d':'items/diamond_helmet','casco_t':'items/turtle_helmet'}.items(): T[k]=limpia(np.asarray(img(n)).astype(float))
+# el casco de cuero viene en gris: se tiñe con el marron del juego lo que no lleva la marca (transparencia 3)
+a=np.asarray(img('items/leather_helmet')).astype(float).copy(); m=a[...,3]>100; a[m,:3]*=np.array([160,101,64])/255; a[a[...,3]>0,3]=255; T['casco_c']=limpia(a)
+# el puesto: marcos, piedra labrada, horno con la boca en una sola cara; y las particulas de abono, cariño y enfado
+T.update({'marco':Image.fromarray((np.asarray(P('itemframe_background')).astype(float)*np.array([.58,.62,.70,1])).astype(np.uint8)),'abtab':P('planks_birch'),'ladrillo':P('stonebrick'),'horno_on':P('furnace_front_on')}); T['horno_on']=T['horno_on'].crop((0,0,16,16))
+for k,x,y in(('estrella',16,40),('cariño',0,40),('enfado',8,40),('estrella_b',16,48)): T[k]=pa.crop((x,y,x+8,y+8)).resize((16,16),0)
 capas={n:i for i,n in enumerate(T)}; tira=Image.new('RGBA',(16,16*len(T)))
 for n,i in capas.items(): tira.paste(T[n].crop((0,0,16,16)),(0,16*i))
 S={'sol':'environment/sun','luna':'environment/moon_phases','nubes':'environment/clouds','zombi':'entity/zombie/zombie','vaca':'entity/cow/cow_v2','creeper':'entity/creeper/creeper','esqueleto':'entity/skeleton/skeleton','arana':'entity/spider/spider','enderman':'entity/enderman/enderman','pececillo':'entity/silverfish',
- 'gui':'gui/gui','iconos':'gui/icons','corazon':'ui/heart','corazon_medio':'ui/heart_half','corazon_fondo':'ui/heart_background','corazon_flash':'ui/heart_flash','hambre':'ui/hunger_full','hambre_media':'ui/hunger_half','hambre_fondo':'ui/hunger_background','xp':'ui/experiencebarempty','barra0':'ui/empty_progress_bar','barra1':'ui/filled_progress_bar','sel':'ui/selected_hotbar_slot','panel':'ui/greyBorder','diamante':'items/diamond','manzana':'items/apple','arco':'items/bow_standby','campana':'entity/bell/bell','cielo_fin':'environment/end_sky',**{'casilla%d'%i:'ui/hotbar_%d'%i for i in range(9)}}
+ 'gui':'gui/gui','iconos':'gui/icons','corazon':'ui/heart','corazon_medio':'ui/heart_half','corazon_fondo':'ui/heart_background','corazon_flash':'ui/heart_flash','hambre':'ui/hunger_full','hambre_media':'ui/hunger_half','hambre_fondo':'ui/hunger_background','xp':'ui/experiencebarempty','barra0':'ui/empty_progress_bar','barra1':'ui/filled_progress_bar','sel':'ui/selected_hotbar_slot','panel':'ui/greyBorder','diamante':'items/diamond','manzana':'items/apple','arco':'items/bow_standby','campana':'entity/bell/bell','cartel':'entity/sign','cielo_fin':'environment/end_sky',**{'casilla%d'%i:'ui/hotbar_%d'%i for i in range(9)}}
 sueltas={}
 for k,n in S.items():
     try:
@@ -78,7 +83,7 @@ def fsb(f):
                     v=w>>k*4&15; v=((v-16 if v>7 else v)<<28)>>sf; v=(v-h2*k2+h1*k1)>>6; v=max(-32768,min(32767,v)); sal.append(v); h2=h1; h1=v
     y=np.array([x[:n] for x in o],float).mean(0)/32768; return y,hz
 import soundfile as sf_; from scipy.signal import resample_poly; from math import gcd
-Q=[l for g in ['mob/zombie/say?','mob/zombie/hurt1','mob/zombie/step1','mob/zombie/wood1','mob/cow/say?','mob/cow/step1','mob/skeleton/say?','mob/creeper/say?','mob/spider/say?','mob/endermen/idle?','mob/endermen/portal*','mob/silverfish/say?','mob/silverfish/step?','dig/wood?','dig/grass?','dig/gravel?','step/grass?','step/gravel?','step/wood?','random/pop','random/toast','random/click','random/levelup','random/orb','random/break','random/wood_click','random/fuse','random/chest*','random/door*','random/eat?','damage/*','use/*','mob/villager/*','mob/enderdragon/*','random/explode?','fire/*','block/bell/*','mob/zombie/hurt?','dig/stone?','step/stone?','random/burp','mob/spider/step?','random/glass?'] for l in sorted(glob.glob(R+'sounds/'+g+'.fsb'))]; n=0; mal=[]
+Q=[l for g in ['mob/zombie/say?','mob/zombie/hurt1','mob/zombie/step1','mob/zombie/wood1','mob/cow/say?','mob/cow/step1','mob/skeleton/say?','mob/creeper/say?','mob/spider/say?','mob/endermen/idle?','mob/endermen/portal*','mob/silverfish/say?','mob/silverfish/step?','dig/wood?','dig/grass?','dig/gravel?','step/grass?','step/gravel?','step/wood?','random/pop','random/toast','random/click','random/levelup','random/orb','random/break','random/wood_click','random/fuse','random/chest*','random/door*','random/eat?','damage/*','use/*','mob/villager/*','mob/enderdragon/*','random/explode?','fire/*','block/bell/*','item/bonemeal/*','block/itemframe/*','block/composter/*','block/furnace/*','random/fizz','random/pop2','mob/zombie/hurt?','dig/stone?','dig/bone_block?','step/stone?','random/burp','mob/spider/step?','random/glass?'] for l in sorted(glob.glob(R+'sounds/'+g+'.fsb'))]; n=0; mal=[]
 for f in Q:
     o=B+'mc_sonidos/'+os.path.relpath(f,R+'sounds')[:-4].replace('/','_')+'.wav'
     if os.path.exists(o): n+=1; continue

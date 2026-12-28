@@ -110,14 +110,14 @@ Todo se lanza desde `wrong_spawn/`. La primera vez, `npm install`.
      - `mundo.js`: terreno, árboles, luz del cielo bloque a bloque, y romper o poner bloques con `Z.ed={'x,y,z':'aire'}`.
      - Casas y pueblos: el terreno lleva `construye(pon, mundo)`, que pone bloques por su nombre (tablones, escaleras, puertas, cristal, antorchas, camas, cultivos…). La casa de aldea y el pueblo entero están en `ep01_minecraft/aldea_mapa.js`. Antorchas y farolas dan luz de verdad.
      - `bichos.js`: monstruos y personajes con sus modelos y sus movimientos. Sin codos ni caras que cambian: la emoción va en la cabeza, los saltos y el agacharse.
-     - También hay aldeanos (con su oficio y su gorro), el dragón y el Fin (`Z.fin=true`), explosiones (`explota`), fuego (`arde`), humo, la campana, objetos en la mano (`lleva`), puertas (`puerta`) y la pantalla de «You Died!» (`H.muerte`).
+     - También hay aldeanos (con su oficio y su gorro), el dragón y el Fin (`Z.fin=true`), explosiones (`explota`), fuego (`arde`), humo, la campana, carteles de madera con texto (`cartel`), marcos para colgar objetos (bloque `marco_n`), la ventana de trueque (`H.trueque`), etiquetas con nombre (`H.etiqueta` con `enPantalla`), objetos en la mano (`lleva`), puertas (`puerta`) y la pantalla de «You Died!» (`H.muerte`).
      - `luz.js`: los shaders. Sombras del sol y de la luna, luz que atraviesa las hojas, rayos, agua con reflejos, resplandor, viento en hojas y hierba, y hojitas que caen. Los colores del sol y de la luna según la hora, el contraste y la saturación salen de los ajustes oficiales de Vibrant Visuals.
      - `cielo.js`, `interfaz.js` (corazones, barra de objetos, logros, títulos), `piel.js` (la piel del chico) y `juego.js` (cámara libre, primera persona, partículas, grietas, objetos que vuelan hacia ti).
      - En cada plano: `Z.hora` (0 amanece, 6000 mediodía, 12000 anochece, 18000 medianoche), `Z.inc` (inclinación del sol), `Z.expo` (brillo) y `Z.rayos`.
      - Los brazos (`bd`, `bi`) giran en [adelante, —, hacia dentro]: para juntar las manos, el tercero es positivo en el derecho y negativo en el izquierdo.
    - **Otros mundos de bloques** (`motor/rodaje.js`, `mundo.js`, `personajes.js`, `escena.js`): el motor dibujado aquí, para épocas que no son el juego.
 4. **Mirar antes de pintar:** `scripts/hoja.sh ep01_minecraft/inicio "planos=1-49:.5,.93" salida.png 7 14 3` saca varios momentos de cada plano en una sola imagen.
-5. **Pintar:** `scripts/render_todo.sh <carpeta> ep01_minecraft/dormir ep01_minecraft/inicio ep01_minecraft/aldea ep01_minecraft/fin_dragon ep01_minecraft/precio`. Son 1920×1080 a 30 fps, unos 4 fotogramas por segundo en Minecraft con 4 procesos. Si se corta, sigue donde iba.
+5. **Pintar:** `scripts/render_todo.sh <carpeta> ep01_minecraft/dormir ep01_minecraft/inicio ep01_minecraft/aldea ep01_minecraft/fin_dragon ep01_minecraft/precio ep01_minecraft/puesto`. Son 1920×1080 a 30 fps, unos 4 fotogramas por segundo en Minecraft con 4 procesos. Si se corta, sigue donde iba.
 6. **Sonido:** `ep/sonido_*.py` compone la música aquí y la mezcla debajo de la voz. Dentro de Minecraft, los efectos son los del juego (`build/mc_sonidos`), al tono al que los pone el juego.
 7. **Juntar:** `scripts/montar.sh <carpeta> <sonido.wav> <salida.mp4>` deja el sonido a -14,5 LUFS.
 

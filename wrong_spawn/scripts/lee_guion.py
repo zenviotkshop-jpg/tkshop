@@ -5,7 +5,8 @@ lee_guion.py estilos <casting.py> <modelo VoiceDesign> <modelo Base> <papel_letr
 Las muestras de EN_USO (en casting.py) mandan sobre las del casting."""
 import sys,os,json,time,warnings; warnings.filterwarnings('ignore'); import numpy as np,torch,soundfile as sf,librosa; sys.path.insert(0,os.path.dirname(__file__)); from reparto import casting
 def modelo(p):
-    from qwen_tts import Qwen3TTSModel; torch.set_num_threads(os.cpu_count()); return Qwen3TTSModel.from_pretrained(p,device_map='cpu',dtype=torch.bfloat16,attn_implementation='sdpa')
+    from qwen_tts import Qwen3TTSModel; torch.set_num_threads(os.cpu_count()); m=Qwen3TTSModel.from_pretrained(p,device_map='cpu',dtype=torch.bfloat16 if 'amx_bf16' in open('/proc/cpuinfo').read() else torch.float32,attn_implementation='sdpa') # sin AMX, float32 va mas rapido
+    st=m.model.speech_tokenizer; de=st.decode; st.decode=lambda L:(lambda R:([w for r,_ in R for w in r],R[0][1]))([de([x]) for x in L]) if isinstance(L,list) else de(L); return m # el audio, frase a frase: un lote grande de golpe se come la memoria
 def medidas(y,sr):
     y=librosa.effects.trim(librosa.resample(y.astype(np.float32),orig_sr=sr,target_sr=16000),top_db=35)[0]; f=librosa.yin(y,fmin=60,fmax=500,sr=16000,frame_length=1024); e=librosa.feature.rms(y=y,frame_length=1024,hop_length=256)[0][:len(f)]; v=e>e.max()*.12; f=f[:len(e)][v]; hz=float(np.median(f)); st=12*np.log2(f/hz)
     return dict(hz=hz,rango=float(np.percentile(st,95)-np.percentile(st,10)),viv=float(np.std(np.clip(st,-14,14))),voz=float(v.mean()),dur=len(y)/16000)
@@ -37,13 +38,23 @@ if __name__=='__main__':
         gu,cas,mod,out=A[:4]; n=int(A[4]) if len(A)>4 else 4; solo=A[5].split(',') if len(A)>5 else None; K=casting(cas); d=os.path.dirname(cas); os.makedirs(out,exist_ok=True); m=modelo(mod); L=[l for l in json.load(open(gu)) if not solo or l[0] in solo]; h=0
         muestra=lambda p,e:(lambda r:(os.path.join(d,'voces',r[0]),r[1] or open(os.path.join(d,'voces',r[0].rsplit('.',1)[0]+'.txt')).read()))((f'{p}_{e}.flac','') if e not in('','ganas') else K.EN_USO[p])
         tonos=lambda l:(l[4].split(',') if len(l)>4 else [''])
+        # todas las tomas de todos los papeles, en lotes grandes de largo parecido: en CPU, 32 frases a la vez cuestan casi lo mismo que 8
+        X=[]; PR={}
         for p in dict.fromkeys(l[1] for l in L):
             G=None
             if any(e not in('','ganas') for l in L if l[1]==p for e in tonos(l)): y0,s0=sf.read(muestra(p,'')[0]); G=m.create_voice_clone_prompt(ref_audio=(y0.astype(np.float32),s0),ref_text='x')[0].ref_spk_embedding # la garganta, siempre la misma; el tono, el que pida la linea
-            for s in range(n):
-                for e in dict.fromkeys(tonos(l)[s%len(tonos(l))] for l in L if l[1]==p):
-                    ref,rt=muestra(p,e); F=sorted([l for l in L if l[1]==p and tonos(l)[s%len(tonos(l))]==e and not os.path.exists(f'{out}/{l[0]}_{s}.wav')],key=lambda l:-len(l[2]))
-                    for i in range(0,len(F),8):
-                        B=F[i:i+8]; x,sr=lee(m,[l[2] for l in B],ref,rt,s*100+i+7,garganta=G)
-                        for l,y in zip(B,x): sf.write(f'{out}/{l[0]}_{s}.wav',y,sr); h+=len(y)/sr
-                        print(f'{p} {e} toma {s}: {h:.0f} s de voz en {time.time()-t0:.0f} s',flush=True)
+            for l in L:
+                if l[1]!=p: continue
+                for s in range(n):
+                    if os.path.exists(f'{out}/{l[0]}_{s}.wav'): continue
+                    e=tonos(l)[s%len(tonos(l))]
+                    if (p,e) not in PR:
+                        ref,rt=muestra(p,e); P=m.create_voice_clone_prompt(ref_audio=ref,ref_text=rt)[0]
+                        if G is not None: P.ref_spk_embedding=G.to(P.ref_spk_embedding.dtype).reshape(P.ref_spk_embedding.shape)
+                        PR[p,e]=P
+                    X.append((l,s,PR[p,e]))
+        X.sort(key=lambda x:-len(x[0][2])); LOTE=int(os.environ.get('LOTE','24'))
+        for i in range(0,len(X),LOTE):
+            B=X[i:i+LOTE]; T=[l[2] for l,_,_ in B]; torch.manual_seed(int(os.environ.get('SEM','0'))+i+7); x,sr=m.generate_voice_clone(text=T,language=['English']*len(T),voice_clone_prompt=[P for *_,P in B],max_new_tokens=int(max(map(len,T))/11*12.5*1.25)+20)
+            for (l,s,_),y in zip(B,x): sf.write(f'{out}/{l[0]}_{s}.wav',y,sr); h+=len(y)/sr
+            print(f'toma lote {i//LOTE+1} de {-(-len(X)//LOTE)}: {h:.0f} s de voz en {time.time()-t0:.0f} s',flush=True)
