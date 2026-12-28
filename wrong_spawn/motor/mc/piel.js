@@ -1,7 +1,8 @@
 // La piel del chico, 64x64, como la de cualquier jugador: pijama de rayas y antifaz en la frente.
 import {rng} from '../azar.js';
-export const pielChico=()=>{const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d'),r=rng(5);const px=(x,y,h,v=.06)=>{const n=parseInt(h.slice(1),16),k=1+(r()-.5)*2*v;q.fillStyle=`rgb(${[n>>16,n>>8&255,n&255].map(e=>Math.max(0,Math.min(255,e*k|0))).join()})`;q.fillRect(x,y,1,1)},re=(x,y,w,h,f,v)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=typeof f==='function'?f(i,j):f;if(k)px(x+i,y+j,k,v)}};
- const PE='#6a4128',PO='#54321d',CA='#e0a785',CO='#c98d6b',BL='#e4ecf8',BS='#c4d2ea',AZ='#4f9be6',AS='#3f82c8',VI='#6b46d8',VO='#5233b0';
+// oro: el pijama de oro; tizne: 0..1, lleno de hollin
+export const pielChico=({oro=0}={})=>{const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d'),r=rng(5);const px=(x,y,h,v=.06)=>{const n=parseInt(h.slice(1),16),k=1+(r()-.5)*2*v;q.fillStyle=`rgb(${[n>>16,n>>8&255,n&255].map(e=>Math.max(0,Math.min(255,e*k|0))).join()})`;q.fillRect(x,y,1,1)},re=(x,y,w,h,f,v)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=typeof f==='function'?f(i,j):f;if(k)px(x+i,y+j,k,v)}};
+ const PE='#6a4128',PO='#54321d',CA='#e0a785',CO='#c98d6b',[BL,BS,AZ,AS,VI,VO]=oro?['#fff0a0','#f0cc58','#f2b51e','#cf8f10','#fdd23a','#c98a10']:['#e4ecf8','#c4d2ea','#4f9be6','#3f82c8','#6b46d8','#5233b0'];
  // cabeza: arriba, abajo, derecha, frente, izquierda, detras
  re(8,0,8,8,()=>r()<.3?PO:PE);re(16,0,8,8,CO);const lado=(m)=>(i,j)=>{const x=m?7-i:i;return j<3||(j<5&&x<6)||(j<7&&x<4)?(r()<.3?PO:PE):(j===4&&x===5||j===5&&x===5?CO:CA)};re(0,8,8,8,lado(0));re(16,8,8,8,lado(1));re(24,8,8,8,(i,j)=>j<7?(r()<.3?PO:PE):CO);
  re(8,8,8,8,(i,j)=>j<2||(j===2&&(i<2||i>5||i===3))||(j===3&&(i===0||i===7))?(r()<.3?PO:PE):CA,.04);px(9,12,'#ffffff',0);px(10,12,'#3a5fc4',0);px(13,12,'#3a5fc4',0);px(14,12,'#ffffff',0);px(11,13,CO,.02);px(12,13,CO,.02);re(10,14,4,1,'#6e3428',.03);px(9,13,'#e89a86',.02);px(14,13,'#e89a86',.02);

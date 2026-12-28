@@ -42,6 +42,24 @@ a=np.asarray(img('items/leather_helmet')).astype(float).copy(); m=a[...,3]>100; 
 # el puesto: marcos, piedra labrada, horno con la boca en una sola cara; y las particulas de abono, cariño y enfado
 T.update({'marco':Image.fromarray((np.asarray(P('itemframe_background')).astype(float)*np.array([.58,.62,.70,1])).astype(np.uint8)),'abtab':P('planks_birch'),'ladrillo':P('stonebrick'),'horno_on':P('furnace_front_on')}); T['horno_on']=T['horno_on'].crop((0,0,16,16))
 for k,x,y in(('estrella',16,40),('cariño',0,40),('enfado',8,40),('estrella_b',16,48)): T[k]=pa.crop((x,y,x+8,y+8)).resize((16,16),0)
+# el Nether, el portal, las vias, la mansion y lo que cura a un aldeano
+for i in range(20): T['lava%d'%i]=P('lava_still').crop((0,i*16,16,i*16+16)).convert('RGBA')
+for i in range(32): T['portal%d'%i]=P('portal').crop((0,i*16,16,i*16+16)); T['portal%d'%i].putalpha(255)
+T.update({'infierno':P('netherrack'),'luminosa':P('glowstone'),'alma':P('soul_sand'),'magma':P('magma'),'ladinf':P('nether_brick'),'carmesi':P('crimson_nylium_top'),'carmesi_l':P('crimson_nylium_side'),'negra':P('blackstone'),'cuarzo':P('quartz_block_side'),'cuarzo_t':P('quartz_block_top'),'columna':P('quartz_block_lines'),'columna_t':P('quartz_block_lines_top'),'oro':P('gold_block'),'diam':P('diamond_block'),'lana_r':P('wool_colored_red'),'lana_a':P('wool_colored_yellow'),'barrotes':P('iron_bars'),'via_z':P('rail_normal'),'via_x':P('rail_normal').rotate(90),'caldero_l':P('cauldron_side'),'caldero_d':P('cauldron_inner'),'barril_l':P('barrel_side'),'barril_t':P('barrel_top_open')})
+for a in('feet','head'):  # la cama de oro: la misma cama, con la manta dorada
+    for b in('top','side','end'):
+        q=np.asarray(P('bed_%s_%s'%(a,b))).astype(float).copy(); m=(q[...,0]>1.5*q[...,1])&(q[...,3]>0); l=q[m,0:1]/170; q[m,:3]=np.minimum(255,l*np.array([255,205,48])); T['camao_%s_%s'%(a,b)]=Image.fromarray(q.astype(np.uint8))
+for k,n in {'pocion':'items/potion_bottle_splash_weakness','manzana_o':'items/apple_golden','espada_o':'items/gold_sword','cama_i':'items/bed_red','bola_fuego':'items/fireball','cubo_lava':'items/bucket_lava','hacha':'items/iron_axe'}.items(): T[k]=limpia(np.asarray(img(n)).astype(float))
+# las patatas fritas no existen en el juego: dibujadas aqui, pixel a pixel, como un objeto mas
+FR=['................','....a....a......','...aba..aba.a...','...abaa.abaaba..','..aabaabababa...','..babaabababba..','..babbabababba..','..oRrrrrrrrrRo..','..oRRrrrrrrRRo..','..oRRRRRRRRRRo..','..oRRRwwwwRRRo..','...oRRwwwwRRo...','...oRRRRRRRRo...','...oRRRRRRRRo...','....oooooooo....','................']
+CF={'a':(255,214,92),'b':(226,164,44),'r':(120,20,18),'R':(208,44,34),'o':(110,18,16),'w':(250,240,226)}
+q=np.zeros((16,16,4),np.uint8)
+for j,l in enumerate(FR):
+    for i,c in enumerate(l):
+        if c!='.': q[j,i]=(*CF[c],255)
+T['fritas']=Image.fromarray(q); q=np.zeros((16,16,4),np.uint8)
+for i,(x,h) in enumerate([(3,11),(6,13),(9,10),(12,12)]): q[15-h:15,x]=(255,214,92,255); q[15-h:15,x+1]=(226,164,44,255); q[15-h,x]=(255,232,150,255)
+T['palitos']=Image.fromarray(q)
 capas={n:i for i,n in enumerate(T)}; tira=Image.new('RGBA',(16,16*len(T)))
 for n,i in capas.items(): tira.paste(T[n].crop((0,0,16,16)),(0,16*i))
 S={'sol':'environment/sun','luna':'environment/moon_phases','nubes':'environment/clouds','zombi':'entity/zombie/zombie','vaca':'entity/cow/cow_v2','creeper':'entity/creeper/creeper','esqueleto':'entity/skeleton/skeleton','arana':'entity/spider/spider','enderman':'entity/enderman/enderman','pececillo':'entity/silverfish',
@@ -57,22 +75,31 @@ for k,n in S.items():
 for o in['nitwit','butcher','cleric','farmer','librarian','shepherd','weaponsmith','cartographer','fletcher']:
     a=img('entity/villager2/villager'); [a.alpha_composite(img(x)) for x in('entity/villager2/biomes/biome_plains','entity/villager2/professions/'+o)]; sueltas['ald_'+o]=b64(a)
 d=np.asarray(img('entity/dragon/dragon')).copy(); e=np.asarray(img('entity/dragon/dragon_eyes'))[...,3]>0; d[e,:3]=np.asarray(img('entity/dragon/dragon_eyes'))[e,:3]; d[e,3]=200; sueltas['dragon']=b64(Image.fromarray(d)) # los ojos brillan
+for k,n in {'piglin':'entity/piglin/piglin','bruto':'entity/piglin/piglin_brute','ghast':'entity/ghast/ghast','ghast_d':'entity/ghast/ghast_shooting','vagoneta':'entity/minecart'}.items(): sueltas[k]=b64(img(n))
+# Norm (y otro) de zombi: piel, ropa y oficio de aldeano zombi, una encima de otra
+for o in('nitwit','farmer'):
+    a=img('entity/zombie_villager2/zombie-villager'); [a.alpha_composite(img(x)) for x in('entity/zombie_villager2/biomes/biome-plains-zombie','entity/zombie_villager2/professions/'+o)]; sueltas['zal_'+o]=b64(a)
 def modelo(f,g):
     d=json.load(open(R+'models/entity/'+f+'.geo.json'))
     if g in d: return {'w':d[g]['texturewidth'],'h':d[g]['textureheight'],'bones':d[g]['bones']}
     q=[x for x in d['minecraft:geometry'] if x['description']['identifier']==g][0]; return {'w':q['description'].get('texture_width',64),'h':q['description'].get('texture_height',64),'bones':q['bones']}
 M={'zombi':modelo('zombie','geometry.zombie.v1.8'),'vaca':modelo('cow.v2','geometry.cow.v2'),'creeper':modelo('creeper','geometry.creeper.v1.8'),'esqueleto':modelo('skeleton','geometry.skeleton.v1.8'),'arana':modelo('spider','geometry.spider.v1.8'),'enderman':modelo('enderman','geometry.enderman.v1.8'),'pececillo':modelo('silverfish','geometry.silverfish'),'aldeano':modelo('villager_v2','geometry.villager_v2'),'dragon':modelo('ender_dragon','geometry.dragon')}
+M.update({'piglin':modelo('piglin','geometry.piglin'),'ghast':modelo('ghast','geometry.ghast'),'vagoneta':modelo('minecart','geometry.minecart.v1.8'),'zal':modelo('zombie_villager_v2','geometry.zombie.villager_v2')})
+for b in M['piglin']['bones']: # los mismos nombres de hueso que el jugador
+    f=lambda n:{'rightarm':'rightArm','leftarm':'leftArm','rightleg':'rightLeg','leftleg':'leftLeg'}.get(n,n); b['name']=f(b['name']); b['parent']=f(b['parent']) if b.get('parent') else None
+M['piglin']['giros']=1; M['vagoneta']['centro']=1 # giros: hay huesos torcidos de serie (las orejas); centro: las cajas giran sobre su centro
 json.dump({'capas':capas,'tira':b64(tira),'img':sueltas,'modelos':M},open(B+'mc.json','w')); print('texturas de bloque',len(T),'sueltas',len(sueltas),'modelos',len(M),'json KB',os.path.getsize(B+'mc.json')//1024)
 # ---- sonidos ----
 HZ={1:8000,2:11000,3:11025,4:16000,5:22050,6:24000,7:32000,8:44100,9:48000}; CO=[(0,0),(60,0),(122,60),(115,52),(98,55),(0,0),(0,0)]
 def fsb(f):
-    d=open(f,'rb').read(); assert d[:4]==b'FSB5'; ver,ns,sh,nt,ds,modo=struct.unpack('<6I',d[4:28]); assert modo==16,modo; p=60 if ver==1 else 64; raw=struct.unpack('<Q',d[p:p+8])[0]; hz=HZ.get(raw>>1&15,44100); ch=[1,2,6,8][raw>>5&3]; n=raw>>34; q=p+8; mas=raw&1
+    d=open(f,'rb').read(); assert d[:4]==b'FSB5'; ver,ns,sh,nt,ds,modo=struct.unpack('<6I',d[4:28]); assert modo in(2,16),modo; p=60 if ver==1 else 64; raw=struct.unpack('<Q',d[p:p+8])[0]; hz=HZ.get(raw>>1&15,44100); ch=[1,2,6,8][raw>>5&3]; n=raw>>34; q=p+8; mas=raw&1
     while mas:
         e=struct.unpack('<I',d[q:q+4])[0]; mas=e&1; t=e>>25; z=e>>1&0xffffff; q+=4
         if t==1: ch=d[q]
         if t==2: hz=struct.unpack('<I',d[q:q+4])[0]
         q+=z
     D=d[p+sh+nt:]; o=[[] for _ in range(ch)]
+    if modo==2: y=np.frombuffer(D[:n*ch*2],'<i2').reshape(-1,ch).mean(1)/32768; return y,hz
     for b in range(len(D)//0x8c):
         F=D[b*0x8c:(b+1)*0x8c]; c,s=struct.unpack('<2I',F[:8]); h1,h2=struct.unpack('<2h',F[8:12]); sal=o[b%ch]; N=struct.unpack('<32I',F[12:])
         for i in range(8):
@@ -83,7 +110,7 @@ def fsb(f):
                     v=w>>k*4&15; v=((v-16 if v>7 else v)<<28)>>sf; v=(v-h2*k2+h1*k1)>>6; v=max(-32768,min(32767,v)); sal.append(v); h2=h1; h1=v
     y=np.array([x[:n] for x in o],float).mean(0)/32768; return y,hz
 import soundfile as sf_; from scipy.signal import resample_poly; from math import gcd
-Q=[l for g in ['mob/zombie/say?','mob/zombie/hurt1','mob/zombie/step1','mob/zombie/wood1','mob/cow/say?','mob/cow/step1','mob/skeleton/say?','mob/creeper/say?','mob/spider/say?','mob/endermen/idle?','mob/endermen/portal*','mob/silverfish/say?','mob/silverfish/step?','dig/wood?','dig/grass?','dig/gravel?','step/grass?','step/gravel?','step/wood?','random/pop','random/toast','random/click','random/levelup','random/orb','random/break','random/wood_click','random/fuse','random/chest*','random/door*','random/eat?','damage/*','use/*','mob/villager/*','mob/enderdragon/*','random/explode?','fire/*','block/bell/*','item/bonemeal/*','block/itemframe/*','block/composter/*','block/furnace/*','random/fizz','random/pop2','mob/zombie/hurt?','dig/stone?','dig/bone_block?','step/stone?','random/burp','mob/spider/step?','random/glass?'] for l in sorted(glob.glob(R+'sounds/'+g+'.fsb'))]; n=0; mal=[]
+Q=[l for g in ['mob/zombie/say?','mob/zombie/hurt1','mob/zombie/step1','mob/zombie/wood1','mob/cow/say?','mob/cow/step1','mob/skeleton/say?','mob/creeper/say?','mob/spider/say?','mob/endermen/idle?','mob/endermen/portal*','mob/silverfish/say?','mob/silverfish/step?','dig/wood?','dig/grass?','dig/gravel?','step/grass?','step/gravel?','step/wood?','random/pop','random/toast','random/click','random/levelup','random/orb','random/break','random/wood_click','random/fuse','random/chest*','random/door*','random/eat?','damage/*','use/*','mob/villager/*','mob/enderdragon/*','random/explode?','fire/*','block/bell/*','item/bonemeal/*','block/itemframe/*','block/composter/*','block/furnace/*','random/fizz','random/pop2','mob/zombie/hurt?','dig/stone?','dig/bone_block?','step/stone?','random/burp','mob/spider/step?','random/glass?','mob/piglin/*','mob/ghast/moan?','mob/ghast/scream?','mob/ghast/charge','mob/ghast/fireball4','mob/zombie_villager/*','mob/zombie/remedy','mob/zombie/unfect','portal/*','minecart/*','liquid/lava*','ambient/weather/*','random/splash','random/anvil_use','random/drink','random/bow','random/fuse','dig/cloth?','dig/snow?'] for l in sorted(glob.glob(R+'sounds/'+g+'.fsb'))]; n=0; mal=[]
 for f in Q:
     o=B+'mc_sonidos/'+os.path.relpath(f,R+'sounds')[:-4].replace('/','_')+'.wav'
     if os.path.exists(o): n+=1; continue
