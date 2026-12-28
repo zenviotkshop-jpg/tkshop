@@ -159,6 +159,10 @@ def revela(img, hal, ruido, vin, out, oy, ox, fl):
 
 
 class Sim:
+    sola = False
+    def dibuja(s, img, em, Q): pass          # ganchos para otros vídeos con la misma máquina
+    def camara(s): return None
+
     def __init__(s, sem=3):
         s.r = np.random.default_rng(sem); N = 16400
         s.x, s.y, s.vx, s.vy, s.d, s.cal = (np.zeros(N) for _ in range(6)); s.n = 1; s.x[0], s.y[0] = 150., 190.; s.vx[0], s.vy[0] = -34, 21
@@ -171,6 +175,7 @@ class Sim:
                 k, u, A, p = C; s.g0 = hueco(s.n) if k != s.kk else s.g0; g0, g1 = s.g0, hueco(s.n)
                 s.a = [A - g0 - (np.pi * 5 / 6 - g0 - g1) * p, A + g0 + (np.pi * 7 / 6 - g0 - g1) * p]
                 if k != s.kk: a0 = a0[::-1]; s.kk = k          # tras el golpe, cada aguja sigue por su lado
+                if s.sola: s.a = s.mueve(s.t)
                 # a: 150° por un lado; b: 210° por el otro; se juntan en la hora siguiente
             if s.k < len(TC) and s.t >= TC[s.k]:
                 s.k += 1; s.tk[HORAS[s.k]] = s.t
@@ -180,7 +185,9 @@ class Sim:
         if abs(w[0]) > 40 or abs(w[1]) > 40: w = [0, 0]; a0 = list(s.a)
         n = s.n; s.rp += (radio(n) - s.rp) * .13; hd = s.rp * 2.65; toq = fisica(s.x, s.y, s.vx, s.vy, s.d, n, s.mr, s.mv, a0[0], w[0], a0[1], w[1], s.roto, dt / 8, 8, LH, 5.6e4 * min(1, (11 / hd) ** 1.5), hd, R0 + 10 * (n / 16384), s.rp)
         ob = np.clip(s.d[:n] * .10 + np.hypot(s.vx[:n], s.vy[:n]) / 1500 + .7 * np.exp(-(s.t - s.nac[:n]) * 3.6), 0, 1.6); s.cal[:n] += (ob - s.cal[:n]) * .22
-        s.v = float(np.hypot(s.vx[:n], s.vy[:n]).mean()); s.ap = float(s.d[:n].mean()); return toq
+        s.v = float(np.hypot(s.vx[:n], s.vy[:n]).mean()); s.ap = float(s.d[:n].mean())
+        if s.sola: s.mueve(s.t)
+        return toq
 
     def parte(s):
         n = s.n; s.n = 2 * n; an = s.r.uniform(0, 6.28, n); e = 1.6; s.nac[:2 * n] = s.t
@@ -191,6 +198,10 @@ class Sim:
         s.vx[:n] += s.x[:n] / r * f; s.vy[:n] += s.y[:n] / r * f - 60
         th = np.arange(M) * 2 * np.pi / M; s.mx, s.my = s.mr * np.cos(th), s.mr * np.sin(th); e = np.abs((th - ang(0) + np.pi) % (2 * np.pi) - np.pi)
         s.mvx = np.cos(th) * 700 * s.r.uniform(.8, 1.2, M); s.mvy = np.sin(th) * 700 * s.r.uniform(.8, 1.2, M); s.vida = s.r.uniform(.35, 1.5, n) * 3.4; s.sobre = int(np.argmin(np.hypot(s.x[:n] - 150, s.y[:n] - 150)))
+
+
+def perla_inicio(img, em, k, Q):
+    luces(img, em, np.array([150.]), np.array([190.]), np.array([-34.]), np.array([21.]), cuerpo_negro(np.array([.02])) * 1.5 * k, np.array([radio(1)]), 1, Q, CX, CY, 1 / FPS)
 
 
 def main(sal, fotos=None, ini=0, fin=None):
@@ -208,8 +219,8 @@ def main(sal, fotos=None, ini=0, fin=None):
         C = cuerpo_negro(cal) * bri[:, None].astype(np.float32) * (1.6 if s.roto else 1.5 if n < 40 else 1.15 if n < 600 else 1.)
         ok = np.flatnonzero(bri > .02)
         if not s.roto: orden = ok
-        luces(img, em, s.x[ok], s.y[ok], s.vx[ok], s.vy[ok], C[ok], rad[ok], len(ok), Q, CX, CY, dt=1 / FPS * (.55 if not s.roto else 1.0 + 1.3 * min(1, e / .25)))
-        if vuelve: x0 = np.array([150.]); y0 = np.array([190.]); luces(img, em, x0, y0, np.array([-34.]), np.array([21.]), cuerpo_negro(np.array([.02])) * 1.5 * vuelve, np.array([radio(1)]), 1, Q, CX, CY, 1 / FPS)
+        if not s.sola: luces(img, em, s.x[ok], s.y[ok], s.vx[ok], s.vy[ok], C[ok], rad[ok], len(ok), Q, CX, CY, dt=1 / FPS * (.55 if not s.roto else 1.0 + 1.3 * min(1, e / .25)))
+        if vuelve: perla_inicio(img, em, vuelve, Q)
         def aro(mx, my, k, ten):
             p = np.c_[mx + CX, my + CY].astype(np.float32); q = np.roll(p, -1, 0); g = np.hstack([p, q]); c = (ORO * (1 - ten) + np.array([1.5, .55, .2]) * ten) * (.62 + .9 * ten) * k; c = np.broadcast_to(c, (M, 3)).astype(np.float32).copy()
             _lineas(img, g, np.full(M, 3.6, np.float32), c, M); _lineas(em, g / Q, np.full(M, 1.2, np.float32), c * (.10 + .5 * ten), M)
@@ -223,6 +234,7 @@ def main(sal, fotos=None, ini=0, fin=None):
             for q, v in ((s.mx, s.mvx), (s.my, s.mvy)): q += v / FPS
             p = np.c_[s.mx + CX, s.my + CY]; k = np.arange(0, M, 2); tg = np.roll(p, -1, 0) - p; tg /= np.hypot(*tg.T)[:, None] + 1e-6; L = 9 * np.exp(-e * 2); g = np.hstack([p - tg * L, p + tg * L])[k].astype(np.float32); c = (np.array([1.4, .6, .22]) * (1 - e / .9) ** 2)[None].repeat(len(k), 0).astype(np.float32); _lineas(img, g, np.full(len(k), 3., np.float32), c, len(k)); _lineas(em, g / Q, np.full(len(k), 1.2, np.float32), c, len(k))
         if vuelve: aro(R0 * np.cos(th), R0 * np.sin(th), vuelve, 0.)
+        s.dibuja(img, em, Q)
         hal = sum(cv2.GaussianBlur(em, (0, 0), g) * k for g, k in ((1.3, .55), (4, .34), (13, .26), (42, .22))); luz = cv2.GaussianBlur(em, (0, 0), 7) * 1.0 + cv2.GaussianBlur(em, (0, 0), 30) * .8
         va = max(vis, vuelve); A = s.a if not vuelve else [ang(0) - .012, ang(0) + .012]
         if va > 0:
@@ -232,6 +244,8 @@ def main(sal, fotos=None, ini=0, fin=None):
         rr = np.random.default_rng(f); revela(img, hal, ruido, vin, out, int(rr.integers(256)), int(rr.integers(256)), fl); o = out
         if s.roto and e < .6: j = rr.normal(0, 13 * np.exp(-e * 8), 2); o = cv2.warpAffine(out, np.float32([[1, 0, j[0]], [0, 1, j[1]]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
         elif s.t > TC[10] and not s.roto: k = (s.t - TC[10]) / (BOOM - TC[10]); j = rr.normal(0, 1.6 * k ** 2, 2); o = cv2.warpAffine(out, np.float32([[1, 0, j[0]], [0, 1, j[1]]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
+        cam = s.camara()
+        if cam: z, px, py, jx, jy = cam; o = cv2.warpAffine(out, np.float32([[z, 0, px * (1 - z) + jx], [0, z, py * (1 - z) + jy]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         if P: P.stdin.write(o.tobytes())
         else: res[f] = o.copy()
     if P: P.stdin.close(); P.wait()

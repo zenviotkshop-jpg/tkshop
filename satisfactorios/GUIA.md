@@ -55,7 +55,9 @@ en su sitio.
   grano de película. Nada de neones ni arcoíris.
 - **Sonido:** solo grabaciones de instrumentos reales (`sonidos/`), nunca sintetizados. Cada nota la provoca algo que se ve.
 - **Contraste:** silencio antes del golpe. Si todo suena fuerte, nada impresiona.
-- **Los 3 primeros segundos:** objeto grande, movimiento claro y el primer golpe antes del segundo 1,5.
+- **La espera (0-10 s):** objeto grande y primer golpe hacia el segundo 1,5, pero **la primera bola no se rompe**. Aguanta varios
+  intentos, cada uno la deja peor (grietas), uno parece el definitivo y falla, hay un silencio y entonces sí. Es lo que hace quedarse.
+- **La recompensa (10-26 s):** a partir de la primera rotura todo va cada vez más deprisa, sin pausas, hasta reventar.
 
 ## 2. Lo que cambia en YouTube
 
@@ -87,6 +89,8 @@ Cada familia engancha por un motivo distinto. Con ★, las que tienen muestra he
 - **El molino.** Dos engranajes en el centro se tragan las bolas y las sueltan de dos en dos.
 - ★ **Las doce campanadas.** Las agujas de un reloj se cierran, cada campanada multiplica la luz y a la duodécima revienta.
   Para Nochevieja.
+- ★ **Petrik.** La misma máquina con la voz viral «Petrik!» (la liebre Petryk). Mientras la perla aguanta solo se oye «Pe...»; al romperse
+  suena entero y, según se multiplican, se forma un coro.
 - **Brazos que encierran.** Dos brazos curvos que atrapan bolas en cada vuelta, como en la referencia 4.
 - **La boca.** Una boca con dientes que mastica cada vez más deprisa y acaba estornudando.
 
@@ -112,6 +116,8 @@ Cada familia engancha por un motivo distinto. Con ★, las que tienen muestra he
 - **Pintura.** La bola pinta por donde pasa hasta que aparece un dibujo escondido: ¿qué es?
 
 ## 4. Propuesta de canal
+
+Nombre propuesto: **MULTIPLIK** (multiplicar + el «plik» del golpe). Foto de perfil y banner en `canal/` (`python3 canal/marca.py`).
 
 Alternar A y D, que son las que mejor aguantan el aspecto realista, y probar C de vez en cuando para que la gente comente. La marca
 del canal no es un personaje, sino el acabado: fondo oscuro, materiales reales e instrumentos de verdad.
