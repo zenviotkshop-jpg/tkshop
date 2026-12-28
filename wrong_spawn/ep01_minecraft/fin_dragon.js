@@ -1,0 +1,8 @@
+// «And it has wings»: un vistazo al Fin. La isla de piedra amarilla, las torres de obsidiana y el dragon, que viene.
+import {juego} from '../motor/mc/juego.js';import {RV,ID} from '../motor/mc/mundo.js';import {cl,L,V,S,sal,ent,tramo} from '../motor/montaje.js';
+const PI=Math.PI,sin=Math.sin,cos=Math.cos,TORRES=[...Array(10)].map((_,i)=>{const a=i/10*2*PI+.2;return[Math.round(cos(a)*42),Math.round(sin(a)*42),2+(i*3%4)*.7,20+(i*7%10)*2]});
+const TERRENO={alto:(x,z)=>{const d=Math.hypot(x,z)+RV(x,z,14)*12;return d>66?-40:Math.round(RV(x+9,z,18)*3-1-Math.pow(Math.max(0,d-52)/14,2)*4)},agua:()=>0,arboles:[],libre:()=>true,capa:()=>ID.fin,construye:pon=>{for(const[X,Q,r,h]of TORRES){for(let y=-4;y<h;y++)for(let x=-4;x<=4;x++)for(let z=-4;z<=4;z++)if(x*x+z*z<=r*r+.6)pon(X+x,y,Q+z,'obsidiana');pon(X,h,Q,'farol')}}};
+window.listo=(async()=>{const J=await juego(TERRENO),{Z,ini,fin,libre,plano,ev,dragon,VZ,H}=J,DR=dragon();DR.m.uniforms.uTi.value.set(.50,.38,.72,.05);const T0=ini('k4',6)-.06,T2=fin('k4')+.10,T1=ini('k5')-.10;
+plano(T0,(t,u,d,T)=>{Z.fin=true;Z.sinPan=true;const k=t/d;DR.en(L(-30,3,k),L(27,15,S(k)),L(-34,-6,k),L(1.2,.45,k),0,L(-.4,-.1,k)).vuela(T*7,{boca:.05,giro:.1});libre(V([11,4.2,33],[9.5,4.6,29],u),V([-14,16,-24],[2,13.5,-6],S(k)),62);Z.hud.push(c=>H.subt(c,'...and it has wings.'))});ev(T0+.05,'alas',1);ev(T0+.55,'alas',1);
+plano(T2,(t,u,d,T)=>{Z.fin=true;Z.sinPan=true;const g=S(tramo(t,.05,.25)),s=.16*g;DR.en(1.2,L(12.2,7.4,S(u)),L(-2,20.5,ent(u)*.5+u*.5),0,L(-.10,-.30,S(u)),.05*sin(t*3)).vuela(T*7.5,{boca:.15+.75*g,giro:0});libre([.5+s*sin(t*67),6.4+s*sin(t*53),29],[1.1,L(12.4,9.6,u),8],60,s*.12*sin(t*41))});ev(T2+.02,'rugido',1.2);ev(T2+.2,'alas',.9);
+J.arranca({T0,T1});return true})();

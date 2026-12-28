@@ -1,5 +1,5 @@
-// Video 1, primer tramo dentro de Minecraft: de despertarse en la llanura a la casa de tierra. Todo con las piezas del juego (motor/mc). Los planos cuelgan de las palabras de la voz.
-import {juego} from '../motor/mc/juego.js';import {TERRENO,ARB,ARB2,CASA,BLOQUES,PAREDES,casa} from './llanura.js';import {cl,L,V,S,sal,ent,tramo,reb} from '../motor/montaje.js';
+// Video 1, primer tramo dentro de Minecraft: de despertarse en la llanura a la casa de tierra; noche.js sigue hasta que sale a andar el segundo dia. Todo con las piezas del juego (motor/mc). Los planos cuelgan de las palabras de la voz.
+import {juego} from '../motor/mc/juego.js';import {TERRENO,ARB,ARB2,CASA,BLOQUES,PAREDES,casa} from './llanura.js';import {cl,L,V,S,sal,ent,tramo,reb} from '../motor/montaje.js';import {primeraNoche} from './noche.js';
 const PI=Math.PI,sin=Math.sin,cos=Math.cos;
 window.listo=(async()=>{const J=await juego(TERRENO);const{B,T:TX,M,H,Z,yo,bicho,ini,fin,libre,primera,pieza,objeto,contorno,grieta,rompe,pica,plano,ev,VZ}=J;
 // ---- reparto ----
@@ -15,14 +15,17 @@ const INV=[[LOG1+.55,'tronco',1],[LOG2+.25,'tronco',1],...SUE.map(t=>[t+.22,'tie
 const POS={tronco:0,tierra:1,amapola:2},A13=[D('a13'),D('a13',2),D('a13',4),D('a13',6),D('a13',8)];
 const usados=T=>T<A13[0]+.16?0:T<A13[1]+.16?1:T<A13[2]?2:T<A13[3]?2+(PAREDES-2)*cl((T-A13[2])/(A13[3]-A13[2]-.1)):T<A13[4]?PAREDES+16*cl((T-A13[3])/(A13[4]-A13[3]-.12)):BLOQUES.length;
 const inventario=T=>{const q=[null,null,null];let s=null;for(const[t,n,k]of INV)if(T>=t){const i=POS[n];q[i]=[n,(q[i]?.[1]||0)+k];if(T<t+.25)s=[i,(T-t)/.25]}if(q[1])q[1][1]=Math.round(q[1][1]-usados(T)-(T>=A9[3]&&T<D('a11')?3:0));if(q[1]&&q[1][1]<1)q[1]=null;return{inv:q,salto:s}};
-const OW=[0,1,2,3].map(i=>ini('b4',i)),DIA={hora:3200},NOCHE=14600;
-const mia=T=>{Z.ed=Object.fromEntries(CAM.filter(c=>T>=c[0]).map(c=>[c[1],c[2]]));Object.assign(Z.pan,inventario(T));const h=OW.filter(t=>T>=t).length;Z.pan.vida=20-(T<ini('a9')?Math.min(3,h):0);Z.pan.golpe=OW.some(t=>T>=t&&T<t+.12);Z.nubes=(T-20)*.6};
+const NO={};const OW=[0,1,2,3].map(i=>ini('b4',i)),DIA={hora:3200},NOCHE=14600;
+const mia=T=>{Z.ed=Object.fromEntries(CAM.filter(c=>T>=c[0]).map(c=>[c[1],c[2]]));Object.assign(Z.pan,inventario(T));NO.mia?.(T);const h=OW.filter(t=>T>=t).length;if(T<NO.muere)Z.pan.vida=20-(T<ini('a9')?Math.min(3,h):0);Z.pan.golpe=OW.some(t=>T>=t&&T<t+.12);Z.nubes=(T-20)*.6};
 const dia=(h=DIA.hora)=>{Z.hora=h},noche=(h=NOCHE)=>{Z.hora=h};
 const tit=(x,q,o)=>Z.hud.push(c=>H.titulo(c,x,q,o)),dice=(x,o)=>Z.hud.push(c=>H.subt(c,x,o));
 // objeto que sale del bloque roto y vuela al jugador; q: segundos desde que se rompe
 const recoge=(n,q,de,a,T,{cae=.28,vuela=.18,suelo=0}={})=>{if(q<0||q>cae+vuela)return;const k=cl((q-cae)/vuela),y=Math.max(suelo,de[1]+1.3*q-4.2*q*q);objeto(n,L(de[0],a[0],k*k),L(y,a[1],k*k),L(de[2],a[2],k*k),T*1.0)};
 // ===== 1. Se despierta =====
-const T0=D('b2',0,.42),NUB=62;
+const TW=D('o2',1,.10),T0=D('b2',0,.12),NUB=62;
+// «...woke up in Minecraft?!»: el mundo entero, y el alli tumbado, en pijama
+plano(TW,(t,u,d,T)=>{dia(3000);Z.sinPan=true;Z.rayos=1.6;Z.nubes=NUB-6;chico(0,.14,9,0,T,{});yo.r.rotation.x=-PI/2;yo.sinS=0;const k=1-Math.pow(1-u,2.2);libre(V([-17,15,30],[-2.0,3.0,13.6],k),V([3,1,-12],[0,.4,8.2],k),L(68,58,k),L(.05,0,k));const w=Math.max(0,1-t/.24);if(w>0)Z.hud.push(c=>{c.fillStyle=`rgba(255,250,235,${w*w*.9})`;c.fillRect(0,0,1920,1080)})});ev(TW,'mundo',1);
+
 {const T1=D('b2',1),T2=D('a5'),T3=D('a5',6),T3b=D('a5',8),T3c=D('a5',10),T4=D('a5',12);
 plano(T0,(t,u,d)=>{dia(3600);const par=1-S(tramo(t,.08,.34))*.55-S(tramo(t,.5,.75))*.45+(t>.36&&t<.52?.35*sin((t-.36)/.16*PI):0);Z.nubes=NUB;J.cam.up.set(0,-Math.sin(.419),Math.cos(.419)).negate();const so=J.sitioSol(3600).multiplyScalar(10);primera([0,0,8],[so.x-.5+.2*sin(t*2),.35+so.y,8+so.z],{ojos:.35,fov:62,sinMano:1});Z.sinPan=true;Z.hud.push(c=>{const h=540*par;if(h<=1)return;c.fillStyle='#000';c.fillRect(0,0,1920,Math.round(h/12)*12);c.fillRect(0,1080-Math.round(h/12)*12,1920,1080)});if(t>.42)dice('Wait.')});
 plano(T1,(t,u,d,T)=>{dia(3600);Z.expo=.86;chico(0,.14,9,0,T,{cab:[-.1,.16*sin(t*2.2),0]});yo.r.rotation.x=-PI/2;yo.sinS=0;libre(V([.7,4.0,8.6],[.45,3.2,8.3],S(u)),[.05,.2,8.05],62);dice('Why is the sun a square?')});
@@ -79,7 +82,7 @@ plano(T7,(t,u,d,T)=>{noche();Z.pan.sel=1;obra(Math.max(2,Math.floor(usados(T))))
 plano(T8,(t,u,d,T)=>{noche();Z.pan.sel=1;obra(Math.floor(usados(T)));chico(CX,0,CZ,0,T,{golpe:golpes(t*1.6),cab:[-.9,0,0]});libre(V([-5.4,6.4,-2.2],[-5.8,6.1,-2.6],u),[CX,1.0,CZ],62)});for(let j=0;j<16;j+=2)ev(T8+.03+j/16*(T9-T8-.12),'pon_tierra',.95+.02*j);
 plano(T9,(t,u,d,T)=>{noche();obra();Z.pan.sel=1;for(let i=0;i<8;i++){const a=2.95+i*.56,R0=L(9.6,5.4,u)+(i%3)*.9,x=CX+cos(a)*R0,z=CZ-sin(a)*R0*.85;zom(i,x,z,mirar(x,z,CX,CZ),T,{f:t*8+i*2,a:.6,ataca:1})}B.arana(AR.en(-12.2+t*.5,0,-9.2,1.0),{f:t*9,a:.8});B.cuadrupedo(CR.en(-3.2-t*.5,0,-11.5+t*.4,-.9),{f:t*7,a:.6});libre(V([-11.8,2.6,-12.6],[-12.6,3.6,-14.2],S(u)),[CX+.2,.9,CZ],68)});ev(T9+.3,'zombi2',.8);ev(T9+1.1,'zombi3',.6);ev(T9+1.5,'arana',.5)}
 // ===== 7. Hogar, dulce hogar =====
-{const T1=D('a14'),T2=D('a14',4),T3=D('a14',9),T4=D('a14',11),T5=D('a14',13),T6=D('a14',17),T7=D('b6'),T8=D('a15'),T9=D('b7',0,.12),TA=fin('b7')+.28;const dentro=(h)=>{noche(h);Z.expo=1.12;Object.assign(Z.ed,casa())};
+{const T1=D('a14'),T2=D('a14',4),T3=D('a14',9),T4=D('a14',11),T5=D('a14',13),T6=D('a14',17),T7=D('b6'),T8=D('a15'),T9=D('b7',0,.12);const dentro=(h)=>{noche(h);Z.expo=1.12;Object.assign(Z.ed,casa())};
 plano(T1,(t,u,d)=>{dentro();libre(V([-12.4,1.2,-11.9],[-11.8,1.0,-11.2],S(u)),V([-7.2,1.5,-6],[-7.2,1.3,-6],u),62)});
 plano(T2,(t,u,d)=>{dentro();const a=L(-2.7,-2.2,u);libre([-7+sin(a)*7.2,2.2,-6+cos(a)*7.2],[-7,1.2,-6],62);tit('MY FIRST HOUSE',t-.05,{s:17,y:330,col:'#ffff55',sub:'100% dirt',scol:'#ffffff'})});
 plano(T3,(t,u,d)=>{dentro();Z.expo=.3;primera([-7.4,0,-5.6],[-7.6,1.5,-8],{l:.12})});
@@ -87,9 +90,10 @@ plano(T4,(t,u,d)=>{dentro();const a=PI+L(0,2.3,sal(u))+.5;primera([-7.3,0,-5.7],
 plano(T5,(t,u,d,T)=>{dentro();const k=u;B.pececillo(PE.en(L(-7.85,-7.15,k),0,L(-6.75,-6.35,k),1.15+.3*sin(t*5)),{T});PE.luz=.75;primera([-6.9,0,-5.4],V([-7.6,.35,-6.7],[-7.2,.1,-6.4],S(u)),{fov:60})});ev(T5+.15,'pececillo',.9);
 plano(T6,(t,u,d,T)=>{dentro();const g=t>.12&&t<.95&&((t-.12)/.14|0)%2===0?1:0;chico(-7.2,0,-6.5,.25,T,{agacha:g,cab:[-.05,0,0]});libre(V([-6.45,1.55,-4.55],[-6.45,1.5,-4.4],u),[-7.15,1.1,-6.5],68)});
 plano(T7,(t,u,d,T)=>{dentro();chico(-7.2,0,-6.5,.25,T,{cab:[L(0,-.2,S(tramo(t,.2,.6))),.5*sin(t*2.2),0]});libre(V([-6.45,1.5,-4.5],[-6.5,1.5,-4.75],u),[-7.15,1.2,-6.5],66);dice('Home sweet home.')});
-const cola=(t,T,q=0)=>{const x=-6.5;zom(0,x,-3.2,PI,T,{});B.humano(ES[0].en(x+.12,0,-2.1,PI),{T,cab:[0,.15*sin(T*1.5),0]});zom(1,x-.1,-1.0,PI,T,{cab:[0,.12*sin(T),0]});const c=B.cuadrupedo(CR.en(x+.05,0,.2,PI),{});zom(2,x+.14,1.4,PI,T,{cab:[0,-.12*sin(T*1.3),0]});B.arana(AR.en(x,0,3.0,PI),{});zom(3,x-.1,4.6,PI,T,{});B.enderman(EN.en(x+.1,0,5.8,PI),{T});return c};
+const cola=(t,T,q=0)=>{const x=-6.5;zom(0,x,.2,PI,T,{});B.humano(ES[0].en(x+.12,0,-2.1,PI),{T,cab:[0,.15*sin(T*1.5),0]});zom(1,x-.1,-1.0,PI,T,{cab:[0,.12*sin(T),0]});const c=B.cuadrupedo(CR.en(x+.05,0,-3.2,PI),{});zom(2,x+.14,1.4,PI,T,{cab:[0,-.12*sin(T*1.3),0]});B.arana(AR.en(x,0,3.0,PI),{});zom(3,x-.1,4.6,PI,T,{});B.enderman(EN.en(x+.1,0,5.8,PI),{T});return c};
 plano(T8,(t,u,d,T)=>{dentro();chico(-7,0,-6.3,0,T,{});cola(t,T);const k=S(cl(u*1.06)),a=L(-2.45,-.80,k);libre([-6.9+sin(a)*L(6.4,7.4,k),L(2.0,2.5,k),-4.6+cos(a)*L(6.4,7.4,k)],V([-7,1.2,-6],[-6.4,.95,-2.6],k),66)});ev(T8+.5,'zombi1',.5);
 plano(T9,(t,u,d,T)=>{dentro();chico(-6.5,0,-4.9,0,T,{cab:[t>.45?.35:0,0,0]});libre(V([-6.5,1.5,-1.9],[-6.5,1.5,-2.3],u),[-6.5,1.15,-4.95],62);dice('The door.')});
-plano(TA,(t,u,d,T)=>{dentro();chico(-6.5,0,-4.6,0,T,{cab:[0,.5*sin(t*5),0]});const c=cola(t,T);const f=t>.55&&((t-.55)*(5+6*t)|0)%2===0;c.m.uniforms.uTi.value.set(1,1,1,f?.55:0);c.r.scale.setScalar((1+.10*S(tramo(t,.6,d)))/16);libre(V([-9.7,1.7,-1.6],[-11.0,2.5,1.2],S(u)),V([-6.5,1.2,-3.4],[-6.4,.9,-1.4],S(u)),66);const k=S(tramo(t,d-.4,d-.06));if(k>0)Z.hud.push(q=>{q.fillStyle=`rgba(0,0,0,${k})`;q.fillRect(0,0,1920,1080)})});ev(TA+.15,'zombi1',.9);ev(TA+.55,'mecha',.9)}
+NO.cola=cola;NO.dentro=dentro}
 const AV=[[LOG1+.6,'Getting Wood','tronco',2.2],[D('a8',15)+.45,'Floating Tree. Fine.','hoja',2.1]];
-J.arranca({mia,T0,encima:(c,T)=>{if(T>T0+1)H.jefe(c,0,{k:S(tramo(T,T0+1,T0+1.4))});for(const[t,n,i,q]of AV)H.logro(c,n,i,T-t,{dura:q})}});return true})();
+primeraNoche(J,{NO,chico,lavaca,vaca,zom,ZO,ES,CR,AR,EN,D,golpes,mirar,horda:null,tit,dice,dia,noche,recoge,casa});
+J.arranca({mia,T0:TW,T1:D('c14',9,.06),encima:(c,T)=>{for(const[t,n,i,q]of AV)H.logro(c,n,i,T-t,{dura:q})}});return true})();

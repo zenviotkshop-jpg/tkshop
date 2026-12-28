@@ -1,4 +1,4 @@
-"""Musica, efectos y mezcla del primer tramo del video 1.   sonido_inicio.py <voz.json> <voz.wav> <build> <salida.wav>
+"""Musica, efectos y mezcla del video 1, de dormirse al precio del clerigo.   sonido_inicio.py <voz.json> <voz.wav> <build> <salida.wav>
 La musica es propia y cambia con la historia; los efectos salen de los EVENTOS que dejan los planos (build/*.json). La voz manda: la musica se aparta cuando hablan."""
 import sys,os,json,glob; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+'/../motor'); import numpy as np,soundfile as sf; from scipy.signal import resample_poly,fftconvolve
 import sonido as s; from sonido import SR,T,hz,junta,ruido,fft_filtro; from cuerdas import arco,coro,grave,tambor_g,picado; from functools import lru_cache
@@ -13,31 +13,21 @@ class Pista:
 mem=lru_cache(None); pz=mem(lambda m,d=.7:s.pizz(m,d)); ce=mem(lambda m:s.celesta(m)); ba=mem(lambda m,d=.32:s.bajo(m,d)); cl=mem(lambda m,d=.2:s.clarinete(m,d)); tr=mem(lambda m,d=.22:s.trompeta(m,d)); cj=mem(lambda m:s.caja(m)); pi=mem(lambda m:picado(m)); bo=mem(s.bombo); ta=mem(s.tambor); ch=mem(s.charles); pa=mem(lambda k:s.palma(k))
 SEC=[] # (pista, nivel): cada parte de la musica se iguala por su cuenta
 def parte(niv): p=Pista(); SEC.append((p,niv)); return p
-# ---- 1. un millon: fiesta hasta que se pierde todo ----
-a,b=0.0,ini('a1',9)-.05; p=parte(.085); q=60/152/2; i=0
-while a+i*q<b:
-    t=a+i*q; c=[(48,60,64,67),(53,60,65,69),(55,59,62,67),(48,64,67,72)][(i//4)%4]
-    p.pon(t,ce(c[1:][i%3]+24),.30,.3*(-1)**i,b); p.pon(t,pz(c[1:][(i*2)%3]+12),.7,-.2,b)
-    if i%4==0: [p.pon(t,tr(m,.3),.55,.1,b) for m in c[1:]]; p.pon(t,ba(c[0]-12),.8,0,b)
-    if i%4==2: p.pon(t,ta(),.45,0,b)
-    if i%2==0: p.pon(t,bo(),.55 if i%4==0 else .25,0,b)
-    p.pon(t,ch(),.16,.3,b); i+=1
-# ---- 2. de puntillas: el boli robado ----
-def puntillas(a,b,niv=.050,q=.235):
-    p=parte(niv); B=[36,None,43,None,41,None,43,None]; M=[72,None,75,74,None,72,None,None,67,None,70,None,71,None,None,None]
+# ---- 1. se duerme: nana de cajita, y al final se tuerce ----
+a,b=.10,fin('o1')+.50; p=parte(.050)
+for i,m in enumerate((84,79,76,79,83,79,74,79,81,76,72,71)):
+    t=a+i*.245
+    if t<b: p.pon(t,cj(m-(1 if t>fin('o1')+.1 else 0)),.9,.15*(-1)**i,b); i%2==0 and p.pon(t,cj(m-24),.4,-.1,b)
+t0=ini('o2',1)-.10; p=parte(.085); p.pon(t0,coro((60,64,67,72,76,79),max(1.,fin('o2')-t0),.06,.5),1.); p.pon(t0,arco((36,48,55),max(1.,fin('o2')-t0),.05,.5,1800),.7); [p.pon(t0+i*.055,ce(x),.25,.3*(-1)**i) for i,x in enumerate((72,76,79,84,88,91,96,100))]
+def puntillas(a,b,niv=.050,q=.235,mayor=False):
+    p=parte(niv); B=[36,None,43,None,41,None,43,None]; M=[72,None,75,74,None,72,None,None,67,None,70,None,71,None,None,None]; y=1 if mayor else 0; alza=lambda m:m+(y if m%12 in(3,8,10) else 0)
     for i in range(int((b-a)/q)+1):
         t=a+i*q
         if t>b-.05: break
         if B[i%8]: p.pon(t,pz(B[i%8]+12,.6),.95,-.1,b); p.pon(t,ba(B[i%8]),.35,0,b)
-        else: [p.pon(t,pz(m,.35),.30,.25,b) for m in(60,63,67)]
+        else: [p.pon(t,pz(alza(m),.35),.30,.25,b) for m in(60,63,67)]
         m=M[i%16]
-        if m: p.pon(t,cl(m-12,.17),.42,.12,b); p.pon(t,ce(m+12),.13,-.3,b)
-puntillas(ini('a2',0)-.05,ini('a4',0)-.05)
-# ---- 3. nana, y el mundo se tuerce ----
-a,b=ini('a4',2)-.1,ini('a4',9)-.03; p=parte(.040)
-for i,m in enumerate((76,79,84,83,79,76,74,72,71,68)):
-    t=a+i*.27
-    if t<b: p.pon(t,cj(m),.8,.15*(-1)**i,b); p.pon(t,cj(m-12),.35,0,b)
+        if m: p.pon(t,cl(alza(m)-12,.17),.42,.12,b); p.pon(t,ce(alza(m)+12),.13,-.3,b)
 # ---- 4. aventura: el prado ----
 ACO=[(48,64,67,72),(43,62,67,71),(45,60,64,69),(41,60,65,69)]; MEL=[76,0,79,0,81,0,79,76, 74,0,76,0,74,71,0,0, 72,0,76,0,79,0,76,72, 69,0,72,0,74,0,0,0, 76,0,79,0,84,0,81,79, 74,0,79,0,83,0,81,0, 84,0,81,0,79,0,76,0, 77,76,74,0,72,0,0,0]
 def aventura(a,b,niv=.052,q=.252,capas=3,desde=0):
@@ -70,16 +60,20 @@ while t<b-.1:
     p.pon(t,s.tic(.8 if i%2 else 1.),.35,.2*(-1)**i); i+=1; t+=max(.13,.30-.010*i)
 for t in np.arange(m2,b,.72): p.pon(t,grave(26,.6,5),.8); p.pon(t+.17,grave(26,.5,6),.5)
 # ---- 6. a construir: persecucion ----
-a,r,b=ini('a12',0)-.06,ini('a13',6)-.02,fin('a13')+.02; p=parte(.066); q=60/164/2; R=[50,50,62,50,50,60,50,58, 46,46,58,46,46,57,46,58, 48,48,60,48,48,58,48,60, 45,45,57,45,49,52,57,61]; H=[74,0,0,77,0,76,74,0, 70,0,0,74,0,72,70,0, 72,0,0,76,0,74,72,0, 73,0,76,0,81,0,0,0]
-for i in range(int((b-a)/q)+1):
-    t=a+i*q
-    if t>b-.04: break
-    ma=t>=r; m=R[i%32] if not ma else [48,48,60,55,48,64,55,60][i%8]; h=H[i%32] if not ma else [84,0,79,0,76,0,79,0][i%8]
-    p.pon(t,pi(m),1.0,-.15,b); p.pon(t,ba(m-12 if m>50 else m,.16),.5,0,b)
-    if h: p.pon(t,pi(h),.55,.25,b); p.pon(t,pz(h,.4),.45,.2,b); ma and p.pon(t,ce(h+12),.25,-.2,b)
-    if i%4==0: p.pon(t,bo(),.75,0,b)
-    if i%4==2: p.pon(t,ta(),.55,0,b)
-    p.pon(t,ch(),.20,.3,b)
+q=60/164/2; R=[50,50,62,50,50,60,50,58, 46,46,58,46,46,57,46,58, 48,48,60,48,48,58,48,60, 45,45,57,45,49,52,57,61]; H=[74,0,0,77,0,76,74,0, 70,0,0,74,0,72,70,0, 72,0,0,76,0,74,72,0, 73,0,76,0,81,0,0,0]
+def persigue(a,r,b,niv=.066,sube=()):
+    """carrera en menor; desde r, en mayor. sube: momentos en los que la musica sube un tono"""
+    p=parte(niv)
+    for i in range(int((b-a)/q)+1):
+        t=a+i*q
+        if t>b-.04: break
+        k=2*sum(t>=x for x in sube); ma=t>=r; m=k+(R[i%32] if not ma else [48,48,60,55,48,64,55,60][i%8]); h=H[i%32] if not ma else [84,0,79,0,76,0,79,0][i%8]
+        p.pon(t,pi(m),1.0,-.15,b); p.pon(t,ba(m-12 if m>50 else m,.16),.5,0,b)
+        if h: h+=k; p.pon(t,pi(h),.55,.25,b); p.pon(t,pz(h,.4),.45,.2,b); ma and p.pon(t,ce(h+12),.25,-.2,b)
+        if i%4==0: p.pon(t,bo(),.75,0,b)
+        if i%4==2: p.pon(t,ta(),.55,0,b)
+        p.pon(t,ch(),.20,.3,b)
+persigue(ini('a12',0)-.06,ini('a13',6)-.02,fin('a13')+.02)
 # ---- 7. la casa: coro celestial, y nana ----
 a,m=ini('a14',0)-.03,ini('a14',9)-.05; p=parte(.085); p.pon(a,coro((60,64,67,72,76),max(.8,m-a-.25),.12,.3),1.0); [p.pon(a+.05+i*.06,ce(x),.22,.3*(-1)**i) for i,x in enumerate((72,76,79,84,88,91,96))]
 def nana(a,b,niv,q=.30):
@@ -94,7 +88,47 @@ def nana(a,b,niv,q=.30):
 nana(m,ini('a15',4)-.02,.040)
 # frena como una cinta y se calla: falta algo
 p=parte(.045); a=ini('a15',4); [p.pon(a+x,cj(m),1-.12*i,0,ini('b7',0)-.05) for i,(x,m) in enumerate(((0,71),(.34,68),(.75,65),(1.25,61)))]
-p=parte(.075); f=fin('b7')+.24; p.pon(f,arco((38,44,45),1.2,.03,.4,2000),1.0); p.pon(f,tambor_g(30),.8); p.pon(f+.42,tambor_g(28),.6)
+# ---- 8. el creeper ----
+def tension(a,b,ms=(38,44,45),niv=.055,at=.8,late=0,br=1300):
+    p=parte(niv); p.pon(a,arco(ms,max(.5,b-a-.25),min(at,(b-a)*.5),.25,br),1.0)
+    if late: [p.pon(t,grave(26,.6,5),.8,0,b) for t in np.arange(a,b-.3,late)]; [p.pon(t+.17,grave(26,.5,6),.5,0,b) for t in np.arange(a,b-.3,late)]
+def pum(t,niv=.085): p=parte(niv); p.pon(t,arco((38,44,45),1.0,.03,.4,2000),1.0); p.pon(t,tambor_g(30),.8)
+pum(ini('c1',0)-.12,.070); tension(ini('c1',0)+.6,fin('c1')+.15,(38,45,50,51),.050); tension(ini('c2',0),ini('c2',2)-.05,(39,46,51),.045,.3)
+# ---- 9. has muerto: trombon triste ----
+p=parte(.060); a=ini('c3',5)-.04; [p.pon(a+x,tr(m-12,d),1-.1*i,0,ini('b8',0)+1.) for i,(x,m,d) in enumerate(((0,63,.24),(.26,62,.24),(.52,61,.24),(.78,60,.75)))]
+puntillas(ini('c4',0)-.04,ini('c4',11)-.12,.046,.225,True); aventura(ini('c4',11)+.02,fin('c4')+.10,capas=3,niv=.052); puntillas(ini('c5',0)-.03,ini('c5',-2)-.12,.044)
+p=parte(.040); a=fin('b9')+.02; p.pon(a,cj(63),.8); p.pon(a+.16,cj(60),.8)
+tension(ini('c6',0)-.05,fin('c6')+.30,(38,44,45,51),.050,.7,.62)
+# ---- 10. la torre: carrera que sube un tono con cada «Again!» ----
+persigue(ini('c7',0)-.05,ini('c8',0)-.05,ini('c8',12)+.02,.062,[ini('c7',k)-.02 for k in(22,24,26)])
+tension(ini('b10',0)-.05,fin('c9')+.15,(37,43,44,50),.055,.25,.40)
+# ---- 11. sale el sol, y arden ----
+a,m,b=ini('c10',0)-.10,ini('c10',9)-.02,ini('c11',0)-.12; p=parte(.066); p.pon(a,arco((43,50,55,59),m-a,(m-a)*.55,.2,1900),1.); p.pon(a+.7,coro((62,67,71,74),max(.8,m-a-.8),1.1,.3),.8); [p.pon(a+.9+i*.21,ce(x),.20,.3*(-1)**i,m) for i,x in enumerate((67,71,74,79,83,86,91,95))]
+aventura(m,b,capas=4,niv=.062,desde=32)
+# ---- 12. hambre, y duelo con la vaca ----
+aventura(ini('c11',0)-.05,ini('c11',5)-.05,capas=2,niv=.044); puntillas(ini('c11',9)-.05,ini('b12',0)-.05,.044)
+a,b=ini('c13',0)-.05,ini('b13',0)-.70; p=parte(.050); p.pon(a,arco((40,47,52),b-a,.8,.25,1000),.55)
+for i,(x,m) in enumerate(((.0,64),(.22,69),(.44,64),(.66,69),(.88,64),(1.9,60),(2.35,62),(2.8,57))): # silbido de duelo del oeste, inventado
+    if a+ini('c13',5)-ini('c13',0)+x<b: p.pon(a+ini('c13',5)-ini('c13',0)+x,s.silba(m+12,.20 if x<.9 else .42),.55,.1,b)
+[p.pon(a+x,s.guitarra(m,1.4),.8,-.15,b) for x,m in ((0,40),(.9,47),(1.8,40),(2.7,47),(3.6,40),(4.5,47))]
+# ---- 13. a andar, y la aldea ----
+a,m,b=ini('c14',0)-.05,ini('c14',12)-.05,ini('c16',0)-.12; aventura(a,m,capas=3,niv=.054); p=parte(.080); p.pon(m,coro((60,64,67,72,76),max(1.,ini('c15',0)-m),.10,.4),1.); p.pon(m,arco((48,55,64,67),max(1.,ini('c15',0)-m),.10,.4,2400),.8); [p.pon(m+i*.06,ce(x),.24,.3*(-1)**i) for i,x in enumerate((72,76,79,84,88,91,96))]
+aventura(ini('c15',0)-.05,b,capas=4,niv=.062)
+# ---- 14. el carnicero, y puerta tras puerta ----
+puntillas(ini('b14',0)-.05,ini('k2',0)-.06,.044,.225); puntillas(ini('c17',0)-.05,ini('c17',5)-.12,.048,.19)
+a,b=ini('c17',5)-.05,ini('c18',0)-.05; p=parte(.046); p.pon(a,arco((45,52,57,60),b-a,.5,.35,1500),1.); [p.pon(a+i*.36,cj(m),.7,.15,b) for i,m in enumerate((76,74,72,71,69,68,69)) if a+i*.36<b]
+# ---- 15. se va el sol, otra vez ----
+a,b=ini('c18',3)-.05,ini('b16',0)-.10; tension(a,b,(38,45,50,53),.052,1.0,.72,1200); persigue(ini('b16',0)-.04,9e9,ini('c19',4)-.10,.060)
+# ---- 16. Norm: la unica puerta que se abre ----
+a=ini('c19',7)-.10; p=parte(.058); p.pon(a,coro((60,64,67,71),max(1.4,ini('c20',0)-a),.5,.5),1.); p.pon(a,arco((48,55,64),max(1.4,ini('c20',0)-a),.6,.5,1700),.7); nana(ini('c20',0)-.05,ini('c21',8)-.05,.044,.29)
+a,b=ini('c20',7),ini('c21',0); p=parte(.034); [p.pon(a+i*(b-a)/3,arco(c,(b-a)/3+.2,.7,.5,1700),1.) for i,c in enumerate(((48,55,64),(45,52,60),(43,55,62)))]
+# ---- 17. llaman, y es el clerigo ----
+tension(ini('b18',0)-.05,fin('b18')+.15,(39,45,46),.040,.6); a,b=fin('b18')+.20,ini('k4',6)-.06; p=parte(.062); p.pon(a,arco((33,40,45,46),b-a,.8,.12,1100),1.); p.pon(a+.3,coro((57,60,64),max(1.,b-a-.4),1.2,.15),.8); [p.pon(t,grave(26,.7,4),.7,0,b) for t in np.arange(a+.1,b-.4,.95)]
+# el dragon
+a,b=ini('k4',6)-.06,ini('k5',0)-.10; p=parte(.105); p.pon(a,arco((33,45,46,52),b-a,.06,.25,2300),1.); p.pon(a,coro((57,58,64,69),b-a,.10,.25),1.); [p.pon(a+i*.29,tambor_g(30+(i%2)*3),.9,0,b) for i in range(int((b-a)/.29))]; m=fin('k4')+.10; [p.pon(m,tr(x,.9),.5,0,b) for x in(45,52,57,58)]
+# el precio
+a,b=ini('k5',0)-.05,ini('b19',0)-.02; p=parte(.050); p.pon(a,arco((38,45,50),b-a,.4,.2,1200),1.); m=ini('k5',2)-.05; [p.pon(m+i*.05,ce(x),.30,.3*(-1)**i) for i,x in enumerate((79,83,86,91,95,98,103))]
+a=ini('b19',2)-.02; p=parte(.088); [p.pon(a,tr(x,.35),.6) for x in(50,57,62,65)]; p.pon(a,tambor_g(33),1.); m=fin('b19')+.10; [p.pon(m,tr(x,1.0),.55) for x in(46,53,58,61)]; p.pon(m,tambor_g(28),1.); p.pon(m,arco((34,46,53),.9,.03,.35,2000),.8)
 # ---- mezcla de la musica ----
 voz,sr=sf.read(vw); voz=resample_poly(voz,SR//300,sr//300)[:N]; voz=np.pad(voz,(0,N-len(voz)))
 mus=np.zeros((N,2))
@@ -109,19 +143,24 @@ def mc(k,tono=1.,var=.08):
     def f():
         L=sorted(glob.glob(MC+k+'.wav')) or sorted(glob.glob(MC+k+'[0-9].wav')); i=vez[k]=vez.get(k,-1)+1; x,sr=sf.read(L[i%len(L)]); x=x if x.ndim==1 else x.mean(1); v=tono*(1+rng.uniform(-var,var)); n=int(len(x)*SR/sr/v); return np.interp(np.arange(n)*v*sr/SR,np.arange(len(x)),x)
     return f
+def mez(*c): # varios sonidos a la vez: (segundo, funcion, volumen)
+    L=[(t,(lambda x:x/np.abs(x).max())(f()),g) for t,f,g in c]; return junta(max(t+len(x)/SR for t,x,_ in L)+.05,L)
+def canta_gallo(): # dos gallinas del corral no hay: tres campanillas de buenos dias
+    return junta(1.4,[(0,s.celesta(79),1),(.13,s.celesta(84),1),(.26,s.celesta(88),1)])
 def aguja(): t=T(.42); return ruido(.42,700,6000)*np.abs(np.sin(2*np.pi*(10*t-9*t*t)))*np.exp(-t*4)
 def pixeles(): return junta(1.0,[(i*.075,np.sign(np.sin(2*np.pi*(880*.82**i)*T(.07)))*np.exp(-T(.07)*22),.5) for i in range(11)]+[(0,s.subida(.9),.7)])
-FX=dict(caja=lambda:junta(1.4,[(0,s.golpe(),.5),(0,s.platillo(1.2),.8),(0,s.brillo(),.6)]),gloria=lambda:junta(1.6,[(0,s.brillo(),1),(0,s.platillo(1.4),.6)]),caida=lambda:junta(1.1,[(0,s.caida(),1),(0,s.puf(),.6)]),clinc=lambda:junta(1.1,[(0,s.timbre(2349),1),(.42,s.pop(700),.5)]),plop=lambda:junta(.4,[(0,s.pop(520),1),(.05,s.pop(780),.6)]),sello=lambda:junta(.5,[(0,s.bonk(),.8),(0,s.caer(),.7)]),puerta=lambda:junta(.9,[(0,s.toc(),.8),(.04,s.chirr(),.6),(.18,s.chirr(),.35)]),hop=lambda:s.boing(),garabato=lambda:junta(2.6,[(t,s.rasca()[:int(SR*.16)],rng.uniform(.5,1)) for t in np.arange(0,DG,.15)]),bolsillo=lambda:s.tela(),clic=lambda:s.junta(.3,[(0,s.tic(.7),1),(.03,s.bonk(),.4)]),goma=lambda:junta(.5,[(0,s.soplo(.16,700,5000),.8),(.13,s.palma(.8),1),(.13,s.pop(260),.6)]),misterio=lambda:s.misterio(),cuadrado=lambda:junta(.5,[(0,s.pop(330),1),(0,s.toc(),.7),(.06,np.sign(np.sin(2*np.pi*660*T(.09)))*np.exp(-T(.09)*24),.35)]),pixeles=pixeles,
+FX=dict(caja=lambda:junta(1.4,[(0,s.golpe(),.5),(0,s.platillo(1.2),.8),(0,s.brillo(),.6)]),gloria=lambda:junta(1.6,[(0,s.brillo(),1),(0,s.platillo(1.4),.6)]),caida=lambda:junta(1.1,[(0,s.caida(),1),(0,s.puf(),.6)]),clinc=lambda:junta(1.1,[(0,s.timbre(2349),1),(.42,s.pop(700),.5)]),plop=lambda:junta(.4,[(0,s.pop(520),1),(.05,s.pop(780),.6)]),sello=lambda:junta(.5,[(0,s.bonk(),.8),(0,s.caer(),.7)]),puerta=lambda:junta(.9,[(0,s.toc(),.8),(.04,s.chirr(),.6),(.18,s.chirr(),.35)]),hop=lambda:s.boing(),bolsillo=lambda:s.tela(),clic=lambda:s.junta(.3,[(0,s.tic(.7),1),(.03,s.bonk(),.4)]),goma=lambda:junta(.5,[(0,s.soplo(.16,700,5000),.8),(.13,s.palma(.8),1),(.13,s.pop(260),.6)]),misterio=lambda:s.misterio(),cuadrado=lambda:junta(.5,[(0,s.pop(330),1),(0,s.toc(),.7),(.06,np.sign(np.sin(2*np.pi*660*T(.09)))*np.exp(-T(.09)*24),.35)]),pixeles=pixeles,
  tictac=s.tictac,noche=lambda:s.golpe(),
- pasos_uno=mc('step_grass'),paso_hierba=mc('step_grass'),titulo=mc('random_click',.8,.02),boton=mc('random_click',1.,.02),mu=mc('mob_cow_say',1.,.03),golpe_madera=mc('step_wood',.62),rompe_madera=mc('dig_wood',.8),golpe_hierba=mc('step_grass',.62),rompe_hierba=mc('dig_grass',.8),golpe_tierra=mc('step_gravel',.62),rompe_tierra=mc('dig_gravel',.8),pon_tierra=mc('dig_gravel',.8),daño=mc('damage_hit'),pop=mc('random_pop',1.7,.2),logro=mc('random_toast',1.,0),nivel=mc('random_levelup',1.,0),zombi1=mc('mob_zombie_say'),zombi2=mc('mob_zombie_say'),zombi3=mc('mob_zombie_say'),esqueleto=mc('mob_skeleton_say'),arana=mc('mob_spider_say'),pececillo=mc('mob_silverfish_say'),mecha=mc('random_fuse',.6,0))
-G=dict(caja=.42,gloria=.40,caida=.34,clinc=.24,plop=.30,sello=.34,puerta=.34,hop=.22,garabato=.22,bolsillo=.22,clic=.36,goma=.36,misterio=.22,cuadrado=.40,pixeles=.24,toc=.34,viento=.20,grillo=.14,pasos=.22,golpe=.52,crujido=.28,premio=.18,tierra=.42,triunfo=.30,aguja=.34,tictac=.16,noche=.38,pasos_uno=.20,paso_hierba=.24,titulo=.36,boton=.20,mu=.60,golpe_madera=.32,rompe_madera=.46,golpe_hierba=.24,rompe_hierba=.42,golpe_tierra=.26,rompe_tierra=.42,pon_tierra=.42,daño=.52,pop=.24,logro=.24,nivel=.26,zombi1=.40,zombi2=.40,zombi3=.38,esqueleto=.34,arana=.36,pececillo=.34,mecha=.44)
-DG=max(.4,ini('a3',10)-ini('a3',3)-.35); fx=Pista(); EV=sorted(sum((json.load(open(f))['ev'] for f in glob.glob(bd+'/ep01_minecraft_*.json')),[])); ult={}
+ pasos_uno=mc('step_grass'),paso_hierba=mc('step_grass'),titulo=mc('random_click',.8,.02),boton=mc('random_click',1.,.02),mu=mc('mob_cow_say',1.,.03),golpe_madera=mc('step_wood',.62),rompe_madera=mc('dig_wood',.8),golpe_hierba=mc('step_grass',.62),rompe_hierba=mc('dig_grass',.8),golpe_tierra=mc('step_gravel',.62),rompe_tierra=mc('dig_gravel',.8),pon_tierra=mc('dig_gravel',.8),daño=mc('damage_hit'),pop=mc('random_pop',1.7,.2),logro=mc('random_toast',1.,0),nivel=mc('random_levelup',1.,0),zombi1=mc('mob_zombie_say'),zombi2=mc('mob_zombie_say'),zombi3=mc('mob_zombie_say'),esqueleto=mc('mob_skeleton_say'),arana=mc('mob_spider_say'),pececillo=mc('mob_silverfish_say'),mecha=mc('random_fuse',.6,0),
+ bostezo=lambda:s.bostezo(1.0,1.15),mundo=lambda:junta(1.8,[(0,s.brillo(),1),(0,s.platillo(1.5),.55),(0,s.golpe(),.5)]),susto=lambda:s.susto(),explota=lambda:mez((0,mc('random_explode',.95,.05),1),(0,s.golpe,.7)),golpe_grave=lambda:s.golpe(),nada=lambda:s.pop(420),paso_tierra=mc('step_gravel'),paso_madera=mc('step_wood',.8),arana_pasos=lambda:mez(*[(i*.13,mc('mob_spider_step',1.,.12),1-.08*i) for i in range(6)]),amanece=lambda:s.pajarito(),prende=mc('fire_ignite',1.,.02),fuego=lambda:mc('fire_fire',1.,.02)()[:int(SR*2.6)],zombi_ay=lambda:mez((0,mc('mob_zombie_hurt'),1),(.28,mc('mob_zombie_hurt',.92),.8),(.62,mc('mob_zombie_hurt',1.05),.6)),gallo=canta_gallo,tripas=lambda:s.tripas(1.0),come=lambda:mez(*[(i*.2,mc('random_eat'),1) for i in range(4)]),come_hierba=lambda:mez(*[(i*.22,mc('step_grass',1.2),1) for i in range(3)]),aldea=lambda:s.maravilla(),campana=mc('block_bell_bell_use0',1.,.01),hrmm=mc('mob_villager_idle',1.,.03),hrmm2=mc('mob_villager_haggle',1.,.03),hrmm_no=mc('mob_villager_no',1.,.03),hrmm_no2=mc('mob_villager_no',.86,.03),hrmm_suave=mc('mob_villager_idle',.9,.02),portazo=lambda:mez((0,mc('random_door_close',1.,.05),1),(.02,s.portazo,.35)),puerta_abre=mc('random_door_open',.95,.03),toc=lambda:mez((0,mc('step_wood',.55,.03),.7),(0,s.toc,1)),alas=mc('mob_enderdragon_wings',.95,.05),rugido=lambda:mc('mob_enderdragon_growl',.95,.03)()[:int(SR*2.4)])
+G=dict(caja=.42,gloria=.40,caida=.34,clinc=.24,plop=.30,sello=.34,puerta=.34,hop=.22,garabato=.22,bolsillo=.22,clic=.36,goma=.36,misterio=.22,cuadrado=.40,pixeles=.24,viento=.20,grillo=.14,pasos=.22,golpe=.52,crujido=.28,premio=.18,tierra=.42,triunfo=.30,aguja=.34,tictac=.16,noche=.38,pasos_uno=.20,paso_hierba=.24,titulo=.36,boton=.20,mu=.60,golpe_madera=.32,rompe_madera=.46,golpe_hierba=.24,rompe_hierba=.42,golpe_tierra=.26,rompe_tierra=.42,pon_tierra=.42,daño=.52,pop=.24,logro=.24,nivel=.26,zombi1=.40,zombi2=.40,zombi3=.38,esqueleto=.34,arana=.36,pececillo=.34,mecha=.50,toc=.62,bostezo=.26,mundo=.46,susto=.24,explota=.85,golpe_grave=.50,nada=.26,paso_tierra=.22,paso_madera=.26,arana_pasos=.30,amanece=.16,prende=.40,fuego=.34,zombi_ay=.36,gallo=.26,tripas=.34,come=.36,come_hierba=.22,aldea=.20,campana=.34,hrmm=.52,hrmm2=.36,hrmm_no=.46,hrmm_no2=.40,hrmm_suave=.40,portazo=.62,puerta_abre=.50,alas=.44,rugido=.80)
+fx=Pista(); EV=sorted(sum((json.load(open(f))['ev'] for f in [f'{bd}/ep01_minecraft_{x}.json' for x in('dormir','inicio','aldea','fin_dragon','precio')]),[])); ult={}
 for t,n,g in EV:
     if n in('zombi1','esqueleto','arana') and ini('a11',5)-.1<t<fin('a11'): g*=.42 # que se entienda «they wake up»; el gruñido fuerte va justo detras
     if n not in FX: print('SIN SONIDO:',n); continue
     x=FX[n](); x=x/np.abs(x).max(); fx.pon(t,x,G[n]*g,rng.uniform(-.15,.15))
-for t,n,g in ((fin('a11')+.02,'mob_zombie_say',.34),(ini('b5',0)+1.6,'mob_zombie_say',.10),(ini('a12',6),'mob_spider_say',.10),(ini('a14',6),'mob_zombie_say',.12),(ini('a14',12),'mob_skeleton_say',.10),(ini('b6',1),'mob_zombie_say',.14)): x=mc(n)(); fx.pon(t,x/np.abs(x).max(),g,rng.uniform(-.5,.5)) # la noche, de fondo
+for t,n,g in ((fin('a11')+.02,'mob_zombie_say',.34),(ini('b5',0)+1.6,'mob_zombie_say',.10),(ini('a12',6),'mob_spider_say',.10),(ini('a14',6),'mob_zombie_say',.12),(ini('a14',12),'mob_skeleton_say',.10),(ini('b6',1),'mob_zombie_say',.14),(ini('c4',13),'mob_zombie_say',.08),(ini('c8',4),'mob_zombie_say',.10),(ini('c19',2),'mob_zombie_say',.12),(ini('c21',2),'mob_villager_idle',.10)): x=mc(n)(); fx.pon(t,x/np.abs(x).max(),g,rng.uniform(-.5,.5)) # la noche, de fondo
 efx=fx.y; efx=efx+s.rev(efx,.8,.10,N)
-mezcla=voz[:,None]*np.ones((1,2))+mus+efx; f=np.ones(N); k=int(SR*.25); f[-k:]=np.linspace(1,0,k); mezcla*=f[:,None]
+mezcla=voz[:,None]*np.ones((1,2))+mus+efx; f=np.ones(N); k=int(SR*.35); f[-k:]=np.linspace(1,0,k); mezcla*=f[:,None]
 sf.write(sal,mezcla*.8,SR); sf.write(sal[:-4]+'_musica.wav',mus,SR); sf.write(sal[:-4]+'_fx.wav',efx,SR); lv=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9); on=act>.6
 print('dB voz %.1f | musica con voz %.1f, sin voz %.1f | efectos %.1f | pico %.2f'%(lv(voz[on]),lv(mus[on]),lv(mus[~on]),lv(efx),np.abs(mezcla).max()),'| eventos',len(EV))

@@ -38,3 +38,8 @@ SEMILLA={'narrador_A': 3, 'narrador_B': 1, 'narrador_C': 1, 'narrador_D': 1, 'na
 # Elegidas por el canal el 28 de diciembre de 2026. Al narrador lo pidio con menos pausas, mucho mas energico y pronunciando mejor las expresiones: su muestra es la misma garganta leyendo con ganas (lee_guion.py anima)
 CON_GANAS={'narrador':["No way! You just found a diamond! A real one! And you jump, and you scream, and you run all the way home!","Run! Run, run, run! They're right behind you, and you're not even wearing shoes! This is the best day of your life!"]}
 EN_USO={'narrador':('narrador_en_uso.flac',''),'chico':('chico_D.flac',CASTING['chico']['dice']),'norm':('norm_B.flac',CASTING['norm']['dice']),'clerigo':('clerigo_A.flac',CASTING['clerigo']['dice']),'mama':('mama_A.flac',CASTING['mama']['dice']),'aldeanos':('aldeanos_A.flac',CASTING['aldeanos']['dice'])}
+# Tonos del narrador (pedido el 28 de diciembre de 2026: un poco mas expresivo). La misma garganta con cuatro formas de contarlo; el guion dice cual toca en cada linea. lee_guion.py estilos crea voces/narrador_<tono>.flac
+TONOS={'narrador':{'misterio':('语气神秘、紧张，压低声音，几乎耳语，慢慢制造悬念，最后一个词突然加重。',"Shh. Don't move. Something is standing right behind you... and it's been there the whole time."),
+ 'guasa':('语气讽刺、搞笑，一本正经地说反话，懒洋洋地拖长重点词，好像忍着不笑。',"Oh, great. Wonderful. A house with no door! What could possibly go wrong?"),
+ 'ternura':('语气温柔、感动，声音柔软，带着微笑，像讲故事最暖心的那一段，语调起伏明显。',"And he doesn't even know you. But he opens the door anyway, and he smiles, and he gives you everything he has."),
+ 'ganas2':('语气极其兴奋、夸张，像小孩子看到奇迹，音调大起大落，每个感叹句都充满惊喜，重点词用力喊出来。',"Whoa! Look at that! A castle! A real castle, made of gold! And guess what? It's yours!")}}

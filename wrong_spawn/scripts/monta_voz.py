@@ -41,15 +41,18 @@ def main():
         for a in F:
             n=os.path.basename(a)[:-4]
             if n in R: continue
-            W=W or whisper(); y,sr=sf.read(a); y=y.astype(np.float32); i=n.rsplit('_',1)[0]; dice=D[i][2]; T=tramos(y,sr); y=y[T[0][0]:T[-1][1]]; voz=sum(b-a for a,b in T)/sr; z,hz,ra,vi=mide(y,sr); S,_=W.transcribe(z,language='en',beam_size=3); oye=' '.join(s.text for s in S).strip(); A1,B=limpia(dice),limpia(oye)
+            W=W or whisper(); y,sr=sf.read(a); y=y.astype(np.float32); i=n.rsplit('_',1)[0]
+            if i not in D: continue
+            dice=D[i][2]; T=tramos(y,sr); y=y[T[0][0]:T[-1][1]]; voz=sum(b-a for a,b in T)/sr; z,hz,ra,vi=mide(y,sr); S,_=W.transcribe(z,language='en',beam_size=3); oye=' '.join(s.text for s in S).strip(); A1,B=limpia(dice),limpia(oye)
             R[n]=dict(ent=round(SequenceMatcher(None,A1,B).ratio(),2),hz=round(hz),rango=round(ra,1),viv=round(vi,1),seg=round(len(y)/sr,2),ppm=round(len(A1)/voz*60),oye=oye); json.dump(R,open(fm,'w'),indent=0)
         return
     R={}; [R.update(json.load(open(f))) for f in glob.glob(d+'/medidas_*.json')]; ff=os.path.join(os.path.dirname(gu),'tomas_fijas.json'); FI=json.load(open(ff)) if os.path.exists(ff) else {}; W=whisper('small',4); SR=48000; pista=[]; t=.12; O={}
-    med={p:np.median([R[n]['hz'] for n in R if D[n.rsplit('_',1)[0]][1]==p]) for p in {l[1] for l in G}}
-    for i,p,dice,pausa in G:
-        C=[(n,r) for n,r in R.items() if n.rsplit('_',1)[0]==i]; nota=lambda r:6*r['ent']+.10*min(r['rango'],16)+.12*min(r['viv'],6)+min(r['ppm'],260)/200-2.2*max(0,abs(np.log2(r['hz']/med[p]))-.22); C.sort(key=lambda c:-nota(c[1])); n=f'{i}_{FI[i]}' if i in FI else C[0][0]; r=R[n]
+    R={n:r for n,r in R.items() if n.rsplit('_',1)[0] in D}; med={p:np.median([r['hz'] for n,r in R.items() if D[n.rsplit('_',1)[0]][1]==p] or [200]) for p in {l[1] for l in G}}
+    for i,p,dice,pausa,*_ in G:
+        C=[(n,r) for n,r in R.items() if n.rsplit('_',1)[0]==i]; nota=lambda r:7*r['ent']+.13*min(r['rango'],18)+.22*min(r['viv'],7)+min(r['ppm'],240)/260-2.6*max(0,np.log2(r['hz']/med[p])-.20)-2.0*max(0,-np.log2(r['hz']/med[p])-.45) # viva, pero ni chillona ni otra voz; C.sort(key=lambda c:-nota(c[1])); n=f'{i}_{FI[i]}' if i in FI else C[0][0]; r=R[n]
         y,sr=sf.read(f'{d}/{n}.wav'); y=librosa.resample(y.astype(np.float32),orig_sr=sr,target_sr=SR); nar=p=='narrador'; y=aprieta(y,SR,.13 if nar else .16,.42 if '...' in dice else None)
-        n0=len(y)/SR; meta=len(limpia(dice))/n0*60; vel=(min(1.14,205/meta) if meta<205 else max(.87,232/meta) if meta>232 else 1.) if nar else 1.; k=1/vel; y=acelera(y,SR,k,-1. if nar else 0.) # el narrador, entre 205 y 232 palabras por minuto; con ganas sube de tono, asi que baja un semitono; y=y/np.sqrt(np.mean(y[np.abs(y)>np.abs(y).max()*.05]**2))*.12
+        n0=len(y)/SR; meta=len(limpia(dice))/n0*60; vel=(min(1.14,205/meta) if meta<205 else max(.87,232/meta) if meta>232 else 1.) if nar else 1.; k=1/vel; y=acelera(y,SR,k,-1. if nar else 0.); y=y/np.sqrt(np.mean(y[np.abs(y)>np.abs(y).max()*.05]**2))*.12
+        # el narrador, entre 205 y 232 palabras por minuto; con ganas sube de tono, asi que baja un semitono
         S,_=W.transcribe(librosa.resample(y,orig_sr=SR,target_sr=16000),language='en',beam_size=5,word_timestamps=True); P=[w for s in S for w in s.words]; oy=[(''.join(limpia(w.word)) or '-',w.start,w.end) for w in P]; X=dice.split(); lx=[''.join(limpia(w)) for w in X]; T=[None]*len(X)
         for a,b,c in SequenceMatcher(None,lx,[o[0] for o in oy],autojunk=False).get_matching_blocks():
             for j in range(c): T[a+j]=[oy[b+j][1],oy[b+j][2]]

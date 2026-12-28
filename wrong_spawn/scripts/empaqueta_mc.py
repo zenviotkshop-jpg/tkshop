@@ -25,10 +25,22 @@ T={'piedra':P('stone'),'tierra':P('dirt'),'cesped':limpia(tine(P('grass_top'),HI
 for i in range(10): T['rotura%d'%i]=img('environment/destroy_stage_%d'%i)
 ag=P('water_still_grey') if glob.glob(R+'textures/blocks/water_still_grey.*') else P('water_still'); W=np.array([0x3f,0x76,0xe4])/255
 for i in range(16): T['agua%d'%i]=Image.fromarray(np.dstack([(np.asarray(ag.crop((0,(i*2)*16%ag.height,16,(i*2)*16%ag.height+16)).convert('RGB')).astype(float)*W).clip(0,255),np.full((16,16),180.)]).astype(np.uint8))
+# la aldea, los cultivos, el fuego, el humo y el Fin
+T.update({'empedrado':P('cobblestone'),'musgo':P('cobblestone_mossy'),'pelado':P('stripped_oak_log'),'pelado_t':P('stripped_oak_log_top'),'puerta_ab':P('door_wood_lower'),'puerta_ar':P('door_wood_upper'),'cristal':P('glass'),'antorcha':P('torch_on'),'camino':P('grass_path_top'),'camino_l':P('grass_path_side'),'labranza':P('farmland_wet'),'trigo':P('wheat_stage_7'),'zanahoria':P('carrots_stage_3'),'heno':P('hay_block_side'),'heno_t':P('hay_block_top'),'libros':P('bookshelf'),'mesa_t':P('crafting_table_top'),'mesa_l':P('crafting_table_side'),'mesa_f':P('crafting_table_front'),'horno_l':P('furnace_side'),'horno_f':P('furnace_front_off'),'horno_t':P('furnace_top'),'ahum_l':P('smoker_side'),'ahum_f':P('smoker_front_on'),'ahum_t':P('smoker_top'),'fin':P('end_stone'),'obsidiana':P('obsidian'),'farol':P('lantern'),'oscuro':P('planks_big_oak'),'lana':P('wool_colored_white')})
+for a in('feet','head'):
+    for b in('top','side','end'): T['cama_%s_%s'%(a,b)]=P('bed_%s_%s'%(a,b))
+for i in range(4): T['patatas%d'%i]=P('potatoes_stage_%d'%i)
+for k in(0,1):
+    fu=P('fire_%d'%k)
+    for i in range(32): T['fuego%d_%d'%(k,i)]=fu.crop((0,i*16,16,i*16+16))
+pa=img('particle/particles')
+for i in range(8): T['humo%d'%i]=pa.crop((i*8,0,i*8+8,8)).resize((16,16),0)
+for i in range(16): T['bola%d'%i]=pa.crop((i*8,80,i*8+8,88)).resize((16,16),0)
+for k,n in {'patata':'items/potato','filete':'items/beef_cooked','gema':'items/diamond'}.items(): T[k]=limpia(np.asarray(img(n)).astype(float))
 capas={n:i for i,n in enumerate(T)}; tira=Image.new('RGBA',(16,16*len(T)))
 for n,i in capas.items(): tira.paste(T[n].crop((0,0,16,16)),(0,16*i))
 S={'sol':'environment/sun','luna':'environment/moon_phases','nubes':'environment/clouds','zombi':'entity/zombie/zombie','vaca':'entity/cow/cow_v2','creeper':'entity/creeper/creeper','esqueleto':'entity/skeleton/skeleton','arana':'entity/spider/spider','enderman':'entity/enderman/enderman','pececillo':'entity/silverfish',
- 'gui':'gui/gui','iconos':'gui/icons','corazon':'ui/heart','corazon_medio':'ui/heart_half','corazon_fondo':'ui/heart_background','corazon_flash':'ui/heart_flash','hambre':'ui/hunger_full','hambre_media':'ui/hunger_half','hambre_fondo':'ui/hunger_background','xp':'ui/experiencebarempty','barra0':'ui/empty_progress_bar','barra1':'ui/filled_progress_bar','sel':'ui/selected_hotbar_slot','panel':'ui/greyBorder','diamante':'items/diamond','manzana':'items/apple','arco':'items/bow_standby',**{'casilla%d'%i:'ui/hotbar_%d'%i for i in range(9)}}
+ 'gui':'gui/gui','iconos':'gui/icons','corazon':'ui/heart','corazon_medio':'ui/heart_half','corazon_fondo':'ui/heart_background','corazon_flash':'ui/heart_flash','hambre':'ui/hunger_full','hambre_media':'ui/hunger_half','hambre_fondo':'ui/hunger_background','xp':'ui/experiencebarempty','barra0':'ui/empty_progress_bar','barra1':'ui/filled_progress_bar','sel':'ui/selected_hotbar_slot','panel':'ui/greyBorder','diamante':'items/diamond','manzana':'items/apple','arco':'items/bow_standby','campana':'entity/bell/bell','cielo_fin':'environment/end_sky',**{'casilla%d'%i:'ui/hotbar_%d'%i for i in range(9)}}
 sueltas={}
 for k,n in S.items():
     try:
@@ -36,11 +48,15 @@ for k,n in S.items():
         if k in('arana','enderman'): a=np.asarray(q).copy(); m=(a[...,3]<128)&(a[...,:3].sum(2)>30); a[m,3]=200; q=Image.fromarray(a)  # los ojos, que brillan a oscuras, vienen marcados en la transparencia
         sueltas[k]=b64(q)
     except FileNotFoundError: print('no esta',n)
+# aldeanos: piel, ropa de la llanura y oficio, una encima de otra, como hace el juego
+for o in['nitwit','butcher','cleric','farmer','librarian','shepherd','weaponsmith','cartographer','fletcher']:
+    a=img('entity/villager2/villager'); [a.alpha_composite(img(x)) for x in('entity/villager2/biomes/biome_plains','entity/villager2/professions/'+o)]; sueltas['ald_'+o]=b64(a)
+d=np.asarray(img('entity/dragon/dragon')).copy(); e=np.asarray(img('entity/dragon/dragon_eyes'))[...,3]>0; d[e,:3]=np.asarray(img('entity/dragon/dragon_eyes'))[e,:3]; d[e,3]=200; sueltas['dragon']=b64(Image.fromarray(d)) # los ojos brillan
 def modelo(f,g):
     d=json.load(open(R+'models/entity/'+f+'.geo.json'))
     if g in d: return {'w':d[g]['texturewidth'],'h':d[g]['textureheight'],'bones':d[g]['bones']}
-    q=[x for x in d['minecraft:geometry'] if x['description']['identifier']==g][0]; return {'w':q['description']['texture_width'],'h':q['description']['texture_height'],'bones':q['bones']}
-M={'zombi':modelo('zombie','geometry.zombie.v1.8'),'vaca':modelo('cow.v2','geometry.cow.v2'),'creeper':modelo('creeper','geometry.creeper.v1.8'),'esqueleto':modelo('skeleton','geometry.skeleton.v1.8'),'arana':modelo('spider','geometry.spider.v1.8'),'enderman':modelo('enderman','geometry.enderman.v1.8'),'pececillo':modelo('silverfish','geometry.silverfish')}
+    q=[x for x in d['minecraft:geometry'] if x['description']['identifier']==g][0]; return {'w':q['description'].get('texture_width',64),'h':q['description'].get('texture_height',64),'bones':q['bones']}
+M={'zombi':modelo('zombie','geometry.zombie.v1.8'),'vaca':modelo('cow.v2','geometry.cow.v2'),'creeper':modelo('creeper','geometry.creeper.v1.8'),'esqueleto':modelo('skeleton','geometry.skeleton.v1.8'),'arana':modelo('spider','geometry.spider.v1.8'),'enderman':modelo('enderman','geometry.enderman.v1.8'),'pececillo':modelo('silverfish','geometry.silverfish'),'aldeano':modelo('villager_v2','geometry.villager_v2'),'dragon':modelo('ender_dragon','geometry.dragon')}
 json.dump({'capas':capas,'tira':b64(tira),'img':sueltas,'modelos':M},open(B+'mc.json','w')); print('texturas de bloque',len(T),'sueltas',len(sueltas),'modelos',len(M),'json KB',os.path.getsize(B+'mc.json')//1024)
 # ---- sonidos ----
 HZ={1:8000,2:11000,3:11025,4:16000,5:22050,6:24000,7:32000,8:44100,9:48000}; CO=[(0,0),(60,0),(122,60),(115,52),(98,55),(0,0),(0,0)]
@@ -62,7 +78,7 @@ def fsb(f):
                     v=w>>k*4&15; v=((v-16 if v>7 else v)<<28)>>sf; v=(v-h2*k2+h1*k1)>>6; v=max(-32768,min(32767,v)); sal.append(v); h2=h1; h1=v
     y=np.array([x[:n] for x in o],float).mean(0)/32768; return y,hz
 import soundfile as sf_; from scipy.signal import resample_poly; from math import gcd
-Q=[l for g in ['mob/zombie/say?','mob/zombie/hurt1','mob/zombie/step1','mob/zombie/wood1','mob/cow/say?','mob/cow/step1','mob/skeleton/say?','mob/creeper/say?','mob/spider/say?','mob/endermen/idle?','mob/endermen/portal*','mob/silverfish/say?','mob/silverfish/step?','dig/wood?','dig/grass?','dig/gravel?','step/grass?','step/gravel?','step/wood?','random/pop','random/toast','random/click','random/levelup','random/orb','random/break','random/wood_click','random/fuse','random/chest*','random/door*','random/eat?','damage/*','use/*'] for l in sorted(glob.glob(R+'sounds/'+g+'.fsb'))]; n=0; mal=[]
+Q=[l for g in ['mob/zombie/say?','mob/zombie/hurt1','mob/zombie/step1','mob/zombie/wood1','mob/cow/say?','mob/cow/step1','mob/skeleton/say?','mob/creeper/say?','mob/spider/say?','mob/endermen/idle?','mob/endermen/portal*','mob/silverfish/say?','mob/silverfish/step?','dig/wood?','dig/grass?','dig/gravel?','step/grass?','step/gravel?','step/wood?','random/pop','random/toast','random/click','random/levelup','random/orb','random/break','random/wood_click','random/fuse','random/chest*','random/door*','random/eat?','damage/*','use/*','mob/villager/*','mob/enderdragon/*','random/explode?','fire/*','block/bell/*','mob/zombie/hurt?','dig/stone?','step/stone?','random/burp','mob/spider/step?','random/glass?'] for l in sorted(glob.glob(R+'sounds/'+g+'.fsb'))]; n=0; mal=[]
 for f in Q:
     o=B+'mc_sonidos/'+os.path.relpath(f,R+'sounds')[:-4].replace('/','_')+'.wav'
     if os.path.exists(o): n+=1; continue

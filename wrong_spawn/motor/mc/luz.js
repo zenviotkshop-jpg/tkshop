@@ -8,11 +8,11 @@ export const GOLA=`uniform float uTie;vec3 ola(vec3 p,float k){if(k<.5)return p;
 export const GCIE=`uniform vec3 uZen,uHor,uGlo,uOca,uSolS;vec3 cielo(vec3 d){float y=max(d.y,0.);vec3 c=mix(uZen,uHor,exp(-y*4.2)*.92+.08*exp(-y*1.2));float m=max(dot(d,uSolS),0.),h=dot(normalize(d.xz+1e-5),normalize(uSolS.xz+1e-5))*.5+.5;c=mix(c,uOca,clamp(h*h*h*exp(-y*4.6),0.,1.)*clamp(uOca.r*4.,0.,1.));return c+uGlo*(.10*pow(m,5.)+.30*pow(m,40.)+.55*pow(m,400.));}`;
 export const GLUZ=`uniform highp sampler2DShadow uS0,uS1;uniform mat4 uM0,uM1;uniform vec3 uCam,uLuz,uSolC,uAmA,uAmB;uniform float uN0,uN1,uBru,uPaso;${GCIE}
 float sombra(vec3 p,vec3 n){float nl=max(dot(n,uLuz),0.);vec3 q=p+n*(.025+.05*(1.-nl))+uLuz*.02,a=(uM0*vec4(q,1.)).xyz;vec2 e=abs(a.xy-.5);float s=0.;if(max(e.x,e.y)<.485&&a.z<1.){const float t=1.35/2048.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)s+=texture(uS0,vec3(a.xy+vec2(i,j)*t,a.z-.00025));return s/9.;}q+=n*.10;a=(uM1*vec4(q,1.)).xyz;e=abs(a.xy-.5);if(max(e.x,e.y)>.495||a.z>=1.)return 1.;const float t=.6/2048.;for(int i=0;i<2;i++)for(int j=0;j<2;j++)s+=texture(uS1,vec3(a.xy+(vec2(i,j)*2.-1.)*t,a.z-.0006));return s/4.;}
-vec3 lineal(vec3 c){return pow(c,vec3(2.2));}
+vec3 lineal(vec3 c){return pow(c,vec3(2.2));}float bl=0.;
 // alb: color lineal; cl: luz del cielo 0..1; ao: rincones; ru: aspereza; tr: cuanto deja pasar la luz (hojas, hierba)
 vec3 alumbra(vec3 alb,vec3 n,vec3 p,float ci,float ao,float ru,float tr){vec3 V=normalize(uCam-p);float so=sombra(p,n)*smoothstep(.0,.25,ci),nl=max(dot(n,uLuz),0.);float di=mix(nl,.35+.45*abs(dot(n,uLuz)),tr);float am=ci*ci*(.35+.65*ci);vec3 c=alb*(uSolC*di*so+mix(uAmB,uAmA,n.y*.5+.5)*am*ao+uSolC*vec3(.055,.06,.03)*am*ao*(1.-.6*n.y));
  c+=alb*alb*2.2*uSolC*so*tr*pow(max(dot(-V,uLuz),0.),3.)*1.1;vec3 H=normalize(V+uLuz);float a2=ru*ru*ru*ru,nh=max(dot(n,H),0.),D=a2/(3.1416*pow(nh*nh*(a2-1.)+1.,2.)),F=.04+.96*pow(1.-max(dot(V,H),0.),5.);c+=uSolC*so*nl*min(D*F*.25,3.);
- return c+alb*vec3(.0035,.004,.006);}
+ return c+alb*vec3(.0035,.004,.006)+alb*vec3(1.55,.86,.36)*bl*bl*(.25+.75*bl)*(.45+.55*ao);}
 vec3 bruma(vec3 c,vec3 p){vec3 d=p-uCam;float l=length(d),r=max(length(d.xz),abs(d.y));vec3 e=d/max(l,.001);e.y=max(e.y,.015);vec3 k=cielo(normalize(e));c=mix(c,k,1.-exp(-l*uBru));return mix(c,k,smoothstep(uN0,uN1,r));}`;
 // ---- colores segun la hora ----  t: 0 mediodia, .25 anochece, .5 medianoche, .75 amanece
 const TS=[[0,[255,227,215]],[.140811,[255,173,81]],[.216944,[255,155,82]],[.242908,[255,127,0]],[.506998,[255,105,0]],[.717949,[255,133,133]],[.801062,[255,173,81]],[1,[255,227,215]]];
