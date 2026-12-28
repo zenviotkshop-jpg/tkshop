@@ -4,12 +4,18 @@ import sys,os,json,glob; D=os.path.dirname(os.path.abspath(__file__)); sys.path.
 import sonido as s; from sonido import SR,T,hz,junta,ruido,fft_filtro; from cuerdas import arco,coro,grave,tambor_g,picado; from functools import lru_cache
 vj,vw,bd,sal=sys.argv[1:5]; V=json.load(open(vj)); LN=V['lineas']; DUR=V['dur']; ini=lambda i,n=0:LN[i]['w'][n][1]; fin=lambda i:LN[i]['b']; N=int(SR*DUR)+1; rng=np.random.default_rng(3)
 class Pista:
-    def __init__(p): p.y=np.zeros((N,2))
+    """solo guarda el trozo que suena (crece de diez en diez segundos): con cien partes de musica, una pista entera por parte no cabe en memoria"""
+    def __init__(p): p.i0=0; p.y=np.zeros((0,2),np.float32)
+    def cabe(p,i,j):
+        if not len(p.y): p.i0=i; p.y=np.zeros((min(N-i,j-i+SR*10),2),np.float32); return
+        if i<p.i0: p.y=np.concatenate([np.zeros((p.i0-i,2),np.float32),p.y]); p.i0=i
+        if j>p.i0+len(p.y): p.y=np.concatenate([p.y,np.zeros((min(N-p.i0-len(p.y),j-p.i0-len(p.y)+SR*10),2),np.float32)])
+    def entera(p): y=np.zeros((N,2)); y[p.i0:p.i0+len(p.y)]=p.y; return y
     def pon(p,t,x,g=1,pan=0,tope=None):
         i=int(round(t*SR)); x=np.stack([x,x],1) if x.ndim==1 else x
         if tope is not None: k=max(0,int((tope-t)*SR)); x=x[:k].copy(); f=min(len(x),int(SR*.05)); x[len(x)-f:]*=np.linspace(1,0,f)[:,None]
         j=min(N,i+len(x)); k=max(0,-i); i=max(0,i)
-        if j>i: p.y[i:j]+=x[k:k+j-i]*np.array([min(1,1-pan),min(1,1+pan)])*g
+        if j>i: p.cabe(i,j); p.y[i-p.i0:j-p.i0]+=(x[k:k+j-i]*np.array([min(1,1-pan),min(1,1+pan)])*g).astype(np.float32)
 mem=lru_cache(None); pz=mem(lambda m,d=.7:s.pizz(m,d)); ce=mem(lambda m:s.celesta(m)); ba=mem(lambda m,d=.32:s.bajo(m,d)); cl=mem(lambda m,d=.2:s.clarinete(m,d)); tr=mem(lambda m,d=.22:s.trompeta(m,d)); cj=mem(lambda m:s.caja(m)); pi=mem(lambda m:picado(m)); bo=mem(s.bombo); ta=mem(s.tambor); ch=mem(s.charles); pa=mem(lambda k:s.palma(k))
 SEC=[] # (pista, nivel): cada parte de la musica se iguala por su cuenta
 def parte(niv): p=Pista(); SEC.append((p,niv)); return p
@@ -233,7 +239,8 @@ M=(79,0,76,0,72,0,76,0, 77,0,74,0,71,0,74,0, 76,0,72,0,69,0,72,0, 74,0,71,0,72,0
 voz,sr=sf.read(vw); voz=resample_poly(voz,SR//300,sr//300)[:N]; voz=np.pad(voz,(0,N-len(voz)))
 mus=np.zeros((N,2))
 for p,niv in SEC:
-    e=(p.y**2).mean(1); a=e[e>e.max()*.004]; mus+=p.y*(1.22*niv/np.sqrt(a.mean()) if len(a) else 0)
+    if not len(p.y): continue
+    e=(p.y**2).mean(1); a=e[e>e.max()*.004]; mus[p.i0:p.i0+len(p.y)]+=p.y*(1.22*niv/np.sqrt(a.mean()) if len(a) else 0)
 mus=mus+s.rev(mus,1.4,.22,N); mus=fft_filtro(mus,45,11000); mus-=.25*fft_filtro(mus,1300,3300)
 w=int(SR*.02); env=np.sqrt(np.convolve(voz**2,np.ones(w)/w,'same')); act=(env>.012).astype(float); k=np.exp(-np.arange(int(SR*.6))/(SR*.16)); k/=k.sum(); act=np.clip(fftconvolve(act,k)[:N]*1.35,0,1); mus*=(1-.52*act)[:,None]
 CLARO=[('r13',4,fin('r13')),('r17',9,fin('r17')),('r19',0,ini('r19',2)-.05)] # «diamond!», «you eat!» y «Forty diamonds!»: aqui la musica entra fuerte y se baja un poco mas
@@ -270,7 +277,7 @@ for t,n,g in EV:
     if n not in FX: print('SIN SONIDO:',n); continue
     x=FX[n](); x=x/np.abs(x).max(); fx.pon(t,x,G[n]*g,rng.uniform(-.15,.15))
 for t,n,g in ((fin('a11')+.02,'mob_zombie_say',.34),(ini('b5',0)+1.6,'mob_zombie_say',.10),(ini('a12',6),'mob_spider_say',.10),(ini('a14',6),'mob_zombie_say',.12),(ini('a14',12),'mob_skeleton_say',.10),(ini('b6',1),'mob_zombie_say',.14),(ini('c4',13),'mob_zombie_say',.08),(ini('c8',4),'mob_zombie_say',.10),(ini('c19',2),'mob_zombie_say',.12),(ini('c21',2),'mob_villager_idle',.10)): x=mc(n)(); fx.pon(t,x/np.abs(x).max(),g,rng.uniform(-.5,.5)) # la noche, de fondo
-efx=fx.y; efx=efx+s.rev(efx,.8,.10,N)
+efx=fx.entera(); efx=efx+s.rev(efx,.8,.10,N)
 mezcla=voz[:,None]*np.ones((1,2))+mus+efx; f=np.ones(N); k=int(SR*.35); f[-k:]=np.linspace(1,0,k); mezcla*=f[:,None]
 sf.write(sal,mezcla*.8,SR); sf.write(sal[:-4]+'_musica.wav',mus,SR); sf.write(sal[:-4]+'_fx.wav',efx,SR); lv=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9); on=act>.6
 print('dB voz %.1f | musica con voz %.1f, sin voz %.1f | efectos %.1f | pico %.2f'%(lv(voz[on]),lv(mus[on]),lv(mus[~on]),lv(efx),np.abs(mezcla).max()),'| eventos',len(EV))
