@@ -33,7 +33,7 @@ plano(T3c,(t,u,d,T)=>{dia();chico(0,0,8,PI*.15+t*7,T,{cab:[.2,0,0]});libre(V([-1
 plano(T4,(t,u,d,T)=>{dia();chico(0,0,8,PI+.2,T,{cab:[-.2,.6*sin(t*1.8),0]});lavaca(9,3,-1.9,{f:t*3,a:.3});const a=L(.5,-.35,S(u));libre([sin(a)*L(6,22,u),L(2.6,15,S(u)),8+cos(a)*L(6,18,u)],V([0,1.4,4],[-3,1,-16],S(u)),70)})}
 // ===== 2. Todo son cubos y la vaca =====
 {const T1=D('a6'),T2=D('a6',3),T3=D('a6',6),T4=D('b3'),T5=fin('b3')+.12;
-plano(T1,(t,u,d)=>{dia(6000);Z.nubes=26+t*1.5;primera([0,0,8],V([-9,16,-6],[-6,15.4,-8],u),{fov:L(70,58,sal(cl(t/.3))),sinMano:1});tit('CUBES',t-(ini('a6',2)-T1),{s:20,y:460})});ev(ini('a6',2),'titulo',.8);
+plano(T1,(t,u,d)=>{dia(6000);Z.nubes=92+t*1.5;primera([0,0,8],V([-9,12.6,-6],[-7,12.2,-7.4],u),{fov:L(70,58,sal(cl(t/.3))),sinMano:1});tit('CUBES',t-(ini('a6',2)-T1),{s:20,y:460})});ev(ini('a6',2),'titulo',.8);
 plano(T2,(t,u,d)=>{dia();primera([3.0,0,4.4],V([6.4,4.4,-1.6],[6.5,5.0,-1.5],u),{fov:L(78,64,sal(cl(t/.3))),sinMano:1});tit('CUBES',t-(ini('a6',5)-T2),{s:22,y:460})});ev(ini('a6',5),'titulo',.95);
 plano(T3,(t,u,d)=>{dia();lavaca(3.2,3,.12,{cab:[.05,-.1*sin(t*2),0]});libre(V([4.3,1.5,6.8],[3.7,1.35,5.6],sal(cl(t/.35))),[3.3,1.1,3.6],60);tit('ALSO A CUBE',t-(ini('a6',11)-T3),{s:18,y:240})});ev(ini('a6',11),'titulo',1.1);
 const saluda=t=>{const h=ini('b3',1)-T4;return[.0,.24,.48].some(k=>t>h+k&&t<h+k+.13)?1:0};
