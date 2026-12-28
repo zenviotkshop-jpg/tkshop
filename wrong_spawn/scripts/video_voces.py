@@ -1,5 +1,5 @@
 """Un video corto por papel para elegir voz desde el movil: cada opcion con su letra grande y lo que dice, todas al mismo volumen.
-Uso: video_voces.py <ep/casting.py> <carpeta de tomas con sus eleccion_<papel>.json> <carpeta de salida>"""
+Uso: video_voces.py <ep/casting.py, con SEMILLA> <carpeta de tomas> <carpeta de salida>"""
 import sys,os,json,subprocess,tempfile,html; from concurrent.futures import ThreadPoolExecutor; from reparto import casting
 H=os.path.dirname(os.path.abspath(__file__)); COLOR=dict(narrador='#7a4dff',chico='#2e9bff',norm='#3f9d4a',clerigo='#a43bc4',mama='#ff5f8f',aldeanos='#e08a1e')
 JS="const {chromium}=require('playwright'),fs=require('fs');(async()=>{const J=JSON.parse(fs.readFileSync(process.argv[2]));const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});for(const [h,o] of J){await p.setContent(h);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:o})}await b.close()})()"
@@ -17,7 +17,7 @@ def hace(p,c,E,d,out,F,T):
         subprocess.run(['ffmpeg','-v','error','-y','-loop','1','-framerate','25','-t',f'{D:.3f}','-i',png,'-i',wav,'-c:v','libx264','-preset','veryfast','-tune','stillimage','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest',s],check=True)
     l=f'{T}/{p}.txt'; open(l,'w').write(''.join(f"file '{s}'\n" for s in S)); sal=f'{out}/Voces_{list(COLOR).index(p)+1}_{p}.mp4'; subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',l,'-c','copy','-movflags','+faststart',sal],check=True); return sal
 if __name__=='__main__':
-    import base64; f,d,out=sys.argv[1:4]; K=casting(f); R={k:v for p in K.CASTING if os.path.exists(f'{d}/eleccion_{p}.json') for k,v in json.load(open(f'{d}/eleccion_{p}.json')).items()}; E={k:v[0]['archivo'] for k,v in R.items()}; os.makedirs(out,exist_ok=True); F=base64.b64encode(open(H+'/../perfil/fuentes/dela-gothic-one-latin-400-normal.woff2','rb').read()).decode()
+    import base64; f,d,out=sys.argv[1:4]; K=casting(f); E={k:f'{k}_{s}.wav' for k,s in K.SEMILLA.items()}; os.makedirs(out,exist_ok=True); F=base64.b64encode(open(H+'/../perfil/fuentes/dela-gothic-one-latin-400-normal.woff2','rb').read()).decode()
     with tempfile.TemporaryDirectory() as T:
         open(T+'/r.cjs','w').write(JS)
         with ThreadPoolExecutor(2) as ex: [print(x) for x in ex.map(lambda k:hace(k[0],k[1],E,d,out,F,T),[k for k in K.CASTING.items() if all(f'{k[0]}_{o[0]}' in E for o in k[1]['ops'])])]

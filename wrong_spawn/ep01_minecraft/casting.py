@@ -33,3 +33,5 @@ CASTING={
   ('C','El granjero viejo', '七十五岁的老农民，男声，声音干瘪、颤抖、略带鼻音，慢吞吞，又抠门又可爱。',(90,240),'h')]),
 }
 CASTING['aldeanos']['otras']={'B':"One diamond for twenty-six potatoes? That's robbery! ...Give me fifty-two. And don't tell my husband."}
+# La toma (semilla) de cada opcion que se le mando al canal el 28 de diciembre de 2026. Las muestras estan en voces/.
+SEMILLA={'narrador_A': 3, 'narrador_B': 1, 'narrador_C': 1, 'narrador_D': 1, 'narrador_E': 1, 'chico_A': 2, 'chico_B': 1, 'chico_C': 4, 'chico_D': 6, 'norm_A': 5, 'norm_B': 4, 'norm_C': 5, 'norm_D': 5, 'clerigo_A': 3, 'clerigo_B': 4, 'clerigo_C': 2, 'clerigo_D': 2, 'mama_A': 1, 'mama_B': 2, 'mama_C': 7, 'aldeanos_A': 3, 'aldeanos_B': 2, 'aldeanos_C': 2}
