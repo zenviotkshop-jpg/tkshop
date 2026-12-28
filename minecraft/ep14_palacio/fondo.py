@@ -30,12 +30,13 @@ def cuchara(): return junta(2.0,[(s,metal(f,.3,16),g) for s,f,g in((0,1480,.8),(
 def sorbe(): t=T(.42); return junta(.7,[(0,ruido(.42,700,4200)*np.sin(np.pi*t/.42)*(1+.7*np.sin(2*np.pi*26*t)),1.1),(.38,plop(),1.0)])
 def tono(f,d): t=T(d); return sum(np.sin(2*np.pi*f*k*t)/k**1.1 for k in range(1,8))*np.minimum(1,t/.02)*np.minimum(1,(d-t)/.05)*.35
 def bajon(): return junta(1.5,[(s,tono(f,d),1) for s,f,d in((0,392,.24),(.27,370,.24),(.54,349,.24),(.81,330,.6))]) # el segundo, otra vez
-EFECTOS=dict(cohete=(cohete,-6),clin=(clin,-5),golpeM=(pisoton,-4),chof=(chof,-6),plof=(plof,-5),rugido=(rugido,-6),tilin=(tilin,-7),empuja=(tobogan,-7),tiembla=(tiembla,-4),caida=(caida,-5),impacto=(impacto,-1),brillo=(brillo,-9),portones=(portones,-5),enciende=(enciende,-6),pitido=(pitido,-7),alarma=(alarma,-6),ascensores=(ascens,-6),portazo=(portazo,-3),susto=(susto,-5),lluviaM=(lluvia,-6),zum=(zum,-9),cuchara=(cuchara,-7),toctoc=(toctoc,-2),fanfarria=(bajon,-7),viva=(vitores,-9),sorbe=(sorbe,-3),prende=(prende,-9),suelta=(suelta,-7),tiza=(tizas,-9))
+EFECTOS=dict(cohete=(cohete,-6),clin=(clin,-5),golpeM=(pisoton,-4),chof=(chof,-6),plof=(plof,-5),rugido=(rugido,-6),tilin=(tilin,-7),empuja=(tobogan,-7),tiembla=(tiembla,-4),caida=(caida,-5),impacto=(impacto,-1),brillo=(brillo,-9),portones=(portones,-5),enciende=(enciende,-6),pitido=(pitido,-7),alarma=(alarma,-6),ascensores=(ascens,-6),portazo=(portazo,-1),susto=(susto,-5),lluviaM=(lluvia,-6),zum=(zum,-9),cuchara=(cuchara,-7),toctoc=(toctoc,-2),fanfarria=(bajon,-7),viva=(vitores,-9),sorbe=(sorbe,-3),prende=(prende,-9),suelta=(suelta,-7),tiza=(tizas,-9))
 def suenan(M):
     i=M.ini; ev=[(t,n,g) for t,n,g in M.EV if n in EFECTOS]; fuera=('prende','suelta','tiza')
     L=[x for x in ev if x[1] not in fuera and x[0]<i('s1')-.2]
-    donde=dict(empuja=('b3',),clin=('a1','a2'),zum=('f2',),pitido=('d5',),golpeM=('a2','d6','f1'),tilin=('b3','g3'),cohete=('a1','f2','g4')); dentro=lambda t,l:i(l)-.25<=t<=M.fin(l)+.3
+    donde=dict(empuja=('b3',),clin=('a2',),plof=(),susto=(),brillo=(),zum=('f2',),pitido=('d5',),golpeM=('f1',),tilin=('b3','g3'),cohete=('a1','f2','g4')); dentro=lambda t,l:i(l)-.25<=t<=M.fin(l)+.3
     L=[x for x in L if x[1] not in donde or any(dentro(x[0],l) for l in donde[x[1]])]
+    L=[x for k,x in enumerate(L) if not any(y[1]==x[1] and x[1]!='sorbe' and 0<=x[0]-y[0]<2.2 for y in L[:k])] # el mismo ruido, una vez
     L+=[x for x in ev if x[1]=='suelta' and x[0]>=i('s4')][:1] or [(i('s4'),'suelta',1)]
     L+=[x for x in ev if x[1]=='prende' and x[0]>=i('s4')-.2][:1]+[x for x in ev if x[1]=='tiza' and x[0]>=i('s5')][:1]; return sorted(L)
 def guion_musical(M): # (segundo, capas) y silencios
