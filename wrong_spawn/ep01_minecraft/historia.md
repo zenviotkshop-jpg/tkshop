@@ -2,12 +2,12 @@
 
 Historia de superación, pedida por el canal el 27 de diciembre de 2026: empezar sin nada, la casa de tierra, la aldea, el puesto de patatas, hacerse millonario y salir solo venciendo al dragón. Idea aprobada por el canal el mismo día, con estos cambios suyos, ya puestos: diamantes en vez de esmeraldas, dormirse en 2D al principio, volver a casa en 2D al final, y nada que anuncie el siguiente vídeo.
 
-- **Marcador:** «DIAMONDS: 0 OF 1,000,000».
+- **Marcador:** «Diamonds: 0 / 1,000,000», en una barra de jefe del juego.
 - **La idea de fondo:** lo que compró con el millón no le sirve. Gana con lo que aprendió cuando no tenía nada.
 - **Personajes:** tú (en pijama, antifaz en la frente); **Norm**, el único aldeano sin oficio, que solo dice «hrmm» y, al final, una palabra; el **clérigo**, que pone los precios; los aldeanos; y **mamá**.
-- **Animación:** la casa del chico, en 2D como la referencia; el mundo de Minecraft, en 3D como los vídeos de Tuga. El cambio de una a otra es el truco del vídeo: solo pasa al dormirse y al volver.
+- **Animación:** la casa del chico, en 2D como la referencia; el mundo de Minecraft, como el propio juego con Vibrant Visuals: texturas, modelos, interfaz y sonidos oficiales, con shaders. Lo pidió el canal el 28 de diciembre de 2026, tras ver un primer borrador con bloques dibujados. El cambio de una a otra es el truco del vídeo: solo pasa al dormirse y al volver.
 - **Voces, elegidas por el canal el 28 de diciembre de 2026:** narrador A (con más energía y menos pausas), el chico D, Norm B, el clérigo A, mamá A y el carnicero A. La cotilla y el granjero no los eligió: preguntar si salen.
-- **Hecho:** el principio, hasta la casa de tierra (`guion_inicio.json`, `dormir.js`, `inicio.js`, `sonido_inicio.py`). El canal quiere verlo antes de seguir.
+- **Hecho:** el principio, hasta la casa de tierra (`guion_inicio.json`, `dormir.js`, `llanura.js`, `inicio.js`, `sonido_inicio.py`). El canal quiere verlo antes de seguir.
 - **El boli:** le ha cogido el boli a su madre, y se escribe en la mano «GIVE MOM HER PEN BACK» para que no se le olvide. Lo lleva en el bolsillo del pijama todo el vídeo.
 
 | Minuto | Qué pasa | Marcador |

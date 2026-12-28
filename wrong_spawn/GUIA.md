@@ -29,6 +29,8 @@ Buscado el 27 de diciembre de 2026. Las páginas oficiales de YouTube no se abre
 - **En cristiano:** 8.000 horas son 480.000 minutos. Si cada persona ve 5 minutos de media, hacen falta unas 96.000 visitas; si ve 8, unas 60.000. Por eso manda que la gente se quede.
 - **La IA no impide cobrar; hacer vídeos en serie, sí.** YouTube quita la monetización al contenido «inauténtico»: vídeos casi iguales, con la misma plantilla, o pases de imágenes con voz sin nada propio. Y al «reutilizado»: trozos de vídeos de otros, aunque den permiso. [Normas](https://support.google.com/youtube/answer/1311392?hl=en)
 - **Minecraft** deja hacer vídeos y cobrar los anuncios, pero el nombre solo puede ir como descripción, nunca como nombre principal ni logo. [Normas](https://www.minecraft.net/en-us/usage-guidelines)
+  - El vídeo tiene que poder verse gratis y llevar bastante cosa nuestra (historia, voces, música), y no parecer oficial. En la descripción va siempre: «NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.» Sacado de resúmenes del buscador (la página no se abre desde aquí): leerla antes de publicar.
+  - **La música del juego no se usa nunca:** tiene dueño aparte y YouTube reclama los vídeos que la llevan. La música es nuestra.
 - **Rockstar** solo dice que no suele oponerse al uso no comercial de su material: los vídeos de GTA con anuncios se toleran, no están autorizados. Por eso **no usamos imágenes del juego, ni su música, ni su logo**: lo dibujamos todo. En el título, el nombre como descripción.
 - **No es un canal para niños.** Si YouTube lo marca como «hecho para niños», se pierden los comentarios y los anuncios personalizados. El humor y los temas son para adolescentes y adultos, y al subirlo se marca «No, it's not made for kids».
 - **Épocas con religión:** en los tiempos de Jesús se cuenta la vida de cada día (qué comes, dónde duermes, qué te pagan, a quién temes). No se hacen bromas de la fe de nadie.
@@ -59,7 +61,7 @@ Unas **2.150 palabras** a 165 por minuto, que es el ritmo de la referencia de es
 | 11:30–13:00 | La salida estaba en una frase del principio. Última imagen, sin moraleja |
 
 ## 6. El estilo de animación
-Este estilo es para **la casa del chico** (el principio y el final). El mundo de cada vídeo se hace con el motor 3D de bloques de Tuga (`minecraft/motor`, en su rama).
+Este estilo es para **la casa del chico** (el principio y el final). El de Minecraft se ve **como el propio juego con Vibrant Visuals** (apartado 9), porque lo pidió el canal el 28 de diciembre de 2026: «completamente igual a Minecraft» y «que sea shaders», con más sombras y las hojas moviéndose.
 
 Lo eligió el canal el 27 de diciembre de 2026, con un vídeo de referencia de 3:20 («What If You Were Born a God in a Human Family?»). Medido en él, no de memoria. Se copia **la manera**, nunca sus personajes, sus decorados ni su historia.
 - **Dibujo:** 2D plano, de piezas articuladas. Cabezas grandes y redondas, ojos de punto, línea gruesa azul marino. Cada uno se reconoce por el pelo y una prenda.
@@ -86,7 +88,7 @@ El primer vídeo es el de Minecraft (decisión del canal). Su historia está en 
 
 ## 8. Las voces
 - **Las elige el canal.** De cada personaje que habla se le mandan varias, con letra (A, B, C…), y no se anima nada hasta que escoge.
-- **Se inventan aquí, sin gastar créditos,** con [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) VoiceDesign (licencia Apache 2.0: se puede cobrar por los vídeos). Cada voz sale de una descripción y una semilla. **Nunca se le da la voz de una persona,** ni se imita a un actor ni los sonidos del juego.
+- **Se inventan aquí, sin gastar créditos,** con [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) VoiceDesign (licencia Apache 2.0: se puede cobrar por los vídeos). Cada voz sale de una descripción y una semilla. **Nunca se le da la voz de una persona,** ni se imita a un actor.
 - **Pasos:**
   1. `ep/casting.py`: de cada papel, la frase de prueba y las opciones, con el tono en Hz y el sexo que se esperan.
   2. `scripts/inventa_voces.py`: hace una toma de cada opción por semilla. Con tres semillas se puede elegir.
@@ -104,10 +106,16 @@ Todo se lanza desde `wrong_spawn/`. La primera vez, `npm install`.
 2. **Voces:** `scripts/lee_guion.py` hace cuatro tomas de cada línea clonando las muestras de `ep/voces/`. `scripts/monta_voz.py elige` las escucha y las mide (en dos mitades a la vez), y `monta` se queda con la mejor, quita los silencios, iguala el ritmo y saca el tiempo de cada palabra a `ep/voz_*.json`.
 3. **Imagen:** los planos cuelgan de las palabras (`ini('a5',3)`), no de segundos fijos: si cambia la voz, la imagen se recoloca sola.
    - **2D** (`motor/dos_d.js`, `motor/cuarto.js`): el cuarto del chico, igual en todos los vídeos. Un episodio solo pone sus planos, como en `ep01_minecraft/dormir.js`.
-   - **3D** (`motor/rodaje.js`, `mundo.js`, `personajes.js`, `escena.js`): bloques, personajes, luz y horas del día.
+   - **Minecraft** (`motor/mc/`): el juego de verdad, con los archivos que publica Mojang en [bedrock-samples](https://github.com/Mojang/bedrock-samples). La primera vez, `scripts/trae_minecraft.sh` los baja y los prepara en `build/`. **Son de Mojang: no se suben nunca al repositorio.**
+     - `mundo.js`: terreno, árboles, luz del cielo bloque a bloque, y romper o poner bloques con `Z.ed={'x,y,z':'aire'}`.
+     - `bichos.js`: monstruos y personajes con sus modelos y sus movimientos. Sin codos ni caras que cambian: la emoción va en la cabeza, los saltos y el agacharse.
+     - `luz.js`: los shaders. Sombras del sol y de la luna, luz que atraviesa las hojas, rayos, agua con reflejos, resplandor, viento en hojas y hierba, y hojitas que caen. Los colores del sol y de la luna según la hora, el contraste y la saturación salen de los ajustes oficiales de Vibrant Visuals.
+     - `cielo.js`, `interfaz.js` (corazones, barra de objetos, logros, títulos), `piel.js` (la piel del chico) y `juego.js` (cámara libre, primera persona, partículas, grietas, objetos que vuelan hacia ti).
+     - En cada plano: `Z.hora` (0 amanece, 6000 mediodía, 12000 anochece, 18000 medianoche), `Z.inc` (inclinación del sol), `Z.expo` (brillo) y `Z.rayos`.
+   - **Otros mundos de bloques** (`motor/rodaje.js`, `mundo.js`, `personajes.js`, `escena.js`): el motor dibujado aquí, para épocas que no son el juego.
 4. **Mirar antes de pintar:** `scripts/hoja.sh ep01_minecraft/inicio "planos=1-49:.5,.93" salida.png 7 14 3` saca varios momentos de cada plano en una sola imagen.
-5. **Pintar:** `scripts/render_todo.sh <carpeta> ep01_minecraft/dormir ep01_minecraft/inicio`. Son 1920×1080 a 30 fps, unos 8 fotogramas por segundo en 3D con 4 procesos. Si se corta, sigue donde iba.
-6. **Sonido:** `ep/sonido_*.py` compone la música y los efectos aquí y los mezcla debajo de la voz.
+5. **Pintar:** `scripts/render_todo.sh <carpeta> ep01_minecraft/dormir ep01_minecraft/inicio`. Son 1920×1080 a 30 fps, unos 4 fotogramas por segundo en Minecraft con 4 procesos. Si se corta, sigue donde iba.
+6. **Sonido:** `ep/sonido_*.py` compone la música aquí y la mezcla debajo de la voz. Dentro de Minecraft, los efectos son los del juego (`build/mc_sonidos`), al tono al que los pone el juego.
 7. **Juntar:** `scripts/montar.sh <carpeta> <sonido.wav> <salida.mp4>` deja el sonido a -14,5 LUFS.
 
 **El narrador:** voz A con energía, casi sin pausas (0,13 s como mucho dentro de una frase) y entre 205 y 232 palabras por minuto. Al leer con ganas sube de tono, así que se le baja un semitono.

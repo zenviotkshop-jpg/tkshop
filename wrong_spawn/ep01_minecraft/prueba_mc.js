@@ -1,0 +1,9 @@
+import {juego} from '../motor/mc/juego.js';import {TERRENO,ARB,casa} from './llanura.js';import {cl} from '../motor/montaje.js';
+window.listo=(async()=>{const J=await juego(TERRENO);const{B,T,M,bicho,yo,Z,libre,primera,plano,arranca,H}=J;const vaca=bicho(M.modelos.vaca,T.vaca,{rs:.7}),z=[0,1,2].map(()=>bicho(M.modelos.zombi,T.zombi,{esc:.9375})),es=bicho(M.modelos.esqueleto,T.esqueleto,{esc:.9375}),cr=bicho(M.modelos.creeper,T.creeper),ar=bicho(M.modelos.arana,T.arana,{rs:.8}),en=bicho(M.modelos.enderman,T.enderman),pe=bicho(M.modelos.pececillo,T.pececillo,{rs:.3});
+ const P=[()=>{Z.hora=2500;libre([1.5,2.4,14],[0,1.4,6],70);B.humano(yo.en(0,0,8,.4),{T:1});B.cuadrupedo(vaca.en(3.5,0,5,-.6),{})},
+ ()=>{Z.hora=2500;primera([4,0,1],[6.5,1.6,-1.5],{g:.0});J.contorno(6,1,-2);J.grieta(6,1,-2,.55);J.pica(.6,6,1,-2,[0,0,1],'tronco')},
+ ()=>{Z.hora=2500;primera([4,0,1],[6.5,1.6,-1.5],{g:.35});Z.ed={'6,1,-2':'aire'};J.rompe(.15,6,1,-2,'tronco');J.objeto('tronco',6.5,1.2,-1.2,.5)},
+ ()=>{Z.hora=17000;libre([0,1.8,12.5],[0,1.5,4],60);B.zombi(z[0].en(-2,0,6,.1),{f:3,a:.6,T:1});B.zombi(z[1].en(1.8,0,5,-.1),{f:5,a:.6,T:2});B.humano(es.en(-4.5,0,3.5,.3),{T:1});B.cuadrupedo(cr.en(4.4,0,4,-.4),{f:2,a:.4});B.arana(ar.en(0,0,3.4,0),{f:2,a:.5});B.enderman(en.en(7,0,0,-.4),{T:1})},
+ ()=>{Z.hora=17000;Z.ed=casa();libre([-11.6,2.4,1.5],[-7,1.2,-6],70)},()=>{Z.hora=12100;libre([4,3,6],[-20,8,2],70)},()=>{Z.hora=17000;Z.ed=casa();primera([-7,0,-5.4],[-7.4,.6,-7],{obj:'tierra'});B.pececillo(pe.en(-7.4,0,-6.8,1),{T:1})},
+ ()=>{Z.hora=4500;libre([0,14,34],[0,2,-10],70)}];
+ P.forEach((f,i)=>plano(i,(t,u,d,TT)=>{f();Z.pan={...Z.pan,sel:0,inv:[['tierra',12],['tronco',3],['amapola',1]],vida:19}}));arranca({T1:P.length,encima:(c,T)=>{H.jefe(c,T*1e5);if(T<1)H.titulo(c,'NO SHOES',1);if(T>=1&&T<2)H.subt(c,"Ow! Ow, ow, ow!");if(T>=2&&T<3)H.logro(c,'Getting Wood','tronco',1)}});return true})();
