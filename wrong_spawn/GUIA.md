@@ -96,3 +96,18 @@ El primer vídeo es el de Minecraft (decisión del canal). Su historia está en 
 - **Aprendido el 27 de diciembre de 2026:**
   - «Niño», «alegre» o «teatrero» se van a más de 340 Hz y suenan a niña. Se arregla pidiendo voz media o grave y diciendo «不要尖细，不要童声» (ni aguda ni de niño).
   - Con solo gruñidos («Hmm, hm»), el modelo pierde la garganta y sale una mujer. La frase de prueba de un personaje que gruñe tiene que llevar palabras.
+
+## 9. Cómo se hace un trozo de vídeo
+Todo se lanza desde `wrong_spawn/`. La primera vez, `npm install`.
+
+1. **Guion:** `ep/guion_*.json`, línea a línea, con quién habla, qué dice y el aire que lleva detrás.
+2. **Voces:** `scripts/lee_guion.py` hace cuatro tomas de cada línea clonando las muestras de `ep/voces/`. `scripts/monta_voz.py elige` las escucha y las mide (en dos mitades a la vez), y `monta` se queda con la mejor, quita los silencios, iguala el ritmo y saca el tiempo de cada palabra a `ep/voz_*.json`.
+3. **Imagen:** los planos cuelgan de las palabras (`ini('a5',3)`), no de segundos fijos: si cambia la voz, la imagen se recoloca sola.
+   - **2D** (`motor/dos_d.js`, `motor/cuarto.js`): el cuarto del chico, igual en todos los vídeos. Un episodio solo pone sus planos, como en `ep01_minecraft/dormir.js`.
+   - **3D** (`motor/rodaje.js`, `mundo.js`, `personajes.js`, `escena.js`): bloques, personajes, luz y horas del día.
+4. **Mirar antes de pintar:** `scripts/hoja.sh ep01_minecraft/inicio "planos=1-49:.5,.93" salida.png 7 14 3` saca varios momentos de cada plano en una sola imagen.
+5. **Pintar:** `scripts/render_todo.sh <carpeta> ep01_minecraft/dormir ep01_minecraft/inicio`. Son 1920×1080 a 30 fps, unos 8 fotogramas por segundo en 3D con 4 procesos. Si se corta, sigue donde iba.
+6. **Sonido:** `ep/sonido_*.py` compone la música y los efectos aquí y los mezcla debajo de la voz.
+7. **Juntar:** `scripts/montar.sh <carpeta> <sonido.wav> <salida.mp4>` deja el sonido a -14,5 LUFS.
+
+**El narrador:** voz A con energía, casi sin pausas (0,13 s como mucho dentro de una frase) y entre 205 y 232 palabras por minuto. Al leer con ganas sube de tono, así que se le baja un semitono.

@@ -6,6 +6,8 @@ Historia de superación, pedida por el canal el 27 de diciembre de 2026: empezar
 - **La idea de fondo:** lo que compró con el millón no le sirve. Gana con lo que aprendió cuando no tenía nada.
 - **Personajes:** tú (en pijama, antifaz en la frente); **Norm**, el único aldeano sin oficio, que solo dice «hrmm» y, al final, una palabra; el **clérigo**, que pone los precios; los aldeanos; y **mamá**.
 - **Animación:** la casa del chico, en 2D como la referencia; el mundo de Minecraft, en 3D como los vídeos de Tuga. El cambio de una a otra es el truco del vídeo: solo pasa al dormirse y al volver.
+- **Voces, elegidas por el canal el 28 de diciembre de 2026:** narrador A (con más energía y menos pausas), el chico D, Norm B, el clérigo A, mamá A y el carnicero A. La cotilla y el granjero no los eligió: preguntar si salen.
+- **Hecho:** el principio, hasta la casa de tierra (`guion_inicio.json`, `dormir.js`, `inicio.js`, `sonido_inicio.py`). El canal quiere verlo antes de seguir.
 - **El boli:** le ha cogido el boli a su madre, y se escribe en la mano «GIVE MOM HER PEN BACK» para que no se le olvide. Lo lleva en el bolsillo del pijama todo el vídeo.
 
 | Minuto | Qué pasa | Marcador |

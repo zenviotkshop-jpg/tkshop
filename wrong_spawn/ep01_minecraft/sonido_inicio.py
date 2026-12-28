@@ -99,7 +99,7 @@ p=parte(.075); f=fin('b7')+.24; p.pon(f,arco((38,44,45),1.2,.03,.4,2000),1.0); p
 voz,sr=sf.read(vw); voz=resample_poly(voz,SR//300,sr//300)[:N]; voz=np.pad(voz,(0,N-len(voz)))
 mus=np.zeros((N,2))
 for p,niv in SEC:
-    e=(p.y**2).mean(1); a=e[e>e.max()*.004]; mus+=p.y*(niv/np.sqrt(a.mean()) if len(a) else 0)
+    e=(p.y**2).mean(1); a=e[e>e.max()*.004]; mus+=p.y*(1.22*niv/np.sqrt(a.mean()) if len(a) else 0)
 mus=mus+s.rev(mus,1.4,.22,N); mus=fft_filtro(mus,45,11000); mus-=.25*fft_filtro(mus,1300,3300)
 w=int(SR*.02); env=np.sqrt(np.convolve(voz**2,np.ones(w)/w,'same')); act=(env>.012).astype(float); k=np.exp(-np.arange(int(SR*.6))/(SR*.16)); k/=k.sum(); act=np.clip(fftconvolve(act,k)[:N]*1.35,0,1); mus*=(1-.52*act)[:,None]
 # ---- efectos ----
