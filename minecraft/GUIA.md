@@ -580,6 +580,16 @@ Parte de la idea de un vídeo que pasó el canal (al morir apareces en una carre
 - **Piezas para otros vídeos:** `muerte.js` (gigante articulada con capucha vacía y arena), `piezas.js` (el padre, gladiador, pirata, lavadora, pompas de jabón, caparazón suelto y la gallina con túnica) y la voz `padre` en `motor/voces/`.
 - **El padre de Tuga** queda vivo y en el pueblo a partir de este vídeo.
 
+### «Pregúntamelo mañana» (`ep13_manana/`, 28 de diciembre de 2026, cualquier fecha)
+Parte de la idea de un vídeo que pasó el canal (2:52): un chico le pide lo mismo a la misma chica cada día, ella siempre contesta «Pregúntamelo mañana», y cuando ella pierde la memoria él vuelve a empezar. **Por qué engancha:** una frase que se repite y que cada vez significa otra cosa. Primero hace gracia, después intriga y al final emociona. De aquel vídeo quedan la frase, los años y el olvido. Lo de aquí:
+- **La norma:** en el pueblo, si no tienes nada pendiente para mañana, **el Farolero** le pone la tapa a tu farola y te quedas gris para siempre. Por eso todos dejan algo a medias.
+- **Por qué dice que mañana:** el abuelo lo termina todo. Lo único que le queda pendiente cada noche es la respuesta de la abuela. No era un no: era lo que lo mantenía encendido, y está escrito en la libreta «Por si un día se me olvida».
+- **El peligro:** la abuela pierde la memoria y contesta que sí. Se casan esa noche, y si llegan los anillos el abuelo se apaga.
+- **La salida:** ser lento por fin sirve de algo, y Turbo casi lo estropea. Tuga se traga los anillos: la boda queda pendiente para mañana, y así consta en la lista del Farolero.
+- **El final:** la abuela no se acuerda de nadie, pero sí de contestar «Pregúntamelo mañana». La boda es cada noche y a ella siempre le queda algo pendiente: contestarle.
+- **Sitios nuevos** (`lugares.js`): la **calle de las farolas** (cada una con el nombre de un vecino), la misma calle vestida de **boda**, el **almendro gigante** con el banco y el **cuarto de la abuela**. Los recuerdos van en sepia (`antano` en `main.js`).
+- **Piezas para otros vídeos:** `farolero.js` (gigante articulado con un farol por cabeza y cara de llama) y `piezas.js` (farola con placa, reloj de torre, tarta con sorpresa, globo, libreta, lista, anillos, orquesta y los abuelos de jóvenes).
+
 ## 5. Cómo se hace un episodio
 Desde la carpeta `minecraft/`, con `ep02_ojeras` de ejemplo. **Para un episodio nuevo, copiar la forma de `ep04_desaparecidos`**, que usa las piezas comunes: `motor/rodaje.js` (cámara, focos, partículas, reparto, bucle de pintado y planos con dos mundos a la vez: `plano(t, fn, {otra, corte})`), `motor/temas.py` (las melodías que vuelven de un vídeo a otro) y `motor/mezcla.py` (tope de los efectos, cuánto suena cada tramo de música con `niveles`, música que se aparta con la voz, silencios, frenos y cinta floja). Así cada episodio solo escribe guion, atrezo, planos y música. `scripts/repasa_musica.py <ep>` mide la mezcla frase a frase, porque aquí no se puede oír.
 1. Guion en `ep02_ojeras/guion.js` (`*` = palabra en verde, `*!` = en rojo, `~no|ria` = censurada desde la barra: se oye y se lee «no», y encima van un pitido y una tira negra). `scripts/texto_voz.sh <ep>` saca el texto limpio para ElevenLabs (`texto_para_la_voz.txt`) y cuenta los caracteres.
