@@ -49,7 +49,7 @@ T.update({'infierno':P('netherrack'),'luminosa':P('glowstone'),'alma':P('soul_sa
 for a in('feet','head'):  # la cama de oro: la misma cama, con la manta dorada
     for b in('top','side','end'):
         q=np.asarray(P('bed_%s_%s'%(a,b))).astype(float).copy(); m=(q[...,0]>1.5*q[...,1])&(q[...,3]>0); l=q[m,0:1]/170; q[m,:3]=np.minimum(255,l*np.array([255,205,48])); T['camao_%s_%s'%(a,b)]=Image.fromarray(q.astype(np.uint8))
-for k,n in {'pocion':'items/potion_bottle_splash_weakness','manzana_o':'items/apple_golden','espada_o':'items/gold_sword','cama_i':'items/bed_red','bola_fuego':'items/fireball','cubo_lava':'items/bucket_lava','hacha':'items/iron_axe'}.items(): T[k]=limpia(np.asarray(img(n)).astype(float))
+for k,n in {'pocion':'items/potion_bottle_splash_weakness','manzana_o':'items/apple_golden','espada_o':'items/gold_sword','cama_i':'items/bed_red','bola_fuego':'items/fireball','cubo_lava':'items/bucket_lava','hacha':'items/iron_axe','mechero':'items/flint_and_steel'}.items(): T[k]=limpia(np.asarray(img(n)).astype(float))
 # las patatas fritas no existen en el juego: dibujadas aqui, pixel a pixel, como un objeto mas
 FR=['................','....a....a......','...aba..aba.a...','...abaa.abaaba..','..aabaabababa...','..babaabababba..','..babbabababba..','..oRrrrrrrrrRo..','..oRRrrrrrrRRo..','..oRRRRRRRRRRo..','..oRRRwwwwRRRo..','...oRRwwwwRRo...','...oRRRRRRRRo...','...oRRRRRRRRo...','....oooooooo....','................']
 CF={'a':(255,214,92),'b':(226,164,44),'r':(120,20,18),'R':(208,44,34),'o':(110,18,16),'w':(250,240,226)}

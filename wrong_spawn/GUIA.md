@@ -111,13 +111,15 @@ Todo se lanza desde `wrong_spawn/`. La primera vez, `npm install`.
      - Casas y pueblos: el terreno lleva `construye(pon, mundo)`, que pone bloques por su nombre (tablones, escaleras, puertas, cristal, antorchas, camas, cultivos…). La casa de aldea y el pueblo entero están en `ep01_minecraft/aldea_mapa.js`. Antorchas y farolas dan luz de verdad.
      - `bichos.js`: monstruos y personajes con sus modelos y sus movimientos. Sin codos ni caras que cambian: la emoción va en la cabeza, los saltos y el agacharse.
      - También hay aldeanos (con su oficio y su gorro), el dragón y el Fin (`Z.fin=true`), explosiones (`explota`), fuego (`arde`), humo, la campana, carteles de madera con texto (`cartel`), marcos para colgar objetos (bloque `marco_n`), la ventana de trueque (`H.trueque`), etiquetas con nombre (`H.etiqueta` con `enPantalla`), objetos en la mano (`lleva`), puertas (`puerta`) y la pantalla de «You Died!» (`H.muerte`).
+     - Desde el minuto 5 hay además: el Nether (`nether:1` en el terreno: sin cielo, con lava, portal y piedra luminosa), piglins que bailan, el ghast, vagonetas, el aldeano zombi (`zal`, que tiembla y abraza), personajes sentados (`sienta:1`) o tumbados (`tumba`), lluvia (`llueve`), el pijama de oro (`viste('oro')`) y bloques de diamante, oro y cuarzo. Un aldeano, un chico y un marcador ya colocados: `ayudas.js` del episodio.
+     - Para meter la cámara en una casa pequeña se quita una pared solo en ese plano (`Z.ed`), con el encuadre cerrado. Un bicho metido dentro de un bloque se ve negro: no pasarlos por columnas ni paredes.
      - `luz.js`: los shaders. Sombras del sol y de la luna, luz que atraviesa las hojas, rayos, agua con reflejos, resplandor, viento en hojas y hierba, y hojitas que caen. Los colores del sol y de la luna según la hora, el contraste y la saturación salen de los ajustes oficiales de Vibrant Visuals.
      - `cielo.js`, `interfaz.js` (corazones, barra de objetos, logros, títulos), `piel.js` (la piel del chico) y `juego.js` (cámara libre, primera persona, partículas, grietas, objetos que vuelan hacia ti).
      - En cada plano: `Z.hora` (0 amanece, 6000 mediodía, 12000 anochece, 18000 medianoche), `Z.inc` (inclinación del sol), `Z.expo` (brillo) y `Z.rayos`.
      - Los brazos (`bd`, `bi`) giran en [adelante, —, hacia dentro]: para juntar las manos, el tercero es positivo en el derecho y negativo en el izquierdo.
    - **Otros mundos de bloques** (`motor/rodaje.js`, `mundo.js`, `personajes.js`, `escena.js`): el motor dibujado aquí, para épocas que no son el juego.
 4. **Mirar antes de pintar:** `scripts/hoja.sh ep01_minecraft/inicio "planos=1-49:.5,.93" salida.png 7 14 3` saca varios momentos de cada plano en una sola imagen.
-5. **Pintar:** `scripts/render_todo.sh <carpeta> ep01_minecraft/dormir ep01_minecraft/inicio ep01_minecraft/aldea ep01_minecraft/fin_dragon ep01_minecraft/precio ep01_minecraft/puesto`. Son 1920×1080 a 30 fps, unos 4 fotogramas por segundo en Minecraft con 4 procesos. Si se corta, sigue donde iba.
+5. **Pintar:** `scripts/render_todo.sh <carpeta> ep01_minecraft/dormir ep01_minecraft/inicio ep01_minecraft/aldea ep01_minecraft/fin_dragon ep01_minecraft/precio ep01_minecraft/puesto ep01_minecraft/imperio ep01_minecraft/nether ep01_minecraft/mansion ep01_minecraft/cura`. Son 1920×1080 a 30 fps, unos 4 fotogramas por segundo en Minecraft con 4 procesos. Si se corta, sigue donde iba.
 6. **Sonido:** `ep/sonido_*.py` compone la música aquí y la mezcla debajo de la voz. Dentro de Minecraft, los efectos son los del juego (`build/mc_sonidos`), al tono al que los pone el juego.
 7. **Juntar:** `scripts/montar.sh <carpeta> <sonido.wav> <salida.mp4>` deja el sonido a -14,5 LUFS.
 
@@ -127,6 +129,7 @@ Todo se lanza desde `wrong_spawn/`. La primera vez, `npm install`.
 
 ## Al alargar un vídeo que el canal ya ha visto
 - Fijar en `tomas_fijas.json` todas las tomas ya montadas antes de volver a usar `monta_voz.py monta`: así lo aprobado no cambia. Los tiempos de cada palabra sí pueden moverse un poco al medirlos otra vez: dejar en `voz_inicio.json` los antiguos para las líneas viejas, porque los fotogramas ya pintados van con ellos.
+- El último plano del tramo anterior acababa en negro: quitarle el fundido y pintarlo otra vez (el tramo ahora termina donde empieza el siguiente, no en `VZ.dur`).
 - Las tomas de una frase muy corta («How much?») pueden salir en otro tono: compararlas con la muestra del personaje antes de montar.
 - Si la música entra fuerte justo en la palabra del chiste, añadir esa frase a `CLARO` en `sonido_inicio.py`.
 - Si solo cambia el sonido, no hace falta volver a comprimir la imagen: `ffmpeg -c:v copy` con el sonido nuevo.

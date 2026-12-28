@@ -4,7 +4,7 @@ monta_voz.py monta <guion.json> <carpeta de tomas> <voz.json> <voz.wav>   junta 
 En ep/tomas_fijas.json se puede fijar a mano la toma de una linea: {"a5":2}"""
 import sys,os,re,glob,json,warnings; warnings.filterwarnings('ignore'); os.environ.setdefault('HF_HUB_DISABLE_XET','1'); import numpy as np,librosa,soundfile as sf
 from difflib import SequenceMatcher
-NUM={'1':'one','2':'two','3':'three','4':'four','5':'five','10':'ten','16':'sixteen','26':'twenty six','40':'forty','41':'forty one','1000000':'a million','999999':'nine hundred ninety nine thousand nine hundred and ninety nine'}
+NUM={'1':'one','2':'two','3':'three','4':'four','5':'five','10':'ten','16':'sixteen','26':'twenty six','40':'forty','41':'forty one','1000000':'a million','13':'thirteen','14':'fourteen','15':'fifteen','17':'seventeen','100':'a hundred','200':'two hundred','300':'three hundred','400':'four hundred','1000':'a thousand','10000':'ten thousand','100000':'a hundred thousand','200000':'two hundred thousand','300000':'three hundred thousand','400000':'four hundred thousand','0':'zero','999999':'nine hundred ninety nine thousand nine hundred and ninety nine'}
 def limpia(t): t=re.sub(r'(?<=\d),(?=\d)','',t.lower().replace('’',"'")); t=re.sub(r'\d+',lambda m:NUM.get(m[0],m[0]),t.replace('-',' ')); return re.findall(r"[a-z']+",t)
 def whisper(m='small',h=2):
     from faster_whisper import WhisperModel; return WhisperModel('Systran/faster-whisper-small' if m=='small' else 'mobiuslabsgmbh/faster-whisper-large-v3-turbo',device='cpu',compute_type='int8',cpu_threads=h)
