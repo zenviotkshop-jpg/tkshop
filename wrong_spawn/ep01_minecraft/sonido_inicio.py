@@ -117,9 +117,10 @@ FX=dict(caja=lambda:junta(1.4,[(0,s.golpe(),.5),(0,s.platillo(1.2),.8),(0,s.bril
 G=dict(caja=.42,gloria=.40,caida=.34,clinc=.24,plop=.30,sello=.34,puerta=.34,hop=.22,garabato=.22,bolsillo=.22,clic=.36,goma=.36,misterio=.22,cuadrado=.40,pixeles=.24,toc=.34,viento=.20,grillo=.14,pasos=.22,golpe=.52,crujido=.28,premio=.18,tierra=.42,triunfo=.30,aguja=.34,tictac=.16,noche=.38,pasos_uno=.20,paso_hierba=.24,titulo=.36,boton=.20,mu=.60,golpe_madera=.32,rompe_madera=.46,golpe_hierba=.24,rompe_hierba=.42,golpe_tierra=.26,rompe_tierra=.42,pon_tierra=.42,daño=.52,pop=.24,logro=.24,nivel=.26,zombi1=.40,zombi2=.40,zombi3=.38,esqueleto=.34,arana=.36,pececillo=.34,mecha=.44)
 DG=max(.4,ini('a3',10)-ini('a3',3)-.35); fx=Pista(); EV=sorted(sum((json.load(open(f))['ev'] for f in glob.glob(bd+'/ep01_minecraft_*.json')),[])); ult={}
 for t,n,g in EV:
+    if n in('zombi1','esqueleto','arana') and ini('a11',5)-.1<t<fin('a11'): g*=.42 # que se entienda «they wake up»; el gruñido fuerte va justo detras
     if n not in FX: print('SIN SONIDO:',n); continue
     x=FX[n](); x=x/np.abs(x).max(); fx.pon(t,x,G[n]*g,rng.uniform(-.15,.15))
-for t,n,g in ((ini('b5',0)+1.6,'mob_zombie_say',.10),(ini('a12',6),'mob_spider_say',.10),(ini('a14',6),'mob_zombie_say',.12),(ini('a14',12),'mob_skeleton_say',.10),(ini('b6',1),'mob_zombie_say',.14)): x=mc(n)(); fx.pon(t,x/np.abs(x).max(),g,rng.uniform(-.5,.5)) # la noche, de fondo
+for t,n,g in ((fin('a11')+.02,'mob_zombie_say',.34),(ini('b5',0)+1.6,'mob_zombie_say',.10),(ini('a12',6),'mob_spider_say',.10),(ini('a14',6),'mob_zombie_say',.12),(ini('a14',12),'mob_skeleton_say',.10),(ini('b6',1),'mob_zombie_say',.14)): x=mc(n)(); fx.pon(t,x/np.abs(x).max(),g,rng.uniform(-.5,.5)) # la noche, de fondo
 efx=fx.y; efx=efx+s.rev(efx,.8,.10,N)
 mezcla=voz[:,None]*np.ones((1,2))+mus+efx; f=np.ones(N); k=int(SR*.25); f[-k:]=np.linspace(1,0,k); mezcla*=f[:,None]
 sf.write(sal,mezcla*.8,SR); sf.write(sal[:-4]+'_musica.wav',mus,SR); sf.write(sal[:-4]+'_fx.wav',efx,SR); lv=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9); on=act>.6
