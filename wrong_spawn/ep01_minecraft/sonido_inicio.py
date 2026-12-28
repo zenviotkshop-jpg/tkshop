@@ -283,6 +283,6 @@ def lecho(a,b,k,tono,g,paso=.75): # un sonido de fondo sin cortes: trozos que se
         x=mc(k,tono,.03)(); x=x/np.abs(x).max(); d=len(x)/SR; f=int(SR*d*(1-paso)); x[:f]*=np.sin(np.linspace(0,np.pi/2,f)); x[-f:]*=np.cos(np.linspace(0,np.pi/2,f)); fx.pon(t,x,g*min(1,.35+(t-a)*.6),.25*(-1)**n,b+.4); t+=d*paso; n+=1
 lecho(ini('s15',16)+.35,ini('s17',0)-.10,'ambient_weather_rain',1.,.13); lecho(ini('s7',5)-.2,fin('b33'),'liquid_lava',.8,.07); lecho(fin('b33')+1.2,ini('s13',0)-.4,'fire_fire',.9,.07)
 efx=fx.entera(); efx=efx+s.rev(efx,.8,.10,N)
-mezcla=voz[:,None]*np.ones((1,2))+mus+efx; f=np.ones(N); k=int(SR*.35); f[-k:]=np.linspace(1,0,k); mezcla*=f[:,None]
+mezcla=voz[:,None]*np.ones((1,2))+mus+efx; f=np.ones(N); k=int(SR*.35); f[-k:]=np.linspace(1,0,k); mezcla*=f[:,None]; pico=np.abs(mezcla).max(); h=np.abs(mezcla)>.95; mezcla[h]=np.sign(mezcla[h])*(.95+.27*np.tanh((np.abs(mezcla[h])-.95)/.27)) # los golpes que se pasan, redondeados y no cortados
 sf.write(sal,mezcla*.8,SR); sf.write(sal[:-4]+'_musica.wav',mus,SR); sf.write(sal[:-4]+'_fx.wav',efx,SR); lv=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9); on=act>.6
-print('dB voz %.1f | musica con voz %.1f, sin voz %.1f | efectos %.1f | pico %.2f'%(lv(voz[on]),lv(mus[on]),lv(mus[~on]),lv(efx),np.abs(mezcla).max()),'| eventos',len(EV))
+print('dB voz %.1f | musica con voz %.1f, sin voz %.1f | efectos %.1f | pico %.2f'%(lv(voz[on]),lv(mus[on]),lv(mus[~on]),lv(efx),pico),'| eventos',len(EV))
