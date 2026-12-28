@@ -1,5 +1,6 @@
 """Banda sonora de Petrik. La voz viral («Petrik!») manda: acaba casi en un sol, así que toda la música está en do y sus acordes
-llevan un sol. Al principio solo se oye «Pe...»; cuando la perla se rompe suena entero, y luego se va sumando un coro."""
+llevan un sol. Al principio solo se oye «Pe...»; cuando la perla se rompe suena entero, y desde ahí cada bola que se rompe
+suelta su propio «Petrik!», en el momento y en el lado en que se rompe."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import subprocess, numpy as np, petrik as V, reales as R
 
@@ -18,7 +19,9 @@ def voz(m):
 def corte(x, a, b, f=.012): y = x[int(a * SR):int(b * SR)].copy(); n = int(f * SR); y[:n // 4] *= np.linspace(0, 1, n // 4)[:, None]; y[-n:] *= np.linspace(1, 0, n)[:, None]; return y
 
 
-D = V.main(None); v, n, toq, w = (np.array(D[k]) for k in ('v', 'n', 'toq', 'w')); M = R.Mezcla(V.DUR); r = np.random.default_rng(4); TC, BOOM = V.TC, V.BOOM; T0 = TC[0]
+_s = []; _i = V.C.Sim.__init__
+def _ini(o): _i(o); _s.append(o)
+V.C.Sim.__init__ = _ini; D = V.main(None); ROT = np.array(_s[0].rot); v, n, toq, w = (np.array(D[k]) for k in ('v', 'n', 'toq', 'w')); M = R.Mezcla(V.DUR); r = np.random.default_rng(4); TC, BOOM = V.TC, V.BOOM; T0 = TC[0]
 # ---- la espera
 for j, m in enumerate((60, 67)): M.pon(0, R.nota('arco', m), -20, (-.4, .4)[j], -7, corta=5.4, ataque=.5, suelta=1.2)
 M.pon(V.G2, R.nota('arco', 68), -21, .2, -7, corta=3.6, ataque=.8, suelta=.5)                 # un semitono que molesta: algo va a pasar
@@ -40,13 +43,25 @@ AC = [(48, 60, 67, 76), (52, 60, 67, 74), (45, 60, 67, 72), (53, 60, 67, 69), (4
 fin = np.r_[TC[1:], BOOM]
 for k, (t, ch) in enumerate(zip(TC, AC)):
     fz = k / 11; dd = fin[k] - t
-    for j, m in enumerate(ch): M.pon(t - (.06 if k else 0), R.nota('arco', max(57, m + (12 if m < 50 else 0))), -25 + 5 * fz - 2 * (j == 3), (-.5, .3, -.15, .55)[j], -9, corta=dd + (.9 if k < 11 else .1), ataque=.25, suelta=.8 if k < 11 else .1)
+    for j, m in enumerate(ch): M.pon(t - (.06 if k else 0), R.nota('arco', max(57, m + (12 if m < 50 else 0))), -27 + 4 * fz - 2 * (j == 3), (-.5, .3, -.15, .55)[j], -9, corta=dd + (.9 if k < 11 else .1), ataque=.25, suelta=.8 if k < 11 else .1)
     M.pon(t, R.nota('marimba', ch[0]), -11 + 3 * fz, 0, -12); M.pon(t, R.nota('vibra', ch[0] + 12), -17 + 3 * fz, 0, -10)
     M.pon(t, R.carga('BDrumNew_hit_v7_rr1_Sum' if k in (0, 11) else 'BDrumNew_hit_v5_rr1_Sum'), (-3 if k == 0 else -11 + 6 * fz), 0, -15); M.pon(t, R.carga('wood_click_f_rr1'), -16, 0, -10)
-    M.pon(t, voz(67), 0 if k == 0 else -1.5 + 3.5 * fz, 0, -14)                         # la voz, siempre en su nota y siempre delante
-    coro = [ch[1] if ch[1] < 67 else 64, ch[3], ch[1] + 12 if ch[1] < 64 else 60, 67, ch[3] - 12, 79, 55, ch[1], ch[3]]
-    for j in range(min(len(coro), (k + 1) // 2 + (k > 3) + (k > 7))): M.pon(t + .02 + r.uniform(.004, .06), voz(coro[j]), -14 - .5 * j + 2 * fz + (-4 if coro[j] > 77 else 0), (-.75, .75, -.4, .4, -.9, .9, .15, -.15, .6)[j], -7)
     for j in range(min(2 + k, 8) if k < 11 else 0): m = AC[min(k + 1, 11)][j % 4] + 12 * (1 + (j // 4) % 2); M.pon(t + .30 + j * r.uniform(.04, .065), R.nota('kalimba', min(m, 83)), -23 - j + r.uniform(-1.5, 1), r.uniform(-.6, .6), -10)
+# ---- un «Petrik!» por cada bola rota. Al principio se cuentan de uno en uno; cuando ya son cientos por segundo se escogen los que
+# caben sin hacerse papilla: van más rápidos, y cada pocos sale uno entero y delante para que la palabra no se pierda nunca
+RAP = {}
+def rapida(m, tempo):
+    if (m, tempo) not in RAP: RAP[m, tempo] = goma(VOZ, m - TONO, tempo)
+    return RAP[m, tempo]
+ult = guia = -9.; dichos = []
+for t, x in ROT:
+    k = max(0, int(np.searchsorted(TC, t + .01) - 1)); u = float(np.clip((t - T0) / (BOOM - T0), 0, 1)); golpe = not any(q[0] >= TC[k] - .01 for q in dichos)
+    if t > BOOM - .12 or (t - ult < np.interp(u, [0, .4, .8, 1], [.15, .13, .10, .075]) - 1e-6 and not golpe and k > 2): continue
+    lider = golpe or t - guia > np.interp(u, [0, .4, 1], [.50, .44, .36]); ult = t; ch = [q % 12 for q in AC[k]]; m = 67 if lider else [67, 72 if 0 in ch else 67, 67, 64 if 4 in ch else 67][len(dichos) % 4]
+    if lider: guia = t
+    tempo = 1. if k == 0 and golpe else round(float(np.interp(u, [0, .4, 1], [1.3, 1.4, 1.6] if lider else [1.6, 1.7, 1.9])), 1); y = rapida(m, tempo) if lider else R.filtro(rapida(m, tempo), 420, 'high')
+    M.pon(t, y, 0 if k == 0 and golpe else (-.5 + 2.5 * u if lider else -8.5 + 2.5 * u) + r.uniform(-.7, .4), 0 if golpe else float(np.clip(x / 400, -.9, .9)) * (.35 if lider else 1), -17 if lider else -12); dichos.append((t, m, lider))
+print('petriks', len(dichos), 'de', len(ROT), 'roturas;', 'por golpe', [sum(a - .01 <= q[0] < b - .01 for q in dichos) for a, b in zip(TC, fin)])
 M.pon(T0, R.carga('windchimes_desc1'), -15, .2, -7, corta=2.2, suelta=1.2)                       # el cristal que se deshace
 for q in (0, 1):                                                                              # tic de las agujas al pasar por cada hora
     a = np.floor((np.unwrap(w[:int(TC[-1] * 60), q]) + np.pi / 2) / (np.pi / 6)); prev = -9

@@ -13,7 +13,7 @@ ang = lambda h: h * np.pi / 6 - np.pi / 2
 
 
 @nb.njit(cache=True, fastmath=True)
-def fisica(x, y, vx, vy, d, n, mr, mv, a1, w1, a2, w2, rota, h, sub, LH, K, HD, R0, rp):
+def fisica(x, y, vx, vy, d, n, mr, mv, a1, w1, a2, w2, rota, h, sub, LH, K, HD, R0, rp, toca):
     """Partículas blandas que se empujan, agujas que barren y membrana elástica (radio por ángulo)."""
     M = len(mr); dm = 2 * np.pi / M; toques = 0; S = 700.; g = int(2 * S / HD) + 2
     sig = np.empty(n, np.int32); ax = np.empty(n); ay = np.empty(n); fm = np.empty(M)
@@ -49,6 +49,7 @@ def fisica(x, y, vx, vy, d, n, mr, mv, a1, w1, a2, w2, rota, h, sub, LH, K, HD, 
                 if 10 < l < LH:
                     z = max(0., l) / LH; an = (17. * z / .32 if z < .32 else 17. * (1 - z) / .68) + 2.5 + rp
                     if abs(t) < an and not rota:
+                        if abs(w) > .35: toca[i] = 1
                         sg = 1. if t > 0 else -1.; p = sg * an - t; x[i] -= s * p; y[i] += c * p
                         vn = -vx[i] * s + vy[i] * c; vo = w * l
                         if (vn - vo) * sg < 0: dv = (vo - vn) * 1.0 + sg * 12; vx[i] -= s * dv; vy[i] += c * dv
@@ -162,11 +163,12 @@ class Sim:
     sola = False
     def dibuja(s, img, em, Q): pass          # ganchos para otros vídeos con la misma máquina
     def camara(s): return None
+    def fondo(s): return None
 
     def __init__(s, sem=3):
         s.r = np.random.default_rng(sem); N = 16400
         s.x, s.y, s.vx, s.vy, s.d, s.cal = (np.zeros(N) for _ in range(6)); s.n = 1; s.x[0], s.y[0] = 150., 190.; s.vx[0], s.vy[0] = -34, 21
-        s.mr = np.full(M, R0); s.mv = np.zeros(M); s.t = 0.; s.k = 0; s.tiempos = []; s.a = [ang(0) - .012, ang(0) + .012]; s.roto = False; s.rp = radio(1); s.kk = 0; s.g0 = .012; s.nac = np.full(N, -9.); s.tk = np.full(13, -9.)
+        s.mr = np.full(M, R0); s.mv = np.zeros(M); s.t = 0.; s.k = 0; s.toca = np.zeros(N, np.uint8); s.a = [ang(0) - .012, ang(0) + .012]; s.roto = False; s.rp = radio(1); s.kk = 0; s.g0 = .012; s.nac = np.full(N, -9.); s.tk = np.full(13, -9.)
 
     def paso(s):
         dt = 1 / FPS; s.t += dt; C = coreografia(s.t); a0 = list(s.a); toq = 0
@@ -179,15 +181,18 @@ class Sim:
                 # a: 150° por un lado; b: 210° por el otro; se juntan en la hora siguiente
             if s.k < len(TC) and s.t >= TC[s.k]:
                 s.k += 1; s.tk[HORAS[s.k]] = s.t
-                for _ in range(2 if s.k < 3 else 1): s.parte()
+                s.golpea()
             if s.t >= BOOM: s.revienta()
         w = [((s.a[i] - a0[i] + np.pi) % (2 * np.pi) - np.pi) / dt for i in (0, 1)]
         if abs(w[0]) > 40 or abs(w[1]) > 40: w = [0, 0]; a0 = list(s.a)
-        n = s.n; s.rp += (radio(n) - s.rp) * .13; hd = s.rp * 2.65; toq = fisica(s.x, s.y, s.vx, s.vy, s.d, n, s.mr, s.mv, a0[0], w[0], a0[1], w[1], s.roto, dt / 8, 8, LH, 5.6e4 * min(1, (11 / hd) ** 1.5), hd, R0 + 10 * (n / 16384), s.rp)
+        n = s.n; s.rp += (radio(n) - s.rp) * .13; hd = s.rp * 2.65; toq = fisica(s.x, s.y, s.vx, s.vy, s.d, n, s.mr, s.mv, a0[0], w[0], a0[1], w[1], s.roto, dt / 8, 8, LH, 5.6e4 * min(1, (11 / hd) ** 1.5), hd, R0 + 10 * (n / 16384), s.rp, s.toca)
         ob = np.clip(s.d[:n] * .10 + np.hypot(s.vx[:n], s.vy[:n]) / 1500 + .7 * np.exp(-(s.t - s.nac[:n]) * 3.6), 0, 1.6); s.cal[:n] += (ob - s.cal[:n]) * .22
         s.v = float(np.hypot(s.vx[:n], s.vy[:n]).mean()); s.ap = float(s.d[:n].mean())
         if s.sola: s.mueve(s.t)
         return toq
+
+    def golpea(s):
+        for _ in range(2 if s.k < 3 else 1): s.parte()
 
     def parte(s):
         n = s.n; s.n = 2 * n; an = s.r.uniform(0, 6.28, n); e = 1.6; s.nac[:2 * n] = s.t
@@ -213,7 +218,10 @@ def main(sal, fotos=None, ini=0, fin=None):
     for f in range(fin):
         toq = s.paso(); n = s.n; D['v'].append(s.v); D['ap'].append(s.ap); D['toq'].append(toq); D['n'].append(n); D['w'].append(list(s.a))
         if f < ini or (not P and not fotos) or (fotos and f not in fotos): continue
-        img[:] = 0; em[:] = 0; e = s.t - BOOM; vis = 1. if not s.roto else float(np.clip(1 - e / .5, 0, 1)); cal = s.cal[:n].copy(); rad = np.full(n, s.rp); bri = np.ones(n)
+        bg = s.fondo()
+        if bg is None: img[:] = 0
+        else: img[:] = bg
+        em[:] = 0; e = s.t - BOOM; vis = 1. if not s.roto else float(np.clip(1 - e / .5, 0, 1)); cal = s.cal[:n].copy(); rad = np.full(n, s.rp); bri = np.ones(n)
         vuelve = float(np.clip((s.t - DUR + 1.1) / 1.0, 0, 1)); vuelve = vuelve * vuelve * (3 - 2 * vuelve)
         if s.roto: q = np.clip(1 - e / s.vida, 0, 1); cal = cal * .35 * np.exp(-e * 5) + .62 * q;  bri = q ** .7 * (1.9 + 1.1 * np.sin(e * 21 + np.arange(n) * 2.4) * min(1, e)); rad = 4.3 * (.34 + .30 * q)
         C = cuerpo_negro(cal) * bri[:, None].astype(np.float32) * (1.6 if s.roto else 1.5 if n < 40 else 1.15 if n < 600 else 1.)

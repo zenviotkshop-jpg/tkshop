@@ -1,7 +1,8 @@
 """PETRIK. La máquina de Las doce campanadas, pero la primera perla se resiste: dos golpes la agrietan, un apretón casi la
-rompe, se escapa... y al cuarto intento estalla. Desde ahí, reacción en cadena."""
+rompe, se escapa... y al cuarto intento estalla. Desde ahí, cada
+bola que toca una aguja se rompe por su cuenta (y suena su «Petrik!»). De fondo, los engranajes del reloj."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np, numba as nb, campanadas as C
+import numpy as np, numba as nb, campanadas as C, engranajes, cv2
 from motor import _lineas
 
 G1, G2, AP, SUELTA, T0 = 1.5, 3.7, 5.2, 7.45, 9.35      # golpe, golpe, empieza a apretar, se escapa, se rompe
@@ -27,6 +28,15 @@ def rutas(t):
 
 def aprieta(t): u = tr(t, AP, SUELTA); return (.35 * sua(u * 3) + .65 * u ** 1.6) if t < SUELTA else 0.
 def grietas(t): return .26 * tr(t, G1, G1 + .05) + .27 * tr(t, G2, G2 + .06) + .36 * tr(t, AP + .5, SUELTA) ** 1.4
+
+
+TAU = 2 * np.pi * 32 / 64                                 # vuelta total: múltiplo de 8 dientes, para que el bucle encaje
+def marcha(t):
+    """Velocidad de los engranajes: tictac al principio, atasco en el apretón, parón en el silencio y cada vez más deprisa."""
+    t = np.asarray(t, float); tic = .25 + 2.4 * np.exp(-((t % .5) / .075)) ; v = np.where(t < AP, tic, np.where(t < SUELTA, .10 + 1.6 * np.sin(t * 70) * ((t - AP) / 2.2) ** 2, np.where(t < 8.82, 2.6 * np.exp(-(t - SUELTA) * 2.6) * -1, 0.)))
+    u = np.clip((t - T0) / (BOOM - T0), 0, 1); v = np.where(t >= T0, .8 + 3.6 * u ** 1.5, v)
+    for q in TC: v = v + np.where(t >= q, 3.2 * np.exp(-(t - q) * 6), 0)
+    return np.where(t >= BOOM, 4.4 + 9 * np.exp(-(t - BOOM) * 2.2) - 4.15 * np.clip((t - BOOM) / 4.2, 0, 1), v)
 
 
 def _segmentos():
@@ -69,7 +79,7 @@ def perla(img, em, X, Y, rb, ang, sx, sy, SEG, gr, cal, k, Q):
 
 
 class Sim(C.Sim):
-    def __init__(s): super().__init__(); s.sola = True; s.mueve(0.); s.ch = np.zeros((0, 6)); s.w0 = 0.
+    def __init__(s): super().__init__(); s.sola = True; s.mueve(0.); s.ch = np.zeros((0, 6)); N = len(s.x); s.hecho = np.zeros(N, bool); s.prog = np.full(N, 1e9); s.rot = []; s.cola = 0.; s.F = None
 
     def mueve(s, t):
         th, rho, d = rutas(t); s.th = th; x, y = rho * np.cos(th), rho * np.sin(th); s.vx[0], s.vy[0] = (x - s.x[0]) * 60, (y - s.y[0]) * 60; s.x[0], s.y[0] = x, y; return [th - d[0], th + d[1]]
@@ -85,12 +95,44 @@ class Sim(C.Sim):
         for g, n in ((G1, 26), (G2, 38), (SUELTA, 30)):
             if t0 < g <= t:
                 for l in (-1, 1): s.chispas(s.x[0] - np.sin(s.th) * RB * l, s.y[0] + np.cos(s.th) * RB * l, n // 2, 420, .38, np.full(n // 2, s.th if s.r.random() < .5 else s.th + np.pi) + s.r.choice((0, np.pi), n // 2))
+        if t >= T0 + 1 / 60 and not s.roto: s.rompe()
         return q
 
-    def parte(s):
-        if s.sola:
-            s.sola = False; s.rp = 26.; s.cal[:4] = 1.2; s.chispas(s.x[0], s.y[0], 230, 780, .75); super().parte(); return
-        n = s.n; super().parte()
+    def golpea(s):
+        """En el golpe de k: la primera vez estalla la perla; después, lo que quedó aplastado sin romperse revienta en cascada."""
+        if s.k == 1: s.sola = False; s.rp = 26.; s.cal[:4] = 1.2; s.chispas(s.x[0], s.y[0], 230, 780, .75); s.parte(); s.parte(); s.rot.append((s.t, s.x[0]))
+        else: s.encola(np.flatnonzero(~s.hecho[:s.n] & (s.prog[:s.n] > 1e8)), False)
+        s.hecho[:] = False; s.toca[:] = 0
+
+    def encola(s, q, marca):
+        """Las roturas salen de una en una, como una ráfaga: al principio se cuentan, al final son una avalancha."""
+        if not len(q): return
+        paso = np.interp(np.log2(s.n), [2, 4, 6, 8, 10, 14], [.24, .15, .055, .016, .0035, .0002]); q = s.r.permutation(q); s.cola = max(s.cola, s.t - paso); s.prog[q] = s.cola + paso * (1 + np.arange(len(q))); s.cola = min(s.prog[q].max(), s.t + (1.1 if s.n < 40 else .45)); s.hecho[q] = marca
+
+    def rompe(s):
+        n = s.n; s.encola(np.flatnonzero((s.toca[:n] > 0) & ~s.hecho[:n] & (s.prog[:n] > 1e8) & (s.t - s.nac[:n] > .22)), True); s.toca[:n] = 0
+        q = np.flatnonzero(s.prog[:n] <= s.t); tope = min(16384, int(4 * 2 ** s.k)); s.prog[q] = 1e9; q = q[:max(0, tope - n)]; m = len(q)
+        if not m: return
+        s.rot += [(s.t, x) for x in s.x[q]]; falta = 4 * 2 ** s.k / n; trozos = 2 + (falta > 1.7) * (s.k > 2) + (falta > 3) * (s.k > 4) + (falta > 6) * (s.k > 6); f = 190 if n < 200 else 110; a = s.r.uniform(0, 6.283, m)
+        if n < 500:
+            for i in q[:6]: s.chispas(s.x[i], s.y[i], 16 if n < 70 else 7, 330, .34)
+        X, Y, VX, VY = s.x[q].copy(), s.y[q].copy(), s.vx[q] * .6, s.vy[q] * .6
+        for p in range(trozos):
+            b = a + 2 * np.pi * p / trozos; c, d = np.cos(b), np.sin(b); h = q if p == 0 else np.arange(s.n, min(16384, s.n + m)); g = len(h); s.n = s.n if p == 0 else s.n + g
+            s.x[h], s.y[h], s.vx[h], s.vy[h] = (X + c * 1.8)[:g], (Y + d * 1.8)[:g], (VX + c * f)[:g], (VY + d * f)[:g]; s.cal[h] = s.cal[q[:g]]; s.nac[h] = s.t; s.hecho[h] = s.hecho[q[:g]]
+
+    def fondo(s):
+        """Engranajes: van al ritmo de la máquina, se atascan cuando la perla aguanta y se iluminan con la luz de las bolas."""
+        if s.F is None: s.F = engranajes.Fondo(); s.giro = np.cumsum(marcha(np.arange(int(DUR * 60) + 2) / 60)) / 60; s.giro *= TAU / s.giro[int(round(DUR * 60))]
+        t = s.t; e = t - BOOM; n = s.n; cal = np.zeros((96, 54, 3), np.float32); v = float(np.clip((t - DUR + 1.1) / 1.0, 0, 1)); v = v * v * (3 - 2 * v)
+        if s.sola: p = np.array([[s.x[0], s.y[0]]]); col = C.cuerpo_negro(np.array([.15 + .75 * grietas(t) + .5 * aprieta(t)])) * 16 * (.5 + grietas(t) + aprieta(t))
+        else:
+            p = np.c_[s.x[:n], s.y[:n]]; q = np.ones(n) if not s.roto else np.clip(1 - e / s.vida, 0, 1) ** .7 * 1.5; col = C.cuerpo_negro(s.cal[:n] * (1 if not s.roto else .8)) * (q * s.rp ** 2 / 290)[:, None]
+        ix, iy = ((p[:, 0] + C.CX) / 20).astype(int), ((p[:, 1] + C.CY) / 20).astype(int); ok = (ix >= 0) & (iy >= 0) & (ix < 54) & (iy < 96); np.add.at(cal, (iy[ok], ix[ok]), col[ok])
+        if v: th, rho, _ = rutas(0.); cal[int((rho * np.sin(th) + C.CY) / 20), int((rho * np.cos(th) + C.CX) / 20)] += C.cuerpo_negro(np.array([.15]))[0] * 8 * v
+        cal = cv2.GaussianBlur(cal, (0, 0), 3) * .30 + cv2.GaussianBlur(cal, (0, 0), 9) * .75 + cv2.GaussianBlur(cal, (0, 0), 22) * .5; cal = cal / (1 + cal.max(2, keepdims=True) * .55)
+        osc = .16 if not s.roto else .16 + .84 * float(np.clip(e / .12, 0, 1)) * (1 - v)
+        return s.F.pinta(s.giro[min(len(s.giro) - 1, int(round(t * 60)))], cal, (.105, .165, .30), s.mr if len(s.mr) == 360 and not v else np.full(360, C.R0), osc)
 
     def dibuja(s, img, em, Q):
         if s.sola:

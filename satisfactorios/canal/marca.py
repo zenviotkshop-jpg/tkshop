@@ -62,4 +62,7 @@ def banner(sal, texto):
     o = revela(img, em, W, H, Q, .9); cv2.imwrite(sal, cv2.cvtColor(o, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 95])
 
 
-if __name__ == '__main__': perfil(os.path.join(A, 'perfil.png')); banner(os.path.join(A, 'banner.jpg'), 'MULTIPLIK')
+# python3 marca.py [NOMBRE ...] : el primero es el elegido (banner.jpg); los demás, opciones por si está cogido
+if __name__ == '__main__':
+    perfil(os.path.join(A, 'perfil.png'))
+    for i, n in enumerate(sys.argv[1:] or ['KRAKORB']): banner(os.path.join(A, 'banner.jpg' if i == 0 else f'banner_{n.lower()}.jpg'), n)

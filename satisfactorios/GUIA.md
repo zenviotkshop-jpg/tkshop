@@ -89,8 +89,9 @@ Cada familia engancha por un motivo distinto. Con ★, las que tienen muestra he
 - **El molino.** Dos engranajes en el centro se tragan las bolas y las sueltan de dos en dos.
 - ★ **Las doce campanadas.** Las agujas de un reloj se cierran, cada campanada multiplica la luz y a la duodécima revienta.
   Para Nochevieja.
-- ★ **Petrik.** La misma máquina con la voz viral «Petrik!» (la liebre Petryk). Mientras la perla aguanta solo se oye «Pe...»; al romperse
-  suena entero y, según se multiplican, se forma un coro.
+- ★ **Petrik.** La misma máquina con la voz viral «Petrik!» (la liebre Petryk). Mientras la perla aguanta solo se oye «Pe...». Después,
+  **cada bola se rompe por su cuenta y suelta su «Petrik!»**: las primeras, una voz exacta por bola; cuando ya son cientos por segundo se
+  escogen unas 10 por segundo, porque si se pisan más dejan de entenderse. De fondo, engranajes que se mueven con la máquina.
 - **Brazos que encierran.** Dos brazos curvos que atrapan bolas en cada vuelta, como en la referencia 4.
 - **La boca.** Una boca con dientes que mastica cada vez más deprisa y acaba estornudando.
 
@@ -117,10 +118,10 @@ Cada familia engancha por un motivo distinto. Con ★, las que tienen muestra he
 
 ## 4. Propuesta de canal
 
-Nombre propuesto: **MULTIPLIK** (multiplicar + el «plik» del golpe). Foto de perfil y banner en `canal/` (`python3 canal/marca.py`).
+Nombre propuesto: **KRAKORB** (krak + orbe). MULTIPLIK no se pudo registrar; de reserva, BOLAKRAK y KLONKORB, con su banner hecho. Foto de perfil y banner en `canal/` (`python3 canal/marca.py NOMBRE`).
 
 Alternar A y D, que son las que mejor aguantan el aspecto realista, y probar C de vez en cuando para que la gente comente. La marca
-del canal no es un personaje, sino el acabado: fondo oscuro, materiales reales e instrumentos de verdad.
+del canal no es un personaje, sino el acabado: fondo con vida pero más oscuro que las bolas (nunca negro liso), materiales reales e instrumentos de verdad.
 
 ## 5. Cómo se hace
 
