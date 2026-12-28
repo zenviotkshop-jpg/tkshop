@@ -12,7 +12,7 @@ const TIRADO=[['tierra',-7.6,-1,-3.1],['tierra',-5.2,-1,-3.0],['tronco',-6.2,-1,
 // la fila de fuera, ya de todos los sitios, alrededor de un punto
 const corro=(T,x,z,R,n,o={})=>{for(let i=0;i<n;i++){const a=(o.a0||0)+i/n*(o.arco||2*PI)+(i%3)*.13,q=R+(i*7%5)*.34,X=x+sin(a)*q,Zz=z+cos(a)*q;zom(i,X,Zz,mirar(X,Zz,x,z),T,{f:T*(o.v||0)*5+i*2,a:o.v?.6:0,ataca:1,cab:[o.arriba?-.75:0,.1*sin(T*2+i),0]})}};
 const torre=n=>{for(let y=0;y<n;y++)Z.ed[TX+','+y+','+TZ]='tierra'};
-NO.mia=T=>{if(T<BOOM)return;ruina();const hy=ini('c5',-2)-.05,q=T<hy?[['tronco',2],['tierra',4],['amapola',1]]:[null,null,null];if(T>=CAVO[0]){const n=CAVO.filter(t=>T>=t+.1).length*3-PON.filter(t=>T>=t).length;q[1]=n>0?['tierra',n]:null}Z.pan.inv=q;Z.pan.salto=null;Z.pan.vida=T<CLIC+.05?0:20;Z.pan.golpe=false;Z.pan.sel=1;const h0=ini('c11',5),hf=ini('c11',-1);Z.pan.hambre=T<h0?20:Math.round(L(17,1,S(tramo(T,h0,hf))))};
+NO.mia=T=>{if(T<BOOM)return;ruina();const hy=ini('c5',-2)-.05,q=T<hy?[['tronco',2],['tierra',4],['amapola',1]]:[null,null,null];if(T>=CAVO[0]){const n=CAVO.filter(t=>T>=t+.1).length*3-PON.filter(t=>T>=t).length;q[1]=n>0&&T<ini('b12')+.55?['tierra',T<ini('b12')+.2?n:1]:null}Z.pan.inv=q;Z.pan.salto=null;Z.pan.vida=T<CLIC+.05?0:20;Z.pan.golpe=false;Z.pan.sel=1;const h0=ini('c11',5),hf=ini('c11',-1);Z.pan.hambre=T<h0?20:Math.round(L(17,1,S(tramo(T,h0,hf))))};
 // ===== El creeper =====
 {const A1=D('c1'),A2=D('c1',7,.10),A3=D('c2'),A4=fin('c2')+.10,A5=BOOM;
 plano(A1,(t,u,d,T)=>{NO.dentro();NO.cola(t,T);const k=S(u);libre([L(-9.6,-9.0,k),L(1.15,1.35,k),L(4.4,-1.5,k)],[-6.4,1.15,L(2.4,-3.0,k)],62)});ev(A1+.2,'esqueleto',.7);ev(A1+.9,'zombi2',.55);
@@ -67,7 +67,7 @@ const ara=(T,y,cara=0)=>{B.arana(AR.en(TT,y,TT2+1.05,PI),{f:T*7,a:1,cab:[-.5,0]}
 plano(A4,(t,u,d,T)=>{arriba();chico(TT,ALTO,TT2,PI,T,{cab:[.1,.3*sin(t*3),0]});ara(T,L(2.4,3.8,u));libre(V([4.7,3.0,13.2],[4.5,4.3,13.0],u),[TT,L(3.6,5.0,u),TT2+.4],62)});ev(A4+.02,'arana',.9);ev(A4+.25,'arana_pasos',1);
 plano(A5,(t,u,d,T)=>{arriba();ara(T,L(4.9,5.5,u));chico(TT,ALTO,TT2,L(PI*.8,.15,S(tramo(t,0,.25))),T,{cab:[L(.2,.95,S(tramo(t,.1,.35))),0,0]});libre(V([4.6,ALTO+2.3,11.9],[4.3,ALTO+2.1,11.7],u),[TT,ALTO+.7,TT2+.2],62);dice('Spiders can CLIMB?!')});
 plano(A6,(t,u,d,T)=>{arriba();ara(T,L(3.2,4.9,u));corro(T,TT,TT2,2.4,8,{v:.4,arriba:1,a0:.3});primera([TT,ALTO,TT2+.28],[TT+.1*sin(t*9),ALTO-3,TT2+1.25],{fov:L(72,58,S(u)),sinMano:1,sinMira:1})});ev(A6+.05,'arana',1);ev(A6+.5,'arana_pasos',1.2);
-plano(A7,(t,u,d,T)=>{arriba();ara(T,L(4.9,6.0,u));primera([TT,ALTO,TT2+.28],[TT,ALTO-2.6,TT2+1.2],{fov:L(56,48,u),sinMano:1,sinMira:1,rz:.03*sin(t*20)})});ev(A7+.1,'arana',1.1)}
+plano(A7,(t,u,d,T)=>{arriba();ara(T,L(5.1,6.78,S(u)));primera([TT,ALTO,TT2-.12],[TT,L(ALTO-1.9,ALTO+.42,S(u)),TT2+1.2],{fov:L(58,50,u),sinMano:1,sinMira:1,rz:.03*sin(t*20)})});ev(A7+.1,'arana',1.1)}
 // ===== Sale el sol =====
 {const A1=D('c10'),A2=D('c10',6,.10),A3=ini('c10',9)-.12,A4=ini('c10',9)+.62,A5=D('b11');const TT=TX+.5,TT2=TZ+.5,base=()=>{torre(ALTO);hoyo2()};
 plano(A1,(t,u,d,T)=>{const k=S(u);Z.hora=L(22500,23480,k);Z.nubes=-20+t*9;base();chico(TT,ALTO,TT2,PI/2,T,{cab:[-.05,0,0]});B.arana(AR.en(TT-.1,L(6.0,4.4,S(tramo(t,.8,2.2))),TT2+1.05,PI),{});corro(T,TT,TT2,2.2,8,{v:.2});libre(V([-6.6,ALTO+2.0,14.6],[-7.2,ALTO+2.3,14.0],u),V([TT+2,ALTO+.6,TT2],[TT+4,ALTO+1.3,TT2],k),62)});ev(A1+.3,'amanece',1);
@@ -87,7 +87,7 @@ plano(A4,(t,u,d,T)=>{dia(1800);resto();primera([-3.4,0,11.6],V([-3.0,1.1,8],[-3.
 plano(A5,(t,u,d,T)=>{dia(1800);resto();primera([-3.4,0,11.6],V([-3.0,1.0,8],[-3.0,.9,8],u),{obj:'tierra',eq:1-sal(tramo(t,0,.2)),g:0});tit('ALSO NO',t-(ini('c12',7)-A5),{y:330,s:24,col:'#ff5555'})});ev(ini('c12',7),'titulo',1);
 plano(A6,(t,u,d,T)=>{dia(1800);resto();chico(-3.4,0,11.6,.12,T,{cab:[t>.75?0:.05,0,0],bd:[-1.3,0,.38]});lleva(yo,'tierra');for(let i=0;i<7;i++){const q=rng(i+4),f=(t*1.4+q())%1;J.mota(-3.4+.12+(q()-.5)*.2,1.42-f*.9*f,11.95+q()*.1,.028,M.capas.tierra,q()*.7,q()*.7,1,1)}libre(V([-3.1,1.62,13.8],[-3.15,1.6,13.5],u),[-3.4,1.42,11.6],52);if(t<fin('b12')-A6+.3)dice('I checked.')});ev(A6-.02,'come',.9);
 const VX=1.6,VZ=6.0;
-plano(A7,(t,u,d,T)=>{dia(3000);resto();lavaca(VX,VZ,-.5,{cab:[.55+.08*sin(t*7),0,0]});libre(V([4.8,1.3,10.6],[4.2,1.2,9.8],S(u)),[VX,.9,VZ],58)});ev(A7+.3,'come_hierba',.7);
+plano(A7,(t,u,d,T)=>{dia(3000);resto();lavaca(VX,VZ,-.5,{cab:[.55+.08*sin(t*7),0,0]});libre(V([-1.9,1.35,9.9],[-1.3,1.25,9.1],S(u)),[VX-.1,.9,VZ],56)});ev(A7+.3,'come_hierba',.7);
 plano(A8,(t,u,d,T)=>{dia(3000);resto();lavaca(VX,VZ,mirar(VX,VZ,-1.6,8.6),{});chico(-1.6,0,8.6,mirar(-1.6,8.6,VX,VZ),T,{cab:[.12,0,0]});libre(V([.5,1.5,7.0],[.2,1.45,7.2],u),[-1.6,1.42,8.6],L(48,40,u))});
 plano(A9,(t,u,d,T)=>{dia(3000);resto();lavaca(VX,VZ,mirar(VX,VZ,-1.6,8.6),{cab:[0,0,.16*S(tramo(t,.5,.9))]});primera([-.6,0,7.7],[VX-.35,1.18,VZ+.25],{fov:L(56,42,S(u)),sinMano:1})});
 plano(AA,(t,u,d,T)=>{dia(3000);resto();const m=ini('b13')-.55-AA,k=tramo(t,m-.05,m+.5);lavaca(VX,VZ,mirar(VX,VZ,-1.6,8.6),{cab:[-.2*sin(k*PI),0,.16]});primera([-.6,0,7.7],[VX-.35,1.2,VZ+.25],{fov:42,sinMano:1});if(k>.05)dice('Moo.')});ev(ini('b13')-.58,'mu',1.1);
