@@ -83,3 +83,15 @@ El primer vídeo es el de Minecraft (decisión del canal). Su historia está en 
 8. **What If You Lived in a Zombie Game?** El día 1 lo sabe todo el mundo. ¿Y el día 400?
 9. **What If You Lived During the Black Death?** El médico lleva pico, y es peor que la enfermedad.
 10. **What If You Lived in Every World for One Day?** El especial, cuando haya bastantes mundos hechos.
+
+## 8. Las voces
+- **Las elige el canal.** De cada personaje que habla se le mandan varias, con letra (A, B, C…), y no se anima nada hasta que escoge.
+- **Se inventan aquí, sin gastar créditos,** con [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) VoiceDesign (licencia Apache 2.0: se puede cobrar por los vídeos). Cada voz sale de una descripción y una semilla. **Nunca se le da la voz de una persona,** ni se imita a un actor ni los sonidos del juego.
+- **Pasos:**
+  1. `ep/casting.py`: de cada papel, la frase de prueba y las opciones, con el tono en Hz y el sexo que se esperan.
+  2. `scripts/inventa_voces.py`: hace una toma de cada opción por semilla. Con tres semillas se puede elegir.
+  3. `scripts/elige_voces.py`: comprueba que se entienda, que el tono y el sexo sean los suyos, que parezca de su edad y que no acabe cortada. Se lanza en dos mitades con `HILOS=2`.
+  4. `scripts/video_voces.py`: un vídeo por papel para escucharlas en el móvil, todas al mismo volumen.
+- **Aprendido el 27 de diciembre de 2026:**
+  - «Niño», «alegre» o «teatrero» se van a más de 340 Hz y suenan a niña. Se arregla pidiendo voz media o grave y diciendo «不要尖细，不要童声» (ni aguda ni de niño).
+  - Con solo gruñidos («Hmm, hm»), el modelo pierde la garganta y sale una mujer. La frase de prueba de un personaje que gruñe tiene que llevar palabras.

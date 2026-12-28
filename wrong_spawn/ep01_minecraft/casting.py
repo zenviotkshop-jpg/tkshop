@@ -11,22 +11,22 @@ CASTING={
  'chico':dict(titulo='THE BOY',es='El chico del pijama: el protagonista',dice="Wait. Wait, wait, wait. Why is the sun a square? ...Okay. Twenty-six potatoes, one diamond. That's my final offer! ...Norm? Norm! Somebody open the gate!",ops=[
   ('A','Nervioso y gracioso','十七岁的男生，声音清亮，紧张、慌张、好笑，容易大惊小怪，但很善良。年轻男声，不要女声，不要童声。',(115,260),'h'),
   ('B','Dormido y sarcástico','十九岁的男生，声音略带沙哑，刚睡醒的感觉，懒洋洋，爱讽刺，后来着急起来。年轻男声。',(90,200),'h'),
-  ('C','Más niño',          '十四岁的男孩，正在变声，声音略高，天真、好奇、激动，情绪起伏很大。男声，不要女声。',(150,320),'h'),
-  ('D','Optimista',         '二十岁的男生，声音明亮、热情、乐观，有点傻气，什么都觉得能行，充满干劲。年轻男声。',(110,230),'h')]),
- 'norm':dict(titulo='NORM',es='Norm, el aldeano amigo: solo gruñe y, al final, dice una palabra',dice="Hmmm. Hm? Hmmmm! Hm, hm, hm. ... Potato.",ops=[
-  ('A','Grandullón tierno', '动画片里又高又胖的憨厚大叔，男声，声音很低、很慢、鼻音很重，只会哼哼，温柔又笨拙。',(60,150),'h'),
-  ('B','Viejecito tímido',  '动画片里害羞的小老头，男声，声音偏高、细、鼻音重，哼哼唧唧，胆小又可爱。',(130,330),'h'),
+  ('C','Más niño',          '十五岁的男高中生，已经变声，年轻男声，中音，声音清澈、好奇、真诚，像小弟弟一样天真，但不尖细。不要女声，不要童声，不要尖叫。',(135,275),'h'),
+  ('D','Optimista',         '二十三岁的年轻男性，男中低音，声音放松、温和、带笑意，乐观又有点傻气，说话随意，像邻家大哥。低沉的成年男声，不要女声，不要童声，不要尖叫，音调偏低。',(95,215),'h')]),
+ 'norm':dict(titulo='NORM',es='Norm, el aldeano amigo: en el vídeo solo gruñe y, al final, dice «Potato»',dice="Hmm. Hmm, hmm. Hmmmm... Potato. Good potato. Hmm! My friend. Take the potato.",ops=[
+  ('A','Grandullón tierno', '五十岁的高大胖男人，男低音，声音非常低沉、浑厚、缓慢，鼻音重，温柔又笨拙，像温和的巨人。必须是低沉的成熟男声，不要女声，不要童声，音调很低。',(55,150),'h'),
+  ('B','Viejecito tímido',  '七十五岁的老头，男声，声音沙哑、干瘪、略带颤抖，鼻音，害羞、胆小又可爱，说话很轻。老年男声，不要女声，不要童声，不要尖细。',(90,240),'h'),
   ('C','Gruñón de buen corazón','动画片里爱抱怨的中年村民，男声，喉音粗哑，低声嘟囔，嘴硬心软。',(70,170),'h'),
-  ('D','Joven y despistado','动画片里呆萌的年轻村民，男声，声音柔软，鼻音，反应慢半拍，天真可爱。',(95,230),'h')]),
+  ('D','Joven y despistado','二十五岁的年轻男村民，男中音，声音柔软、憨厚，鼻音，反应慢半拍，呆呆的，天真可爱。年轻成年男声，不要女声，不要童声，音调不要高。',(85,210),'h')]),
  'clerigo':dict(titulo='THE CLERIC',es='El clérigo: pone los precios y sabe cómo se sale',dice="Everybody wants to leave. There is only one way out... and it has wings. Twelve eyes. One suit of armor. One million diamonds. I also take potatoes.",ops=[
   ('A','Anciano misterioso','七十岁的神秘老人，男声，声音沙哑低沉，说话很慢、很轻，像在说一个秘密，最后一句突然很滑稽。',(65,160),'h'),
-  ('B','Teatrero',          '五十岁的男性，声音洪亮、浮夸，像舞台剧里的大法师，拖腔拿调，自以为是，滑稽。',(80,210),'h'),
+  ('B','Teatrero',          '五十五岁的男性，男低音，声音浑厚、洪亮、浮夸，像舞台剧里的大法师，拖腔拿调，自以为是，滑稽。低沉的成熟男声，音调不要高。',(75,190),'h'),
   ('C','Vieja con retranca','七十岁的老太太，女声，成熟女性的中音，声音干涩沙哑，精明的生意人，冷幽默，一点也不着急。不要尖细，不要像小孩，不要男声。',(140,270),'m'),
   ('D','Vendedor sibilino', '四十岁的男性推销员，声音丝滑、低沉、圆滑，笑里藏刀，慢条斯理，很会做生意。',(75,170),'h')]),
  'mama':dict(titulo='MOM',es='Mamá: sale al principio y al final',dice="Honey, have you seen my pen? ...It's late. Go to sleep. ...Wait. This is empty. What did you do with it?",ops=[
   ('A','Dulce y tranquila', '四十岁的妈妈，女声，声音温暖、柔和、有耐心，充满爱意，很自然的日常说话。成熟女声。',(150,260),'m'),
   ('B','Cansada y graciosa','四十五岁的妈妈，女声，声音略带沙哑，忙了一天很累，爱开玩笑，拿孩子没办法。成熟女声，中低音。',(135,240),'m'),
-  ('C','Alegre',            '三十八岁的妈妈，女声，声音明亮、活泼、爽朗，说话快，好奇心强，亲切。成熟女声，不要像小孩。',(165,300),'m')]),
+  ('C','Alegre',            '四十八岁的中年妈妈，女低音，声音厚实、温暖、爽快，像在厨房里跟孩子开玩笑，干脆利落，幽默。低沉的成熟女声，音调偏低，不要尖细，不要少女声，不要童声。',(150,275),'m')]),
  'aldeanos':dict(titulo='THE VILLAGERS',es='Los aldeanos: clientes y vecinos. Puedes quedarte con varias',dice="One diamond for twenty-six potatoes? That's robbery! ...Give me fifty-two. And don't tell my wife.",ops=[
   ('A','El carnicero',      '五十岁的屠夫，男声，嗓门很大，声音粗犷沙哑，脾气急，说话像吵架，最后小声说秘密，滑稽。',(85,230),'h'),
   ('B','La cotilla',        '五十五岁的村妇，女声，爱八卦，声音偏高但成熟，语速快，大惊小怪，最后神神秘秘地小声说。不要像小孩。',(170,330),'m'),
