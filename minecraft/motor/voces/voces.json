@@ -66,5 +66,32 @@
   "ritmo": 1.12,
   "foco": 1.6,
   "hz": 104
+ },
+ "manolo": {
+  "archivo": "manolo.flac",
+  "texto": "¡Queda pan! Me llamo Manolo. Cuarenta años ahí arriba. Cuarenta sillas... y nunca vino nadie a cenar. ¡Otra vez no!",
+  "descripcion": "六十多岁的男人，男声，声音低沉柔软、带鼻音，憨厚、害羞、礼貌，像童话里善良的胖老头，语气温暖。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1,
+  "ritmo": 1.1,
+  "foco": 1.6
+ },
+ "segundo": {
+  "archivo": "segundo.flac",
+  "texto": "¡Dame la llave! Toda la vida siendo el segundo. ¡Quiero ser el más alto del pueblo! ¡El más alto de todos!",
+  "descripcion": "动画片里的男反派，成年男性，低沉油滑的嗓音，阴险又可笑，像戏剧里的伯爵，声音明显是男人，音调低。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 2,
+  "hz": 170,
+  "talla": 0.93,
+  "ritmo": 1.05,
+  "foco": 1.6
+ },
+ "pantalla": {
+  "archivo": "pantalla.flac",
+  "texto": "Nuevo dueño identificado. Aviso. El dueño anterior no se cayó del cielo. Lo empujaron.",
+  "descripcion": "机场广播式的电子女声，成年女性，冷静、平稳、清晰、没有感情，像人工智能系统的提示音。说地道的西班牙本土卡斯蒂利亚西班牙语（马德里口音），清楚区分 z/c 的齿间音 /θ/ 和 s 的发音，吐字清晰，像动画电影的专业配音。",
+  "semilla": 1,
+  "ritmo": 1.08,
+  "foco": 1.2,
+  "viveza": 0.8
  }
 }
