@@ -590,6 +590,18 @@ Parte de la idea de un vídeo que pasó el canal (2:52): un chico le pide lo mis
 - **Sitios nuevos** (`lugares.js`): la **calle de las farolas** (cada una con el nombre de un vecino), la misma calle vestida de **boda**, el **almendro gigante** con el banco y el **cuarto de la abuela**. Los recuerdos van en sepia (`antano` en `main.js`).
 - **Piezas para otros vídeos:** `farolero.js` (gigante articulado con un farol por cabeza y cara de llama) y `piezas.js` (farola con placa, reloj de torre, tarta con sorpresa, globo, libreta, lista, anillos, orquesta y los abuelos de jóvenes).
 
+### «El pilla-pilla» (`ep15_pilla/`, 29 de diciembre de 2026, cualquier fecha)
+
+Adaptación pedida por el canal a partir de un vídeo de otra cuenta: la misma historia, contada con los personajes y los sitios de Tuga. El texto, los nombres, las bromas y los planos son nuestros.
+
+- **La norma:** en el pueblo se juega al pilla-pilla y siempre hay uno que la lleva. Se pasa tocando con la mano desnuda (por eso todos llevan guantes) y no vale devolvérsela a quien te pilló. A medianoche, el **señor Recreo** se lleva a quien la siga llevando, y nadie vuelve a verlo.
+- **El misterio:** ¿por qué la abuela, que podía pillar a cualquiera, eligió a Tuga? Porque irse era un premio: **solo sale del pueblo quien no se la pasa a nadie**, uno cada noche, y si te lo cuentan ya no vale. Esa noche salía ella y le dio su sitio. Por eso ninguna carretera lleva fuera, por eso papá no pilló a nadie y por eso el señor Recreo asiente cuando Tuga perdona a Rufo.
+- **A quién se le coge cariño:** la abuela (el «Sé bueno» de cada mañana), papá con sus dos pares de guantes, Manolo y su perro, y Nube, que se quita la mano de goma para que Tuga la pille.
+- **Sitios nuevos** (`lugares.js`): la calle de las farolas con la tienda de guantes, la carretera redonda y el bar de las tortitas gigantes (por fuera y por dentro), el pasillo del colegio, el baño del espejo, el campo de fútbol, el callejón y las puertas gigantes que dan al mar.
+- **Atrezo** (`piezas.js`): señor Recreo (`cara({kind:1})` le enseña la cara), Rufo, el perro (`Perro`), la mano roja (`huella`), `guantes(E,p,color)` (`p.gi`/`p.gd`, y `p.ri`/`p.rd` para la mano roja), la mano de goma, el coche, las tortitas, el huevo de Turbo, la mochila y el móvil.
+- **El espejo** es un hueco en la pared con otro baño igual y otra Tuga (`tug2`) al otro lado. Sirve para cualquier reflejo.
+- **La hora** sale en grande (`HORA('23:51',q)`) para que se siga la cuenta atrás.
+
 ### «El palacio que se cayó del cielo» (`ep14_palacio/`, 28 de diciembre de 2026, cualquier fecha)
 Parte de la idea de un vídeo que pasó el canal: cuanto más dinero tienes, más alta está tu casa, y una noche una mansión de oro cae al lado de la tuya. **Por qué engancha:** la norma se ve de un vistazo (altura = dinero) y la caída obliga a preguntarse qué hay dentro. Aquel vídeo acaba en suspense; aquí la historia se cierra. De él quedan la norma, el amigo rico y la caída. Lo de aquí:
 - **La norma:** cada moneda que guardas **se te pone debajo** de la casa. Quien tiene la llave tiene las monedas, y las monedas van donde va la llave. Por eso todo lo demás cuadra: la casita sube, el palacio se queda sin torre y don Segundo sale disparado.
