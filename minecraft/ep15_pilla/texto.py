@@ -41,7 +41,7 @@ T=[
  ('j2',.56,[('«Por favor... dime que no has pillado a !!nadie.»',dict(AB,d=.34)),('«A ^^nadie.»',x(N,.30,e=.5)),('Y mi abuela... !!sonrió.',x(N,.54,e=.3))]),
  ('k1',.46,[('Dieron las ^^doce. Y el señor Recreo me abrió la ^^carretera. La de !!verdad.',x(G,.44))]),
  ('k2',.48,[('Solo sale quien no se la pasa a ^^nadie. Uno cada noche. Y si te lo cuentan... ya no !!vale.',x(N,.24)),('Esa noche salía ^^ella. Y me dio su !!sitio.',x(N,.46,e=.4))]),
- ('k3',.44,[('Al final estaba el ^^mar. Y mi padre, con dos pares de !!guantes.',x(N,.22,e=.4)),('Se los ^^quitó.',x(N,.24,e=.3)),('«Hijo... ¿has traído ^^tortitas?»',dict(PA,d=.42))]),
+ ('k3',.44,[('Al final estaba el ^^mar. Y mi padre, con dos pares de !!guantes.',x(N,.22,e=.4)),('Se los ^^quitó.',x(N,.24,e=.3)),('«¿Has traído ^^tortitas... hijo?»',dict(PA,d=.42))]),
  ('k4',.46,[('Luego salió ^^Nube. Luego, mi ^^abuela. El último fue Turbo: no había quien lo !!pillara.',x(C,.44))]),
  ('k5',.60,[('¿Y ^^tú? ¿A quién se la !!pasarías?',x(M,.58,e=.3))]),
 ]

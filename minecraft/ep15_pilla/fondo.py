@@ -37,7 +37,7 @@ EFECTOS=dict(campana=(campana_,-6),campanas=(campanas_,-6),toque=(toque,-4),marc
 def suenan(M):
     i=M.ini; ev=[(t,n,g) for t,n,g in M.EV if n in EFECTOS]; fuera=('prende','suelta','tiza')
     L=[x for x in ev if x[1] not in fuera and x[0]<i('s1')-.2]
-    donde=dict(viva=('a1',),grave=('c2','i2'),brillo=('e2','j2'),tictac=('d1',),pasos=('a1','i1'),boing=('d2','h1'),toque=('a3','b2','b4','f2'),goma=('d2','f3','g1','k3'),campana=('a2','c2','f1')); dentro=lambda t,l:i(l)-.25<=t<=M.fin(l)+.3
+    donde=dict(viva=(),plop=(),grave=('c2',),brillo=('e2',),tictac=('d1',),pasos=('a1','i1'),boing=('d2','h1'),toque=('a3','b2','b4','f2'),goma=('d2','f3','g1','k3'),campana=('a2','c2','f1')); dentro=lambda t,l:i(l)-.25<=t<=M.fin(l)+.3
     L=[x for x in L if x[1] not in donde or any(dentro(x[0],l) for l in donde[x[1]])]
     L=[x for k,x in enumerate(L) if not any(y[1]==x[1] and x[1] not in('pasa','bota') and 0<=x[0]-y[0]<2.2 for y in L[:k])]
     L+=[x for x in ev if x[1]=='suelta' and x[0]>=i('s4')][:1] or [(i('s4'),'suelta',1)]

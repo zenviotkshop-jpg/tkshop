@@ -33,7 +33,7 @@ export const LINEAS=[
  ['j2','«Por favor... dime que no has pillado a *!nadie.» «A *nadie.» Y mi abuela... *!sonrió.',0.56],
  ['k1','Dieron las *doce. Y el señor Recreo me abrió la *carretera. La de *!verdad.',0.46],
  ['k2','Solo sale quien no se la pasa a *nadie. Uno cada noche. Y si te lo cuentan... ya no *!vale. Esa noche salía *ella. Y me dio su *!sitio.',0.48],
- ['k3','Al final estaba el *mar. Y mi padre, con dos pares de *!guantes. Se los *quitó. «Hijo... ¿has traído *tortitas?»',0.44],
+ ['k3','Al final estaba el *mar. Y mi padre, con dos pares de *!guantes. Se los *quitó. «¿Has traído *tortitas... hijo?»',0.44],
  ['k4','Luego salió *Nube. Luego, mi *abuela. El último fue Turbo: no había quien lo *!pillara.',0.46],
  ['k5','¿Y *tú? ¿A quién se la *!pasarías?',0.6],
  ...CIERRE_FAROL,

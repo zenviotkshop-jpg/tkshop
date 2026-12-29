@@ -1,6 +1,6 @@
 """Direccion de la voz de «El pilla-pilla»: misterio con bromas; al final, tierno. Las frases estan en texto.py."""
 GENERAL=dict(actua=0.,v=1.11,m=1.3,techo=9,garganta=0,grave=1,blando=1,volumen=1.,cresta=9.,aire=.42,entrada=.12,baile=0)
-NUEVA=dict(voz='tuga',voces={'A':'abuela','M':'manolo','B':'nube','P':'padre'})
+NUEVA=dict(voz='tuga',voces={'A':'abuela','M':'manolo','B':'nube','P':'papa'})
 VOCES=dict(
  N=dict(f=1.0,eq=[(200,-2.2,1.0),(400,-0.6,1.0),(800,2.2,1.0),(1600,0.9,1.0),(3200,2.0,1.0),(6400,-4.5,1.0),(10000,-2.1)],eses=-13,compresion=1.25),   # Tuga 
  M=dict(f=1.0,eq=[(200,-1.0,1)],eses=-12,compresion=1.4),   # Manolo
