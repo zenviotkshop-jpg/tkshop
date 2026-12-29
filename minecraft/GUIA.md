@@ -601,6 +601,8 @@ Adaptación pedida por el canal a partir de un vídeo de otra cuenta: la misma h
 - **Atrezo** (`piezas.js`): señor Recreo (`cara({kind:1})` le enseña la cara), Rufo, el perro (`Perro`), la mano roja (`huella`), `guantes(E,p,color)` (`p.gi`/`p.gd`, y `p.ri`/`p.rd` para la mano roja), la mano de goma, el coche, las tortitas, el huevo de Turbo, la mochila y el móvil.
 - **El espejo** es un hueco en la pared con otro baño igual y otra Tuga (`tug2`) al otro lado. Sirve para cualquier reflejo.
 - **La hora** sale en grande (`HORA('23:51',q)`) para que se siga la cuenta atrás.
+- **La voz de papá es ahora `papa`** (`motor/voces/`), no `padre`: con la muestra larga, en frases cortas se le pegaba el final de la muestra («no tengas prisa, que yo te espero»). Con una muestra de una sola frase ya no pasa.
+- **Al repetir frases sueltas con `voz_nueva.py`**, dejar `-n 3` y nombrar la línea varias veces (`-s a1,a1` da nueve tomas de a1). Subir `-n` pide más tomas de todo el guion.
 
 ### «El palacio que se cayó del cielo» (`ep14_palacio/`, 28 de diciembre de 2026, cualquier fecha)
 Parte de la idea de un vídeo que pasó el canal: cuanto más dinero tienes, más alta está tu casa, y una noche una mansión de oro cae al lado de la tuya. **Por qué engancha:** la norma se ve de un vistazo (altura = dinero) y la caída obliga a preguntarse qué hay dentro. Aquel vídeo acaba en suspense; aquí la historia se cierra. De él quedan la norma, el amigo rico y la caída. Lo de aquí:
