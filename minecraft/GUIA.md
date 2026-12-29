@@ -590,6 +590,19 @@ Parte de la idea de un vídeo que pasó el canal (2:52): un chico le pide lo mis
 - **Sitios nuevos** (`lugares.js`): la **calle de las farolas** (cada una con el nombre de un vecino), la misma calle vestida de **boda**, el **almendro gigante** con el banco y el **cuarto de la abuela**. Los recuerdos van en sepia (`antano` en `main.js`).
 - **Piezas para otros vídeos:** `farolero.js` (gigante articulado con un farol por cabeza y cara de llama) y `piezas.js` (farola con placa, reloj de torre, tarta con sorpresa, globo, libreta, lista, anillos, orquesta y los abuelos de jóvenes).
 
+### «Las huellas» (`ep16_huellas/`, 29 de diciembre de 2026, cualquier fecha)
+
+Adaptación pedida por el canal a partir de un vídeo de otra cuenta: la misma idea (huellas que se encienden de noche y unos padres que esconden algo), contada con los personajes y los sitios de Tuga. El texto, el desenlace y los planos son nuestros.
+
+- **La norma:** de noche las huellas se encienden y dicen quién eres: azules las personas, verdes los animales y blancas las de los que ya no están. Las rojas nadie sabe de quién son: queman, salen del bosque y no se siguen nunca.
+- **El misterio:** ¿adónde van papá y la abuela cada noche a las doce? Si se les pregunta, contestan «¿Quieres tortitas?». Las huellas rojas salen de la propia casa de Tuga.
+- **La explicación:** son ellos. Cada noche estiran brazos y piernas por encima de los árboles y **cuelgan las estrellas una por una**. Las estrellas queman, y por eso las huellas son rojas. Las fugaces son las que se le caen a papá. Las huellas de debajo de la ventana eran suyas: venían a ver si Tuga estaba tapado.
+- **A quién se le coge cariño:** Manolo, que siempre lleva al lado unas huellas blancas más pequeñas. Tuga cuelga una estrella encima de su casa y las huellas blancas se paran a mirarla.
+- **Sitios nuevos** (`lugares.js`): la calle del canal, el jardín de los que ya no están, la feria abandonada, el bosque gigante y el tendedero de estrellas, por encima de las nubes.
+- **Atrezo** (`piezas.js`): `Huellas` (huellas que brillan, por miles y sin coste: zapato, animal y garra; `rastro()` las pone a lo largo de un camino), `Patas` (cuatro patas larguísimas para convertir a cualquier vecino en monstruo; `largo()` en `main.js` lo coloca), linterna, estrellas con pinza, rama que se parte, bufanda y cesto.
+- **La pizarra vacía:** si en un vídeo no comentó nadie, `motor/pizarra.json` lleva `"vacia": true` y ningún nombre. El final cambia solo: Tuga dice que esta vez no ha comentado nadie, pasa rodando una bola de paja y en la pizarra sale un «TÚ» enorme.
+- **Personajes y mesa:** en la casa (`dentro`), la mesa tapa a quien se ponga detrás. Para hablar a cámara, ponerlos en z > 1.
+
 ### «El pilla-pilla» (`ep15_pilla/`, 29 de diciembre de 2026, cualquier fecha)
 
 Adaptación pedida por el canal a partir de un vídeo de otra cuenta: la misma historia, contada con los personajes y los sitios de Tuga. El texto, los nombres, las bromas y los planos son nuestros.

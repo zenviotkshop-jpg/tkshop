@@ -1,6 +1,6 @@
 """El final comun de todos los videos (cierre_guion.js): como se dice, como suena y su musica.
 En direccion.py: FRASES=dict(...,**FRASES_CIERRE). En mix.py: cierre.prepara(M,FX,PESO) antes de M.efectos, y NIV=cierre.musica() despues de la ultima nota de la historia; NIV se suma a M.niveles."""
-import os,subprocess
+import os,json,subprocess
 def numero(): # la frase del numero, sacada del guion: «Tenemos ^cuatro suscriptores.»
     f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'cierre_guion.js'); w=subprocess.check_output(['node','--input-type=module','-e',f"import {{CIERRE,NUMERO}} from 'file://{f}';console.log(CIERRE.find(l=>l[0]===NUMERO)[1])"],text=True).split()
     k=max(i for i,p in enumerate(w) if '*' in p); return ' '.join(('^' if i==k else '')+p.replace('*!','') for i,p in enumerate(w))
@@ -27,7 +27,7 @@ FRASES_FAROL=dict( # para CIERRE_FAROL
  s2=[('Y con ^^mil...',dict(fin=1,v=.98,t=1.0,g=.2,e=.1,m=1.55,d=.34)),('el pueblo entero va a !!cambiar.',dict(v=1.0,t=1.4,g=1.2,e=.5,m=1.6,d=.46))],
  s3=[(siguiente_farol(),dict(v=.98,t=.8,g=-.2,e=-.1,m=1.55,d=.40)),('Es el !!tuyo.',dict(v=.94,t=1.1,g=.6,e=.3,m=1.6,d=.50))],
  s4=[('^^Suscríbete...',dict(fin=-1,v=1.0,t=1.3,g=1.0,e=.5,m=1.5,d=.30)),('y lo echamos a ^^volar.',dict(v=.98,t=1.5,g=1.2,e=.6,m=1.6,d=.72))],
- s5=[('Y si ^^comentas...',dict(fin=1,r=(0,-28),v=1.02,t=1.1,g=.4,e=.2,m=1.6,d=.26)),('saldrás en la !!pizarra del cuarto de ^Turbo.',dict(v=1.04,t=1.4,g=.8,e=.4,m=1.65,d=1.0))])
+ s5=[('Y la ^^pizarra de ^Turbo está !!vacía:',dict(fin=1,r=(0,-28),v=1.02,t=1.1,g=.4,e=.3,m=1.6,d=.20)),('esta vez no ha comentado !!nadie.',dict(v=1.0,t=1.1,g=.3,e=.2,m=1.6,d=.55)),('El primero que ^^comente...',dict(v=1.02,t=1.2,g=.5,e=.3,m=1.6,d=.20)),('la tiene !!entera.',dict(v=1.02,t=1.5,g=.9,e=.5,m=1.65,d=1.0))] if json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pizarra.json'))).get('vacia') else [('Y si ^^comentas...',dict(fin=1,r=(0,-28),v=1.02,t=1.1,g=.4,e=.2,m=1.6,d=.26)),('saldrás en la !!pizarra del cuarto de ^Turbo.',dict(v=1.04,t=1.4,g=.8,e=.4,m=1.65,d=1.0))])
 CENTRO=('pitido','motores','final')
 def prepara(M_,FX,PESO): # efectos del cierre; el pitido tapa «ria gigante» (en el corto no hay)
     global M,pon,toca,ini,fin,cuando,tPi,dPi,cen,corto; import mezcla,temas

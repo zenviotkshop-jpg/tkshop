@@ -27,6 +27,9 @@ export function cuartoTurbo(E){const m=new Mundo(14,11,20,-7,-1,-7),B=(...a)=>m.
  return{g,M,luzEn:(x,y,z)=>m.luzEn(x,y,z),pinta(k){k=Math.round(k*12)/12;if(k===kk)return;kk=k;R(c,'#1f4a3a',0,0,980,700);polvo(500,'rgba(255,255,255,.045)',4);
   tx('HAN COMENTADO',490,78,92,'#ffffff','center');c.fillStyle='#ffffff';c.fillRect(60,134,860,8);const L=LISTA.nombres.slice(0,8);
   const VC=LISTA.comentarios||[],Q=LISTA.comentario;
+  // vacia: esta vez no ha comentado nadie; solo una telaraña y el hueco para quien quiera estrenarla (motor/pizarra.json, "vacia": true)
+  if(LISTA.vacia){c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=4;for(const[X,s]of[[980,-1],[0,1]]){const o=s<0?700:700;for(let i=0;i<5;i++){const a=i/4*1.5708;c.beginPath();c.moveTo(X,o);c.lineTo(X+s*Math.cos(a)*190,o-Math.sin(a)*190);c.stroke()}for(let q=1;q<4;q++){c.beginPath();for(let i=0;i<5;i++){const a=i/4*1.5708,R_=q*50*(i&1?.90:1);i?c.lineTo(X+s*Math.cos(a)*R_,o-Math.sin(a)*R_):c.moveTo(X+s*Math.cos(a)*R_,o-Math.sin(a)*R_)}c.stroke()}}
+   if(k>0){c.save();c.beginPath();c.rect(0,170,170+k*700,530);c.clip();tx('TÚ',490,430,400,'#ffe04a','center');c.restore()}polvo(1100,'rgba(31,74,58,.55)',9);t.needsUpdate=true;return}
   // varios comentarios de verdad: hasta tres tarjetas, con su foto (color y letra), torcidas y con celo
   const MU=VC.length>3;
   if(MU)VC.slice(0,5).forEach((q,i)=>{const h=74,W=920;c.save();c.translate(490,188+i*83);c.rotate([-.006,.007,-.005,.006,-.006][i]);c.fillStyle='rgba(0,0,0,.35)';c.fillRect(-W/2+6,-h/2+6,W,h);c.fillStyle='#14141a';c.fillRect(-W/2,-h/2,W,h);c.strokeStyle='#ffffff';c.lineWidth=4;c.strokeRect(-W/2,-h/2,W,h);c.fillStyle=q.foto||'#333';c.beginPath();c.arc(-W/2+46,0,28,0,7);c.fill();c.strokeStyle='#5a5a66';c.lineWidth=3;c.stroke();if(q.letra)tx(q.letra,-W/2+46,2,34,'#ffffff','center');
