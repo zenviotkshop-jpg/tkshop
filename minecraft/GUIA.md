@@ -590,6 +590,20 @@ Parte de la idea de un vídeo que pasó el canal (2:52): un chico le pide lo mis
 - **Sitios nuevos** (`lugares.js`): la **calle de las farolas** (cada una con el nombre de un vecino), la misma calle vestida de **boda**, el **almendro gigante** con el banco y el **cuarto de la abuela**. Los recuerdos van en sepia (`antano` en `main.js`).
 - **Piezas para otros vídeos:** `farolero.js` (gigante articulado con un farol por cabeza y cara de llama) y `piezas.js` (farola con placa, reloj de torre, tarta con sorpresa, globo, libreta, lista, anillos, orquesta y los abuelos de jóvenes).
 
+### «El círculo» (`ep17_circulo/`, 30 de diciembre de 2026, cualquier fecha)
+
+Adaptación pedida por el canal a partir de un vídeo de otra cuenta: la misma idea (lo que rodeas corriendo es tuyo), contada con los personajes y los sitios de Tuga. El texto, el desenlace y los planos son nuestros.
+
+- **La norma:** si le das una vuelta entera a algo, es tuyo. Quien corre deja una línea ardiendo. Si la punta toca a alguien, se borra. Si rodeas a alguien que corre, su línea también es tuya. Lo que es tuyo repite lo que haces, y solo el dueño puede borrar la línea.
+- **La historia:** Turbo, el más rápido, está a punto de rodear el pueblo entero. Nube se pone de pie encima de la marca donde tiene que terminar. Tuga, el más lento, da una vuelta alrededor del columpio y nadie lo vigila. Para ganar tiene que rodear también a Nube.
+- **El giro:** Tuga gana y da el último paso. Todo el pueblo se vuelve verde, y Nube dice «Te perdono» porque es suya. El domingo borra la línea, le vuelve a preguntar y Nube contesta «No»: es lo más bonito que le han dicho nunca. Luego llama a la puerta con medio melón para cada uno.
+- **Los colores:** azul para cualquiera, rosa el alcalde, naranja Turbo y verde Tuga. Sin leer nada se sabe de quién es cada cosa.
+- **Sitios nuevos** (`lugares.js`): el pueblo entero con su calle de ronda cuadrada (`pueblo`) y tejados de un color vivo que se distinguen desde el aire, el parque del estanque (`parque`), la montaña (`montana`) y el columpio viejo detrás del colegio (`columpio`).
+- **La línea** (`Linea`, en `piezas.js`): `tira(camino, q0, q1, {an, al, c})` la pinta a lo largo de cualquier camino; `c` puede ser una función, para que un color se vaya comiendo a otro. `RUTA` es la vuelta al pueblo y `VUELTA`, la de Tuga.
+- **Teñir** (`motor/luz.js`): `uTi`, `uTiB` y `uTiC` son tres manchas que vuelven el decorado de un solo color, con centro, radio y caja; en `main.js`, `tinta(i, x, z, radio, color)`. `deu(personaje, color, altura)` tiñe a alguien de abajo arriba.
+- **La pizarra entera para uno:** con `"entera": true` y un solo comentario en `motor/pizarra.json`, el final lo pone en grande y Tuga dice que es para quien comentó primero.
+- **Brillos raros:** un píxel con luz negativa manchaba de azul y amarillo media pantalla. `motor/post.js` ya recorta la luz por abajo antes de desenfocar.
+
 ### «Las huellas» (`ep16_huellas/`, 29 de diciembre de 2026, cualquier fecha)
 
 Adaptación pedida por el canal a partir de un vídeo de otra cuenta: la misma idea (huellas que se encienden de noche y unos padres que esconden algo), contada con los personajes y los sitios de Tuga. El texto, el desenlace y los planos son nuestros.
