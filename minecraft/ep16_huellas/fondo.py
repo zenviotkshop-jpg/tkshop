@@ -24,7 +24,7 @@ def puerta(): return junta(1.0,[(0,madera(),1.0),(0,golpe(),.9),(.10,clac(),.6),
 def chirria(): t=T(1.1); f=300+190*np.sin(2*np.pi*.75*t)+25*np.sin(2*np.pi*9*t); return np.tanh(2.2*np.sin(2*np.pi*np.cumsum(f)/SR)*(.55+.45*np.sign(np.sin(2*np.pi*31*t))))*np.sin(np.pi*(t/1.1)**.7)*.5+ruido(1.1,400,2600)*np.sin(np.pi*t/1.1)*.25
 def crujen(): return junta(1.7,[(s,junta(.3,[(0,madera(),1.0),(0,ruido(.10,1500,7000)*np.exp(-T(.10)*45),1.0)]),g) for s,g in((0,.8),(.16,1),(.27,.7),(.48,1),(.60,.9),(.86,1),(.96,.7),(1.22,1))]+[(0,ruido(1.6,40,200)*np.sin(np.pi*T(1.6)/1.6)*1.4,.6)])
 def monstruo(): t=T(1.5); f=78+26*np.sin(np.pi*(t/1.5)**.7)+5*np.sin(2*np.pi*27*t); x=np.tanh(3.2*np.sin(2*np.pi*np.cumsum(f)/SR)+1.8*np.sin(2*np.pi*np.cumsum(f*1.51)/SR)); return (x*.7+ruido(1.5,150,1500)*.8*(1+.5*np.sin(2*np.pi*31*t)))*np.minimum(1,t/.08)*np.minimum(1,(1.5-t)/.5)
-def crac(): return junta(.6,[(0,ruido(.05,1200,9000)*np.exp(-T(.05)*60),1.8),(0,madera(),1.4),(.035,ruido(.08,900,7000)*np.exp(-T(.08)*50),1.3),(.03,madera(),1.0)])
+def crac(): return junta(.6,[(0,ruido(.05,1200,9000)*np.exp(-T(.05)*60),1.8),(0,madera(),1.4),(.035,ruido(.08,900,7000)*np.exp(-T(.08)*50),1.3),(.03,madera(),1.0),(.10,ruido(.10,700,8000)*np.exp(-T(.10)*32),1.5),(.11,madera(),1.1),(.19,ruido(.12,900,6000)*np.exp(-T(.12)*28),.9)])
 def cuelga(): return junta(1.3,[(0,clac(),.7),(.03,metal(1568,1.2,3.0),.55),(.06,metal(2349,1.0,3.6),.35),(.10,brillo()[:int(SR*.9)],.35)])
 def fugaz(): t=T(1.0); return np.sin(2*np.pi*np.cumsum(2300-1500*(t/1.0)**.8)/SR)*np.sin(np.pi*(t/1.0)**.5)*.45+ruido(1.0,2500,8000)*np.sin(np.pi*(t/1.0)**.5)*.35
 def beee(): t=T(.8); f=330+14*np.sin(2*np.pi*7.5*t); x=sum(np.sin(2*np.pi*np.cumsum(f*k)/SR)*a for k,a in((1,1),(2,.8),(3,.6),(4,.35),(5,.2))); return x*(.65+.35*np.sin(2*np.pi*7.5*t))*np.minimum(1,t/.04)*np.minimum(1,(.8-t)/.15)*.45
@@ -32,13 +32,18 @@ def grillo(): return junta(2.0,[(s+i*.045,np.sin(2*np.pi*4300*T(.03))*np.sin(np.
 def pasitos(): return junta(1.8,[(i*.11,junta(.12,[(0,golpe()[:int(SR*.08)],.7),(0,ruido(.04,700,4000)*np.exp(-T(.04)*70),1)]),.8 if i%2 else 1) for i in range(15)])
 def boingg(): return boing()
 def latido(): return junta(.9,[(0,golpe(),1.3),(.26,golpe(),1.0)])
-EFECTOS=dict(suelta=(suelta,-8),enciende=(enciende,-7),paso=(paso,-6),guau=(guau,-6),beee=(beee,-7),fantasma=(fantasma,-8),gota=(gota,-7),quema=(quema,-5),grave=(susto,-7),golpe=(golpe,-4),boing=(boingg,-8),doce=(doce,-3),chirria=(chirria,-7),plop=(plop,-7),puerta=(puerta,-3),clac=(clac,-5),latido=(latido,-4),pasos=(corre,-8),crujen=(crujen,-4),monstruo=(monstruo,-4),bota=(bota,-3),crac=(crac,-1),respira=(respira_,-4),brillo=(brillo,-9),cuelga=(cuelga,-6),fugaz=(fugaz,-7),pasitos=(pasitos,-7),grillo=(grillo,-9),prende=(prende,-7),tiza=(tizas,-7))
+EFECTOS=dict(suelta=(suelta,-8),enciende=(enciende,-7),paso=(paso,-6),guau=(guau,-6),beee=(beee,-7),fantasma=(fantasma,-8),gota=(gota,-7),quema=(quema,-5),grave=(susto,-7),golpe=(golpe,-4),boing=(boingg,-8),doce=(doce,-3),chirria=(chirria,-7),plop=(plop,-7),puerta=(puerta,-3),clac=(clac,-5),latido=(latido,-4),pasos=(corre,-8),crujen=(crujen,-4),monstruo=(monstruo,-4),bota=(bota,-3),crac=(crac,1),respira=(respira_,-4),brillo=(brillo,-9),cuelga=(cuelga,-6),fugaz=(fugaz,-7),pasitos=(pasitos,-7),grillo=(grillo,-9),prende=(prende,-7),tiza=(tizas,-7))
 def suenan(M):
     i=M.ini; ev=[(t,n,g) for t,n,g in M.EV if n in EFECTOS]; fuera=('prende','suelta','tiza')
     L=[x for x in ev if x[1] not in fuera and x[0]<i('s1')-.2]
     donde=dict(plop=('d3','i1','l2'),grave=('c3','f3','h2','e2'),brillo=('j1',),golpe=('c4','f3'),enciende=('a1','l3'),chirria=('d2','e2','f2'),pasos=('f1',),quema=('c1','c2','j3','l1'),paso=('a1','f3'),latido=('e2',),doce=('d2','l2'),monstruo=('g2','g3'),cuelga=('j2','j3','k2'),gota=('b1','k3'),clac=('e1','h2')); dentro=lambda t,l:i(l)-.25<=t<=M.fin(l)+.3
     L=[x for x in L if x[1] not in donde or any(dentro(x[0],l) for l in donde[x[1]])]
     L=[x for k,x in enumerate(L) if not any(y[1]==x[1] and x[1] not in('gota','bota','cuelga','paso') and 0<=x[0]-y[0]<2.2 for y in L[:k])]
+    L=[x for k,x in enumerate(L) if not any(y[1]==x[1] and x[1] in('gota','paso') and 0<=x[0]-y[0]<2.2 for y in L[:k])] # una gota y una pisada, no toda la fila
+    b=[x for x in L if x[1]=='bota' and dentro(x[0],'g3')][2:]; L=[x for x in L if x not in b]
+    fijo=('crac','golpe','quema','doce','respira','monstruo','crujen','cuelga','chirria','clac','guau','beee','fugaz'); Q=[]
+    for x in sorted(L): Q+=[x] if x[1] in fijo or not Q or x[0]-Q[-1][0]>1.1 else []
+    L=Q
     L+=[x for x in ev if x[1]=='suelta' and x[0]>=i('s4')][:1] or [(i('s4'),'suelta',1)]
     L+=[x for x in ev if x[1]=='grillo'][:1] if not any(x[1]=='grillo' for x in L) else []
     L+=[x for x in ev if x[1]=='prende' and x[0]>=i('s4')-.2][:1]+[x for x in ev if x[1]=='tiza' and x[0]>=i('s5')][:1]; return sorted(L)
