@@ -24,7 +24,7 @@ export function cuartoTurbo(E){const m=new Mundo(14,11,20,-7,-1,-7),B=(...a)=>m.
  let kk=-1;const polvo=(n,col,s)=>{const q=rng(s);c.fillStyle=col;for(let i=0;i<n;i++)c.fillRect(q()*980,q()*700,2+q()*5,2+q()*3)};
  const tx=(s,x,y,z,col,al='left',mx=900)=>{c.font=`900 ${z}px Mont`;c.textAlign=al;c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y,mx)};
  // k (0..1): cuanto se ha escrito ya de «TÚ»
- return{g,M,luzEn:(x,y,z)=>m.luzEn(x,y,z),pinta(k){k=Math.round(k*12)/12;if(k===kk)return;kk=k;R(c,'#1f4a3a',0,0,980,700);polvo(500,'rgba(255,255,255,.045)',4);
+ let ncl=LISTA.fijar?4:0;return{g,M,luzEn:(x,y,z)=>m.luzEn(x,y,z),clavos(n){if(n!==ncl){ncl=n;kk=-1;this.pinta(0)}},pinta(k){k=Math.round(k*12)/12;if(k===kk)return;kk=k;R(c,'#1f4a3a',0,0,980,700);polvo(500,'rgba(255,255,255,.045)',4);
   tx('HAN COMENTADO',490,78,92,'#ffffff','center');c.fillStyle='#ffffff';c.fillRect(60,134,860,8);const L=LISTA.nombres.slice(0,8);
   const VC=LISTA.comentarios||[],Q=LISTA.comentario;
   // vacia: esta vez no ha comentado nadie; solo una telaraña y el hueco para quien quiera estrenarla (motor/pizarra.json, "vacia": true)
@@ -33,8 +33,8 @@ export function cuartoTurbo(E){const m=new Mundo(14,11,20,-7,-1,-7),B=(...a)=>m.
   // entera: solo ha comentado una persona y la pizarra es toda para ella ("entera": true)
   if(LISTA.entera&&VC.length){const q=VC[0];R(c,'#1f4a3a',0,0,980,700);polvo(500,'rgba(255,255,255,.045)',4);tx('PRIMER COMENTARIO',490,64,78,'#ffe04a','center');c.fillStyle='#ffffff';c.fillRect(60,112,860,8);c.save();c.translate(490,322);c.rotate(-.012);c.fillStyle='rgba(0,0,0,.35)';c.fillRect(-428,-172,872,368);c.fillStyle='#14141a';c.fillRect(-438,-184,876,368);c.strokeStyle='#ffffff';c.lineWidth=8;c.strokeRect(-438,-184,876,368);
    // la foto: un dibujo propio, un ninja verde sobre blanco
-   c.fillStyle='#ffffff';c.beginPath();c.arc(-318,-88,72,0,7);c.fill();c.fillStyle='#15211a';c.beginPath();c.arc(-318,-84,54,0,7);c.fill();c.fillStyle=q.foto||'#1d5c34';c.fillRect(-364,-104,92,34);c.fillStyle='#8cff6a';c.fillRect(-350,-96,24,14);c.fillRect(-310,-96,24,14);c.fillStyle='#15211a';c.fillRect(-280,-128,40,14);c.fillRect(-268,-142,34,14);
-   tx(q.de,-226,-88,52,'#c6cad8','left',640);tx(q.dice,-20,78,215,'#ffffff','center',780);c.fillStyle='rgba(255,226,120,.92)';for(const s of[-1,1]){c.save();c.translate(s*416,-176);c.rotate(s*.6);c.fillRect(-58,-18,116,36);c.restore()}c.restore();
+   if(q.letra){c.fillStyle=q.foto;c.beginPath();c.arc(-318,-88,72,0,7);c.fill();c.strokeStyle='#ffffff';c.lineWidth=5;c.stroke();tx(q.letra,-318,-84,84,'#ffffff','center')}else{c.fillStyle='#ffffff';c.beginPath();c.arc(-318,-88,72,0,7);c.fill();c.fillStyle='#15211a';c.beginPath();c.arc(-318,-84,54,0,7);c.fill();c.fillStyle=q.foto||'#1d5c34';c.fillRect(-364,-104,92,34);c.fillStyle='#8cff6a';c.fillRect(-350,-96,24,14);c.fillRect(-310,-96,24,14);c.fillStyle='#15211a';c.fillRect(-280,-128,40,14);c.fillRect(-268,-142,34,14);}
+   tx(q.de,-226,-88,52,'#c6cad8','left',640);tx(q.dice,-0,78,q.dice.length>8?112:215,'#ffffff','center',810);if(LISTA.fijar){for(let i=0;i<ncl;i++){const x=i&1?396:-396,y=i>1?146:-146;c.fillStyle='rgba(0,0,0,.5)';c.beginPath();c.arc(x+7,y+8,28,0,7);c.fill();c.fillStyle='#aab4cc';c.beginPath();c.arc(x,y,27,0,7);c.fill();c.fillStyle='#eef4ff';c.beginPath();c.arc(x-7,y-8,11,0,7);c.fill()}}else{c.fillStyle='rgba(255,226,120,.92)';for(const s of[-1,1]){c.save();c.translate(s*416,-176);c.rotate(s*.6);c.fillRect(-58,-18,116,36);c.restore()}}c.restore();
    tx('SIGUIENTE:',70,612,76,'#ffffff');if(k>0){c.save();c.beginPath();c.rect(0,520,560+k*400,180);c.clip();tx('TÚ',560,610,170,'#ffe04a');c.restore()}else{c.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<6;i++)c.fillRect(560+i*52,640,34,8)}polvo(1100,'rgba(31,74,58,.5)',9);t.needsUpdate=true;return}
   // varios comentarios de verdad: hasta tres tarjetas, con su foto (color y letra), torcidas y con celo
   const MU=VC.length>3;

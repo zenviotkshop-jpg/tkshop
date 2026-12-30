@@ -590,6 +590,22 @@ Parte de la idea de un vídeo que pasó el canal (2:52): un chico le pide lo mis
 - **Sitios nuevos** (`lugares.js`): la **calle de las farolas** (cada una con el nombre de un vecino), la misma calle vestida de **boda**, el **almendro gigante** con el banco y el **cuarto de la abuela**. Los recuerdos van en sepia (`antano` en `main.js`).
 - **Piezas para otros vídeos:** `farolero.js` (gigante articulado con un farol por cabeza y cara de llama) y `piezas.js` (farola con placa, reloj de torre, tarta con sorpresa, globo, libreta, lista, anillos, orquesta y los abuelos de jóvenes).
 
+### «El Invitado» (`ep18_invitado/`, 30 de diciembre de 2026; pasa en Nochevieja, pero vale para cualquier fecha)
+
+Adaptación pedida por el canal a partir de un vídeo de otra cuenta: la misma idea (te conviertes en lo que digas para vencer a un monstruo, pero él le añade algo a tu palabra), contada con los personajes y los sitios de Tuga. Los juegos de palabras, el texto, el desenlace y los planos son nuestros.
+
+- **La norma:** la última noche del año, el Invitado se despierta debajo de la plaza. Baja uno, dice en qué quiere convertirse y él termina la frase: «¡León!» «...Marino.» Se lo come y le sale un botón en el chaleco. Dicen que si te escupe vuelves a ser tú, pero nunca ha escupido nada.
+- **La historia:** el año pasado se comió a Turbo (relámpago... de crema). Este año le toca a Nube, que ni siquiera tiene que hablar: «Nube... de azúcar». Tuga baja en su lugar.
+- **La pista:** la sopa verde que Tuga le hace a la abuela, la peor cena de su vida. Se la devuelve encima de los zapatos.
+- **El giro:** Tuga dice «Quiero ser tu peor...» y se calla. El Invitado no encuentra un final que le convenga, le entra hambre y dice «Cena». Tuga se convierte en su propia sopa y el Invitado los echa a todos.
+- **El remate:** Tuga le termina la frase a él: «Uva...» «...Pasa.» Y la pregunta final, «¿Qué palabra dirías?», es para que comenten: se puede contestar a cada comentario terminándole la palabra.
+- **Las dos mitades de la palabra** salen escritas: en amarillo la del vecino (`PAL_`) y en rojo la del Invitado (`FIN_`).
+- **Sitios nuevos** (`lugares.js`): el comedor gigante de debajo de la plaza (`comedor`), la plaza con el plato y la campana de plata (`pueblo` y `campana`; la fuente se quita con la opción `hueco` de `ep17_circulo/lugares.js`) y la barriga por dentro, donde las ventanas son los botones (`barriga`).
+- **El Invitado** (`motor/invitado.js`): gigante articulado; `pose({boca, parp, lx, ly, ceja, cx, bi, bd, n, tenedor})`, con `n` botones en el chaleco. Con escala .03 cabe en la mesa.
+- **Los platos** (`Plato`, en `piezas.js`): león marino, relámpago de crema, volcán de chocolate, croqueta, cebolla caramelizada, nube de azúcar y la sopa, todos con cara.
+- **Imaginaciones:** `Z.nube=1` pone un borde de nube alrededor del plano, para lo que alguien piensa o recuerda.
+- **Fijar un comentario:** con `"entera": true` y `"fijar": true` en `motor/pizarra.json`, Turbo clava el comentario en la pizarra con cuatro clavos y Tuga lo dice. Es para cuando alguien pide que se lo fijemos.
+
 ### «El círculo» (`ep17_circulo/`, 30 de diciembre de 2026, cualquier fecha)
 
 Adaptación pedida por el canal a partir de un vídeo de otra cuenta: la misma idea (lo que rodeas corriendo es tuyo), contada con los personajes y los sitios de Tuga. El texto, el desenlace y los planos son nuestros.
