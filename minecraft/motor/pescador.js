@@ -1,0 +1,26 @@
+// EL PESCADOR: el gigante viejo que pesca a los vecinos desde su barco. Chubasquero amarillo, sombrero de lluvia, barba de algas con anzuelos y dos ojos como faroles.
+// Origen: donde se sienta, en el centro; mira a +z. Sentado mide unos 23 bloques con el sombrero. pose({boca,parp,lx,ly,ceja,cx,cy,cz,bi:[adelante,abre,codo,muñeca],bd:[...],de:[como cierra los dedos izq, der],pie:1 de pie,infla})
+import * as THREE from 'three';
+export class Pescador{constructor(E){const g=this.g=new THREE.Group(),c=E.cub.bind(E),mt=E.mt,A=(p,...m)=>{p.add(...m);return p},gr=(p,x,y,z)=>{const q=new THREE.Group();q.position.set(x,y,z);p.add(q);return q};
+ const AM=mt([.92,.52,.03],{fill:.30,rim:[1,.8,.4]}),AM2=mt([.80,.42,.02],{fill:.28,rim:[.9,.7,.3]}),PI_=mt([.33,.52,.50],{fill:.30,rim:[.5,.9,.9]}),PI2=mt([.25,.42,.42],{fill:.28,rim:[.4,.8,.8]}),BA=mt([.72,.80,.76],{fill:.34}),BA2=mt([.58,.70,.64],{fill:.32}),AL=mt([.16,.42,.22],{fill:.3}),NG=mt([.03,.02,.05],{fill:.1}),BO=mt([.12,.02,.05],{fill:.2}),DI=mt([.93,.90,.74],{fill:.42,em:.04}),OJ=mt([1,.96,.72],{fill:.6,em:.55,rim:[0,0,0]}),IR=mt([.10,.45,.62],{fill:.5,em:.25,rim:[0,0,0]}),BL=mt([1,1,1],{fill:.6,em:.5}),BT=mt([.10,.26,.20],{fill:.28,rim:[.3,.7,.6]}),SU=mt([.80,.74,.60],{fill:.3}),PL=mt([.72,.78,.92],{fill:.35,bl:.4}),RO=mt([.85,.16,.10],{fill:.35}),BLA=mt([.95,.93,.90],{fill:.4});
+ const oct=(p,y,h,R,m,kz=.86,z=0)=>A(p,c(R*2,h,R*2*kz*.42,m,0,y,z),c(R*.84,h,R*2*kz,m,0,y,z),c(R*1.44,h,R*2*kz*.72,m,0,y,z),c(R*1.80,h,R*2*kz*.56,m,0,y,z));
+ // el chubasquero
+ const b=this.barr=gr(g,0,0,0),R=y=>5.9-.17*y+.5*Math.sin(y*.5);for(let i=0;i<12;i++)oct(b,i+.5,1.02,R(i),i%4===3?AM2:AM);for(let i=0;i<4;i++)A(b,c(.5,1.0,.5,BLA,-.9,2.0+i*2.5,R(2+i*2.5)*.86),c(1.9,.35,.4,SU,0,2.0+i*2.5,R(2+i*2.5)*.86),c(.35,2.4,.3,AM2,.9,2.2+i*2.5,R(2+i*2.5)*.84));
+ // piernas con botas de agua: sentado (hacia delante) o de pie
+ this.pi=[-1,1].map(s=>{const m=gr(g,s*2.7,.8,1.6);A(m,c(3.6,3.4,6.2,AM,0,.3,2.6));const k=gr(m,0,.2,5.2);A(k,c(3.3,4.6,3.3,BT,0,-2.4,0),c(3.7,.8,3.7,BLA,0,-.4,0),c(3.5,1.6,5.4,BT,0,-4.4,1.2),c(3.7,.5,5.7,SU,0,-5.2,1.2));return{m,k}});
+ // cabeza
+ const h=this.cab=gr(g,0,12.2,0);A(h,c(7.6,3.4,6.2,PI_,0,3.6,.2),c(7.0,3.4,5.8,PI2,0,.6,.1),c(1.0,1.7,1.4,PI2,-4.1,3.2,.2),c(1.0,1.7,1.4,PI2,4.1,3.2,.2),c(6.4,1.8,.6,BO,0,.55,2.95));this.man=gr(h,0,-.1,0);
+ // la barba, que se mueve con la mandibula: mechones y algas, con anzuelos y una boya enredados
+ for(let i=0;i<9;i++){const x=-4+i*1.0,l=6.2-Math.abs(i-4)*.62,z=3.0-Math.abs(i-4)*.28;A(this.man,c(1.04,l,1.5,i&1?BA:BA2,x,-l/2+.1,z),c(.7,l*.5,1.2,i%3?BA:AL,x+.1,-l*.92,z+.15))}A(this.man,c(9.0,3.4,4.4,BA2,0,-1.2,.4),c(.9,.9,.9,RO,-2.2,-4.6,4.0),c(.92,.3,.92,BLA,-2.2,-4.6,4.0),c(.22,1.3,.22,PL,1.9,-3.4,4.1),c(.8,.22,.22,PL,2.2,-4.0,4.1),c(.22,.6,.22,PL,2.55,-3.8,4.1));for(let i=0;i<5;i++)A(this.man,c(.86,i%2?.7:1.0,.4,DI,-2.2+i*1.1,.35,3.25));
+ A(h,c(3.6,1.3,1.4,BA,-1.9,1.55,3.6),c(3.6,1.3,1.4,BA2,1.9,1.55,3.6),c(1.2,1.6,1.2,BA,-4.2,1.0,3.0),c(1.2,1.6,1.2,BA2,4.2,1.0,3.0),c(2.2,2.0,2.0,mt([.62,.38,.40],{fill:.32}),0,2.9,4.0)); // bigote y narizota
+ this.oj=[-1,1].map(s=>{const o=gr(h,s*1.95,4.35,3.2);A(o,c(2.4,2.0,.7,OJ,0,0,0),c(1.9,2.4,.7,OJ,0,0,0));const p=gr(o,0,0,.32);A(p,c(1.15,1.15,.26,IR,0,0,0),c(.58,.66,.34,NG,0,0,0),c(.26,.26,.42,BL,.26,.26,0));const t=gr(o,0,1.2,.12);A(t,c(2.6,2.5,.86,PI_,0,-1.25,0));const w=gr(o,0,1.7,.45);A(w,c(2.9,.75,.9,BA,0,0,0));return{o,p,t,w}});
+ // el sombrero de lluvia
+ const q=this.som=gr(h,0,6.1,0);A(q,c(11.4,.6,11.2,AM2,0,0,-.4),c(9.6,.6,13.4,AM2,0,-.05,-.6),c(10.0,.5,4.0,AM2,0,-.7,-7.6),c(8.2,2.0,7.0,AM,0,1.2,0),c(7.2,1.8,6.0,AM,0,2.9,0),c(5.4,1.1,4.6,AM,0,4.2,0),c(8.4,.6,7.2,AM2,0,.6,0));
+ // brazos: hombro, codo, muñeca y cuatro dedos de dos trozos
+ this.br=[-1,1].map(s=>{const a=gr(g,s*5.0,10.2,0);A(a,c(3.0,5.8,3.0,AM,0,-2.4,0),c(3.3,1.8,3.3,AM2,0,0,0));const e=gr(a,0,-5.2,0);A(e,c(2.7,5.0,2.7,AM,0,-2.3,0),c(3.1,1.0,3.1,AM2,0,-4.7,0));const m=gr(e,0,-5.3,0);A(m,c(2.9,2.5,1.5,PI_,0,-1.2,0));const f=[];for(let i=0;i<4;i++){const d=i<3?gr(m,-1.0+i*1.0,-2.4,0):gr(m,-s*1.5,-.9,.2);A(d,c(.86,1.5,1.05,i&1?PI2:PI_,0,-.7,0));const d2=gr(d,0,-1.4,0);A(d2,c(.80,1.35,.95,i&1?PI2:PI_,0,-.6,0),c(.5,.5,.2,DI,0,-1.0,-.45));f.push([d,d2,i])}return{a,e,m,f}});
+ this.pose()}
+ pose(o={}){const B=o.boca||0;this.man.position.y=-.1-B*1.7;this.man.rotation.x=B*.12;this.cab.rotation.set(o.cx||0,o.cy||0,o.cz||0);this.oj.forEach(({p,t,w},i)=>{p.position.x=(o.lx||0)*.55;p.position.y=(o.ly||0)*.5;t.scale.y=Math.max(.02,o.parp??.25);w.rotation.z=(i?1:-1)*(o.ceja??.2);w.position.y=1.7-(o.cejaY||0)});
+  [[o.bi,0],[o.bd,1]].forEach(([q=[],i])=>{const s=i?1:-1,[x=-.5,z=.12,k=-.7,mu=0]=q,h=this.br[i];h.a.rotation.set(x,0,s*z);h.e.rotation.set(k,0,0);h.m.rotation.set(mu,0,0);const u=(o.de||[])[i]??.35;h.f.forEach(([d,e,j])=>{d.rotation.x=-u*(j<3?.9:.5);d.rotation.z=j<3?0:-s*.5*(1-u);e.rotation.x=-u*1.2})});
+  const p=!!o.pie;this.pi.forEach(({m,k},i)=>{m.rotation.x=p?1.5708:0;k.rotation.x=p?-1.5708:0;m.rotation.y=p?0:(i?.16:-.16)});this.barr.scale.set(1+(o.infla||0),1,1+(o.infla||0));this.som.visible=o.som!==0;return this}
+ // donde acaban los dedos de una mano (0 izquierda de la imagen, 1 derecha)
+ dedos(i){this.g.updateMatrixWorld(true);return this.br[i].m.localToWorld(new THREE.Vector3(0,-4.4,.3))}}

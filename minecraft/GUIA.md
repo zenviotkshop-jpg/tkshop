@@ -590,6 +590,18 @@ Parte de la idea de un vídeo que pasó el canal (2:52): un chico le pide lo mis
 - **Sitios nuevos** (`lugares.js`): la **calle de las farolas** (cada una con el nombre de un vecino), la misma calle vestida de **boda**, el **almendro gigante** con el banco y el **cuarto de la abuela**. Los recuerdos van en sepia (`antano` en `main.js`).
 - **Piezas para otros vídeos:** `farolero.js` (gigante articulado con un farol por cabeza y cara de llama) y `piezas.js` (farola con placa, reloj de torre, tarta con sorpresa, globo, libreta, lista, anillos, orquesta y los abuelos de jóvenes).
 
+### «El Pescador» (`ep19_pescador/`, 30 de diciembre de 2026; vale para cualquier fecha)
+
+Adaptado de un vídeo que pasó el canal (algo pesca a los vecinos desde encima de las nubes; aquel acaba en suspense). El truco del caparazón, el segundo hilo, la soga del pueblo y el desenlace son de aquí.
+
+- **La norma:** nunca toques nada que cuelgue de un hilo. Si lo tocas, tardas dos segundos en desaparecer («Uno. Dos.»). Se dice al principio y es la misma que acaba con el Pescador.
+- **El cariño:** la promesa de Turbo («agárrame de los pies»), Nube en el anzuelo y, un año después, Turbo de cebo en la ventana. El panadero coge el anillo sabiendo lo que es, y Tuga repite la misma frase.
+- **El giro:** encima del Pescador cuelga otro hilo, con un pez de oro, y él ni lo mira. Tuga mete la cabeza en el caparazón para no llegar a la raya de la regla, y lo devuelven por pequeño.
+- **El final:** el Pescador se levanta, toca su propio hilo y se lo llevan. Por la noche cae al lago con su chapa: «Devuelto. Demasiado pequeño».
+- **Sitios** (`lugares.js`): el pueblo de día con cientos de hilos (`hilos`, finos `HP` a pie de calle y gordos `HA` desde el aire), el barco sobre el mar de nubes, el cubo por dentro, el lago con embarcadero y el cuarto de Tuga.
+- **El Pescador** (`motor/pescador.js`): gigante articulado, sentado o de pie; `pose({boca, parp, lx, ly, ceja, cx, bi, bd, de, pie})` y `dedos(i)` para colgar cosas de sus manos.
+- **La pizarra sin comentarios nuevos:** `"ranking": true` en `motor/pizarra.json` enseña a los tres que más han comentado, uno por nombre (`motor/cuarto_turbo.js`, `puestos`). Los nombres dichos están en `motor/cierre_guion.js` y `motor/cierre.py`: hay que cambiarlos a la vez.
+
 ### «El Invitado» (`ep18_invitado/`, 30 de diciembre de 2026; pasa en Nochevieja, pero vale para cualquier fecha)
 
 Adaptación pedida por el canal a partir de un vídeo de otra cuenta: la misma idea (te conviertes en lo que digas para vencer a un monstruo, pero él le añade algo a tu palabra), contada con los personajes y los sitios de Tuga. Los juegos de palabras, el texto, el desenlace y los planos son nuestros.
