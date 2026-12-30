@@ -29,10 +29,11 @@ def llora(): return junta(1.5,[(s,garganta([170,235,190,140],[A_,A_,O_,M_],.55,.
 EFECTOS=dict(tiron=(tiron,-3),tironazo=(tironazo,0),baja=(baja,-8),gong=(gong,-4),gritos=(gritos,-5),palma=(palma,-3),tensa=(tensa,-5),viento=(viento,-7),golpe=(golpe,-2),chof=(chof,-3),chofon=(chofon,0),madera=(madera,-3),plop=(plop,-3),metal=(metalico,-5),rasga=(rasga,-6),cruje=(cruje,-2),ruge=(ruge,-3),triste=(triste,-6),llora=(llora,-5),clavo=(clavo,-4),magia=(magia,-9),suelta=(suelta,-8),prende=(prende,-7),tiza=(tizas,-6))
 def suenan(M): # lo que pesca, lo que cae al agua y poco mas
     i=M.ini; ev=[(t,n,g) for t,n,g in M.EV if n in EFECTOS]; dentro=lambda t,l:i(l)-.25<=t<=M.fin(l)+.35
-    donde=dict(tiron=('a1','a4','a6','b2','b3','c4','g3'),baja=('a3','b2','c2','g1'),gong=('a4','d1','e5','h2'),gritos=('a5',),palma=('c1','g3'),tensa=('c3','h1'),viento=('d1',),golpe=('e1',),chof=('d2','f1','h1'),madera=('e4',),plop=('e3',),metal=('f1','i2'),rasga=('f3',),cruje=('h1',),ruge=('h2',),tironazo=('h3',),chofon=('i2',),triste=('i2',),llora=('i3',))
+    donde=dict(tiron=('a1','a4','a6','b2','b3','c4','g3'),baja=('a3','b2','c2','g1'),gong=('a4','d1','e5','h2'),gritos=('a5',),palma=('c1','g3'),tensa=('c3','h1'),viento=('d1',),chof=('d2','f1','h1'),madera=('e4',),plop=('e3',),metal=('f1',),rasga=('f3',),cruje=('h1',),ruge=('h2',),tironazo=('h3',),chofon=('i2',),triste=('i2',),llora=('i3',))
     L=[x for x in ev if x[0]<i('s1')-.2 and any(dentro(x[0],l) for l in donde.get(x[1],()))]; Q=[]
     for x in sorted(L):
         if any(y[1]==x[1] and x[0]-y[0]<1.0 for y in Q): continue
+        if x[1]=='viento' and any(y[1]=='viento' for y in Q): continue
         Q.append(x)
     L=Q
     L+=[x for x in ev if x[1]=='suelta' and x[0]>=i('s4')][:1] or [(i('s4'),'suelta',1)]
