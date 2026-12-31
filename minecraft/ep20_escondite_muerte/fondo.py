@@ -28,6 +28,7 @@ def triste(): return junta(1.3,[(0,trompeta(58,.30),1),(.32,trompeta(57,.30),1),
 def llora(): return junta(1.5,[(s,garganta([170,235,190,140],[A_,A_,O_,M_],.55,.25,.18)*np.sin(np.pi*T(.55)/.55),g) for s,g in((0,1),(.55,.8))])
 def truena(): t=T(2.4); return junta(2.6,[(0,golpe(),1.5),(0,ruido(2.4,40,900)*np.exp(-t*1.5)*(.6+.4*np.sin(2*np.pi*7*t)),1.7),(0,ruido(.5,800,6000)*np.exp(-T(.5)*9),.6)])
 def paso(): return junta(1.0,[(0,golpe(),1.5),(0,ruido(.7,40,500)*np.exp(-T(.7)*6),1.6),(.05,ruido(.35,1500,6000)*np.exp(-T(.35)*12),.35)])
+def golpazo(): return junta(1.3,[(0,golpe(),1.4),(0,madera(),1.6),(0,ruido(.5,250,3800)*np.exp(-T(.5)*11),1.5),(.10,madera(),.7)])
 def toc(): return junta(.3,[(0,madera(),1.6),(0,golpe()[:int(SR*.22)],.9)])
 def chirria(): t=T(1.1); f=420+260*np.sin(2*np.pi*.9*t)+90*np.sin(2*np.pi*5*t); return (np.sin(2*np.pi*np.cumsum(f)/SR)+.6*np.sin(4*np.pi*np.cumsum(f)/SR))*(.45+.55*np.abs(np.sin(2*np.pi*17*t)))*np.sin(np.pi*t/1.1)**.6*.8+ruido(1.1,300,2500)*np.sin(np.pi*t/1.1)*.25
 def carcajada(): return junta(2.2,[(k*.27,garganta([120-4*k,96-4*k],[A_,O_],.24,.35,.4)*np.sin(np.pi*T(.24)/.24)**.6,1.25-.08*k) for k in range(7)])
@@ -43,16 +44,17 @@ def dado(): return junta(.8,[(s,madera(),g) for s,g in((0,.9),(.11,1.1),(.20,.8)
 def pinza(): return junta(.6,[(0,metal(2600,.12,45),1.0),(.10,metal(2600,.12,45),1.0),(.14,garganta([420,620,480],[A_,A_,A_],.4,.1,.2)*np.sin(np.pi*T(.4)/.4)**.5,.9)])
 def destapa(): return junta(1.4,[(0,brillo(),.6)]+[(i*.07,timbre(q),.55) for i,q in enumerate((659,784,988,1319))])
 def tierno(): return junta(1.6,[(i*.14,timbre(q),.6) for i,q in enumerate((523,659,784,1047))])
-def fiesta(): return junta(1.6,[(0,trompeta(67,.16),.8),(.17,trompeta(72,.16),.8),(.34,trompeta(76,.5),.9),(.34,ruido(.5,2000,9000)*np.exp(-T(.5)*8),.4)])
+def trompetas(): return junta(1.6,[(0,trompeta(67,.16),.8),(.17,trompeta(72,.16),.8),(.34,trompeta(76,.5),.9),(.34,ruido(.5,2000,9000)*np.exp(-T(.5)*8),.4)])
 def espachurra(): t=T(.5); return junta(.7,[(0,np.sin(2*np.pi*np.cumsum(700-1000*t)/SR)*np.exp(-t*5),1.0),(0,golpe(),.9)])
 def tela(): t=T(.6); return ruido(.6,500,5200)*np.sin(np.pi*(t/.6)**.6)**1.5*1.1
 def clic(): return junta(.3,[(0,metal(1700,.12,40),1.2),(0,madera(),.8)])
-EFECTOS=dict(truena=(truena,-1),golpe=(golpe,-1),paso=(paso,-1),toc=(toc,0),chirria=(chirria,-6),carcajada=(carcajada,-2),nevada=(nevada,-2),reloj=(reloj,-6),cruje=(cruje,-2),ola=(ola,-1),splash=(splash,-4),ballena=(ballena,-4),campana=(campana,-5),susto=(susto,-2),crac=(crac,0),dado=(dado,-2),pinza=(pinza,-4),destapa=(destapa,-6),tierno=(tierno,-8),fiesta=(fiesta,-7),espachurra=(espachurra,-3),tela=(tela,-6),clic=(clic,-3),triste=(triste,-6),baja=(baja,-7),puerta=(madera,-1),magia=(magia,-9),suelta=(suelta,-8),prende=(prende,-7),tiza=(tizas,-7))
+EFECTOS=dict(truena=(truena,-1),golpe=(golpazo,2),paso=(paso,-1),toc=(toc,0),chirria=(chirria,-6),carcajada=(carcajada,-2),nevada=(nevada,-2),reloj=(reloj,-6),cruje=(cruje,-2),ola=(ola,-1),splash=(splash,-4),ballena=(ballena,-7),campana=(campana,-8),susto=(susto,-2),crac=(crac,0),dado=(dado,-2),pinza=(pinza,-4),destapa=(destapa,-6),tierno=(tierno,-8),fiesta=(trompetas,-7),espachurra=(espachurra,-3),tela=(tela,0),clic=(clic,0),triste=(triste,-9),baja=(baja,-7),puerta=(madera,3),magia=(magia,-9),suelta=(suelta,-8),prende=(prende,-7),tiza=(tizas,-7))
 def suenan(M): # lo que se nombra
     i=M.ini; ev=[(t,n,g) for t,n,g in M.EV if n in EFECTOS]; Q=[]; dentro=lambda t,l:i(l)-.25<=t<=M.fin(l)+.35
-    donde=dict(truena=('a1',),paso=('a3','a7','d3'),golpe=('a4','a6','d3','e2'),clic=('a6',),triste=('a4','b2'),espachurra=('b1',),toc=('b3',),chirria=('c1',),carcajada=('c3',),nevada=('c3',),reloj=('c4',),cruje=('d1','d2'),ola=('d4',),ballena=('d4',),campana=('e1','g2'),destapa=('e3',),tela=('f1',),splash=('f2',),pinza=('f2',),tierno=('f3','g4'),susto=('g1',),crac=('g1',),dado=('g3',),puerta=('g3',),fiesta=('g4',))
+    donde=dict(truena=('a1',),paso=('a3','a7'),golpe=('a4','a6','d3','e2'),clic=('a6',),triste=('a4','b2'),espachurra=('b1',),toc=('b3',),chirria=('c1',),carcajada=('c3',),nevada=('c3',),reloj=('c4',),cruje=('d1','d2'),ola=('d4',),ballena=('d4',),campana=('e1','g2'),destapa=('e3',),tela=('f1',),splash=('f2',),pinza=('f2',),tierno=('f3','g4'),susto=('g1',),crac=('g1',),dado=('g3',),puerta=('g3',),fiesta=('g4',))
     for x in sorted(x for x in ev if x[0]<i('s1')-.2 and any(dentro(x[0],l) for l in donde.get(x[1],()))):
         if x[1]!='toc' and any(y[1]==x[1] and x[0]-y[0]<.7 for y in Q): continue
+        if x[1]=='paso' and dentro(x[0],'a7') and any(y[1]=='paso' and dentro(y[0],'a7') for y in Q): continue
         Q.append(x)
     Q+=[x for x in ev if x[1]=='suelta' and x[0]>=i('s4')][:1] or [(i('s4'),'suelta',1)]
     Q+=[x for x in ev if x[1]=='prende' and x[0]>=i('s4')-.2][:1]+[x for x in ev if x[1]=='baja' and x[0]>=i('s5')]+[x for x in ev if x[1]=='tiza' and x[0]>=i('s5')][:1]; return sorted(Q)
