@@ -1,0 +1,30 @@
+// LA MUERTE: esqueleto gigante con capa negra y capucha, mas alta que una casa (unos 28 bloques). No tiene parpados: no pestañea nunca; la cara la hacen las cejas de hueso, el tamaño de las pupilas y la mandibula.
+// Origen: el suelo, entre los pies; mira a +z. pose({boca,lx,ly,pu,ceja,cejaY,cx,cy,cz,bi:[adelante,abre,codo,muñeca],bd:[...],de:[izq,der] cuanto cierra los dedos,ap: que mano señala (0|1),si: 0 de pie..1 sentada,ola: vuelo de la capa,cae:[x,y,z,rx,rz] calavera suelta,go: gorro de fiesta})
+import * as THREE from 'three';
+export class Parca{constructor(E){const g=this.g=new THREE.Group(),c=E.cub.bind(E),mt=E.mt,A=(p,...m)=>{p.add(...m);return p},gr=(p,x,y,z)=>{const q=new THREE.Group();q.position.set(x,y,z);p.add(q);return q};
+ const T=mt([.030,.022,.066],{fill:.26,rim:[.42,.32,1.0]}),T2=mt([.050,.036,.108],{fill:.26,rim:[.45,.34,1.05]}),T3=mt([.016,.011,.038],{fill:.16,rim:[.2,.14,.5]}),H=mt([.90,.87,.76],{fill:.46,rim:[.5,.6,1]}),H2=mt([.74,.70,.60],{fill:.42,rim:[.4,.5,.9]}),H3=mt([.98,.96,.88],{fill:.55}),NG=mt([.012,.008,.03],{fill:.05,rim:[0,0,0]}),LU=mt([.62,.92,1],{fill:1,em:1.7,rim:[0,0,0]}),LB=mt([1,1,1],{fill:1,em:1.8,rim:[0,0,0]}),OR=mt([.95,.62,.12],{fill:.36,em:.14,bl:.4}),RO=mt([.95,.22,.45],{fill:.4}),AM=mt([1,.82,.20],{fill:.45,em:.1});
+ const oct=(p,y,h,R,m,kz=.80,z=0)=>A(p,c(R*2,h,R*2*kz*.42,m,0,y,z),c(R*.84,h,R*2*kz,m,0,y,z),c(R*1.44,h,R*2*kz*.72,m,0,y,z),c(R*1.80,h,R*2*kz*.56,m,0,y,z));
+ // la capa: pliegues, bajo roto y costillas que asoman
+ const b=this.barr=gr(g,0,0,0),R=y=>6.3-.19*y+.35*Math.sin(y*.7);for(let i=0;i<15;i++)oct(b,i+.75,1.03,R(i),i%5===3?T2:T);for(let i=0;i<22;i++){const a=i/22*6.283,r=6.0,x=Math.cos(a)*r,z=Math.sin(a)*r*.8,m=c(1.3,1.0+(i*7%4)*.35,.5,i&1?T:T2,x,.45,z);m.rotation.y=-a+1.5708;A(b,m)}
+ for(let i=0;i<7;i++){const a=.5+i*.35,x=Math.cos(a)*5.3,z=Math.sin(a)*5.3*.8;A(b,c(.42,11,.42,T3,x,6.6,z))}
+ A(b,c(3.6,6.0,.5,T3,0,11.2,3.05),c(.7,5.4,.5,H2,0,11.3,3.25));for(let i=0;i<4;i++)A(b,c(3.0-i*.24,.5,.55,H,0,13.4-i*1.25,3.36));
+ A(b,c(8.6,.7,6.9,mt([.42,.28,.14],{fill:.3}),0,7.3,0),c(.9,.35,.5,OR,2.0,6.7,3.7),c(.6,.9,.4,mt([.7,.9,1],{fill:.5,em:.2}),2.0,6.1,3.7),c(.9,.35,.5,OR,2.0,5.5,3.7)); // el reloj de arena del cinturon
+ // la cola de la capa, de donde se agarra Tuga
+ const q=this.col=gr(b,0,1.4,-4.2);this.tr=[];let p=q;for(let i=0;i<5;i++){const s=gr(p,0,0,i?-2.0:0),w=8.4-i*1.15;A(s,c(w,1.5-i*.16,2.15,i&1?T2:T,0,-.35,-1.0),c(w*.6,.5,2.0,T3,0,.28-i*.04,-1.0));this.tr.push(s);p=s}this.pun=gr(p,0,.05,-2.2);
+ // de hombros para arriba: baja entero al sentarse
+ const u=this.tor=gr(g,0,0,0),h=this.cab=gr(u,0,16.0,.2);oct(u,15.4,1.6,4.6,T2);
+ A(h,c(9.6,9.6,3.4,T,0,4.4,-3.6),c(1.5,9.4,7.0,T,-4.6,4.2,-.5),c(1.5,9.4,7.0,T,4.6,4.2,-.5),c(9.8,1.6,7.6,T2,0,9.4,-.5),c(7.0,1.5,6.0,T,0,10.6,-1.4),c(4.0,1.5,4.2,T2,0,11.7,-2.4),c(2.0,1.3,2.4,T,0,12.6,-3.4),c(7.8,8.4,.4,NG,0,4.6,-1.95),c(1.6,2.0,.9,T2,-4.4,8.4,3.0),c(1.6,2.0,.9,T2,4.4,8.4,3.0),c(8.0,1.0,.9,T2,0,9.2,3.2),c(7.4,1.4,6.0,T,0,-.7,-1.2));
+ const k=this.cra=gr(h,0,0,0);A(k,c(7.0,5.0,5.4,H,0,5.5,.2),c(6.0,1.0,4.6,H,0,8.4,.1),c(6.0,2.4,5.0,H2,0,2.6,.2),c(1.4,1.3,1.6,H,-2.7,3.0,2.5),c(1.4,1.3,1.6,H,2.7,3.0,2.5),c(4.6,1.8,.5,NG,0,.9,2.35),c(1.0,.9,.5,NG,0,3.5,2.72),c(.5,.7,.5,NG,0,4.2,2.75));for(let i=0;i<6;i++)A(k,c(.72,1.0,.6,H3,-1.95+i*.78,1.15,2.66));
+ this.oj=[-1,1].map(s=>{const o=gr(k,s*1.75,5.35,2.9);A(o,c(2.5,2.1,.34,NG,0,0,0),c(1.9,2.6,.34,NG,0,0,0));const p=gr(o,0,0,.2);A(p,c(1.0,1.0,.24,LU,0,0,0),c(.5,.5,.34,LB,.12,.14,0));const w=gr(k,s*1.75,7.0,3.05);A(w,c(3.0,.78,.95,H,0,0,0),c(2.2,.4,.7,H2,0,-.5,-.1));return{o,p,w}});
+ const m=this.man=gr(k,0,.3,0);A(m,c(5.0,1.2,4.4,H2,0,-.75,.2),c(3.4,.8,.9,H,0,-1.1,2.2),c(1.0,2.2,1.6,H2,-2.6,.3,-.6),c(1.0,2.2,1.6,H2,2.6,.3,-.6));for(let i=0;i<5;i++)A(m,c(.70,.8,.55,H3,-1.55+i*.78,.05,2.45));
+ this.go=gr(k,.8,8.9,.2);this.go.rotation.z=-.16;for(let i=0;i<5;i++)A(this.go,c(3.0-i*.55,.9,3.0-i*.55,i&1?AM:RO,0,.45+i*.88,0));A(this.go,c(1.1,1.1,1.1,LB,0,5.1,0));
+ // brazos de manga ancha y manos de hueso con cinco dedos
+ this.br=[-1,1].map(s=>{const a=gr(u,s*4.7,14.6,.2);A(a,c(3.2,6.0,3.4,T,0,-2.2,0),c(3.5,1.8,3.7,T2,0,.1,0));const e=gr(a,0,-5.2,0);A(e,c(3.4,3.4,3.6,T,0,-1.4,0),c(4.2,1.7,4.4,T2,0,-3.6,0),c(3.4,.3,3.6,NG,0,-4.5,0),c(.9,1.6,.9,H2,0,-4.9,0));const n=gr(e,0,-5.5,0);A(n,c(2.4,1.7,.95,H,0,-.8,0),c(1.8,.4,1.05,H2,0,-1.3,0));const f=[];for(let i=0;i<5;i++){const d=i<4?gr(n,-.96+i*.64,-1.6,0):gr(n,-s*1.35,-.5,.1),l=i<4?[1.15,1.35,1.4,1.1][i]:.95;A(d,c(.46,l,.5,H,0,-l/2,0));const d2=gr(d,0,-l,0);A(d2,c(.54,.3,.56,H2,0,0,0),c(.42,l*.95,.44,H,0,-l*.5,0),c(.34,.4,.36,H3,0,-l*1.05,0));f.push([d,d2,i])}return{a,e,n,f,s}});
+ this.pose()}
+ pose(o={}){const B=o.boca||0,k=o.si||0,U=o.cae;this.man.position.y=.3-B*1.5;this.man.rotation.x=B*.22;this.cab.rotation.set(o.cx||0,o.cy||0,o.cz||0);const pu=o.pu??1;this.oj.forEach(({p,w},i)=>{const s=i?1:-1;p.scale.set(pu,pu,1);p.position.x=(o.lx||0)*.62;p.position.y=(o.ly||0)*.62;w.rotation.z=-s*(o.ceja??.12);w.position.y=7.0+(o.cejaY||0)-Math.max(0,-(o.ceja??.12))*1.1;w.position.x=s*1.75});
+  this.barr.scale.set(1+.20*k,1-.50*k,1+.20*k);this.tor.position.y=-7.6*k;this.cra.position.set(...(U?U.slice(0,3):[0,0,0]));this.cra.rotation.set(U?U[3]||0:0,0,U?U[4]||0:0);this.go.visible=!!o.go;
+  const v=o.ola||0;this.tr.forEach((s,i)=>{s.rotation.x=i?.02+.06*Math.sin(v*2-i*.9):-.02;s.rotation.y=.05*Math.sin(v*1.5-i)});
+  [[o.bi,0],[o.bd,1]].forEach(([q=[],i])=>{const h=this.br[i],s=h.s,[x=-.2,z=.10,c_=-.35,mu=0]=q;h.a.rotation.set(x,0,s*z);h.e.rotation.set(c_,0,0);h.n.rotation.set(mu,0,0);const u=(o.de||[])[i]??.25;h.f.forEach(([d,e,j])=>{const w=o.ap===i&&j===(s>0?1:2)?0:o.ap===i?1.25:u;d.rotation.x=-w*(j<4?1.1:.5);d.rotation.z=j<4?(j-1.5)*.07*(1-w):-s*.55*(1-w);e.rotation.x=-w*1.25})});return this}
+ mundo(o,x=0,y=0,z=0){this.g.updateMatrixWorld(true);return o.localToWorld(new THREE.Vector3(x,y,z))}
+ dedos(i){return this.mundo(this.br[i].n,0,-3.2,.2)} // la punta de los dedos: 0 izquierda de la imagen, 1 derecha
+ cola(){return this.mundo(this.pun,0,0,0)}} // la punta de la capa

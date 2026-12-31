@@ -590,6 +590,13 @@ Parte de la idea de un vídeo que pasó el canal (2:52): un chico le pide lo mis
 - **Sitios nuevos** (`lugares.js`): la **calle de las farolas** (cada una con el nombre de un vecino), la misma calle vestida de **boda**, el **almendro gigante** con el banco y el **cuarto de la abuela**. Los recuerdos van en sepia (`antano` en `main.js`).
 - **Piezas para otros vídeos:** `farolero.js` (gigante articulado con un farol por cabeza y cara de llama) y `piezas.js` (farola con placa, reloj de torre, tarta con sorpresa, globo, libreta, lista, anillos, orquesta y los abuelos de jóvenes).
 
+### «El escondite» (ep20, 31 de diciembre de 2026, 260 suscriptores)
+Adaptado de un vídeo que pasó el canal: cuando la Muerte viene a por ti, eliges un juego; si ganas, vives. Tuga elige el escondite y se esconde detrás de ella, agarrado a la punta de su capa. La norma que lo sostiene todo se dice pronto y dos veces: **mientras dure una partida no se puede llevar a nadie más**, y **nunca mira atrás**. La referencia acababa en suspense; aquí se rinde, Tuga le da las gracias desde el hombro y del susto se le cae la cabeza. Después le toca a la abuela, que elige el parchís «a un millón de partidas» y hace trampas.
+- **La Muerte** (`motor/parca.js`): 28 bloques de alto. No pestañea: la cara la hacen las cejas de hueso (`ceja`), el tamaño de las pupilas (`pu`) y la mandíbula (`boca`). `si:1` la sienta, `cae:[x,y,z,rx,rz]` le suelta la calavera, `go:1` le pone el gorro de fiesta, `cola()` da la punta de la capa.
+- **Sitios** (`ep20_escondite_muerte/lugares.js`): el pueblo nevado (`nieva()` convierte cualquier mundo ya hecho en nevado), la casa de la abuela con el tejado suelto, el colegio, la colina de la luna, el llano con el castillo que se levanta entero y el mar que se aparta como una manta (`sabana()`).
+- **Que no se vea venir:** en toda la búsqueda no aparece Tuga. Al descubrirlo se repiten las mismas escenas vistas desde detrás.
+- **La pizarra con regalo:** `"regalo": "helado"` en `motor/pizarra.json` cambia la frase del cierre y baja un pastel de helado colgado de un hilo, en guiño a «El Pescador». Para otro regalo hay que tocar `motor/cierre_guion.js`, `motor/cierre.py` y `motor/cierre.js`.
+
 ### «El Pescador» (`ep19_pescador/`, 30 de diciembre de 2026; vale para cualquier fecha)
 
 Adaptado de un vídeo que pasó el canal (algo pesca a los vecinos desde encima de las nubes; aquel acaba en suspense). El truco del caparazón, el segundo hilo, la soga del pueblo y el desenlace son de aquí.

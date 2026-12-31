@@ -29,6 +29,7 @@ export const CIERRE_FAROL=[
  ['s4','*Suscríbete... y lo echamos a *volar.',.70],
  PIZ.vacia?['s5','Y la *pizarra de *Turbo está *!vacía: esta vez no ha comentado *!nadie. El primero que *comente... la tiene *!entera.',1.3]: // motor/pizarra.json con "vacia": true cuando no hay comentarios
  PIZ.ranking?['s5','Esta vez no comentó *!nadie. Así que la *pizarra es para los *tres que *!más comentan: *Javier, *Jessica y *Mateo. ¿Quién les quita el *!sitio?',1.5]: // "ranking": true: nadie ha comentado y salen los tres que mas veces lo han hecho
+ PIZ.regalo==='helado'?['s5','Y la *pizarra *!entera es para *Richel, que quiere un *pastel de *!helado. ¿Quién será el *!siguiente?',1.5]: // "regalo": quien comenta pide algo y baja colgado de un hilo
  PIZ.fijar?['s5','Nos pidieron *fijar este comentario. Y lo hemos *!fijado... con cuatro *!clavos. ¿Quién será el *!siguiente?',1.5]: // "fijar": true (con "entera") cuando quien comenta pide que se lo fijemos
  PIZ.entera?['s5','Y la *pizarra entera es para quien *comentó *!primero. ¿Quién será el *!siguiente?',1.7]: // "entera": true cuando solo hay un comentario: sale enorme
  ['s5','Y si *comentas... saldrás en la *!pizarra del cuarto de *Turbo.',1.0+.4*Math.max(0,(PIZ.comentarios||[]).length-1)], // motor/cuarto_turbo.js; los nombres, en pizarra.json
