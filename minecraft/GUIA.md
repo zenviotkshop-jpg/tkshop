@@ -613,6 +613,16 @@ Parte de la idea de un vídeo que pasó el canal (2:52): un chico le pide lo mis
 - **Sitios nuevos** (`lugares.js`): la **calle de las farolas** (cada una con el nombre de un vecino), la misma calle vestida de **boda**, el **almendro gigante** con el banco y el **cuarto de la abuela**. Los recuerdos van en sepia (`antano` en `main.js`).
 - **Piezas para otros vídeos:** `farolero.js` (gigante articulado con un farol por cabeza y cara de llama) y `piezas.js` (farola con placa, reloj de torre, tarta con sorpresa, globo, libreta, lista, anillos, orquesta y los abuelos de jóvenes).
 
+### «El más tonto del mundo» (`ep21_mamut/`, 31 de diciembre de 2026, 324 suscriptores, cualquier fecha)
+
+Adaptación al mundo de Tuga de un vídeo que pasó el canal (un perro ciego que es quien más quiere a su dueño). Aquí el perro es **Listo, un mamut**. Norma: al cerrar los ojos ves por los de quien más te quiere. Tuga ve negro y cree que no le quiere nadie; era Listo, que se quedó ciego sacando su huevo de una casa en llamas. En el cielo recupera la vista, y Tuga le tira la pelota por última vez. De risa: los labios pintados de la abuela y el choque con la lana.
+
+- **Listo** (`motor/listo.js`): `pose({f,an,tb,tc,tq,fle,ciego,...})`, `alcanza(punto,lado)` para llevar la trompa a un sitio (el huevo, el pie, el alcalde), `pov(1)` para ver por sus ojos. El flequillo (`fle` de 0 a 1) le tapa los ojos hasta la veterinaria: no enseñarlos antes. Por defecto la trompa cuelga y se enrosca al final; si se estira hacia la cámara, tapa la cara.
+- **Sitios** (`lugares.js`): dos cocinas, el cuarto de la abuela y el de Tuga (con la ventana por la que cabe la trompa), la clínica de animales grandes, el prado con la cama de paja y el cielo con arcoíris. `pueblo17(arr,{despejado:1})` quita farolas, árboles y casas al sur de la carretera, para tener sitio con personajes grandes.
+- **Ver por los ojos de otro**: párpados (`Z.pa`, de 0 a 1), negro con motas (`negro(t)`) y borde de nubes para mirar desde el cielo (`Z.nube`).
+- **Encuadre de un personaje de ocho bloques**: la cámara a 13 o más, con 50-58 de campo; a menos distancia solo se ve pared de pelo.
+- `motor/cierre.js` tiene una variante para cuando el comentario es solo un saludo (`"regalo":"hola"` en `motor/pizarra.json`): Tuga y Turbo saludan por su nombre.
+
 ### «El escondite» (ep20, 31 de diciembre de 2026, 260 suscriptores)
 Adaptado de un vídeo que pasó el canal: cuando la Muerte viene a por ti, eliges un juego; si ganas, vives. Tuga elige el escondite y se esconde detrás de ella, agarrado a la punta de su capa. La norma que lo sostiene todo se dice pronto y dos veces: **mientras dure una partida no se puede llevar a nadie más**, y **nunca mira atrás**. La referencia acababa en suspense; aquí se rinde, Tuga le da las gracias desde el hombro y del susto se le cae la cabeza. Después le toca a la abuela, que elige el parchís «a un millón de partidas» y hace trampas.
 - **La Muerte** (`motor/parca.js`): 28 bloques de alto. No pestañea: la cara la hacen las cejas de hueso (`ceja`), el tamaño de las pupilas (`pu`) y la mandíbula (`boca`). `si:1` la sienta, `cae:[x,y,z,rx,rz]` le suelta la calavera, `go:1` le pone el gorro de fiesta, `cola()` da la punta de la capa.
