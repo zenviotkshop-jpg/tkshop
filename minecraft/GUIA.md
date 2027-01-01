@@ -613,6 +613,16 @@ Parte de la idea de un vídeo que pasó el canal (2:52): un chico le pide lo mis
 - **Sitios nuevos** (`lugares.js`): la **calle de las farolas** (cada una con el nombre de un vecino), la misma calle vestida de **boda**, el **almendro gigante** con el banco y el **cuarto de la abuela**. Los recuerdos van en sepia (`antano` en `main.js`).
 - **Piezas para otros vídeos:** `farolero.js` (gigante articulado con un farol por cabeza y cara de llama) y `piezas.js` (farola con placa, reloj de torre, tarta con sorpresa, globo, libreta, lista, anillos, orquesta y los abuelos de jóvenes).
 
+### «El pueblo de los secretos» (`ep22_pelo/`, 1 de enero de 2027, 334 suscriptores, cualquier fecha)
+
+Adaptación al mundo de Tuga de un vídeo que pasó el canal (el pelo crece con cada secreto; el hombre más sincero del pueblo se afeita a las cuatro de la mañana). Norma: cada secreto te hace crecer el pelo y, si dices la verdad, se te cae de golpe. La referencia acababa al abrir la puerta del gimnasio. Aquí dentro está el pueblo entero en pijama: llevan un año durmiendo allí porque Tuga toca fatal la trompeta y nadie se atreve a decírselo. Tuga también tenía un secreto: copiaba los ronquidos del abuelo para que la abuela durmiera, y ella se hacía la dormida por él. Remate: el único al que no se le cae el pelo es el alcalde.
+
+- **El pelo** (`motor/pelo.js`): una sola malla para todas las melenas. En cada fotograma, `PE.nada()`, un `PE.melena(personaje,largo,{...})` por cabeza y `PE.sube()`. Largo en metros: al llegar al suelo se arrastra hacia `dir`. `cae` son los segundos desde que dijo la verdad; `fle`, el flequillo (más de .15 tapa los ojos); `cara:1` lo tapa entero; `top` baja el nacimiento si lleva gorro. `mago()` hace el cucurucho y la barba; `sueltas()`, los ríos de pelo del suelo.
+- **Sitios** (`lugares.js`): la avenida (el aparcamiento del pelo y los coches usados), el aula, el baño de la abuela, el paseo de noche (puente, banco y colegio), la puerta del gimnasio y el gimnasio con 42 colchones, gradas llenas y farolillos.
+- **Vecinos**: la profe, la cocinera, el del autobús y el de los coches usados; `pijama(spec,i)` pone en pijama y gorro a cualquiera.
+- **Los tumbados** se ven solo si la cámara mira desde arriba: la manta tapa la cabeza desde delante.
+- **Pizarra con varios comentarios** (`"destaca": true` en `motor/pizarra.json`): el primero, en grande y en varias líneas (`"dice": [..]`), y los demás debajo. Con `"regalo":"ojos"`, Tuga contesta a la pregunta con una nube de sueños.
+
 ### «El más tonto del mundo» (`ep21_mamut/`, 31 de diciembre de 2026, 324 suscriptores, cualquier fecha)
 
 Adaptación al mundo de Tuga de un vídeo que pasó el canal (un perro ciego que es quien más quiere a su dueño). Aquí el perro es **Listo, un mamut**. Norma: al cerrar los ojos ves por los de quien más te quiere. Tuga ve negro y cree que no le quiere nadie; era Listo, que se quedó ciego sacando su huevo de una casa en llamas. En el cielo recupera la vista, y Tuga le tira la pelota por última vez. De risa: los labios pintados de la abuela y el choque con la lana.
