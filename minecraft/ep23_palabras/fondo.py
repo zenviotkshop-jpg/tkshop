@@ -32,7 +32,7 @@ def corre(): return junta(1.5,[(i*.13,ruido(.09,150,1500)*np.exp(-T(.09)*36)+np.
 def campana(): return junta(2.6,[(0,metal(311,2.5,2.0),1.0),(0,metal(312.5,2.5,2.0),.6)])
 def pagina(): t=T(.42); return junta(.7,[(0,ruido(.42,1500,9000)*(np.sin(np.pi*t/.42)**1.4)*(.6+.4*np.sin(2*np.pi*31*t)),1.1),(.36,ruido(.10,500,3500)*np.exp(-T(.10)*40),1.0)])
 def despierta(): return junta(1.4,[(0,timbre(1047),.7),(.10,timbre(1319),.7),(.20,timbre(1568),.8),(.30,brillo(),.7)])
-def fiesta(): t=T(2.2); return gol()[:0].sum()+junta(2.3,[(0,gol(),.9),(.1,palmas(2.1,170,.9),.9)])
+def jolgorio(): t=T(2.2); return junta(2.3,[(0,gol(),.9),(.1,palmas(2.1,170,.9),.9)])
 def ritmo():
     b=1/2.1; r=np.random.default_rng(2); L=[]
     bombo=lambda:np.sin(2*np.pi*np.cumsum(46+120*np.exp(-T(.28)*34))/SR)*np.exp(-T(.28)*11)*1.5
@@ -43,7 +43,7 @@ def ritmo():
     for i,f in enumerate((110,110,131,110,147,131,110,98,110,110,165)): L.append((i*b/2,bajo(f,.2),.55))
     for i,f in enumerate((880,1047,1319,1047,1175,1319,1568,1319)): L.append((b+i*b/4*(1.0),pit(f,.10,18),.45))
     x=junta(3.0,L); n=int(SR*2.62); x=x[:n]*np.clip((n-np.arange(n))/(SR*.10),0,1); return x
-EFECTOS=dict(baja_n=(cuenta,-5),pita=(pita,-5),cero=(cero,-5),tres=(tres,-4),pop=(pop,-2),golpe=(golpazo,0),brilla=(brilla,-7),rien=(rien,-4),tierno=(tierno,-8),gol=(gol,-3),aplaude=(aplaude,-2),acople=(acople,-9),clac=(clac,-3),silbato=(silbato,-5),corre=(corre,-2),campana=(campana,-5),pagina=(pagina,-3),despierta=(despierta,-6),ronca=(ronca,-2),fiesta=(fiesta,-4),ritmo=(ritmo,2),prende=(prende,-6),suelta=(suelta,-8),baja=(baja,-10),tiza=(tizas,-6))
+EFECTOS=dict(baja_n=(cuenta,-5),pita=(pita,-5),cero=(cero,-5),tres=(tres,-4),pop=(pop,-2),golpe=(golpazo,0),brilla=(brilla,-7),rien=(rien,-4),tierno=(tierno,-8),gol=(gol,-3),aplaude=(aplaude,-2),acople=(acople,-9),clac=(clac,-3),silbato=(silbato,-5),corre=(corre,-2),campana=(campana,-5),pagina=(pagina,-3),despierta=(despierta,-6),ronca=(ronca,-2),fiesta=(jolgorio,-4),ritmo=(ritmo,2),prende=(prende,-6),suelta=(suelta,-8),baja=(baja,-10),tiza=(tizas,-6))
 def suenan(M): # lo que se nombra
     i=M.ini; ev=[(t,n,g) for t,n,g in M.EV if n in EFECTOS]; Q=[]
     for x in sorted(x for x in ev if x[0]<i('s1')-.2 and x[1] not in('suelta','prende','baja','tiza')):
