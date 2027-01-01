@@ -613,6 +613,17 @@ Parte de la idea de un vídeo que pasó el canal (2:52): un chico le pide lo mis
 - **Sitios nuevos** (`lugares.js`): la **calle de las farolas** (cada una con el nombre de un vecino), la misma calle vestida de **boda**, el **almendro gigante** con el banco y el **cuarto de la abuela**. Los recuerdos van en sepia (`antano` en `main.js`).
 - **Piezas para otros vídeos:** `farolero.js` (gigante articulado con un farol por cabeza y cara de llama) y `piezas.js` (farola con placa, reloj de torre, tarta con sorpresa, globo, libreta, lista, anillos, orquesta y los abuelos de jóvenes).
 
+### «Las palabras contadas» (`ep23_palabras/`, 1 de enero de 2027, 347 suscriptores, cualquier fecha)
+
+Adaptación al mundo de Tuga de un vídeo que pasó el canal (todos nacen con un número de palabras y el padre solo tiene tres). Norma: llevas el número en la muñeca, baja al hablar y, con cero, te duermes para siempre. El padre de Tuga no le ha hablado nunca; cuando Tuga se marcha, corre por el andén y gasta las tres: «Te quiero, hijo». La abuela le cuenta que fue él quien se quedó sin palabras a los tres años y que su padre le leyó un año entero, todas las noches, hasta despertarlo. Lo que es de aquí: **las palabras no se gastan, se las queda quien las escucha** (por eso Tuga tiene doce millones y las plantas de la florista hablan). Tuga le lee todo el invierno, el pueblo sube a leer con él y el padre despierta: «¿Por dónde íbamos?». Remate: ahora su padre no se calla ni a las cuatro de la mañana.
+
+- **El número** (`piezas.js`): `pulsera(personaje)` pone el marcador en la muñeca a cualquiera y `personaje.pon(n)` lo cambia (verde desde mil; rojo por debajo). `bz(t,u,numero,piel,[x,y,z])` es el primer plano del brazo enorme, con su dueño detrás (piel: 0 Tuga, 1 su padre, 3 un vecino).
+- **Texto dentro de la escena** (`n3(texto,punto,metros,color,alfa)`): números, letras y signos pegados a un sitio del mundo. `chorro(t,de,a)` manda letras de una boca a otra persona; `menos(t,personaje)` suelta los «-1»; `zzz()`, las zetas.
+- **Sitios** (`lugares.js`): el invernadero de la florista, el salón de actos del cole, la estación con su tren (`Q.TREN`, corre hacia -x) y la colina de los dormidos, en invierno y en primavera (`colina(arr,1)`), con las camas en `LECHOS`.
+- **Alguien leyendo a quien duerme**: la cámara por encima del hombro del que lee (`camL`, `camC`). De frente, en vertical, no caben los dos.
+- **Las casas van en coordenadas enteras**: con decimales, las paredes salen en otro sitio que el tejado.
+- **Cierre con baile** (`"regalo":"baila"` en `motor/pizarra.json`): Tuga contesta a quien pide que baile; Turbo enciende el altavoz y Tuga gira sobre el caparazón. La pizarra con un comentario grande admite ahora tres pequeños debajo.
+
 ### «El pueblo de los secretos» (`ep22_pelo/`, 1 de enero de 2027, 334 suscriptores, cualquier fecha)
 
 Adaptación al mundo de Tuga de un vídeo que pasó el canal (el pelo crece con cada secreto; el hombre más sincero del pueblo se afeita a las cuatro de la mañana). Norma: cada secreto te hace crecer el pelo y, si dices la verdad, se te cae de golpe. La referencia acababa al abrir la puerta del gimnasio. Aquí dentro está el pueblo entero en pijama: llevan un año durmiendo allí porque Tuga toca fatal la trompeta y nadie se atreve a decírselo. Tuga también tenía un secreto: copiaba los ronquidos del abuelo para que la abuela durmiera, y ella se hacía la dormida por él. Remate: el único al que no se le cae el pelo es el alcalde.
