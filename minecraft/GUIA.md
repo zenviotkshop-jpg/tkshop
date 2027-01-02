@@ -613,6 +613,17 @@ Parte de la idea de un vídeo que pasó el canal (2:52): un chico le pide lo mis
 - **Sitios nuevos** (`lugares.js`): la **calle de las farolas** (cada una con el nombre de un vecino), la misma calle vestida de **boda**, el **almendro gigante** con el banco y el **cuarto de la abuela**. Los recuerdos van en sepia (`antano` en `main.js`).
 - **Piezas para otros vídeos:** `farolero.js` (gigante articulado con un farol por cabeza y cara de llama) y `piezas.js` (farola con placa, reloj de torre, tarta con sorpresa, globo, libreta, lista, anillos, orquesta y los abuelos de jóvenes).
 
+### «Prohibido llorar» (`ep24_llorar/`, 2 de enero de 2027, 363 suscriptores, cualquier fecha)
+
+Adaptación al mundo de Tuga de un vídeo que pasó el canal (un gigante encapuchado que da un paso por cada lágrima; en el pueblo nadie llora). Norma: llorar está prohibido, porque entonces viene. Hace tres años se llevó a Turbo; ahora muere el abuelo, todos sonríen en el entierro y Tuga aguanta tres días, hasta que encuentra su bufanda. La referencia acababa en «solo viene a abrazarte». Aquí se sabe el resto: el gigante abraza a quien llora, y se quedó quieto con la mano cerrada porque Turbo dejó de llorar; en el pecho lleva una casa con todos los que han llorado. Cuando a Tuga se le acaban las lágrimas, se para con ellos dentro. La abuela es la primera que le mira la cara: no es un monstruo, está triste. En el pie, bajo el musgo, pone «Para que nadie llore solo». Llora ella, el panadero no toca la campana, la abraza, y el pueblo entero la sigue. Remate: viene hasta por una cebolla.
+
+- **La cara del gigante no se ve hasta «la cara»** (f3, palabra 18): antes, sombra y dos luces. `cara:1` en `GI.pose`.
+- **El gigante** (`motor/gigante.js`, escala 1.7): `pose({luz,cara,parp,cx,inc,bi,bd,de,pecho…})`, `anda(f,a,o)`, `palma(i,y,z)`. Para apoyarle la palma en un sitio: `lleva(i,[x,y,z])`; para subir a alguien en ella, `enm` (sentado) o `enp` (de pie). Con el codo por encima de .5 los dedos tapan la cámara.
+- **Sitios** (`lugares.js`): el pueblo en otoño, la guardería bajo tierra, la calle de las campanas, el cementerio y la casa dentro del pecho.
+- **Una lágrima que se lea** es azul oscura y gorda por abajo; clara, el brillo la convierte en una llama.
+- **Cierre con corona** (`"regalo":"corona"` en `motor/pizarra.json`): a la primera en comentar le cae una corona encima de su foto y Tuga se pone las gafas de sol; las dos cosas se quedan hasta el final.
+- El programa de la voz no conocía la «w»: «flow» lo paraba. Ahora la lee como «u» (`scripts/fonemas.py`).
+
 ### «Las palabras contadas» (`ep23_palabras/`, 1 de enero de 2027, 347 suscriptores, cualquier fecha)
 
 Adaptación al mundo de Tuga de un vídeo que pasó el canal (todos nacen con un número de palabras y el padre solo tiene tres). Norma: llevas el número en la muñeca, baja al hablar y, con cero, te duermes para siempre. El padre de Tuga no le ha hablado nunca; cuando Tuga se marcha, corre por el andén y gasta las tres: «Te quiero, hijo». La abuela le cuenta que fue él quien se quedó sin palabras a los tres años y que su padre le leyó un año entero, todas las noches, hasta despertarlo. Lo que es de aquí: **las palabras no se gastan, se las queda quien las escucha** (por eso Tuga tiene doce millones y las plantas de la florista hablan). Tuga le lee todo el invierno, el pueblo sube a leer con él y el padre despierta: «¿Por dónde íbamos?». Remate: ahora su padre no se calla ni a las cuatro de la mañana.

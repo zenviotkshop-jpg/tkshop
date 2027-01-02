@@ -49,7 +49,7 @@ def flow():
     for i,f in enumerate((110,0,110,131,0,147,131,98)):
         if f: L.append((i*b,bajo(f,.22),.6))
     return junta(2.3,L)
-EFECTOS=dict(temblor=(pisada,-2),ojos=(luces,-4),paso=(pisada,2),gota=(plic,-1),timbrebici=(rin,-7),golpe=(cae_algo,-2),bebes=(bebes,-7),campana=(ding,-4),portazo=(portazo,1),campanas=(todas,-4),hondo=(hueco,-5),piedra=(roca,-1),apaga=(muere,-2),abrazo=(abraza,-5),tierno=(tierno,-8),risas=(risas,-7),revela=(descubre,-4),rasca=(unas,0),puertas=(portones,-1),paloma=(arrulla,-4),lluvia=(llueve,-9),lloros=(lloros,-6),lloron=(lloron,-5),hojas=(hojea,-3),golpes=(golpea,-2),cuchillo=(corta,-4),cristales=(vidrio,-3),chirria=(chirria,-7),cerrojo=(clac,0),brillo=(brillo,-7),corona=(corona,-5),flow=(flow,-3),prende=(prende,-6),suelta=(suelta,-8),baja=(baja,-10),tiza=(tizas,-6))
+EFECTOS=dict(temblor=(pisada,-2),ojos=(luces,-4),paso=(pisada,2),gota=(plic,-1),timbrebici=(rin,-7),golpe=(cae_algo,-2),bebes=(bebes,-7),campana=(ding,-4),portazo=(portazo,1),campanas=(todas,-4),hondo=(hueco,-5),piedra=(roca,-1),apaga=(muere,-2),abrazo=(abraza,-5),tierno=(tierno,-8),risas=(risas,-7),revela=(descubre,-4),rasca=(unas,0),puertas=(portones,-1),paloma=(arrulla,-4),lluvia=(llueve,0),lloros=(lloros,-6),lloron=(lloron,-5),hojas=(hojea,-3),golpes=(golpea,-2),cuchillo=(corta,-4),cristales=(vidrio,-3),chirria=(chirria,-7),cerrojo=(clac,0),brillo=(brillo,-7),corona=(corona,-5),flow=(flow,-3),prende=(prende,-6),suelta=(suelta,-8),baja=(baja,-10),tiza=(tizas,-6))
 def suenan(M): # lo que se nombra
     i=M.ini; ev=[(t,n,g) for t,n,g in M.EV if n in EFECTOS]; Q=[]
     for x in sorted(x for x in ev if x[0]<i('s1')-.2 and x[1] not in('suelta','prende','baja','tiza')):
@@ -65,5 +65,5 @@ def guion_musical(M): # (segundo, capas) y silencios
     L=[]
     for q in C.split(','): k,c=q.split(' '); l,_,n=k.partition(':'); L.append((i(l,int(n or 0)),float(c)))
     L+=[(i('s1'),1.8),(i('s1',-1)-.5,2.4),(i('s2'),2.2),(i('s2',3),3),(i('s3'),.9),(i('s4'),1.4),(i('s4',1),3),(i('s5'),1.2),(i('s5',7),2.2),(i('s5',20),2.8),(M.D,3)]
-    S=[(f(l,n)+.03,i(l,n+1)-.03) for l,n in(('d1',5),('d1',7),('d3',12),('f3',17),('f4',16),('e2',19))]
+    S=[(f(l,n)+.03,i(l,n+1)-.03) for l,n in(('d1',5),('d3',12),('f3',17),('f4',16),('e2',19))]
     return [(0,2.6)]+sorted(L),[(a,b) for a,b in S if b-a>.05]+[(f('s3')+.04,i('s4')-.03)]
