@@ -17,7 +17,7 @@ def sonidos(w): # palabra escrita -> fonemas del modelo
         elif c=='g': o.append('j' if n in('e','i') else 'g')
         elif c=='r': o.append('rr' if i==0 or s[i-1] in 'nls' else 'r')
         elif c=='y': o.append('y' if n and n in V else 'i')
-        elif c!='h': o.append({'ñ':'gn','v':'b','ü':'u'}.get(c,c))
+        elif c!='h': o.append({'ñ':'gn','v':'b','ü':'u','w':'u'}.get(c,c))
         i+=1
     return o
 def tonica(w,F): # que fonema es la vocal acentuada

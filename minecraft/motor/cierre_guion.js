@@ -32,6 +32,7 @@ export const CIERRE_FAROL=[
  PIZ.regalo==='helado'?['s5','Y la *pizarra *!entera es para *Richel, que quiere un *pastel de *!helado. ¿Quién será el *!siguiente?',1.5]: // "regalo": quien comenta pide algo y baja colgado de un hilo
  PIZ.regalo==='ojos'?['s5','Y *Adrea pregunta en la *pizarra por qué no ve *!nada cuando cierra los *!ojos. Porque quien más te *quiere... está *!durmiendo. Y soñando *!contigo. ¿Quién será el *!siguiente?',1.5]: // pregunta sobre «El más tonto del mundo»: Tuga le contesta
  PIZ.regalo==='baila'?['s5','Y *Javier pregunta en la *pizarra si puedo *!bailar. ¿Que si *!puedo? *¡Dale, *!Turbo! ¿Quién será el *!siguiente?',1.5]: // preguntan si Tuga baila: baila
+ PIZ.regalo==='corona'?['s5','Y *Pilar fue la *!primera en comentar: ¡para ella la *!corona! Y *Javier dice que tengo *!flow. Ya lo *!sé. ¿Quién será el *!siguiente?',1.5]: // quien comenta primero lo dice: se lleva una corona; y Tuga se pone las gafas de sol
  PIZ.regalo==='hola'?['s5','Y la *pizarra *!entera es para *Yeiris, que nos dijo *!hola. *¡Hola, *!Yeiris! ¿Quién será el *!siguiente?',1.5]: // quien comenta solo saluda: le saludan los dos
  PIZ.fijar?['s5','Nos pidieron *fijar este comentario. Y lo hemos *!fijado... con cuatro *!clavos. ¿Quién será el *!siguiente?',1.5]: // "fijar": true (con "entera") cuando quien comenta pide que se lo fijemos
  PIZ.entera?['s5','Y la *pizarra entera es para quien *comentó *!primero. ¿Quién será el *!siguiente?',1.7]: // "entera": true cuando solo hay un comentario: sale enorme
